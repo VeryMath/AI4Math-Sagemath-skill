@@ -1,0 +1,78 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 13,
+  "chapter_title": "某些非线性丢番图方程",
+  "section_title": "13.2费马大定理",
+  "container_title": "程序设计",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第13章-某些非线性丢番图方程.md",
+  "source_line_start": 394,
+  "source_line_end": 398,
+  "raw_markdown": "用Maple、Mathematica或选择一种语言编程完成以下问题:\n\n1. 任给一个正整数 $n$,寻找丢番图方程 $x^n + y^n = z^n$ 的解.2. 生成丢番图方程 $x^2 + y^2 = z^3$ 的解(参见习题16).3. 任给一个正整数 $k$,寻找巴舍方程 $y^2 = x^3 + k$ 的整数解.4. 生成习题21中所定义的马尔可夫方程的解.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 397,
+      "source_line_end": 397,
+      "candidate_stem_md": "任给一个正整数 $n$,寻找丢番图方程 $x^n + y^n = z^n$ 的解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 任给一个正整数 $n$,寻找丢番图方程 $x^n + y^n = z^n$ 的解."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 397,
+      "source_line_end": 397,
+      "candidate_stem_md": "生成丢番图方程 $x^2 + y^2 = z^3$ 的解(参见习题16).",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 生成丢番图方程 $x^2 + y^2 = z^3$ 的解(参见习题16)."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 397,
+      "source_line_end": 397,
+      "candidate_stem_md": "任给一个正整数 $k$,寻找巴舍方程 $y^2 = x^3 + k$ 的整数解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 任给一个正整数 $k$,寻找巴舍方程 $y^2 = x^3 + k$ 的整数解."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 397,
+      "source_line_end": 398,
+      "candidate_stem_md": "生成习题21中所定义的马尔可夫方程的解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 生成习题21中所定义的马尔可夫方程的解."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

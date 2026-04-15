@@ -1,0 +1,666 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 1,
+  "chapter_title": "整数",
+  "section_title": "本章导言",
+  "container_title": "1.1节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第01章-整数.md",
+  "source_line_start": 172,
+  "source_line_end": 186,
+  "raw_markdown": "1. 确定下列集合是否是良序的. 或者使用正整数集合的良序性质给出一个证明, 或者给出集合的一个没有最小元的子集作为反例.a) 大于3的整数集合b) 偶正整数集合c) 正有理数集合d) 能够写成 $a/2$ 形式的正有理数集合, 其中 $a$ 为正整数e) 非负有理数集合2. 证明: 如果 $a$ 和 $b$ 为正整数, 则在所有形式为 $a-bk(k \\in \\mathbf{Z}_+)$ 的正整数中有一个最小元.3. 证明两个有理数的和与积都是有理数.4. 证明或推翻下列命题.a) 有理数与无理数之和为无理数.b) 两个无理数的和是无理数.c) 有理数与无理数之积是无理数.d) 两个无理数的积是无理数.*5. 用良序性质证明 $\\sqrt{3}$ 是无理数.6. 证明每个非空的负整数集合都有一个最大元.7. 求下列最大整数函数的值.a) $\\lfloor1/4 \\rfloor$b) $\\lfloor -3/4 \\rfloor$c) $\\lfloor22/7 \\rfloor$d) $\\lfloor -2 \\rfloor$e) $\\lfloor \\lfloor1/2 \\rfloor + \\lfloor1/2 \\rfloor \\rfloor$f) $\\lfloor -3 + \\lfloor -1/2 \\rfloor \\rfloor$8. 求下列最大整数函数的值.a) $\\lceil -1/4 \\rceil$b) $\\lceil -22/7 \\rceil$c) $\\lceil5/4 \\rceil$d) $\\lceil \\lceil1/2 \\rceil \\rceil$e) $\\lceil \\lceil3/2 \\rceil + \\lceil -3/2 \\rceil \\rceil$f) $\\lceil3 - \\lceil1/2 \\rceil \\rceil$9. 求下列数的分数部分.a) $8/5$b) $1/7$c) $-11/4$d) $7$10. 求下列数的分数部分.a) $-8/5$b) $22/7$c) $-1$d) $-1/3$\n\n整数\n\n11. $[x] + [-x]$ 的值是什么?其中 $x$ 为实数.12. 证明当 $x$ 为实数时 $[x] + [x + 1/2] = [2x]$.13. 证明对于所有实数 $x$ 和 $y$,都有 $[x + y] \\geqslant [x] + [y]$.14. 证明当 $x$ 和 $y$ 为实数时,$[2x] + [2y] \\geqslant [x] + [y] + [x + y]$.15. 证明:如果 $x$ 和 $y$ 是正实数,则 $[xy] \\geqslant [x][y]$. 当 $x$ 和 $y$ 都负实数时结果如何?当 $x$ 和 $y$ 一个为正,一个为负时结果又如何?16. 证明当 $x$ 为实数时,$-[-x]$ 是大于或等于 $x$ 的最小整数.17. 证明 $[x + 1/2]$ 是最接近 $x$ 的整数(当有两个整数与 $x$ 等距时,这是其中比较大的那个).18. 证明:如果 $m$ 和 $n$ 是整数,则当 $x$ 为实数时,$[(x + n)/m] = [([x] + n)/m]$.* 19. 证明当 $x$ 为非负实数时,$[\\sqrt{[x]}] = [\\sqrt{x}]$.* 20. 证明:如果 $m$ 为正整数,则当 $x$ 为实数时,$[mx] = [x] + [x + (1/m)] + [x + (2/m)] + \\dots + [x + (m-1)/m]$.21. 如果一个序列的前十项如下,猜测序列 $\\{a_n\\}$ 的第 $n$ 项公式.a) 3, 11, 19, 27, 35, 43, 51, 59, 67, 75 b) 5, 7, 11, 19, 35, 67, 131, 259, 515, 1027 c) 1, 0, 0, 1, 0, 0, 0, 0, 1, 0 d) 1, 3, 4, 7, 11, 18, 29, 47, 76, 123 22. 如果一个序列的前十项如下,猜测序列 $\\{a_n\\}$ 的第 $n$ 项公式.a) 2, 6, 18, 54, 162, 486, 1458, 4374, 13122, 39366 b) 1, 1, 0, 1, 1, 0, 1, 1, 0, 1 c) 1, 2, 3, 5, 7, 10, 13, 17, 21, 26 d) 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365 23. 找出序列 $\\{a_n\\}$ 的三个不同通项公式或规律,其中序列的前三项分别是1, 2, 4.24. 找出序列 $\\{a_n\\}$ 的三个不同通项公式或规律,其中序列的前三项分别是2, 3, 6.25. 证明大于 -100的所有整数构成的集合是可数的.26. 证明所有形如 $n/5$ 的有理数集合是可数的,这里 $n$ 是整数.27. 证明所有形如 $a + b\\sqrt{2}$ 的数的集合是可数的,这里 $a$ 和 $b$ 是整数.* 28. 证明两个可数集合的并是可数的.* 29. 证明可数多个可数集合的并是可数的.30. 如果必要,使用一些计算辅助方法,求整数 $a$ 和 $b$ 使得 $1 \\leqslant a \\leqslant 8$ 且 $|a\\alpha - b| < 1/8$,其中 $\\alpha$ 为a) $\\sqrt{2}$b) $\\sqrt[3]{2}$c) $\\pi$d) e 31. 如果必要,使用一些计算辅助方法,求整数 $a$ 和 $b$ 使得 $1 \\leqslant a \\leqslant 10$ 且 $|a\\alpha - b| < 1/10$,其中 $\\alpha$ 为a) $\\sqrt{3}$b) $\\sqrt[3]{3}$c) $\\pi^2$d) $e^3$32. 证明下面的强狄利克雷逼近定理. 如果 $\\alpha$ 是实数,$n$ 是正整数,则存在整数 $a$ 和 $b$ 使得 $1 \\leqslant a \\leqslant n$ 且 $|a\\alpha - b| \\leqslant 1/(n+1)$. (提示:考虑 $n+2$ 个数 $0, \\dots, \\{j\\alpha\\}, \\dots, 1$ 和 $n+1$ 个区间 $(k-1)/(n+1) \\leqslant x < k/(n+1)$, $k=1, \\dots, n+1$.)33. 证明:如果 $\\alpha$ 是实数,$n$ 为正整数,则存在整数 $k$,使得 $|\\alpha - n/k| \\leqslant 1/2k$.34. 使用狄利克雷逼近定理证明:如果 $\\alpha$ 为无理数,则存在无穷多个正整数 $q$,对于每个 $q$ 存在一个整数 $p$,使得 $|\\alpha - p/q| \\leqslant 1/q^2$.35. 求四个有理数 $p/q$,使得 $|\\sqrt{2} - p/q| \\leqslant 1/q^2$.\n\n第1章\n\n36. 求五个有理数 $p/q$,使得 $|\\sqrt[3]{5}-p/q| \\leqslant 1/q^2$.37. 证明:如果 $\\alpha=a/b$ 是有理数,则只有有限多个有理数 $p/q$,使得 $|p/q-a/b| < 1/q^2$.实数 $\\alpha$ 的谱序列 (spectrumsequence) 是第 $n$ 项为 $[n\\alpha]$ 的一个序列.38. 求下列各数的谱序列的前十项.a) 2 b) $\\sqrt{2}$c) $2+\\sqrt{2}$d) e e) $(1+\\sqrt{5})/2$39. 求下列各数的谱序列的前十项.a) 3 b) $\\sqrt{3}$c) $(3+\\sqrt{3})/2$d) $\\pi$40. 证明:如果 $\\alpha \\neq \\beta$,则 $\\alpha$ 的谱序列与 $\\beta$ 的谱序列不同.41. 证明:每个正整数仅在 $\\alpha$ 的谱序列或 $\\beta$ 的谱序列中出现一次,当且仅当 $\\alpha$ 和 $\\beta$ 是正无理数且 $1/\\alpha+1/\\beta=1$.定义乌拉姆数 $u_n (n=1, 2, 3, \\cdots)$ 如下. 我们规定 $u_1=1$ 且 $u_2=2$. 对接下来的每个整数 $m, m>2$,这个整数是乌拉姆数当且仅当它可以唯一地写成两个不同的乌拉姆数之和. 这些数是以斯坦尼斯诺·乌拉姆的名字命名的,他于1964年第一个描述了它们.\n\n斯坦尼斯诺·乌拉姆 (StanislawM. Ulam, 1909—1984) 出生于波兰的Lvov市. 从他12岁收到叔叔送给的一架望远镜的时候起,他开始对天文学和物理学感兴趣. 乌拉姆决心去学一些必要的数学知识来读懂相对论,而且在14岁的时候,他开始从课本上学习微积分和其他数学知识.在Lvov的理工学院学习期间,乌拉姆在数学家巴拿赫 (Banach) 的指导下,于1933年获得了实分析专业的博士学位. 1935年,他应邀在高等研究院进行了几个月的高级研究. 1936年,乌拉姆作为SocietyofFellows的成员进入哈佛大学工作一直到1940年. 其间,每年夏天他都会回到波兰,在苏格兰咖啡厅之类的地方与他在这里的数学家伙伴们深入研讨数学.乌拉姆是幸运的,他于1939年离开波兰,而一个月后第二次世界大战就爆发了. 1940年,他在美国威斯康星大学做助理教授. 1943年,他在LosAlamos从事第一颗原子弹的研究工作,这是曼哈顿计划的一部分. 在LosAlamos,乌拉姆还发展了蒙特卡罗 (MonteCarlo) 方法. 这是用随机数抽样技术寻找数学问题的解的一种方法.二战后,乌拉姆在LosAlamos一直待到1965年. 他在南加州大学、科罗拉多大学、佛罗里达大学的学院工作过. 乌拉姆有超强的记忆力,而且口才极好. 他的头脑是汇集轶闻、笑话、智力游戏、语录、公式、问题和许多其他信息的宝库. 他写了许多书,包括《Sets, Numbers, andUniverses》和《AdventuresofaMathematician》. 他对包括数论、实分析、概率论和生物数学在内的很多数学领域感兴趣,并作出了贡献.\n\n42. 求前十个乌拉姆数.*43. 证明存在无穷多个乌拉姆数.*44. 证明e是无理数. (提示:使用 $e=1+1/1!+1/2!+1/3!+\\cdots$ 这一事实.)",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 173,
+      "source_line_end": 173,
+      "candidate_stem_md": "确定下列集合是否是良序的. 或者使用正整数集合的良序性质给出一个证明, 或者给出集合的一个没有最小元的子集作为反例.a) 大于3的整数集合b) 偶正整数集合c) 正有理数集合d) 能够写成 $a/2$ 形式的正有理数集合, 其中 $a$ 为正整数e) 非负有理数集合",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 确定下列集合是否是良序的. 或者使用正整数集合的良序性质给出一个证明, 或者给出集合的一个没有最小元的子集作为反例.a) 大于3的整数集合b) 偶正整数集合c) 正有理数集合d) 能够写成 $a/2$ 形式的正有理数集合, 其中 $a$ 为正整数e) 非负有理数集合"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 173,
+      "source_line_end": 173,
+      "candidate_stem_md": "证明: 如果 $a$ 和 $b$ 为正整数, 则在所有形式为 $a-bk(k \\in \\mathbf{Z}_+)$ 的正整数中有一个最小元.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 证明: 如果 $a$ 和 $b$ 为正整数, 则在所有形式为 $a-bk(k \\in \\mathbf{Z}_+)$ 的正整数中有一个最小元."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 173,
+      "source_line_end": 173,
+      "candidate_stem_md": "证明两个有理数的和与积都是有理数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 证明两个有理数的和与积都是有理数."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 173,
+      "source_line_end": 173,
+      "candidate_stem_md": "证明或推翻下列命题.a) 有理数与无理数之和为无理数.b) 两个无理数的和是无理数.c) 有理数与无理数之积是无理数.d) 两个无理数的积是无理数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 证明或推翻下列命题.a) 有理数与无理数之和为无理数.b) 两个无理数的和是无理数.c) 有理数与无理数之积是无理数.d) 两个无理数的积是无理数.*"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 173,
+      "source_line_end": 173,
+      "candidate_stem_md": "用良序性质证明 $\\sqrt{3}$ 是无理数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 用良序性质证明 $\\sqrt{3}$ 是无理数."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 173,
+      "source_line_end": 173,
+      "candidate_stem_md": "证明每个非空的负整数集合都有一个最大元.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 证明每个非空的负整数集合都有一个最大元."
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 173,
+      "source_line_end": 173,
+      "candidate_stem_md": "求下列最大整数函数的值.a) $\\lfloor1/4 \\rfloor$b) $\\lfloor -3/4 \\rfloor$c) $\\lfloor22/7 \\rfloor$d) $\\lfloor -2 \\rfloor$e) $\\lfloor \\lfloor1/2 \\rfloor + \\lfloor1/2 \\rfloor \\rfloor$f) $\\lfloor -3 + \\lfloor -1/2 \\rfloor \\rfloor$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 求下列最大整数函数的值.a) $\\lfloor1/4 \\rfloor$b) $\\lfloor -3/4 \\rfloor$c) $\\lfloor22/7 \\rfloor$d) $\\lfloor -2 \\rfloor$e) $\\lfloor \\lfloor1/2 \\rfloor + \\lfloor1/2 \\rfloor \\rfloor$f) $\\lfloor -3 + \\lfloor -1/2 \\rfloor \\rfloor$"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 173,
+      "source_line_end": 173,
+      "candidate_stem_md": "求下列最大整数函数的值.a) $\\lceil -1/4 \\rceil$b) $\\lceil -22/7 \\rceil$c) $\\lceil5/4 \\rceil$d) $\\lceil \\lceil1/2 \\rceil \\rceil$e) $\\lceil \\lceil3/2 \\rceil + \\lceil -3/2 \\rceil \\rceil$f) $\\lceil3 - \\lceil1/2 \\rceil \\rceil$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 求下列最大整数函数的值.a) $\\lceil -1/4 \\rceil$b) $\\lceil -22/7 \\rceil$c) $\\lceil5/4 \\rceil$d) $\\lceil \\lceil1/2 \\rceil \\rceil$e) $\\lceil \\lceil3/2 \\rceil + \\lceil -3/2 \\rceil \\rceil$f) $\\lceil3 - \\lceil1/2 \\rceil \\rceil$"
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 173,
+      "source_line_end": 173,
+      "candidate_stem_md": "求下列数的分数部分.a) $8/5$b) $1/7$c) $-11/4$d) $7$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 求下列数的分数部分.a) $8/5$b) $1/7$c) $-11/4$d) $7$"
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 173,
+      "source_line_end": 176,
+      "candidate_stem_md": "求下列数的分数部分.a) $-8/5$b) $22/7$c) $-1$d) $-1/3$\n\n整数",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 求下列数的分数部分.a) $-8/5$b) $22/7$c) $-1$d) $-1/3$\n\n整数"
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "$[x] + [-x]$ 的值是什么?其中 $x$ 为实数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. $[x] + [-x]$ 的值是什么?其中 $x$ 为实数."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明当 $x$ 为实数时 $[x] + [x + 1/2] = [2x]$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 证明当 $x$ 为实数时 $[x] + [x + 1/2] = [2x]$."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明对于所有实数 $x$ 和 $y$,都有 $[x + y] \\geqslant [x] + [y]$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 证明对于所有实数 $x$ 和 $y$,都有 $[x + y] \\geqslant [x] + [y]$."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明当 $x$ 和 $y$ 为实数时,$[2x] + [2y] \\geqslant [x] + [y] + [x + y]$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 证明当 $x$ 和 $y$ 为实数时,$[2x] + [2y] \\geqslant [x] + [y] + [x + y]$."
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明:如果 $x$ 和 $y$ 是正实数,则 $[xy] \\geqslant [x][y]$. 当 $x$ 和 $y$ 都负实数时结果如何?当 $x$ 和 $y$ 一个为正,一个为负时结果又如何?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 证明:如果 $x$ 和 $y$ 是正实数,则 $[xy] \\geqslant [x][y]$. 当 $x$ 和 $y$ 都负实数时结果如何?当 $x$ 和 $y$ 一个为正,一个为负时结果又如何?"
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明当 $x$ 为实数时,$-[-x]$ 是大于或等于 $x$ 的最小整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 证明当 $x$ 为实数时,$-[-x]$ 是大于或等于 $x$ 的最小整数."
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明 $[x + 1/2]$ 是最接近 $x$ 的整数(当有两个整数与 $x$ 等距时,这是其中比较大的那个).",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. 证明 $[x + 1/2]$ 是最接近 $x$ 的整数(当有两个整数与 $x$ 等距时,这是其中比较大的那个)."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明:如果 $m$ 和 $n$ 是整数,则当 $x$ 为实数时,$[(x + n)/m] = [([x] + n)/m]$.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 证明:如果 $m$ 和 $n$ 是整数,则当 $x$ 为实数时,$[(x + n)/m] = [([x] + n)/m]$.*"
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明当 $x$ 为非负实数时,$[\\sqrt{[x]}] = [\\sqrt{x}]$.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. 证明当 $x$ 为非负实数时,$[\\sqrt{[x]}] = [\\sqrt{x}]$.*"
+    },
+    {
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明:如果 $m$ 为正整数,则当 $x$ 为实数时,$[mx] = [x] + [x + (1/m)] + [x + (2/m)] + \\dots + [x + (m-1)/m]$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "20. 证明:如果 $m$ 为正整数,则当 $x$ 为实数时,$[mx] = [x] + [x + (1/m)] + [x + (2/m)] + \\dots + [x + (m-1)/m]$."
+    },
+    {
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "如果一个序列的前十项如下,猜测序列 $\\{a_n\\}$ 的第 $n$ 项公式.a) 3, 11, 19, 27, 35, 43, 51, 59, 67, 75 b) 5, 7, 11, 19, 35, 67, 131, 259, 515, 1027 c) 1, 0, 0, 1, 0, 0, 0, 0, 1, 0 d) 1, 3, 4, 7, 11, 18, 29, 47, 76, 123",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "21. 如果一个序列的前十项如下,猜测序列 $\\{a_n\\}$ 的第 $n$ 项公式.a) 3, 11, 19, 27, 35, 43, 51, 59, 67, 75 b) 5, 7, 11, 19, 35, 67, 131, 259, 515, 1027 c) 1, 0, 0, 1, 0, 0, 0, 0, 1, 0 d) 1, 3, 4, 7, 11, 18, 29, 47, 76, 123"
+    },
+    {
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "如果一个序列的前十项如下,猜测序列 $\\{a_n\\}$ 的第 $n$ 项公式.a) 2, 6, 18, 54, 162, 486, 1458, 4374, 13122, 39366 b) 1, 1, 0, 1, 1, 0, 1, 1, 0, 1 c) 1, 2, 3, 5, 7, 10, 13, 17, 21, 26 d) 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "22. 如果一个序列的前十项如下,猜测序列 $\\{a_n\\}$ 的第 $n$ 项公式.a) 2, 6, 18, 54, 162, 486, 1458, 4374, 13122, 39366 b) 1, 1, 0, 1, 1, 0, 1, 1, 0, 1 c) 1, 2, 3, 5, 7, 10, 13, 17, 21, 26 d) 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365"
+    },
+    {
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "找出序列 $\\{a_n\\}$ 的三个不同通项公式或规律,其中序列的前三项分别是1, 2, 4.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "23. 找出序列 $\\{a_n\\}$ 的三个不同通项公式或规律,其中序列的前三项分别是1, 2, 4."
+    },
+    {
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "找出序列 $\\{a_n\\}$ 的三个不同通项公式或规律,其中序列的前三项分别是2, 3, 6.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "24. 找出序列 $\\{a_n\\}$ 的三个不同通项公式或规律,其中序列的前三项分别是2, 3, 6."
+    },
+    {
+      "item_label": "25",
+      "ordinal_in_container": 25,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明大于 -100的所有整数构成的集合是可数的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "25. 证明大于 -100的所有整数构成的集合是可数的."
+    },
+    {
+      "item_label": "26",
+      "ordinal_in_container": 26,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明所有形如 $n/5$ 的有理数集合是可数的,这里 $n$ 是整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "26. 证明所有形如 $n/5$ 的有理数集合是可数的,这里 $n$ 是整数."
+    },
+    {
+      "item_label": "27",
+      "ordinal_in_container": 27,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明所有形如 $a + b\\sqrt{2}$ 的数的集合是可数的,这里 $a$ 和 $b$ 是整数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "27. 证明所有形如 $a + b\\sqrt{2}$ 的数的集合是可数的,这里 $a$ 和 $b$ 是整数.*"
+    },
+    {
+      "item_label": "28",
+      "ordinal_in_container": 28,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明两个可数集合的并是可数的.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "28. 证明两个可数集合的并是可数的.*"
+    },
+    {
+      "item_label": "29",
+      "ordinal_in_container": 29,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明可数多个可数集合的并是可数的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "29. 证明可数多个可数集合的并是可数的."
+    },
+    {
+      "item_label": "30",
+      "ordinal_in_container": 30,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "如果必要,使用一些计算辅助方法,求整数 $a$ 和 $b$ 使得 $1 \\leqslant a \\leqslant 8$ 且 $|a\\alpha - b| < 1/8$,其中 $\\alpha$ 为a) $\\sqrt{2}$b) $\\sqrt[3]{2}$c) $\\pi$d) e",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "30. 如果必要,使用一些计算辅助方法,求整数 $a$ 和 $b$ 使得 $1 \\leqslant a \\leqslant 8$ 且 $|a\\alpha - b| < 1/8$,其中 $\\alpha$ 为a) $\\sqrt{2}$b) $\\sqrt[3]{2}$c) $\\pi$d) e"
+    },
+    {
+      "item_label": "31",
+      "ordinal_in_container": 31,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "如果必要,使用一些计算辅助方法,求整数 $a$ 和 $b$ 使得 $1 \\leqslant a \\leqslant 10$ 且 $|a\\alpha - b| < 1/10$,其中 $\\alpha$ 为a) $\\sqrt{3}$b) $\\sqrt[3]{3}$c) $\\pi^2$d) $e^3$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "31. 如果必要,使用一些计算辅助方法,求整数 $a$ 和 $b$ 使得 $1 \\leqslant a \\leqslant 10$ 且 $|a\\alpha - b| < 1/10$,其中 $\\alpha$ 为a) $\\sqrt{3}$b) $\\sqrt[3]{3}$c) $\\pi^2$d) $e^3$"
+    },
+    {
+      "item_label": "32",
+      "ordinal_in_container": 32,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明下面的强狄利克雷逼近定理. 如果 $\\alpha$ 是实数,$n$ 是正整数,则存在整数 $a$ 和 $b$ 使得 $1 \\leqslant a \\leqslant n$ 且 $|a\\alpha - b| \\leqslant 1/(n+1)$. (提示:考虑 $n+2$ 个数 $0, \\dots, \\{j\\alpha\\}, \\dots, 1$ 和 $n+1$ 个区间 $(k-1)/(n+",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "32. 证明下面的强狄利克雷逼近定理. 如果 $\\alpha$ 是实数,$n$ 是正整数,则存在整数 $a$ 和 $b$ 使得 $1 \\leqslant a \\leqslant n$ 且 $|a\\alpha - b| \\leqslant 1/(n+1)$. (提示:考虑 $n+2$ 个数 $0, \\dots, \\{j\\alpha\\}, \\dots, 1$ 和 $n+1$ 个区间 $(k-1)/(n+"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 33,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "\\leqslant x < k/(n+1)$, $k=1, \\dots, n+1$.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) \\leqslant x < k/(n+1)$, $k=1, \\dots, n+1$.)"
+    },
+    {
+      "item_label": "33",
+      "ordinal_in_container": 34,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明:如果 $\\alpha$ 是实数,$n$ 为正整数,则存在整数 $k$,使得 $|\\alpha - n/k| \\leqslant 1/2k$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "33. 证明:如果 $\\alpha$ 是实数,$n$ 为正整数,则存在整数 $k$,使得 $|\\alpha - n/k| \\leqslant 1/2k$."
+    },
+    {
+      "item_label": "34",
+      "ordinal_in_container": 35,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "使用狄利克雷逼近定理证明:如果 $\\alpha$ 为无理数,则存在无穷多个正整数 $q$,对于每个 $q$ 存在一个整数 $p$,使得 $|\\alpha - p/q| \\leqslant 1/q^2$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "34. 使用狄利克雷逼近定理证明:如果 $\\alpha$ 为无理数,则存在无穷多个正整数 $q$,对于每个 $q$ 存在一个整数 $p$,使得 $|\\alpha - p/q| \\leqslant 1/q^2$."
+    },
+    {
+      "item_label": "35",
+      "ordinal_in_container": 36,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 180,
+      "candidate_stem_md": "求四个有理数 $p/q$,使得 $|\\sqrt{2} - p/q| \\leqslant 1/q^2$.\n\n第1章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "35. 求四个有理数 $p/q$,使得 $|\\sqrt{2} - p/q| \\leqslant 1/q^2$.\n\n第1章"
+    },
+    {
+      "item_label": "36",
+      "ordinal_in_container": 37,
+      "item_type": "exercise",
+      "source_line_start": 181,
+      "source_line_end": 181,
+      "candidate_stem_md": "求五个有理数 $p/q$,使得 $|\\sqrt[3]{5}-p/q| \\leqslant 1/q^2$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "36. 求五个有理数 $p/q$,使得 $|\\sqrt[3]{5}-p/q| \\leqslant 1/q^2$."
+    },
+    {
+      "item_label": "37",
+      "ordinal_in_container": 38,
+      "item_type": "exercise",
+      "source_line_start": 181,
+      "source_line_end": 181,
+      "candidate_stem_md": "证明:如果 $\\alpha=a/b$ 是有理数,则只有有限多个有理数 $p/q$,使得 $|p/q-a/b| < 1/q^2$.实数 $\\alpha$ 的谱序列 (spectrumsequence) 是第 $n$ 项为 $[n\\alpha]$ 的一个序列.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "37. 证明:如果 $\\alpha=a/b$ 是有理数,则只有有限多个有理数 $p/q$,使得 $|p/q-a/b| < 1/q^2$.实数 $\\alpha$ 的谱序列 (spectrumsequence) 是第 $n$ 项为 $[n\\alpha]$ 的一个序列."
+    },
+    {
+      "item_label": "38",
+      "ordinal_in_container": 39,
+      "item_type": "exercise",
+      "source_line_start": 181,
+      "source_line_end": 181,
+      "candidate_stem_md": "求下列各数的谱序列的前十项.a) 2 b) $\\sqrt{2}$c) $2+\\sqrt{2}$d) e e) $(1+\\sqrt{5})/2$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "38. 求下列各数的谱序列的前十项.a) 2 b) $\\sqrt{2}$c) $2+\\sqrt{2}$d) e e) $(1+\\sqrt{5})/2$"
+    },
+    {
+      "item_label": "39",
+      "ordinal_in_container": 40,
+      "item_type": "exercise",
+      "source_line_start": 181,
+      "source_line_end": 181,
+      "candidate_stem_md": "求下列各数的谱序列的前十项.a) 3 b) $\\sqrt{3}$c) $(3+\\sqrt{3})/2$d) $\\pi$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "39. 求下列各数的谱序列的前十项.a) 3 b) $\\sqrt{3}$c) $(3+\\sqrt{3})/2$d) $\\pi$"
+    },
+    {
+      "item_label": "40",
+      "ordinal_in_container": 41,
+      "item_type": "exercise",
+      "source_line_start": 181,
+      "source_line_end": 181,
+      "candidate_stem_md": "证明:如果 $\\alpha \\neq \\beta$,则 $\\alpha$ 的谱序列与 $\\beta$ 的谱序列不同.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "40. 证明:如果 $\\alpha \\neq \\beta$,则 $\\alpha$ 的谱序列与 $\\beta$ 的谱序列不同."
+    },
+    {
+      "item_label": "41",
+      "ordinal_in_container": 42,
+      "item_type": "exercise",
+      "source_line_start": 181,
+      "source_line_end": 183,
+      "candidate_stem_md": "证明:每个正整数仅在 $\\alpha$ 的谱序列或 $\\beta$ 的谱序列中出现一次,当且仅当 $\\alpha$ 和 $\\beta$ 是正无理数且 $1/\\alpha+1/\\beta=1$.定义乌拉姆数 $u_n (n=1, 2, 3, \\cdots)$ 如下. 我们规定 $u_1=1$ 且 $u_2=2$. 对接下来的每个整数 $m, m>2$,这个整数是乌拉姆数当且仅当它可以唯一地写成两个不同的乌拉姆数之和. 这些数是以斯坦尼斯诺·乌拉姆的名字命名的,他于1964年第一个描述了它们.\n\n斯坦尼斯诺·乌拉姆 (StanislawM. Ulam, 1909—",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "41. 证明:每个正整数仅在 $\\alpha$ 的谱序列或 $\\beta$ 的谱序列中出现一次,当且仅当 $\\alpha$ 和 $\\beta$ 是正无理数且 $1/\\alpha+1/\\beta=1$.定义乌拉姆数 $u_n (n=1, 2, 3, \\cdots)$ 如下. 我们规定 $u_1=1$ 且 $u_2=2$. 对接下来的每个整数 $m, m>2$,这个整数是乌拉姆数当且仅当它可以唯一地写成两个不同的乌拉姆数之和. 这些数是以斯坦尼斯诺·乌拉姆的名字命名的,他于1964年第一个描述了它们.\n\n斯坦尼斯诺·乌拉姆 (StanislawM. Ulam, 1909—"
+    },
+    {
+      "item_label": "1984",
+      "ordinal_in_container": 43,
+      "item_type": "exercise",
+      "source_line_start": 183,
+      "source_line_end": 184,
+      "candidate_stem_md": "出生于波兰的Lvov市. 从他12岁收到叔叔送给的一架望远镜的时候起,他开始对天文学和物理学感兴趣. 乌拉姆决心去学一些必要的数学知识来读懂相对论,而且在14岁的时候,他开始从课本上学习微积分和其他数学知识.在Lvov的理工学院学习期间,乌拉姆在数学家巴拿赫 (Banach) 的指导下,于1933年获得了实分析专业的博士学位. 1935年,他应邀在高等研究院进行了几个月的高级研究. 1936年,乌拉姆作为SocietyofFellows的成员进入哈佛大学工作一直到1940年. 其间,每年夏天他都会回到波兰,在苏格兰咖啡厅之类的地方与他在这里的数学家伙伴们深入研讨数学.乌拉姆是幸运的,他于1939年离开波兰,而一个月后第二次世界大战就爆发了. 1940年,他在美国威斯康星大学做助理教授. 1943年,他在LosAlamos从事第一颗原子弹的研究工作,这是曼哈顿计划的一部分. 在LosAlamos,乌拉姆还发展了蒙特卡罗 (MonteCarlo) 方法. 这是用随机数抽样技术寻找数学问题的解的一种方法.二战后,乌拉姆在LosAlamos一直待到1965年. 他在南加州大学、科罗拉多大学、佛罗里达大学的学院工作过. 乌拉姆有超强的记忆力,而且口才极好. 他的头脑是汇集轶闻、笑话、智力游戏、语录、公式、问题和许多其他信息的宝库. 他写了许多书,包括《Sets, Numbers, andUniverses》和《AdventuresofaMathematician》. 他对包括数论、实分析、概率论和生物数学在内的很多数学领域感兴趣,并作出了贡献.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1984) 出生于波兰的Lvov市. 从他12岁收到叔叔送给的一架望远镜的时候起,他开始对天文学和物理学感兴趣. 乌拉姆决心去学一些必要的数学知识来读懂相对论,而且在14岁的时候,他开始从课本上学习微积分和其他数学知识.在Lvov的理工学院学习期间,乌拉姆在数学家巴拿赫 (Banach) 的指导下,于1933年获得了实分析专业的博士学位. 1935年,他应邀在高等研究院进行了几个月的高级研究. 1936年,乌拉姆作为SocietyofFellows的成员进入哈佛大学工作一直到1940年. 其间,每年夏天他都会回到波兰,在苏格兰咖啡厅之类的地方与他在这里的数学家伙伴们深入研讨数学.乌拉姆是幸运的,他于1939年离开波兰,而一个月后第二次世界大战就爆发了. 1940年,他在美国威斯康星大学做助理教授. 1943年,他在LosAlamos从事第一颗原子弹的研究工作,这是曼哈顿计划的一部分. 在LosAlamos,乌拉姆还发展了蒙特卡罗 (MonteCarlo) 方法. 这是用随机数抽样技术寻找数学问题的解的一种方法.二战后,乌拉姆在LosAlamos一直待到1965年. 他在南加州大学、科罗拉多大学、佛罗里达大学的学院工作过. 乌拉姆有超强的记忆力,而且口才极好. 他的头脑是汇集轶闻、笑话、智力游戏、语录、公式、问题和许多其他信息的宝库. 他写了许多书,包括《Sets, Numbers, andUniverses》和《AdventuresofaMathematician》. 他对包括数论、实分析、概率论和生物数学在内的很多数学领域感兴趣,并作出了贡献."
+    },
+    {
+      "item_label": "42",
+      "ordinal_in_container": 44,
+      "item_type": "exercise",
+      "source_line_start": 185,
+      "source_line_end": 185,
+      "candidate_stem_md": "求前十个乌拉姆数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "42. 求前十个乌拉姆数.*"
+    },
+    {
+      "item_label": "43",
+      "ordinal_in_container": 45,
+      "item_type": "exercise",
+      "source_line_start": 185,
+      "source_line_end": 185,
+      "candidate_stem_md": "证明存在无穷多个乌拉姆数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "43. 证明存在无穷多个乌拉姆数.*"
+    },
+    {
+      "item_label": "44",
+      "ordinal_in_container": 46,
+      "item_type": "exercise",
+      "source_line_start": 185,
+      "source_line_end": 186,
+      "candidate_stem_md": "证明e是无理数. (提示:使用 $e=1+1/1!+1/2!+1/3!+\\cdots$ 这一事实.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "44. 证明e是无理数. (提示:使用 $e=1+1/1!+1/2!+1/3!+\\cdots$ 这一事实.)"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

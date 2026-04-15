@@ -1,0 +1,106 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 9,
+  "chapter_title": "原根",
+  "section_title": "9.5用整数的阶和原根进行素性检验",
+  "container_title": "计算和研究",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第09章-原根.md",
+  "source_line_start": 1014,
+  "source_line_end": 1016,
+  "raw_markdown": "用Maple或Mathematica之类的计算程序, 或你所编写的程序来进行下面的计算和研究.1. 用波克林顿素性检验法来证明10998989是一个素数, 对 $n-1=FR$, 取 $s=4004$, $t=2747$ 和 $a=3$.2. 用波克林顿素性检验法来证明111649121是一个素数.3. 用庞特素性检验法找到尽可能多的形如 $3 \\cdot 2^n+1$ 的素数.4. 用庞特素性检验法尽可能多的找到形如 $5 \\cdot 2^n+1$ 的素数.5. 人们猜想78557是最小的谢尔宾斯基基数 (参见习题14). (谢尔宾斯基在1960年证明了有无限多个谢尔宾斯基基数.) 通过排除4847, 5359, 10223, 19249, 21811, 22699, 24737, 27653, 28433, 33661, 55459和67607, 你能来帮助验证这个猜想吗? (如果是正确的话.) 要做的这些, 需要找到一个整数 $n$ 使得 $k2^n+1$ 是素数, 其中 $k$ 是上面所列出的数中的一个. (你可以在www. seventeenorburst. com上关注该猜想的最新进展.)6. 对费马数 $F_4=2^{2^4}+1=65\\ 537$ 的素性给一个简洁的证明.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 1015,
+      "source_line_end": 1015,
+      "candidate_stem_md": "用波克林顿素性检验法来证明10998989是一个素数, 对 $n-1=FR$, 取 $s=4004$, $t=2747$ 和 $a=3$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 用波克林顿素性检验法来证明10998989是一个素数, 对 $n-1=FR$, 取 $s=4004$, $t=2747$ 和 $a=3$."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 1015,
+      "source_line_end": 1015,
+      "candidate_stem_md": "用波克林顿素性检验法来证明111649121是一个素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 用波克林顿素性检验法来证明111649121是一个素数."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 1015,
+      "source_line_end": 1015,
+      "candidate_stem_md": "用庞特素性检验法找到尽可能多的形如 $3 \\cdot 2^n+1$ 的素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 用庞特素性检验法找到尽可能多的形如 $3 \\cdot 2^n+1$ 的素数."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 1015,
+      "source_line_end": 1015,
+      "candidate_stem_md": "用庞特素性检验法尽可能多的找到形如 $5 \\cdot 2^n+1$ 的素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 用庞特素性检验法尽可能多的找到形如 $5 \\cdot 2^n+1$ 的素数."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 1015,
+      "source_line_end": 1015,
+      "candidate_stem_md": "人们猜想78557是最小的谢尔宾斯基基数 (参见习题14). (谢尔宾斯基在1960年证明了有无限多个谢尔宾斯基基数.) 通过排除4847, 5359, 10223, 19249, 21811, 22699, 24737, 27653, 28433, 33661, 55459和67607, 你能来帮助验证这个猜想吗? (如果是正确的话.) 要做的这些, 需要找到一个整数 $n$ 使得 $k2^n+1$ 是素数, 其中 $k$ 是上面所列出的数中的一个. (你可以在www. seventeenorburst. com上关注该猜想的最新进展.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 人们猜想78557是最小的谢尔宾斯基基数 (参见习题14). (谢尔宾斯基在1960年证明了有无限多个谢尔宾斯基基数.) 通过排除4847, 5359, 10223, 19249, 21811, 22699, 24737, 27653, 28433, 33661, 55459和67607, 你能来帮助验证这个猜想吗? (如果是正确的话.) 要做的这些, 需要找到一个整数 $n$ 使得 $k2^n+1$ 是素数, 其中 $k$ 是上面所列出的数中的一个. (你可以在www. seventeenorburst. com上关注该猜想的最新进展.)"
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 1015,
+      "source_line_end": 1016,
+      "candidate_stem_md": "对费马数 $F_4=2^{2^4}+1=65\\ 537$ 的素性给一个简洁的证明.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 对费马数 $F_4=2^{2^4}+1=65\\ 537$ 的素性给一个简洁的证明."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

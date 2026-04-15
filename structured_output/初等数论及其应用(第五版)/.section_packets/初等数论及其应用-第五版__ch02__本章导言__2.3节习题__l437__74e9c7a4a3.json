@@ -1,0 +1,386 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 2,
+  "chapter_title": "整数的表示法和运算",
+  "section_title": "本章导言",
+  "container_title": "2.3节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第02章-整数的表示法和运算.md",
+  "source_line_start": 437,
+  "source_line_end": 447,
+  "raw_markdown": "1. 在正整数集合上确定下面函数是否 $O(n)$ 的.a) $2n + 7$b) $n^2/3$c) $10$d) $\\log(n^2 + 1)$e) $\\sqrt{n^2 + 1}$f) $(n^2 + 1)/(n + 1)$2. 在正整数集合上证明 $2n^4 + 3n^3 + 17$ 是 $O(n^4)$ 的.3. 证明 $(n^3 + 4n^2 \\log n + 101n^2)(14n \\log n + 8n)$ 是 $O(n^4 \\log n)$ 的.4. 在正整数集合上证明 $n!$ 是 $O(n^n)$ 的.5. 证明 $(n! + 1)(n + \\log n) + (n^3 + n^n)((\\log n)^3 + n + 7)$ 是 $O(n^{n+1})$ 的.6. 若 $m$ 是正实数,证明 $\\sum_{j=1}^nj^m$ 是 $O(n^{m+1})$ 的.*7. 在正整数集合上证明 $n \\log n$ 是 $O(\\log n!)$ 的.8. 证明:如果 $f_1$ 和 $f_2$ 分别是 $O(g_1)$ 和 $O(g_2)$ 的,且 $c_1$ 和 $c_2$ 为常数,则 $c_1f_1 + c_2f_2$ 是 $O(g_1 + g_2)$ 的.9. 证明:如果 $f$ 是 $O(g)$ 的,则对所有正整数 $k$,$f^k$ 是 $O(g^k)$ 的.10. 设 $r$ 是大于1的正实数,证明函数 $f$ 是 $O(\\log_rn)$ 的当且仅当 $f$ 是 $O(\\log_sn)$ 的. (提示:注意到 $\\log_an / \\log_bn = \\log_ab$.)11. 证明正整数 $n$ 的 $b$ 进制展开有 $\\lfloor \\log_bn \\rfloor + 1$ 位.12. 分析传统的加法和减法算法,证明 $n$ 位整数的这些运算需要 $O(n)$ 次位运算.\n\n第2章\n\n13. 证明用传统方法乘一个 $n$ 位和一个 $m$ 位整数需要 $O(nm)$ 次位运算.14. 估计计算 $1+2+\\cdots+n$ 所需的位运算的次数.a) 通过逐项相加;b) 通过使用恒等式 $1+2+\\cdots+n=n(n+1)/2$ 和乘法以及移位.15. 给出计算下面式子所需的位运算次数的估计.a) $n!$b) $\\binom{n}{k}$16. 给出把一个整数从十进制转为二进制所需的位运算次数的估计.17. 用 $n=2$ 的恒等式(2.2)来计算 $(1001)_2$ 和 $(1011)_2$ 的乘积.18. 先利用 $n=4$, 再利用 $n=2$ 的恒等式(2.2)计算 $(10010011)_2$ 和 $(11001001)_2$ 的乘积.19. a) 证明对于十进制展开存在一个类似于(2.2)的恒等式.b) 应用(a)的结果, 只用三个一位整数乘法以及移位和加法来实现73和87的乘法.c) 应用(a)的结果, 把4216和2733的乘法简化到三个二位整数乘法以及一些移位和加法; 然后再次应用(a)部分, 把每个二位数乘法简化到三个一位数乘法和一些移位与加法, 最终只使用九个一位整数乘法和一些移位、加法完成这个乘法运算.20. 如果 $\\mathbf{A}$ 和 $\\mathbf{B}$ 是 $n \\times n$ 矩阵, 其元素分别为 $a_{ij}$ 和 $b_{ij}$, $1 \\leqslant i \\leqslant n$, $1 \\leqslant j \\leqslant n$, 则 $\\mathbf{AB}$ 是 $n \\times n$ 矩阵, 其中元素为 $c_{ij} = \\sum_{k=1}^{n} a_{ik}b_{kj}$. 证明直接根据定义计算 $\\mathbf{AB}$ 需要用到 $n^3$ 个整数乘法.21. 证明通过下面的等式, 只用七个整数乘法实现两个 $2 \\times 2$ 矩阵的乘法是可能的.\n\n$$\\begin{bmatrix}a_{11} & a_{12} \\\\a_{21} & a_{22}\\end{bmatrix}\\begin{bmatrix}b_{11} & b_{12} \\\\b_{21} & b_{22}\\end{bmatrix}=\\begin{bmatrix}a_{11}b_{11} + a_{12}b_{21} & \\begin{aligned} x &+ (a_{21} + a_{22})(b_{12} - b_{11}) \\\\ &+ (a_{11} + a_{12} - a_{21} - a_{22})b_{22} \\end{aligned} \\\\\\begin{aligned} x &+ (a_{11} - a_{21})(b_{22} - b_{12}) \\\\ &- a_{22}(b_{11} - b_{21} - b_{12} + b_{22}) \\end{aligned} & \\begin{aligned} x &+ (a_{11} - a_{21})(b_{22} - b_{12}) \\\\ &+ (a_{21} + a_{22})(b_{12} - b_{11}) \\end{aligned}\\end{bmatrix}$$\n\n其中 $x = a_{11}b_{11} - (a_{11} - a_{21} - a_{22})(b_{11} - b_{12} + b_{22})$.* 22. 使用归纳的方法, 把 $(2n) \\times (2n)$ 矩阵分成四个 $n \\times n$ 矩阵, 应用习题21证明只使用 $7^k$ 个乘法和少于 $7^{k+1}$ 个加法, 实现两个 $2^k \\times 2^k$ 矩阵的乘法是可能的.23. 从习题22中推出如果两个 $n \\times n$ 矩阵中的所有元素都是少于 $c$ 位的数, 则只需 $O(n^{\\log_27})$ 次位运算即可实现它们的乘法, 其中 $c$ 是一个常数.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 438,
+      "candidate_stem_md": "在正整数集合上确定下面函数是否 $O(n)$ 的.a) $2n + 7$b) $n^2/3$c) $10$d) $\\log(n^2 + 1)$e) $\\sqrt{n^2 + 1}$f) $(n^2 + 1)/(n + 1)$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 在正整数集合上确定下面函数是否 $O(n)$ 的.a) $2n + 7$b) $n^2/3$c) $10$d) $\\log(n^2 + 1)$e) $\\sqrt{n^2 + 1}$f) $(n^2 + 1)/(n + 1)$"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 438,
+      "candidate_stem_md": "在正整数集合上证明 $2n^4 + 3n^3 + 17$ 是 $O(n^4)$ 的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 在正整数集合上证明 $2n^4 + 3n^3 + 17$ 是 $O(n^4)$ 的."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 438,
+      "candidate_stem_md": "证明 $(n^3 + 4n^2 \\log n + 101n^2)(14n \\log n + 8n)$ 是 $O(n^4 \\log n)$ 的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 证明 $(n^3 + 4n^2 \\log n + 101n^2)(14n \\log n + 8n)$ 是 $O(n^4 \\log n)$ 的."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 438,
+      "candidate_stem_md": "在正整数集合上证明 $n!$ 是 $O(n^n)$ 的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 在正整数集合上证明 $n!$ 是 $O(n^n)$ 的."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 438,
+      "candidate_stem_md": "证明 $(n! + 1)(n + \\log n) + (n^3 + n^n)((\\log n)^3 + n + 7)$ 是 $O(n^{n+1})$ 的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 证明 $(n! + 1)(n + \\log n) + (n^3 + n^n)((\\log n)^3 + n + 7)$ 是 $O(n^{n+1})$ 的."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 438,
+      "candidate_stem_md": "若 $m$ 是正实数,证明 $\\sum_{j=1}^nj^m$ 是 $O(n^{m+1})$ 的.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 若 $m$ 是正实数,证明 $\\sum_{j=1}^nj^m$ 是 $O(n^{m+1})$ 的.*"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 438,
+      "candidate_stem_md": "在正整数集合上证明 $n \\log n$ 是 $O(\\log n!)$ 的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 在正整数集合上证明 $n \\log n$ 是 $O(\\log n!)$ 的."
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 438,
+      "candidate_stem_md": "证明:如果 $f_1$ 和 $f_2$ 分别是 $O(g_1)$ 和 $O(g_2)$ 的,且 $c_1$ 和 $c_2$ 为常数,则 $c_1f_1 + c_2f_2$ 是 $O(g_1 + g_2)$ 的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 证明:如果 $f_1$ 和 $f_2$ 分别是 $O(g_1)$ 和 $O(g_2)$ 的,且 $c_1$ 和 $c_2$ 为常数,则 $c_1f_1 + c_2f_2$ 是 $O(g_1 + g_2)$ 的."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 438,
+      "candidate_stem_md": "证明:如果 $f$ 是 $O(g)$ 的,则对所有正整数 $k$,$f^k$ 是 $O(g^k)$ 的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 证明:如果 $f$ 是 $O(g)$ 的,则对所有正整数 $k$,$f^k$ 是 $O(g^k)$ 的."
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 438,
+      "candidate_stem_md": "设 $r$ 是大于1的正实数,证明函数 $f$ 是 $O(\\log_rn)$ 的当且仅当 $f$ 是 $O(\\log_sn)$ 的. (提示:注意到 $\\log_an / \\log_bn = \\log_ab$.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 设 $r$ 是大于1的正实数,证明函数 $f$ 是 $O(\\log_rn)$ 的当且仅当 $f$ 是 $O(\\log_sn)$ 的. (提示:注意到 $\\log_an / \\log_bn = \\log_ab$.)"
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 438,
+      "candidate_stem_md": "证明正整数 $n$ 的 $b$ 进制展开有 $\\lfloor \\log_bn \\rfloor + 1$ 位.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 证明正整数 $n$ 的 $b$ 进制展开有 $\\lfloor \\log_bn \\rfloor + 1$ 位."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 438,
+      "source_line_end": 441,
+      "candidate_stem_md": "分析传统的加法和减法算法,证明 $n$ 位整数的这些运算需要 $O(n)$ 次位运算.\n\n第2章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 分析传统的加法和减法算法,证明 $n$ 位整数的这些运算需要 $O(n)$ 次位运算.\n\n第2章"
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 442,
+      "candidate_stem_md": "证明用传统方法乘一个 $n$ 位和一个 $m$ 位整数需要 $O(nm)$ 次位运算.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 证明用传统方法乘一个 $n$ 位和一个 $m$ 位整数需要 $O(nm)$ 次位运算."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 442,
+      "candidate_stem_md": "估计计算 $1+2+\\cdots+n$ 所需的位运算的次数.a) 通过逐项相加;b) 通过使用恒等式 $1+2+\\cdots+n=n(n+1)/2$ 和乘法以及移位.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 估计计算 $1+2+\\cdots+n$ 所需的位运算的次数.a) 通过逐项相加;b) 通过使用恒等式 $1+2+\\cdots+n=n(n+1)/2$ 和乘法以及移位."
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 442,
+      "candidate_stem_md": "给出计算下面式子所需的位运算次数的估计.a) $n!$b) $\\binom{n}{k}$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 给出计算下面式子所需的位运算次数的估计.a) $n!$b) $\\binom{n}{k}$"
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 442,
+      "candidate_stem_md": "给出把一个整数从十进制转为二进制所需的位运算次数的估计.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 给出把一个整数从十进制转为二进制所需的位运算次数的估计."
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 442,
+      "candidate_stem_md": "用 $n=2$ 的恒等式(2.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. 用 $n=2$ 的恒等式(2."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 442,
+      "candidate_stem_md": "来计算 $(1001)_2$ 和 $(1011)_2$ 的乘积.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2)来计算 $(1001)_2$ 和 $(1011)_2$ 的乘积."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 19,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 442,
+      "candidate_stem_md": "先利用 $n=4$, 再利用 $n=2$ 的恒等式(2.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 先利用 $n=4$, 再利用 $n=2$ 的恒等式(2."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 20,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 442,
+      "candidate_stem_md": "计算 $(10010011)_2$ 和 $(11001001)_2$ 的乘积.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2)计算 $(10010011)_2$ 和 $(11001001)_2$ 的乘积."
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 21,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 442,
+      "candidate_stem_md": "a) 证明对于十进制展开存在一个类似于(2.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. a) 证明对于十进制展开存在一个类似于(2."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 22,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 442,
+      "candidate_stem_md": "的恒等式.b) 应用(a)的结果, 只用三个一位整数乘法以及移位和加法来实现73和87的乘法.c) 应用(a)的结果, 把4216和2733的乘法简化到三个二位整数乘法以及一些移位和加法; 然后再次应用(a)部分, 把每个二位数乘法简化到三个一位数乘法和一些移位与加法, 最终只使用九个一位整数乘法和一些移位、加法完成这个乘法运算.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2)的恒等式.b) 应用(a)的结果, 只用三个一位整数乘法以及移位和加法来实现73和87的乘法.c) 应用(a)的结果, 把4216和2733的乘法简化到三个二位整数乘法以及一些移位和加法; 然后再次应用(a)部分, 把每个二位数乘法简化到三个一位数乘法和一些移位与加法, 最终只使用九个一位整数乘法和一些移位、加法完成这个乘法运算."
+    },
+    {
+      "item_label": "20",
+      "ordinal_in_container": 23,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 442,
+      "candidate_stem_md": "如果 $\\mathbf{A}$ 和 $\\mathbf{B}$ 是 $n \\times n$ 矩阵, 其元素分别为 $a_{ij}$ 和 $b_{ij}$, $1 \\leqslant i \\leqslant n$, $1 \\leqslant j \\leqslant n$, 则 $\\mathbf{AB}$ 是 $n \\times n$ 矩阵, 其中元素为 $c_{ij} = \\sum_{k=1}^{n} a_{ik}b_{kj}$. 证明直接根据定义计算 $\\mathbf{AB}$ 需要用到 $n^3$ 个整数乘法.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "20. 如果 $\\mathbf{A}$ 和 $\\mathbf{B}$ 是 $n \\times n$ 矩阵, 其元素分别为 $a_{ij}$ 和 $b_{ij}$, $1 \\leqslant i \\leqslant n$, $1 \\leqslant j \\leqslant n$, 则 $\\mathbf{AB}$ 是 $n \\times n$ 矩阵, 其中元素为 $c_{ij} = \\sum_{k=1}^{n} a_{ik}b_{kj}$. 证明直接根据定义计算 $\\mathbf{AB}$ 需要用到 $n^3$ 个整数乘法."
+    },
+    {
+      "item_label": "21",
+      "ordinal_in_container": 24,
+      "item_type": "exercise",
+      "source_line_start": 442,
+      "source_line_end": 446,
+      "candidate_stem_md": "证明通过下面的等式, 只用七个整数乘法实现两个 $2 \\times 2$ 矩阵的乘法是可能的.\n\n$$\\begin{bmatrix}a_{11} & a_{12} \\\\a_{21} & a_{22}\\end{bmatrix}\\begin{bmatrix}b_{11} & b_{12} \\\\b_{21} & b_{22}\\end{bmatrix}=\\begin{bmatrix}a_{11}b_{11} + a_{12}b_{21} & \\begin{aligned} x &+ (a_{21} + a_{22})(b_{12} - b_{11}) \\\\ &+ (a_{11} + a_{12} - a_{21} - a_{22})b_{22} \\end{aligned} \\\\\\begin{aligned} x &+ (a_{11} - a_{21})(b_{22} - b_{12}) \\\\ &- a_{22}(b_{11} - b_{21} - b_{12} + b_{22}) \\end{aligned} & \\begin{aligned} x &+ (a_{11} - a_{21})(b_{22} - b_{12}) \\\\ &+ (a_{21} + a_{22})(b_{12} - b_{11}) \\end{aligned}\\end{bmatrix}$$\n\n其中 $x = a_{11}b_{11} - (a_{11} - a_{21} - a_{22})(b_{11} - b_{12} + b_{22})$.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "21. 证明通过下面的等式, 只用七个整数乘法实现两个 $2 \\times 2$ 矩阵的乘法是可能的.\n\n$$\\begin{bmatrix}a_{11} & a_{12} \\\\a_{21} & a_{22}\\end{bmatrix}\\begin{bmatrix}b_{11} & b_{12} \\\\b_{21} & b_{22}\\end{bmatrix}=\\begin{bmatrix}a_{11}b_{11} + a_{12}b_{21} & \\begin{aligned} x &+ (a_{21} + a_{22})(b_{12} - b_{11}) \\\\ &+ (a_{11} + a_{12} - a_{21} - a_{22})b_{22} \\end{aligned} \\\\\\begin{aligned} x &+ (a_{11} - a_{21})(b_{22} - b_{12}) \\\\ &- a_{22}(b_{11} - b_{21} - b_{12} + b_{22}) \\end{aligned} & \\begin{aligned} x &+ (a_{11} - a_{21})(b_{22} - b_{12}) \\\\ &+ (a_{21} + a_{22})(b_{12} - b_{11}) \\end{aligned}\\end{bmatrix}$$\n\n其中 $x = a_{11}b_{11} - (a_{11} - a_{21} - a_{22})(b_{11} - b_{12} + b_{22})$.*"
+    },
+    {
+      "item_label": "22",
+      "ordinal_in_container": 25,
+      "item_type": "exercise",
+      "source_line_start": 446,
+      "source_line_end": 446,
+      "candidate_stem_md": "使用归纳的方法, 把 $(2n) \\times (2n)$ 矩阵分成四个 $n \\times n$ 矩阵, 应用习题21证明只使用 $7^k$ 个乘法和少于 $7^{k+1}$ 个加法, 实现两个 $2^k \\times 2^k$ 矩阵的乘法是可能的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "22. 使用归纳的方法, 把 $(2n) \\times (2n)$ 矩阵分成四个 $n \\times n$ 矩阵, 应用习题21证明只使用 $7^k$ 个乘法和少于 $7^{k+1}$ 个加法, 实现两个 $2^k \\times 2^k$ 矩阵的乘法是可能的."
+    },
+    {
+      "item_label": "23",
+      "ordinal_in_container": 26,
+      "item_type": "exercise",
+      "source_line_start": 446,
+      "source_line_end": 447,
+      "candidate_stem_md": "从习题22中推出如果两个 $n \\times n$ 矩阵中的所有元素都是少于 $c$ 位的数, 则只需 $O(n^{\\log_27})$ 次位运算即可实现它们的乘法, 其中 $c$ 是一个常数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "23. 从习题22中推出如果两个 $n \\times n$ 矩阵中的所有元素都是少于 $c$ 位的数, 则只需 $O(n^{\\log_27})$ 次位运算即可实现它们的乘法, 其中 $c$ 是一个常数."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

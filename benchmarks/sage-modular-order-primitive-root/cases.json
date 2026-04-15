@@ -1,0 +1,99 @@
+{
+  "coverage": [
+    "order_mode",
+    "primitive_root_exists",
+    "primitive_root_absent",
+    "all_primitive_roots",
+    "primitive_root_certificate",
+    "discrete_log"
+  ],
+  "cases": [
+    {
+      "case_id": "order_10_mod_13",
+      "input": {
+        "mode": "order",
+        "element": 10,
+        "modulus": 13
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "order",
+        "order": 6
+      }
+    },
+    {
+      "case_id": "primitive_root_mod_14",
+      "input": {
+        "mode": "primitive_root",
+        "modulus": 14
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "primitive_root",
+        "has_primitive_root": true,
+        "primitive_root": 3,
+        "order": 6
+      }
+    },
+    {
+      "case_id": "primitive_root_mod_12_absent",
+      "input": {
+        "mode": "primitive_root",
+        "modulus": 12
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "primitive_root",
+        "has_primitive_root": false,
+        "primitive_root": null,
+        "order": null
+      }
+    },
+    {
+      "case_id": "all_primitive_roots_mod_14",
+      "input": {
+        "mode": "all_primitive_roots",
+        "modulus": 14
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "all_primitive_roots",
+        "primitive_roots": [3, 5],
+        "count": 2,
+        "has_primitive_root": true
+      }
+    },
+    {
+      "case_id": "primitive_root_certificate_2_mod_11",
+      "input": {
+        "mode": "primitive_root_certificate",
+        "element": 2,
+        "modulus": 11
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "primitive_root_certificate",
+        "element": 2,
+        "phi": 10,
+        "order": 10,
+        "is_primitive_root": true
+      }
+    },
+    {
+      "case_id": "discrete_log_3_to_13_mod_17",
+      "input": {
+        "mode": "discrete_log",
+        "base": 3,
+        "target": 13,
+        "modulus": 17
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "discrete_log",
+        "base": 3,
+        "target": 13,
+        "exponent": 4
+      }
+    }
+  ]
+}

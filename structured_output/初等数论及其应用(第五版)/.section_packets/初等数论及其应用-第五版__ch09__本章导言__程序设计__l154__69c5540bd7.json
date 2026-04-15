@@ -1,0 +1,64 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 9,
+  "chapter_title": "原根",
+  "section_title": "本章导言",
+  "container_title": "程序设计",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第09章-原根.md",
+  "source_line_start": 154,
+  "source_line_end": 156,
+  "raw_markdown": "用Maple、Mathematica或选择一种语言来编程计算以下问题:1. 当 $a$ 和 $m$ 是互素的正整数时,确定 $a$ 对模 $m$ 的阶.2. 当原根存在时找到所有的原根.3. 尝试用迭代法来解密RSA密文 (参看习题22前面的介绍).",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 155,
+      "source_line_end": 155,
+      "candidate_stem_md": "当 $a$ 和 $m$ 是互素的正整数时,确定 $a$ 对模 $m$ 的阶.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 当 $a$ 和 $m$ 是互素的正整数时,确定 $a$ 对模 $m$ 的阶."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 155,
+      "source_line_end": 155,
+      "candidate_stem_md": "当原根存在时找到所有的原根.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 当原根存在时找到所有的原根."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 155,
+      "source_line_end": 156,
+      "candidate_stem_md": "尝试用迭代法来解密RSA密文 (参看习题22前面的介绍).",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 尝试用迭代法来解密RSA密文 (参看习题22前面的介绍)."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

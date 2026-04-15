@@ -1,0 +1,251 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch13__本章导言__13.1节习题__l156",
+  "section_flags": [
+    "dropped_running_footer",
+    "reconstructed_item_14_from_ocr_broken_candidates",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "a) 找出满足 $z \\leqslant 40$ 的所有本原毕达哥拉斯三元组 $x, y, z$.b) 找出满足 $z \\leqslant 40$ 的所有毕达哥拉斯三元组 $x, y, z$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 157,
+      "source_line_end": 157,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "证明:如果 $x, y, z$ 为一个本原毕达哥拉斯三元组,那么 $x$ 或者 $y$ 可被3整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 157,
+      "source_line_end": 157,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "证明:如果 $x, y, z$ 为一个本原毕达哥拉斯三元组,那么 $x, y$ 或 $z$ 中恰有一个被5整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 157,
+      "source_line_end": 157,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "证明:如果 $x, y, z$ 为一个本原毕达哥拉斯三元组,那么 $x, y$ 或 $z$ 中至少有一个被4整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 157,
+      "source_line_end": 157,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "试证每一个大于2的正整数至少是一个毕达哥拉斯三元组的一部分.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 157,
+      "source_line_end": 157,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "令 $x_1 = 3, y_1 = 4, z_1 = 5$,递归定义 $x_n, y_n, z_n (n = 2, 3, 4, \\cdots)$ 如下:\n\n$$x_{n+1} = 3x_n + 2z_n + 1,$$\n\ny_{n+1} = 3x_n + 2z_n + 2,\n\n$$z_{n+1} = 4x_n + 3z_n + 2.$$\n\n证明 $x_n, y_n, z_n$ 为一个毕达哥拉斯三元组.",
+      "solution_md": "证明 $x_n, y_n, z_n$ 为一个毕达哥拉斯三元组.",
+      "solution_kind": "solution",
+      "source_line_start": 157,
+      "source_line_end": 165,
+      "validation_flags": [
+        "candidate_split_stem_and_solution_merged_back_into_stem"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "证明:若 $x, y, z$ 为满足 $y = x + 1$ 的毕达哥拉斯三元组,则 $x, y, z$ 为习题6中给出的毕达哥拉斯三元组中的一个.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "求出丢番图方程 $x^2 + 2y^2 = z^2$ 的所有正整数解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "求出丢番图方程 $x^2 + 3y^2 = z^2$ 的所有正整数解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "*10",
+      "ordinal_in_container": 10,
+      "stem_md": "求出丢番图方程 $w^2 + x^2 + y^2 = z^2$ 的所有正整数解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "leading_asterisk_preserved_from_source",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "找出包含12的所有毕达哥拉斯三元组.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "给出所有满足 $z = y + 1$ 的毕达哥拉斯三元组 $x, y, z$ 的公式.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "给出所有满足 $z = y + 2$ 的毕达哥拉斯三元组 $x, y, z$ 的公式.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "*14",
+      "ordinal_in_container": 14,
+      "stem_md": "试证:对一个固定的整数 $x$,毕达哥拉斯三元组 $x, y, z$ (满足 $x^2 + y^2 = z^2$) 的数目在 $x$ 为奇数时为 $(\\tau(x^2) - 1)/2$,$x$ 为偶数时为 $(\\tau(x^2/4) - 1)/2$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "reconstructed_from_broken_candidate_segmentation",
+        "leading_asterisk_preserved_from_source",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "*15",
+      "ordinal_in_container": 15,
+      "stem_md": "求出丢番图方程 $x^2 + py^2 = z^2$ 的所有正整数解,其中 $p$ 为素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "leading_asterisk_preserved_from_source",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "求出丢番图方程 $1/x^2 + 1/y^2 = 1/z^2$ 的所有正整数解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "证明 $f_nf_{n+3}, 2f_{n+1} f_{n+2}$ 和 $f_{n+1}^2 + f_{n+2}^2$ 构成一个毕达哥拉斯三元组,其中 $f_k$ 为第 $k$ 个斐波那契数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "求出所有边长为整数值且面积等于周长的直角三角形的边长.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 165,
+      "source_line_end": 165,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:23:22+00:00"
+}

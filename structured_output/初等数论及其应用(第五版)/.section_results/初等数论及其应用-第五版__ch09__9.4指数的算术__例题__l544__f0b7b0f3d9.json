@@ -1,0 +1,77 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch09__9.4指数的算术__例题__l544",
+  "section_flags": [
+    "non_item_intro_discarded",
+    "theorem_and_proof_discarded",
+    "definition_discarded",
+    "general_discussion_discarded",
+    "page_header_footer_discarded",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例9.17",
+      "ordinal_in_container": 1,
+      "stem_md": "设 $m = 7$. 已知3是模7的一个原根且有 $3^1 \\equiv1 \\pmod7$, $3^2 \\equiv2 \\pmod7$, $3^3 \\equiv6 \\pmod7$, $3^4 \\equiv4 \\pmod7$, $3^5 \\equiv5 \\pmod7$ 和 $3^6 \\equiv1 \\pmod7$.",
+      "solution_md": "因此,对模7有\n\n$$\\begin{aligned}\\text{ind}_31 &= 6, & \\text{ind}_32 &= 2, & \\text{ind}_33 &= 1, \\\\\\text{ind}_34 &= 4, & \\text{ind}_35 &= 5, & \\text{ind}_36 &= 3.\\end{aligned}$$\n\n对模7的另一个不同的原根,就可以得到一组不同的指数. 例如,经计算原根为5的一组指数为:\n\n$$\\begin{aligned}\\text{ind}_51 &= 6, & \\text{ind}_52 &= 4, & \\text{ind}_53 &= 5, \\\\\\text{ind}_54 &= 2, & \\text{ind}_55 &= 1, & \\text{ind}_56 &= 3.\\end{aligned}$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 559,
+      "source_line_end": 568,
+      "validation_flags": []
+    },
+    {
+      "item_type": "example",
+      "item_label": "例9.18",
+      "ordinal_in_container": 2,
+      "stem_md": "由前一个例子得知, 对模7有 $\\text{ind}_52 = 4$ 和 $\\text{ind}_53 = 5$.",
+      "solution_md": "因为 $\\phi(7) = 6$, 定理9.16的 ( ii ) 表明\n\n$$\\text{ind}_56 = \\text{ind}_5 (2 \\cdot 3) = \\text{ind}_52 + \\text{ind}_53 = 4 + 5 = 9 \\equiv3 (\\text{mod } 6).$$\n\n这与前面 $\\text{ind}_56$ 的值一致.由定理9.16的 ( iii ) 可得\n\n$$\\text{ind}_53^4 \\equiv4 \\cdot \\text{ind}_53 \\equiv4 \\cdot 5 = 20 \\equiv2 (\\text{mod } 6).$$\n\n这与下面给出的直接计算的结果一致:\n\n$$\\text{ind}_53^4 = \\text{ind}_581 = \\text{ind}_54 = 2.$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 608,
+      "source_line_end": 618,
+      "validation_flags": [
+        "source_lines_estimated_from_context"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例9.19",
+      "ordinal_in_container": 3,
+      "stem_md": "下面将会用指数来计算同余方程 $6x^2 \\equiv11 (\\text{mod } 17)$ 的解. 已知3是17的一个原根 (由于 $3^8 \\equiv -1 (\\text{mod } 17)$). 模17以3为底的指数在表9.1中给出.",
+      "solution_md": "表9.1模17的以3为底的指数| $a$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 || :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- || $\\text{ind}_3a$ | 16 | 14 | 1 | 12 | 5 | 15 | 11 | 10 | 2 | 3 | 7 | 13 | 4 | 9 | 6 | 8 |\n\n原根对每个模17的以3为底的同余式两边同时取指数,得到模 $\\phi(17)=16$ 的下面的同余方程\n\n$$ \\text{ind}_3(6x^{12}) \\equiv \\text{ind}_311 = 7(\\text{mod } 16). $$\n\n由定理9.16的 (ii) 和 (iii) 得到\n\n$$ \\text{ind}_3(6x^{12}) \\equiv \\text{ind}_36 + \\text{ind}_3(x^{12}) \\equiv15 + 12 \\cdot \\text{ind}_3x(\\text{mod } 16). $$\n\n因此\n\n$$ 15 + 12 \\cdot \\text{ind}_3x \\equiv7(\\text{mod } 16) $$\n\n或\n\n$$ 12 \\cdot \\text{ind}_3x \\equiv8(\\text{mod } 16). $$\n\n从这个同余式得到(读者可自行证明)下面的同余式\n\n$$ \\text{ind}_3x \\equiv2(\\text{mod } 4). $$\n\n因此有\n\n$$ \\text{ind}_3x \\equiv2, 6, 10 \\text{ 或 } 14(\\text{mod } 16). $$\n\n因此,由指数的定义可得\n\n$$ x \\equiv3^2, 3^6, 3^{10} \\text{ 或 } 3^{14}(\\text{mod } 17). $$\n\n(注意上面的同余式是对模17成立的). 由于 $3^2 \\equiv9$, $3^6 \\equiv15$, $3^{10} \\equiv8$ 和 $3^{14} \\equiv2(\\text{mod } 17)$, 于是得\n\n$$ x \\equiv9, 15, 8 \\text{ 或 } 2(\\text{mod } 17). $$\n\n因为前面的每一步计算都是可逆的,所以原模17的同余方程共有4个不同余的解.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 619,
+      "source_line_end": 659,
+      "validation_flags": [
+        "source_lines_estimated_from_context"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例9.20",
+      "ordinal_in_container": 4,
+      "stem_md": "下面来找同余式 $7^x \\equiv6(\\text{mod } 17)$ 的所有的解.",
+      "solution_md": "对每个模17的以3为底的同余式两边同时取指数得\n\n$$ \\text{ind}_3(7^x) \\equiv \\text{ind}_36 = 15(\\text{mod } 16). $$\n\n由定理9.16的 (iii) 得\n\n$$ \\text{ind}_3(7^x) \\equivx \\cdot \\text{ind}_37 = 11x(\\text{mod } 16). $$\n\n因此有\n\n$$ 11x \\equiv15(\\text{mod } 16). $$\n\n因为3是11对模16的逆. 对上面的线性同余方程两边同时乘以3就得\n\n$$ x \\equiv3 \\cdot 15 = 45 \\equiv13(\\text{mod } 16). $$\n\n上面所有的过程都是可逆的. 因此同余方程\n\n$$ 7^x \\equiv6(\\text{mod } 17) $$\n\n的解为\n\n$$ x \\equiv13(\\text{mod } 16). $$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 660,
+      "source_line_end": 678,
+      "validation_flags": [
+        "source_lines_estimated_from_context"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例9.21",
+      "ordinal_in_container": 5,
+      "stem_md": "要确定5是否是模17的6次剩余,也就是说同余式\n\n$$x^6 \\equiv5 \\pmod{17}$$\n\n是否有解.",
+      "solution_md": "由于\n\n$$5^{16/(6,16)} = 5^8 \\equiv -1 \\pmod{17},$$\n\n因此5不是模17的6次剩余.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 729,
+      "source_line_end": 737,
+      "validation_flags": []
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:14:44+00:00"
+}

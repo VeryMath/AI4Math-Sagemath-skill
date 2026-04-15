@@ -1,0 +1,120 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 9,
+  "chapter_title": "原根",
+  "section_title": "本章导言",
+  "container_title": "例题",
+  "container_kind": "example",
+  "default_item_type": "example",
+  "source_file": "output/初等数论及其应用(第五版)/第09章-原根.md",
+  "source_line_start": 4,
+  "source_line_end": 136,
+  "raw_markdown": "本章将研究模 $n$ 整数集中的乘法结构,其中 $n$ 为正整数. 首先介绍模 $n$ 整数的阶这个概念,它是这个整数的最小的幂使得它被 $n$ 除后的余数是1. 接着我们将研究模 $n$ 整数的阶的基本性质. 一个正整数 $n$,如果其所有幂次遍历模 $n$ 的完全剩余系,那么它就是模 $n$ 的一个原根,这里 $n$ 是一个正整数. 我们会确定对什么样的正整数 $n$ 存在模 $n$ 的原根.\n\n原根有很多用处. 例如,当一个整数 $n$ 存在原根时,就可以来定义整数的离散对数(也叫做指数). 这些离散对数有和正实数的对数类似的性质. 离散对数也可以用来简化模 $n$ 的计算.\n\n本章的诸多结论,可用于素性检验(可认为是费马小定理的部分逆命题). 这些检验被广泛地用来证明某些特殊形式的数是素数,比方说庞特检验(Proth'stest). 本章还会给出一些可以用来验证整数是素数的步骤.\n\n最后,本章将会介绍模 $n$ 的最小通用指数的概念. 它是使得对所有整数 $x$ 满足 $x^U = 1 \\pmodn$ 的最小次数 $U$. 然后给出 $n$ 的最小通用指数的公式,并用这个公式来证明卡迈克尔数(Carmichaelnumbers)的许多有用的结果.9.1整数的阶和原根\n\n在这一部分,我们将研究与正整数 $n$ 互素的整数 $a$ 的所有幂次中模 $n$ 的最小正剩余,其中 $n$ 是大于1的整数. 首先从整数 $a$ 对模 $n$ 的阶的研究开始,也就是说,使得 $a$ 的幂模 $n$ 同余1的最小幂次数. 然后研究整数 $a$ 使得它的幂的最小正剩余遍历比 $n$ 小且与 $n$ 互素的正整数. 如果这样的整数 $a$ 存在,那么它们就称为是 $n$ 的原根. 本章最主要的目标之一就是要确定什么样的正整数存在原根.整数的阶\n\n根据欧拉定理,如果 $n$ 为正整数且 $a$ 是一个与 $n$ 互素的整数,那么 $a^{\\phi(n)} \\equiv1 \\pmodn$. 因此至少存在一个正整数 $x$ 满足这个同余方程 $a^x \\equiv1 \\pmodn$. 相反的,由良序的性质知存在一个最小的正整数 $x$ 满足这个同余方程.\n\n定义设 $a$ 和 $n$ 是互素的正整数. 使得 $a^x \\equiv1 \\pmodn$ 成立的最小的正整数 $x$ 称为 $a$ 模 $n$ 的阶.\n\n记 $a$ 模 $n$ 的次数为 $\\text{ord}_na$. 这个记号是由高斯于1801年在他的《算术探讨》(DisquisitionesArithmeticae)中首先引入的.\n\n例9.1找出2模7的次数. 通过计算2的各次幂对模7的最小正剩余发现:\n\n$$2^1 \\equiv2 \\pmod7, 2^2 \\equiv4 \\pmod7, 2^3 \\equiv1 \\pmod7.$$\n\n因此有 $\\text{ord}_72 = 3$.\n\n类似地,为了找到3模7的阶,我们作如下计算:\n\n$$3^1 \\equiv3 \\pmod7, 3^2 \\equiv2 \\pmod7, 3^3 \\equiv6 \\pmod7,$$\n\n第9章$3^4 \\equiv4 \\pmod7, 3^5 \\equiv5 \\pmod7, 3^6 \\equiv1 \\pmod7$.我们得到 $\\text{ord}_73 = 6$.为了找到同余式 $a^x \\equiv1 \\pmodn$ 的全部解,需要下面的定理.定理9.1如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么正整数 $x$ 是同余式 $a^x \\equiv1 \\pmodn$ 的一个解当且仅当 $\\text{ord}_na \\mid x$.证明如果 $\\text{ord}_na \\mid x$,那么 $x = k \\cdot \\text{ord}_na$,其中 $k$ 为正整数. 因此有:\n\n$$a^x = a^{k \\cdot \\text{ord}_na} = (a^{\\text{ord}_na})^k \\equiv1 \\pmodn.$$\n\n反过来,如果 $a^x \\equiv1 \\pmodn$,首先用带余除法记为:\n\n$$x = q \\cdot \\text{ord}_na + r, 0 \\leqslant r < \\text{ord}_na.$$\n\n由这个等式得\n\n$$a^x = a^{q \\cdot \\text{ord}_na + r} = (a^{\\text{ord}_na})^qa^r \\equiva^r \\pmodn.$$\n\n因为 $a^x \\equiv1 \\pmodn$,所以 $a^r \\equiv1 \\pmodn$. 从不等式 $0 \\leqslant r < \\text{ord}_na$ 得,$r=0$,这是因为由定义知 $y = \\text{ord}_na$ 是使得 $a^y \\equiv1 \\pmodn$ 成立的最小的正整数. 由 $r=0$ 知,$x = q \\cdot \\text{ord}_na$,故有 $\\text{ord}_na \\mid x$. $\\blacksquare$\n\n例9.2用定理9.1和例9.1来确定 $x=10$ 和 $x=15$ 是否是方程 $2^x \\equiv1 \\pmod7$ 的解. 由例9.1知 $\\text{ord}_72 = 3$. 因为3不整除10,但3整除15,由定理9.1知 $x=10$ 不是 $2^x \\equiv1 \\pmod7$ 的解,但是 $x=15$ 是这个同余式的解. $\\blacktriangleleft$从定理9.1可以得到下面的结论:推论9.1.1如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么 $\\text{ord}_na \\mid \\phi(n)$.证明因为 $(a, n) = 1$,由欧拉定理得\n\n$$a^{\\phi(n)} \\equiv1 \\pmodn.$$\n\n应用定理9.1便得 $\\text{ord}_na \\mid \\phi(n)$. $\\blacksquare$当计算阶时,可以利用推论9.1.1作为一种简便方法. 下面的例子示范了相应的步骤.例9.3为了找到7模9的次数,首先注意到有 $\\phi(9) = 6$. 因为6的正因子只有1, 2, 3和6,由推论9.1.1知它们是 $\\text{ord}_97$ 所有可能的取值. 又因为\n\n$$7^1 \\equiv7 \\pmod9, 7^2 \\equiv4 \\pmod9, 7^3 \\equiv1 \\pmod9.$$\n\n故 $\\text{ord}_97 = 3$. $\\blacktriangleleft$例9.4为了找到5模17的阶,首先有 $\\phi(17) = 16$. 因为16的因子只有1, 2, 4, 8和16,由推论9.1.1知它们是 $\\text{ord}_{17} 5$ 所有可能的值. 又因为\n\n$$5^1 \\equiv5 \\pmod{17}, 5^2 \\equiv8 \\pmod{17}, 5^4 \\equiv13 \\pmod{17},$$\n\n5^8 \\equiv16 \\pmod{17}, 5^{16} \\equiv1 \\pmod{17}.$$故 $\\text{ord}_{17} 5 = 16$. $\\blacktriangleleft$下面的定理在后面的讨论中将会非常重要.定理9.2如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么 $a^i \\equiva^j \\pmodn$,当且仅当 $i \\equivj \\pmod{\\text{ord}_na}$,其中 $i$ 和 $j$ 是非负整数.证明假设 $i \\equivj \\pmod{\\text{ord}_na}$ 且 $0 \\leqslant j \\leqslant i$. 则有 $i = j + k \\cdot \\text{ord}_na$,其中 $k$ 是一个正整数. 因\n\n原根\n\n此有\n\n$$a^i = a^{j+k \\cdot \\text{ord}_na} = a^j (a^{\\text{ord}_na})^k \\equiva^j (\\text{mod } n),$$\n\n这是因为 $a^{\\text{ord}_na} \\equiv1 (\\text{mod } n)$.反过来,假设 $a^i \\equiva^j (\\text{mod } n)$ 且 $i \\geqslant j$. 由 $(a, n) = 1$, 知 $(a^j, n) = 1$. 因此根据推论4.4.1, 同余式\n\n$$a^i \\equiva^ja^{i-j} \\equiva^j (\\text{mod } n)$$\n\n约去 $a^j$, 得\n\n$$a^{i-j} \\equiv1 (\\text{mod } n).$$\n\n由定理9.1得, $\\text{ord}_na$ 整除 $i-j$, 或者等价地有 $i \\equivj (\\text{mod } \\text{ord}_na)$下面的例子是定理9.2的应用.例9.5令 $a=3$ 且 $n=14$. 由定理9.2得, $3^5 \\equiv3^{11} (\\text{mod } 14)$, 但是 $3^9 \\not\\equiv3^{20} (\\text{mod } 14)$, 这是因为 $\\phi(14) = 6$ 且 $5 \\equiv11 (\\text{mod } 6)$, 但是 $9 \\not\\equiv20 (\\text{mod } 6)$.\n\n原根给定一个整数 $n$, 我们对模 $n$ 阶为 $\\phi(n)$ 的整数 $a$ 感兴趣, 也即模 $n$ 的最大可能阶. 正如我们将证明的那样, 如果这样的一个整数存在, 那么它的各个幂次的最小正剩余遍历所有比 $n$ 小且与 $n$ 互素的正整数.定义如果 $r$ 和 $n$ 是互素的整数且 $n>0$, 那么当 $\\text{ord}_na = \\phi(n)$ 时, 称 $r$ 是模 $n$ 的原根.例9.6前面已证明 $\\text{ord}_73 = 6 = \\phi(7)$. 因此, 3是模7的一个原根. 相似的, 由于 $\\text{ord}_75 = 6$, 可轻易地得知5也是模7的一个原根.欧拉于1773年创造了“原根”这个术语. 但是他所给出的每个素数都有一个原根的证明是不正确的. 在9.2节, 将会用拉格朗日1769年给出的第一个正确的证明来证明每个素数都有一个原根. 高斯对原根也进行了深入研究, 并给出了每个素数都有一个原根这个问题的若干其他证明.然而并非所有整数都有原根. 例如模8就没有原根. 为了看清这一点, 注意到所有比8小且与8互素的正整数只有1, 3, 5, 7, 并且 $\\text{ord}_81 = 1$, 同时有 $\\text{ord}_83 = \\text{ord}_85 = \\text{ord}_87 = 2$. 因为 $\\phi(8) = 4$, 所以没有模8的原根.在前30个正整数中, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 17, 18, 19, 22, 23, 25, 26, 27和29都有原根而8, 12, 15, 16, 20, 21, 24, 28和30没有原根. (读者可以自行验证这些结论; 也可以参看本节课后习题3~6). 从这些结论可以推测出什么呢? 从这前30个数上, 可知每个素数都有原根(正如拉格朗日所证明的), 奇素数的幂也有原根(因为 $9=3^2$, $25=5^2$ 和 $27=3^3$ 都有原根), 但是2的幂有原根的只有4. 在这个范围内有原根的其他整数还有6, 10, 14, 18, 22和26. 那么这些整数有什么共同点呢? 它们每一个都是2与一个奇素数或一个奇素数的幂的乘积. 根据这些结论, 我们猜测一个整数当它为2, 4, $p^t$ 或者 $2p^t$ 时才有原根, 这里 $p$ 为奇素数且 $t$ 是正整数. 我们将在9.2节和9.3中证明这个猜想.为指出原根在某些方面的用途, 我们给出下面的定理.\n\n第9章\n\n定理9.3如果 $r$ 和 $n$ 是互素的整数且 $n>0$,则如果 $r$ 是模 $n$ 的一个原根,那么下列整数\n\n$$r^1, r^2, \\cdots, r^{\\phi(n)}$$\n\n构成了模 $n$ 的既约剩余系.\n\n证明为了证明原根 $r$ 的前 $\\phi(n)$ 个幂构成模 $n$ 的既约剩余系,我们只需证明它们都与 $n$ 互素且任何两个都不是模 $n$ 同余的.\n\n因为 $(r, n)=1$,由3.3节习题14知对任意正整数 $k$ 有 $(r^k, n)=1$。因此,这些幂都与 $n$ 互素。为了证明它们中任何两个都不是模 $n$ 同余的,假设有\n\n$$r^i \\equivr^j (\\bmodn).$$\n\n由定理9.2知,$i \\equivj (\\bmod \\phi(n))$。然而,对于 $1 \\leqslant i \\leqslant \\phi(n)$ 及 $1 \\leqslant j \\leqslant \\phi(n)$,同余式 $i \\equivj (\\bmod \\phi(n))$ 说明 $i=j$。因此它们中任何两个都不是模 $n$ 同余的。这就证明了它们构成模 $n$ 的一个既约剩余系. $\\blacksquare$\n\n例9.7我们知道2是模9的一个原根,这是因为 $2^2=4, 2^3=8$ 且 $2^6 \\equiv1 (\\bmod9)$。由定理9.3知,2的幂的前 $\\phi(9)=6$ 个构成了模9的一个既约剩余系。它们是 $2^1 \\equiv2 (\\bmod9), 2^2 \\equiv4 (\\bmod9), 2^3 \\equiv8 (\\bmod9), 2^4 \\equiv7 (\\bmod9), 2^5 \\equiv5 (\\bmod9), 2^6 \\equiv1 (\\bmod9)$. $\\blacktriangleleft$\n\n当一个整数有一个原根时,它通常还有其他的原根。为了证明这个结论,我们首先证明下面的定理.\n\n定理9.4如果 $\\operatorname{ord}_na=t$ 并且 $u$ 是一个正整数,那么有\n\n$$\\operatorname{ord}_n(a^u) = t/(t, u).$$\n\n证明令 $s=\\operatorname{ord}_n(a^u)$,$v=(t, u)$,$t=t_1v$ 且 $u=u_1v$。由定理3.6可知,$(t_1, u_1)=1$.\n\n因为 $t_1=t/(t, u)$,为了证明 $\\operatorname{ord}_n(a^u)=t_1$,先来证明:如果 $(a^u)^s \\equiv1 (\\bmodn)$ 就有 $(a^u)^{t_1} \\equiv1 (\\bmodn)$,则 $t_1 \\mid s$。首先有\n\n$$(a^u)^{t_1} = (a^{u_1v})^{(t/v)} = (a^t)^{u_1} \\equiv1 (\\bmodn).$$\n\n这是因为 $\\operatorname{ord}_na=t$。因此由定理9.1就知 $s \\mid t_1$.\n\n另一方面,由\n\n$$(a^u)^s = a^{us} \\equiv1 (\\bmodn)$$\n\n得 $t \\mid us$。因此有 $t_1v \\mid u_1vs$,于是 $t_1 \\mid u_1s$。由于 $(t_1, u_1)=1$,由引理3.4可得 $t_1 \\mid s$.\n\n现在,由于 $s \\mid t_1$ 和 $t_1 \\mid s$,得 $s=t_1=t/v=t/(t, u)$。这就证明了定理. $\\blacksquare$\n\n例9.8由定理9.4且由例9.1中所证明的 $\\operatorname{ord}_73=6$,可得 $\\operatorname{ord}_73^4 = 6/(6, 4) = 6/2 = 3$. $\\blacktriangleleft$\n\n下面关于定理9.4的推论表明一个原根的某个幂还是一个原根.\n\n推论9.4.1令 $r$ 是模 $n$ 的原根,其中 $n$ 是一个大于1的整数。那么 $r^u$ 是模 $n$ 的一个原根当且仅当 $(u, \\phi(n))=1$.\n\n证明由定理9.4得知,\n\n$$\\operatorname{ord}_nr^u = \\operatorname{ord}_nr / (u, \\operatorname{ord}_nr) = \\phi(n) / (u, \\phi(n)).$$\n\n因此,若 $\\operatorname{ord}_nr^u = \\phi(n)$,则 $r^u$ 是模 $n$ 的一个原根当且仅当 $(u, \\phi(n))=1$. $\\blacksquare$\n\n由此得到了下面的定理.\n\n原根\n\n定理9.5如果正整数 $n$ 有一个原根,那么它一共有 $\\phi(\\phi(n))$ 个不同余的原根.证明令 $r$ 是模 $n$ 的一个原根. 定理9.3表明整数 $r^1, r^2, \\cdots, r^{\\phi(n)}$ 构成了模 $n$ 的一个既约剩余系. 再由推论9.4.1,知 $r^u$ 是模 $n$ 的一个原根当且仅当 $(u, \\phi(n)) = 1$. 因为只有 $\\phi(\\phi(n))$ 个这样的 $u$,所以共有 $\\phi(\\phi(n))$ 个模 $n$ 的原根. ■\n\n例9.9令 $n=11$. 则2是模11的一个原根(参看本节课后习题3). 因为11有一个原根,由定理9.5就知11一共有 $\\phi(\\phi(11)) = 4$ 个不同余的原根. 因为 $\\phi(11) = 10$,由定理9.5的证明过程就可以找到这些原根,这只需取 $2^1, 2^3, 2^7$ 和 $2^9$ 对模 $n$ 的最小非负剩余即可,它们相应的就是2, 8, 7和6. 换句话说,2, 6, 7, 8就是模11的全部不同余原根. ◄",
+  "candidate_item_starts": [
+    {
+      "item_label": "例9.1",
+      "ordinal_in_container": 1,
+      "item_type": "example",
+      "source_line_start": 21,
+      "source_line_end": 44,
+      "candidate_stem_md": "找出2模7的次数. 通过计算2的各次幂对模7的最小正剩余发现:",
+      "candidate_solution_md": "$$2^1 \\equiv2 \\pmod7, 2^2 \\equiv4 \\pmod7, 2^3 \\equiv1 \\pmod7.$$\n因此有 $\\text{ord}_72 = 3$.\n类似地,为了找到3模7的阶,我们作如下计算:\n$$3^1 \\equiv3 \\pmod7, 3^2 \\equiv2 \\pmod7, 3^3 \\equiv6 \\pmod7,$$\n第9章$3^4 \\equiv4 \\pmod7, 3^5 \\equiv5 \\pmod7, 3^6 \\equiv1 \\pmod7$.我们得到 $\\text{ord}_73 = 6$.为了找到同余式 $a^x \\equiv1 \\pmodn$ 的全部解,需要下面的定理.定理9.1如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么正整数 $x$ 是同余式 $a^x \\equiv1 \\pmodn$ 的一个解当且仅当 $\\text{ord}_na \\mid x$.证明如果 $\\text{ord}_na \\mid x$,那么 $x = k \\cdot \\text{ord}_na$,其中 $k$ 为正整数. 因此有:\n$$a^x = a^{k \\cdot \\text{ord}_na} = (a^{\\text{ord}_na})^k \\equiv1 \\pmodn.$$\n反过来,如果 $a^x \\equiv1 \\pmodn$,首先用带余除法记为:\n$$x = q \\cdot \\text{ord}_na + r, 0 \\leqslant r < \\text{ord}_na.$$\n由这个等式得\n$$a^x = a^{q \\cdot \\text{ord}_na + r} = (a^{\\text{ord}_na})^qa^r \\equiva^r \\pmodn.$$\n因为 $a^x \\equiv1 \\pmodn$,所以 $a^r \\equiv1 \\pmodn$. 从不等式 $0 \\leqslant r < \\text{ord}_na$ 得,$r=0$,这是因为由定义知 $y = \\text{ord}_na$ 是使得 $a^y \\equiv1 \\pmodn$ 成立的最小的正整数. 由 $r=0$ 知,$x = q \\cdot \\text{ord}_na$,故有 $\\text{ord}_na \\mid x$. $\\blacksquare$",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例9.1找出2模7的次数. 通过计算2的各次幂对模7的最小正剩余发现:\n\n$$2^1 \\equiv2 \\pmod7, 2^2 \\equiv4 \\pmod7, 2^3 \\equiv1 \\pmod7.$$\n\n因此有 $\\text{ord}_72 = 3$.\n\n类似地,为了找到3模7的阶,我们作如下计算:\n\n$$3^1 \\equiv3 \\pmod7, 3^2 \\equiv2 \\pmod7, 3^3 \\equiv6 \\pmod7,$$\n\n第9章$3^4 \\equiv4 \\pmod7, 3^5 \\equiv5 \\pmod7, 3^6 \\equiv1 \\pmod7$.我们得到 $\\text{ord}_73 = 6$.为了找到同余式 $a^x \\equiv1 \\pmodn$ 的全部解,需要下面的定理.定理9.1如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么正整数 $x$ 是同余式 $a^x \\equiv1 \\pmodn$ 的一个解当且仅当 $\\text{ord}_na \\mid x$.证明如果 $\\text{ord}_na \\mid x$,那么 $x = k \\cdot \\text{ord}_na$,其中 $k$ 为正整数. 因此有:\n\n$$a^x = a^{k \\cdot \\text{ord}_na} = (a^{\\text{ord}_na})^k \\equiv1 \\pmodn.$$\n\n反过来,如果 $a^x \\equiv1 \\pmodn$,首先用带余除法记为:\n\n$$x = q \\cdot \\text{ord}_na + r, 0 \\leqslant r < \\text{ord}_na.$$\n\n由这个等式得\n\n$$a^x = a^{q \\cdot \\text{ord}_na + r} = (a^{\\text{ord}_na})^qa^r \\equiva^r \\pmodn.$$\n\n因为 $a^x \\equiv1 \\pmodn$,所以 $a^r \\equiv1 \\pmodn$. 从不等式 $0 \\leqslant r < \\text{ord}_na$ 得,$r=0$,这是因为由定义知 $y = \\text{ord}_na$ 是使得 $a^y \\equiv1 \\pmodn$ 成立的最小的正整数. 由 $r=0$ 知,$x = q \\cdot \\text{ord}_na$,故有 $\\text{ord}_na \\mid x$. $\\blacksquare$"
+    },
+    {
+      "item_label": "例9.2",
+      "ordinal_in_container": 2,
+      "item_type": "example",
+      "source_line_start": 45,
+      "source_line_end": 49,
+      "candidate_stem_md": "用定理9.1和例9.1来确定 $x=10$ 和 $x=15$ 是否是方程 $2^x \\equiv1 \\pmod7$ 的解. 由例9.1知 $\\text{ord}_72 = 3$. 因为3不整除10,但3整除15,由定理9.1知 $x=10$ 不是 $2^x \\equiv1 \\pmod7$ 的解,但是 $x=15$ 是这个同余式的解. $\\blacktriangleleft$从定理9.1可以得到下面的结论:推论9.",
+      "candidate_solution_md": "1.1如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么 $\\text{ord}_na \\mid \\phi(n)$.证明因为 $(a, n) = 1$,由欧拉定理得\n$$a^{\\phi(n)} \\equiv1 \\pmodn.$$\n应用定理9.1便得 $\\text{ord}_na \\mid \\phi(n)$. $\\blacksquare$当计算阶时,可以利用推论9.1.1作为一种简便方法. 下面的例子示范了相应的步骤.",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例9.2用定理9.1和例9.1来确定 $x=10$ 和 $x=15$ 是否是方程 $2^x \\equiv1 \\pmod7$ 的解. 由例9.1知 $\\text{ord}_72 = 3$. 因为3不整除10,但3整除15,由定理9.1知 $x=10$ 不是 $2^x \\equiv1 \\pmod7$ 的解,但是 $x=15$ 是这个同余式的解. $\\blacktriangleleft$从定理9.1可以得到下面的结论:推论9.\n1.1如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么 $\\text{ord}_na \\mid \\phi(n)$.证明因为 $(a, n) = 1$,由欧拉定理得\n\n$$a^{\\phi(n)} \\equiv1 \\pmodn.$$\n\n应用定理9.1便得 $\\text{ord}_na \\mid \\phi(n)$. $\\blacksquare$当计算阶时,可以利用推论9.1.1作为一种简便方法. 下面的例子示范了相应的步骤."
+    },
+    {
+      "item_label": "例9.3",
+      "ordinal_in_container": 3,
+      "item_type": "example",
+      "source_line_start": 49,
+      "source_line_end": 73,
+      "candidate_stem_md": "为了找到7模9的次数,首先注意到有 $\\phi(9) = 6$. 因为6的正因子只有1, 2, 3和6,由推论9.1.1知它们是 $\\text{ord}_97$ 所有可能的取值. 又因为",
+      "candidate_solution_md": "$$7^1 \\equiv7 \\pmod9, 7^2 \\equiv4 \\pmod9, 7^3 \\equiv1 \\pmod9.$$\n故 $\\text{ord}_97 = 3$. $\\blacktriangleleft$例9.4为了找到5模17的阶,首先有 $\\phi(17) = 16$. 因为16的因子只有1, 2, 4, 8和16,由推论9.1.1知它们是 $\\text{ord}_{17} 5$ 所有可能的值. 又因为\n$$5^1 \\equiv5 \\pmod{17}, 5^2 \\equiv8 \\pmod{17}, 5^4 \\equiv13 \\pmod{17},$$\n5^8 \\equiv16 \\pmod{17}, 5^{16} \\equiv1 \\pmod{17}.$$故 $\\text{ord}_{17} 5 = 16$. $\\blacktriangleleft$下面的定理在后面的讨论中将会非常重要.定理9.2如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么 $a^i \\equiva^j \\pmodn$,当且仅当 $i \\equivj \\pmod{\\text{ord}_na}$,其中 $i$ 和 $j$ 是非负整数.证明假设 $i \\equivj \\pmod{\\text{ord}_na}$ 且 $0 \\leqslant j \\leqslant i$. 则有 $i = j + k \\cdot \\text{ord}_na$,其中 $k$ 是一个正整数. 因\n原根\n此有\n$$a^i = a^{j+k \\cdot \\text{ord}_na} = a^j (a^{\\text{ord}_na})^k \\equiva^j (\\text{mod } n),$$\n这是因为 $a^{\\text{ord}_na} \\equiv1 (\\text{mod } n)$.反过来,假设 $a^i \\equiva^j (\\text{mod } n)$ 且 $i \\geqslant j$. 由 $(a, n) = 1$, 知 $(a^j, n) = 1$. 因此根据推论4.4.1, 同余式\n$$a^i \\equiva^ja^{i-j} \\equiva^j (\\text{mod } n)$$\n约去 $a^j$, 得\n$$a^{i-j} \\equiv1 (\\text{mod } n).$$\n由定理9.1得, $\\text{ord}_na$ 整除 $i-j$, 或者等价地有 $i \\equivj (\\text{mod } \\text{ord}_na)$下面的例子是定理9.2的应用.",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例9.3为了找到7模9的次数,首先注意到有 $\\phi(9) = 6$. 因为6的正因子只有1, 2, 3和6,由推论9.1.1知它们是 $\\text{ord}_97$ 所有可能的取值. 又因为\n\n$$7^1 \\equiv7 \\pmod9, 7^2 \\equiv4 \\pmod9, 7^3 \\equiv1 \\pmod9.$$\n\n故 $\\text{ord}_97 = 3$. $\\blacktriangleleft$例9.4为了找到5模17的阶,首先有 $\\phi(17) = 16$. 因为16的因子只有1, 2, 4, 8和16,由推论9.1.1知它们是 $\\text{ord}_{17} 5$ 所有可能的值. 又因为\n\n$$5^1 \\equiv5 \\pmod{17}, 5^2 \\equiv8 \\pmod{17}, 5^4 \\equiv13 \\pmod{17},$$\n\n5^8 \\equiv16 \\pmod{17}, 5^{16} \\equiv1 \\pmod{17}.$$故 $\\text{ord}_{17} 5 = 16$. $\\blacktriangleleft$下面的定理在后面的讨论中将会非常重要.定理9.2如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么 $a^i \\equiva^j \\pmodn$,当且仅当 $i \\equivj \\pmod{\\text{ord}_na}$,其中 $i$ 和 $j$ 是非负整数.证明假设 $i \\equivj \\pmod{\\text{ord}_na}$ 且 $0 \\leqslant j \\leqslant i$. 则有 $i = j + k \\cdot \\text{ord}_na$,其中 $k$ 是一个正整数. 因\n\n原根\n\n此有\n\n$$a^i = a^{j+k \\cdot \\text{ord}_na} = a^j (a^{\\text{ord}_na})^k \\equiva^j (\\text{mod } n),$$\n\n这是因为 $a^{\\text{ord}_na} \\equiv1 (\\text{mod } n)$.反过来,假设 $a^i \\equiva^j (\\text{mod } n)$ 且 $i \\geqslant j$. 由 $(a, n) = 1$, 知 $(a^j, n) = 1$. 因此根据推论4.4.1, 同余式\n\n$$a^i \\equiva^ja^{i-j} \\equiva^j (\\text{mod } n)$$\n\n约去 $a^j$, 得\n\n$$a^{i-j} \\equiv1 (\\text{mod } n).$$\n\n由定理9.1得, $\\text{ord}_na$ 整除 $i-j$, 或者等价地有 $i \\equivj (\\text{mod } \\text{ord}_na)$下面的例子是定理9.2的应用."
+    },
+    {
+      "item_label": "例9.5",
+      "ordinal_in_container": 4,
+      "item_type": "example",
+      "source_line_start": 73,
+      "source_line_end": 75,
+      "candidate_stem_md": "令 $a=3$ 且 $n=14$. 由定理9.2得, $3^5 \\equiv3^{11} (\\text{mod } 14)$, 但是 $3^9 \\not\\equiv3^{20} (\\text{mod } 14)$, 这是因为 $\\phi(14) = 6$ 且 $5 \\equiv11 (\\text{mod } 6)$, 但是 $9 \\not\\equiv20 (\\text{mod } 6)$.",
+      "candidate_solution_md": "原根给定一个整数 $n$, 我们对模 $n$ 阶为 $\\phi(n)$ 的整数 $a$ 感兴趣, 也即模 $n$ 的最大可能阶. 正如我们将证明的那样, 如果这样的一个整数存在, 那么它的各个幂次的最小正剩余遍历所有比 $n$ 小且与 $n$ 互素的正整数.定义如果 $r$ 和 $n$ 是互素的整数且 $n>0$, 那么当 $\\text{ord}_na = \\phi(n)$ 时, 称 $r$ 是模 $n$ 的原根.",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例9.5令 $a=3$ 且 $n=14$. 由定理9.2得, $3^5 \\equiv3^{11} (\\text{mod } 14)$, 但是 $3^9 \\not\\equiv3^{20} (\\text{mod } 14)$, 这是因为 $\\phi(14) = 6$ 且 $5 \\equiv11 (\\text{mod } 6)$, 但是 $9 \\not\\equiv20 (\\text{mod } 6)$.\n\n原根给定一个整数 $n$, 我们对模 $n$ 阶为 $\\phi(n)$ 的整数 $a$ 感兴趣, 也即模 $n$ 的最大可能阶. 正如我们将证明的那样, 如果这样的一个整数存在, 那么它的各个幂次的最小正剩余遍历所有比 $n$ 小且与 $n$ 互素的正整数.定义如果 $r$ 和 $n$ 是互素的整数且 $n>0$, 那么当 $\\text{ord}_na = \\phi(n)$ 时, 称 $r$ 是模 $n$ 的原根."
+    },
+    {
+      "item_label": "例9.6",
+      "ordinal_in_container": 5,
+      "item_type": "example",
+      "source_line_start": 75,
+      "source_line_end": 78,
+      "candidate_stem_md": "前面已证明 $\\text{ord}_73 = 6 = \\phi(7)$. 因此, 3是模7的一个原根. 相似的, 由于 $\\text{ord}_75 = 6$, 可轻易地得知5也是模7的一个原根.欧拉于1773年创造了“原根”这个术语. 但是他所给出的每个素数都有一个原根的证明是不正确的. 在9.2节, 将会用拉格朗日1769年给出的第一个正确的证明来证明每个素数都有一个原根. 高斯对原根也进行了深入研究, 并给出了每个素数都有一个原根这个问题的若干其他证明.然而并非所有整数都有原根. 例如模8就没有原根. 为了看清这一点, 注意到所有比8小且与8互素的正整数只有1, 3, 5, 7, 并且 $\\text{ord}_81 = 1$, 同时有 $\\text{ord}_83 = \\text{ord}_85 = \\text{ord}_87 = 2$. 因为 $\\phi(8) = 4$, 所以没有模8的原根.在前30个正整数中, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 17, 18, 19, 22, 23, 25, 26, 27和29都有原根而8, 12, 15, 16, 20, 21, 24, 28和30没有原根. (读者可以自行验证这些结论; 也可以参看本节课后习题3~6). 从这些结论可以推测出什么呢? 从这前30个数上, 可知每个素数都有原根(正如拉格朗日所证明的), 奇素数的幂也有原根(因为 $9=3^2$, $25=5^2$ 和 $27=3^3$ 都有原根), 但是2的幂有原根的只有4. 在这个范围内有原根的其他整数还有6, 10, 14, 18, 22和26. 那么这些整数有什么共同点呢? 它们每一个都是2与一个奇素数或一个奇素数的幂的乘积. 根据这些结论, 我们猜测一个整数当它为2, 4, $p^t$ 或者 $2p^t$ 时才有原根, 这里 $p$ 为奇素数且 $t$ 是正整数. 我们将在9.2节和9.3中证明这个猜想.为指出原根在某些方面的用途, 我们给出下面的定理.",
+      "candidate_solution_md": "第9章",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例9.6前面已证明 $\\text{ord}_73 = 6 = \\phi(7)$. 因此, 3是模7的一个原根. 相似的, 由于 $\\text{ord}_75 = 6$, 可轻易地得知5也是模7的一个原根.欧拉于1773年创造了“原根”这个术语. 但是他所给出的每个素数都有一个原根的证明是不正确的. 在9.2节, 将会用拉格朗日1769年给出的第一个正确的证明来证明每个素数都有一个原根. 高斯对原根也进行了深入研究, 并给出了每个素数都有一个原根这个问题的若干其他证明.然而并非所有整数都有原根. 例如模8就没有原根. 为了看清这一点, 注意到所有比8小且与8互素的正整数只有1, 3, 5, 7, 并且 $\\text{ord}_81 = 1$, 同时有 $\\text{ord}_83 = \\text{ord}_85 = \\text{ord}_87 = 2$. 因为 $\\phi(8) = 4$, 所以没有模8的原根.在前30个正整数中, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 17, 18, 19, 22, 23, 25, 26, 27和29都有原根而8, 12, 15, 16, 20, 21, 24, 28和30没有原根. (读者可以自行验证这些结论; 也可以参看本节课后习题3~6). 从这些结论可以推测出什么呢? 从这前30个数上, 可知每个素数都有原根(正如拉格朗日所证明的), 奇素数的幂也有原根(因为 $9=3^2$, $25=5^2$ 和 $27=3^3$ 都有原根), 但是2的幂有原根的只有4. 在这个范围内有原根的其他整数还有6, 10, 14, 18, 22和26. 那么这些整数有什么共同点呢? 它们每一个都是2与一个奇素数或一个奇素数的幂的乘积. 根据这些结论, 我们猜测一个整数当它为2, 4, $p^t$ 或者 $2p^t$ 时才有原根, 这里 $p$ 为奇素数且 $t$ 是正整数. 我们将在9.2节和9.3中证明这个猜想.为指出原根在某些方面的用途, 我们给出下面的定理.\n\n第9章"
+    },
+    {
+      "item_label": "例9.7",
+      "ordinal_in_container": 6,
+      "item_type": "example",
+      "source_line_start": 93,
+      "source_line_end": 96,
+      "candidate_stem_md": "我们知道2是模9的一个原根,这是因为 $2^2=4, 2^3=8$ 且 $2^6 \\equiv1 (\\bmod9)$。由定理9.3知,2的幂的前 $\\phi(9)=6$ 个构成了模9的一个既约剩余系。它们是 $2^1 \\equiv2 (\\bmod9), 2^2 \\equiv4 (\\bmod9), 2^3 \\equiv8 (\\bmod9), 2^4 \\equiv7 (\\bmod9), 2^5 \\equiv5 (\\bmod9), 2^6 \\equiv1 (\\bmod9)$. $\\blacktriangleleft$",
+      "candidate_solution_md": "当一个整数有一个原根时,它通常还有其他的原根。为了证明这个结论,我们首先证明下面的定理.",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例9.7我们知道2是模9的一个原根,这是因为 $2^2=4, 2^3=8$ 且 $2^6 \\equiv1 (\\bmod9)$。由定理9.3知,2的幂的前 $\\phi(9)=6$ 个构成了模9的一个既约剩余系。它们是 $2^1 \\equiv2 (\\bmod9), 2^2 \\equiv4 (\\bmod9), 2^3 \\equiv8 (\\bmod9), 2^4 \\equiv7 (\\bmod9), 2^5 \\equiv5 (\\bmod9), 2^6 \\equiv1 (\\bmod9)$. $\\blacktriangleleft$\n\n当一个整数有一个原根时,它通常还有其他的原根。为了证明这个结论,我们首先证明下面的定理."
+    },
+    {
+      "item_label": "例9.8",
+      "ordinal_in_container": 7,
+      "item_type": "example",
+      "source_line_start": 117,
+      "source_line_end": 132,
+      "candidate_stem_md": "由定理9.4且由例9.1中所证明的 $\\operatorname{ord}_73=6$,可得 $\\operatorname{ord}_73^4 = 6/(6, 4) = 6/2 = 3$. $\\blacktriangleleft$",
+      "candidate_solution_md": "下面关于定理9.4的推论表明一个原根的某个幂还是一个原根.\n推论9.4.1令 $r$ 是模 $n$ 的原根,其中 $n$ 是一个大于1的整数。那么 $r^u$ 是模 $n$ 的一个原根当且仅当 $(u, \\phi(n))=1$.\n证明由定理9.4得知,\n$$\\operatorname{ord}_nr^u = \\operatorname{ord}_nr / (u, \\operatorname{ord}_nr) = \\phi(n) / (u, \\phi(n)).$$\n因此,若 $\\operatorname{ord}_nr^u = \\phi(n)$,则 $r^u$ 是模 $n$ 的一个原根当且仅当 $(u, \\phi(n))=1$. $\\blacksquare$\n由此得到了下面的定理.\n原根",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例9.8由定理9.4且由例9.1中所证明的 $\\operatorname{ord}_73=6$,可得 $\\operatorname{ord}_73^4 = 6/(6, 4) = 6/2 = 3$. $\\blacktriangleleft$\n\n下面关于定理9.4的推论表明一个原根的某个幂还是一个原根.\n\n推论9.4.1令 $r$ 是模 $n$ 的原根,其中 $n$ 是一个大于1的整数。那么 $r^u$ 是模 $n$ 的一个原根当且仅当 $(u, \\phi(n))=1$.\n\n证明由定理9.4得知,\n\n$$\\operatorname{ord}_nr^u = \\operatorname{ord}_nr / (u, \\operatorname{ord}_nr) = \\phi(n) / (u, \\phi(n)).$$\n\n因此,若 $\\operatorname{ord}_nr^u = \\phi(n)$,则 $r^u$ 是模 $n$ 的一个原根当且仅当 $(u, \\phi(n))=1$. $\\blacksquare$\n\n由此得到了下面的定理.\n\n原根"
+    },
+    {
+      "item_label": "例9.9",
+      "ordinal_in_container": 8,
+      "item_type": "example",
+      "source_line_start": 135,
+      "source_line_end": 136,
+      "candidate_stem_md": "令 $n=11$. 则2是模11的一个原根(参看本节课后习题3). 因为11有一个原根,由定理9.5就知11一共有 $\\phi(\\phi(11)) = 4$ 个不同余的原根. 因为 $\\phi(11) = 10$,由定理9.5的证明过程就可以找到这些原根,这只需取 $2^1, 2^3, 2^7$ 和 $2^9$ 对模 $n$ 的最小非负剩余即可,它们相应的就是2, 8, 7和6. 换句话说,2, 6, 7, 8就是模11的全部不同余原根. ◄",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例9.9令 $n=11$. 则2是模11的一个原根(参看本节课后习题3). 因为11有一个原根,由定理9.5就知11一共有 $\\phi(\\phi(11)) = 4$ 个不同余的原根. 因为 $\\phi(11) = 10$,由定理9.5的证明过程就可以找到这些原根,这只需取 $2^1, 2^3, 2^7$ 和 $2^9$ 对模 $n$ 的最小非负剩余即可,它们相应的就是2, 8, 7和6. 换句话说,2, 6, 7, 8就是模11的全部不同余原根. ◄"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

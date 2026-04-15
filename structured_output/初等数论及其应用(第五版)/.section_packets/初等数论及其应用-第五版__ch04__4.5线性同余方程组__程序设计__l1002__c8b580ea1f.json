@@ -1,0 +1,120 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 4,
+  "chapter_title": "同余",
+  "section_title": "4.5线性同余方程组",
+  "container_title": "程序设计",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第04章-同余.md",
+  "source_line_start": 1002,
+  "source_line_end": 1006,
+  "raw_markdown": "用Maple、Mathematica或选择一种语言编程完成以下问题:\n\n1. 利用定理4.15, 求解含有两个方程的二元线性同余方程组.2. 利用定理4.17, 求 $2 \\times 2$ 矩阵的逆.3. 利用定理4.19, 求 $n \\times n$ 矩阵的逆.4. 利用矩阵的逆, 求解含有 $n$ 个方程的 $n$ 元线性同余方程组.5. 利用类似克莱姆法则的方法(见习题12), 求解含有 $n$ 个方程的 $n$ 元线性同余方程组.6. 利用类似高斯消元法的方法(见习题13), 求解含有 $n$ 个方程的 $m$ 元线性同余方程组.7. 对于给定的正整数 $n$, 用习题14的方法生成一个 $n \\times n$ 幻方.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 1005,
+      "source_line_end": 1005,
+      "candidate_stem_md": "利用定理4.15, 求解含有两个方程的二元线性同余方程组.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 利用定理4.15, 求解含有两个方程的二元线性同余方程组."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 1005,
+      "source_line_end": 1005,
+      "candidate_stem_md": "利用定理4.17, 求 $2 \\times 2$ 矩阵的逆.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 利用定理4.17, 求 $2 \\times 2$ 矩阵的逆."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 1005,
+      "source_line_end": 1005,
+      "candidate_stem_md": "利用定理4.19, 求 $n \\times n$ 矩阵的逆.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 利用定理4.19, 求 $n \\times n$ 矩阵的逆."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 1005,
+      "source_line_end": 1005,
+      "candidate_stem_md": "利用矩阵的逆, 求解含有 $n$ 个方程的 $n$ 元线性同余方程组.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 利用矩阵的逆, 求解含有 $n$ 个方程的 $n$ 元线性同余方程组."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "programming",
+      "source_line_start": 1005,
+      "source_line_end": 1005,
+      "candidate_stem_md": "利用类似克莱姆法则的方法(见习题12), 求解含有 $n$ 个方程的 $n$ 元线性同余方程组.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 利用类似克莱姆法则的方法(见习题12), 求解含有 $n$ 个方程的 $n$ 元线性同余方程组."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "programming",
+      "source_line_start": 1005,
+      "source_line_end": 1005,
+      "candidate_stem_md": "利用类似高斯消元法的方法(见习题13), 求解含有 $n$ 个方程的 $m$ 元线性同余方程组.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 利用类似高斯消元法的方法(见习题13), 求解含有 $n$ 个方程的 $m$ 元线性同余方程组."
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "programming",
+      "source_line_start": 1005,
+      "source_line_end": 1006,
+      "candidate_stem_md": "对于给定的正整数 $n$, 用习题14的方法生成一个 $n \\times n$ 幻方.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 对于给定的正整数 $n$, 用习题14的方法生成一个 $n \\times n$ 幻方."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

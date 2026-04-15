@@ -1,0 +1,71 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch01__1.5整除性一个整数可以被另一个整数整除的概念在__例题__l602",
+  "section_flags": [
+    "non_item_content_dropped",
+    "page_header_dropped",
+    "inline_item_splitting_required",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例1.33",
+      "ordinal_in_container": 1,
+      "stem_md": "如果 $a = 133, b = 21$,则 $q = 6, r = 7$,因为 $133 = 21 \\cdot 6 + 7$. 类似地,如果 $a = -50, b = 8$,则 $q = -7, r = 6$,因为 $-50 = 8(-7) + 6$.",
+      "solution_md": "第1章\n中的所有非负整数构成的集合. $T$ 是非空的, 因为当 $k$ 是满足 $k<a/b$ 的整数时, $a-bk$ 是正的.由良序性质, $T$ 中有最小元 $r=a-bq$. ($q$ 和 $r$ 的值如定理中所述.) 根据 $r$ 的构造我们知道 $r \\geqslant 0$, 且容易证明 $r<b$. 如果 $r \\geqslant b$, 则 $r>r-b=a-bq-b=a-b(q+1) \\geqslant 0$, 这与我们选择 $r=a-bq$ 为形如 $a-bk$ 的整数中的最小元矛盾. 因此 $0 \\leqslant r<b$.为了证明 $q$ 和 $r$ 的值是唯一的, 我们假定有两个方程 $a=bq_1+r_1$ 和 $a=bq_2+r_2$, 满足 $0 \\leqslant r_1<b$, $0 \\leqslant r_2<b$. 把第二个方程从第一个方程中减去, 我们发现\n$$0=b(q_1-q_2)+(r_1-r_2).$$\n因此, 我们看到\n$$r_2-r_1=b(q_1-q_2).$$\n这告诉我们 $b$ 整除 $r_2-r_1$. 因为 $0 \\leqslant r_1<b$, $0 \\leqslant r_2<b$, 我们有 $-b<r_2-r_1<b$. 因此 $b$ 可以整除 $r_2-r_1$ 只有当 $r_2-r_1=0$, 或者, 换句话说, 当 $r_1=r_2$ 时. 因为 $bq_1+r_1=bq_2+r_2$, 且 $r_1=r_2$, 我们还得到 $q_1=q_2$. 这说明商 $q$ 与余数 $r$ 是唯一的. $\\blacksquare$我们现在应用最大整数函数(在1.1节中定义的)来给出带余除法中商和余数的显式公式. 因为商 $q$ 是满足 $bq \\leqslant a$ 和 $r=a-bq$ 的最大整数, 从而\n$$q=\\lfloora/b \\rfloor, \\quad r=a-b\\lfloora/b \\rfloor. \\quad (1.4)$$\n下面的例子展示了除法中的商和余数.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 605,
+      "source_line_end": 605,
+      "validation_flags": [
+        "inline_item_boundary_inferred",
+        "trailing_theorem_proof_excluded"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.34",
+      "ordinal_in_container": 2,
+      "stem_md": "设 $a=1028, b=34$, 则 $a=bq+r, 0 \\leqslant r<b$, 其中 $q=\\lfloor1028/34 \\rfloor=30, r=1028-\\lfloor1028/34 \\rfloor \\cdot 34=1028-30 \\cdot 34=8$. $\\blacktriangleleft$",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 621,
+      "source_line_end": 621,
+      "validation_flags": [
+        "inline_item_boundary_inferred",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.35",
+      "ordinal_in_container": 3,
+      "stem_md": "设 $a=-380, b=75$, 则 $a=bq+r, 0 \\leqslant r<b$, 其中 $q=\\lfloor -380/75 \\rfloor=-6, r=-380-\\lfloor -380/75 \\rfloor \\cdot 75=-380-(-6)75=70$. $\\blacktriangleleft$",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 621,
+      "source_line_end": 621,
+      "validation_flags": [
+        "inline_item_boundary_inferred",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.36",
+      "ordinal_in_container": 4,
+      "stem_md": "证明: 如果 $n$ 是正整数, 则当 $x$ 为实数时 $\\lfloorx/n \\rfloor = \\lfloor \\lfloorx \\rfloor /n \\rfloor$.",
+      "solution_md": "为了证明这个等式, 假定 $\\lfloorx \\rfloor =m$. 由带余除法, 我们有整数 $q$ 和 $r$ 使得 $m=nq+r$, 其中 $0 \\leqslant r \\leqslant n-1$. 根据方程 (1.4), 我们有 $q=\\lfloor \\lfloorx \\rfloor /n \\rfloor$. 因为 $\\lfloorx \\rfloor \\leqslant x < \\lfloorx \\rfloor +1$, 从而 $x=\\lfloorx \\rfloor +\\varepsilon$, 其中 $0 \\leqslant \\varepsilon <1$. 我们看到 $\\lfloorx/n \\rfloor = \\lfloor (\\lfloorx \\rfloor +\\varepsilon)/n \\rfloor = \\lfloor (m+\\varepsilon)/n \\rfloor = \\lfloor ((nq+r)+\\varepsilon)/n \\rfloor = \\lfloorq+(r+\\varepsilon)/n \\rfloor$. 因为 $0 \\leqslant \\varepsilon <1$, 我们有 $0 \\leqslant r+\\varepsilon < (n-1)+1=n$. 因此 $\\lfloorx/n \\rfloor = \\lfloorq \\rfloor$. $\\blacktriangleleft$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 621,
+      "source_line_end": 621,
+      "validation_flags": [
+        "inline_item_boundary_inferred",
+        "trailing_general_definition_text_excluded",
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T06:53:51+00:00"
+}

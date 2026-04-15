@@ -1,0 +1,218 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 8,
+  "chapter_title": "密码学",
+  "section_title": "8.6密码协议及应用",
+  "container_title": "8.6节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第08章-密码学.md",
+  "source_line_start": 892,
+  "source_line_end": 904,
+  "raw_markdown": "1. 利用迪斐-赫尔曼密钥协议,找到可以被拥有密钥 $k_1=27$ 和 $k_2=31$ 双方使用的公共密钥,其中模为 $p=103$,底数为 $r=5$.\n\n密码学\n\n2. 利用迪斐-赫尔曼密钥协议,找到可以被拥有密钥 $k_1=7$ 和 $k_2=8$ 双方使用的公共密钥,其中模为 $p=53$,底数为 $r=2$.3. 求由三个使用密钥分别为 $k_1=3$,$k_2=10$ 和 $k_3=5$ 的团体使用的共用密钥,其中模为 $p=601$ 和底数为 $r=7$.4. 求由四个使用密钥分别为 $k_1=11$,$k_2=12$,$k_3=17$ 和 $k_4=19$ 的团体使用的公用密钥,其中模为 $p=1009$,底数为 $r=3$.* 5. 仿书中所述,给出允许 $n$ 个团体分享公共密钥协议的步骤.6. Romeo和Juliet分别有他们各自的RSA密钥 $(5, 19 \\cdot 67)$ 和 $(3, 11 \\cdot 71)$.a) 利用书中的方法,当明文信息是GOODBYESWEETLOVE时,由Romeo发送给Juliet的签名密文信息是什么?b) 利用书中的方法,当明文信息是ADIEUFOREVER时,由Juliet发送给Romeo的签名密文信息是什么?7. Harold和Audrey分别有他们各自的RSA密钥 $(3, 23 \\cdot 47)$ 和 $(7, 31 \\cdot 59)$.a) 利用书中的方法,当明文信息是CHEERSHAROLD时,由Harold发送给Audrey的签名密文信息是什么?b) 利用书中的方法,当明文信息是SINCERELYAUDREY时,由Audrey发送给Harold的签名密文信息是什么?在习题8和习题9中,我们展示两种用RSA密码系统发送签名信息的方法,以避免数据组大小的可能改变.* 8. 令 $H$ 是一固定整数。令每一个体有两对加密密钥 $k=(e, n)$ 和 $k^*=(e, n^*)$,并且满足 $n < H < n^*$,其中 $n$ 和 $n^*$ 都是两个素数的乘积。利用RSA密码系统,个体 $i$ 能够通过发送 $E_{k_j^*}(D_{k_i}(P))$ 向个体 $j$ 发送签名信息 $P$.a) 证明当变换 $E_{k_j^*}$ 在 $D_{k_i}$ 应用之后使用时,改变数据组的大小是没有必要的.b) 说明个体 $j$ 怎样恢复明文信息 $P$,和为什么除了个体 $i$ 没有人能发送此信息.c) 令个体 $i$ 有加密密钥 $(3, 11 \\cdot 71)$ 和 $(3, 29 \\cdot 41)$,故 $781 = 11 \\cdot 71 < 1000 < 1189 = 29 \\cdot 41$,并令个体 $j$ 有加密密钥 $(7, 19 \\cdot 47)$ 和 $(7, 31 \\cdot 37)$,故 $893 = 19 \\cdot 47 < 1000 < 1147 = 31 \\cdot 37$。当明文信息是HELLOADAM时,利用本习题开始给出的方法,个体 $i$ 发送给个体 $j$ 的签名密文信息是什么?当明文信息是GOODBYEALICE时,个体 $j$ 发送给个体 $i$ 的签名密文信息是什么?* 9. a) 证明:如果个体 $i$ 和 $j$ 分别有加密密钥 $k_i=(e_i, n_i)$ 和 $k_j=(e_j, n_j)$,其中 $n_i$ 和 $n_j$ 都是不同素数的乘积,则个体 $i$ 不需要改变数据组的大小就可以向个体 $j$ 发送签名信息 $P$,发送信息如下:\n\n$$E_{k_j}(D_{k_i}(P)) \\text{ 如果 } n_i < n_j$$\n\nD_{k_j}(E_{k_i}(P)) \\text{ 如果 } n_i > n_j.$$b) 个体 $j$ 怎样才能恢复 $P$?c) 个体 $j$ 怎样确认某个信息来自个体 $i$?d) 令 $k_i=(11, 47 \\cdot 61)$ 和 $k_j=(13, 43 \\cdot 59)$。利用 (a) 部分描述的方法,如果信息是REGARDSFRED,个体 $i$ 发送给个体 $j$ 的是什么?如果信息是REGARDSZELDA,个体 $j$ 发送给个体 $i$ 的是什么?10. 利用本书中描述的类型为 $(2, 3)$ 的门限方案将主密钥 $K=5$ 分解为三个影子,如例8.21所述,其中 $p=7$,$m_1=11$,$m_2=12$,$m_3=17$ 和 $t=14$.11. 利用本书中描述的类型为 $(2, 3)$ 的门限方案将主密钥 $K=3$ 分解为三个影子,其中 $p=5$,$m_1=8$,$m_2=9$,$m_3=11$ 和 $t=13$.12. 说明怎样从习题10的建立的三个影子中的每一对恢复主密钥 $K$.13. 说明怎样从习题11的建立的三个影子中的每一对恢复主密钥 $K$.\n\n第8章14. 建立一个书中描述类型为(3, 5)的门限方案. 利用此方案将主密钥 $K=22$ 分解为五个影子, 并说明怎样才能从其中三个影子来恢复主密钥.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 893,
+      "source_line_end": 896,
+      "candidate_stem_md": "利用迪斐-赫尔曼密钥协议,找到可以被拥有密钥 $k_1=27$ 和 $k_2=31$ 双方使用的公共密钥,其中模为 $p=103$,底数为 $r=5$.\n\n密码学",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 利用迪斐-赫尔曼密钥协议,找到可以被拥有密钥 $k_1=27$ 和 $k_2=31$ 双方使用的公共密钥,其中模为 $p=103$,底数为 $r=5$.\n\n密码学"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 897,
+      "source_line_end": 897,
+      "candidate_stem_md": "利用迪斐-赫尔曼密钥协议,找到可以被拥有密钥 $k_1=7$ 和 $k_2=8$ 双方使用的公共密钥,其中模为 $p=53$,底数为 $r=2$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 利用迪斐-赫尔曼密钥协议,找到可以被拥有密钥 $k_1=7$ 和 $k_2=8$ 双方使用的公共密钥,其中模为 $p=53$,底数为 $r=2$."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 897,
+      "source_line_end": 897,
+      "candidate_stem_md": "求由三个使用密钥分别为 $k_1=3$,$k_2=10$ 和 $k_3=5$ 的团体使用的共用密钥,其中模为 $p=601$ 和底数为 $r=7$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 求由三个使用密钥分别为 $k_1=3$,$k_2=10$ 和 $k_3=5$ 的团体使用的共用密钥,其中模为 $p=601$ 和底数为 $r=7$."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 897,
+      "source_line_end": 897,
+      "candidate_stem_md": "求由四个使用密钥分别为 $k_1=11$,$k_2=12$,$k_3=17$ 和 $k_4=19$ 的团体使用的公用密钥,其中模为 $p=1009$,底数为 $r=3$.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 求由四个使用密钥分别为 $k_1=11$,$k_2=12$,$k_3=17$ 和 $k_4=19$ 的团体使用的公用密钥,其中模为 $p=1009$,底数为 $r=3$.*"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 897,
+      "source_line_end": 897,
+      "candidate_stem_md": "仿书中所述,给出允许 $n$ 个团体分享公共密钥协议的步骤.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 仿书中所述,给出允许 $n$ 个团体分享公共密钥协议的步骤."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 897,
+      "source_line_end": 897,
+      "candidate_stem_md": "Romeo和Juliet分别有他们各自的RSA密钥 $(5, 19 \\cdot 67)$ 和 $(3, 11 \\cdot 71)$.a) 利用书中的方法,当明文信息是GOODBYESWEETLOVE时,由Romeo发送给Juliet的签名密文信息是什么?b) 利用书中的方法,当明文信息是ADIEUFOREVER时,由Juliet发送给Romeo的签名密文信息是什么?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. Romeo和Juliet分别有他们各自的RSA密钥 $(5, 19 \\cdot 67)$ 和 $(3, 11 \\cdot 71)$.a) 利用书中的方法,当明文信息是GOODBYESWEETLOVE时,由Romeo发送给Juliet的签名密文信息是什么?b) 利用书中的方法,当明文信息是ADIEUFOREVER时,由Juliet发送给Romeo的签名密文信息是什么?"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 897,
+      "source_line_end": 897,
+      "candidate_stem_md": "Harold和Audrey分别有他们各自的RSA密钥 $(3, 23 \\cdot 47)$ 和 $(7, 31 \\cdot 59)$.a) 利用书中的方法,当明文信息是CHEERSHAROLD时,由Harold发送给Audrey的签名密文信息是什么?b) 利用书中的方法,当明文信息是SINCERELYAUDREY时,由Audrey发送给Harold的签名密文信息是什么?在习题8和习题9中,我们展示两种用RSA密码系统发送签名信息的方法,以避免数据组大小的可能改变.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. Harold和Audrey分别有他们各自的RSA密钥 $(3, 23 \\cdot 47)$ 和 $(7, 31 \\cdot 59)$.a) 利用书中的方法,当明文信息是CHEERSHAROLD时,由Harold发送给Audrey的签名密文信息是什么?b) 利用书中的方法,当明文信息是SINCERELYAUDREY时,由Audrey发送给Harold的签名密文信息是什么?在习题8和习题9中,我们展示两种用RSA密码系统发送签名信息的方法,以避免数据组大小的可能改变.*"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 897,
+      "source_line_end": 897,
+      "candidate_stem_md": "令 $H$ 是一固定整数。令每一个体有两对加密密钥 $k=(e, n)$ 和 $k^*=(e, n^*)$,并且满足 $n < H < n^*$,其中 $n$ 和 $n^*$ 都是两个素数的乘积。利用RSA密码系统,个体 $i$ 能够通过发送 $E_{k_j^*}(D_{k_i}(P))$ 向个体 $j$ 发送签名信息 $P$.a) 证明当变换 $E_{k_j^*}$ 在 $D_{k_i}$ 应用之后使用时,改变数据组的大小是没有必要的.b) 说明个体 $j$ 怎样恢复明文信息 $P$,和为什么除了个体 $i$ 没有人能发送此信息.c) 令个体 $i$ 有加密密钥 $(3, 11 \\cdot 71)$ 和 $(3, 29 \\cdot 41)$,故 $781 = 11 \\cdot 71 < 1000 < 1189 = 29 \\cdot 41$,并令个体 $j$ 有加密密钥 $(7, 19 \\cdot 47)$ 和 $(7, 31 \\cdot 37)$,故 $893 = 19 \\cdot 47 < 1000 < 1147 = 31 \\cdot 37$。当明文信息是HELLOADAM时,利用本习题开始给出的方法,个体 $i$ 发送给个体 $j$ 的签名密文信息是什么?当明文信息是GOODBYEALICE时,个体 $j$ 发送给个体 $i$ 的签名密文信息是什么?*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 令 $H$ 是一固定整数。令每一个体有两对加密密钥 $k=(e, n)$ 和 $k^*=(e, n^*)$,并且满足 $n < H < n^*$,其中 $n$ 和 $n^*$ 都是两个素数的乘积。利用RSA密码系统,个体 $i$ 能够通过发送 $E_{k_j^*}(D_{k_i}(P))$ 向个体 $j$ 发送签名信息 $P$.a) 证明当变换 $E_{k_j^*}$ 在 $D_{k_i}$ 应用之后使用时,改变数据组的大小是没有必要的.b) 说明个体 $j$ 怎样恢复明文信息 $P$,和为什么除了个体 $i$ 没有人能发送此信息.c) 令个体 $i$ 有加密密钥 $(3, 11 \\cdot 71)$ 和 $(3, 29 \\cdot 41)$,故 $781 = 11 \\cdot 71 < 1000 < 1189 = 29 \\cdot 41$,并令个体 $j$ 有加密密钥 $(7, 19 \\cdot 47)$ 和 $(7, 31 \\cdot 37)$,故 $893 = 19 \\cdot 47 < 1000 < 1147 = 31 \\cdot 37$。当明文信息是HELLOADAM时,利用本习题开始给出的方法,个体 $i$ 发送给个体 $j$ 的签名密文信息是什么?当明文信息是GOODBYEALICE时,个体 $j$ 发送给个体 $i$ 的签名密文信息是什么?*"
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 897,
+      "source_line_end": 901,
+      "candidate_stem_md": "a) 证明:如果个体 $i$ 和 $j$ 分别有加密密钥 $k_i=(e_i, n_i)$ 和 $k_j=(e_j, n_j)$,其中 $n_i$ 和 $n_j$ 都是不同素数的乘积,则个体 $i$ 不需要改变数据组的大小就可以向个体 $j$ 发送签名信息 $P$,发送信息如下:\n\n$$E_{k_j}(D_{k_i}(P)) \\text{ 如果 } n_i < n_j$$\n\nD_{k_j}(E_{k_i}(P)) \\text{ 如果 } n_i > n_j.$$b) 个体 $j$ 怎样才能恢复 $P$?c) 个体 $j$ 怎样确认某个信息来自个体 $i$?d) 令 $k_i=(11, 47 \\cdot 61)$ 和 $k_j=(13, 43 \\cdot 59)$。利用 (a) 部分描述的方法,如果信息是REGARDSFRED,个体 $i$ 发送给个体 $j$ 的是什么?如果信息是REGARDSZELDA,个体 $j$ 发送给个体 $i$ 的是什么?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. a) 证明:如果个体 $i$ 和 $j$ 分别有加密密钥 $k_i=(e_i, n_i)$ 和 $k_j=(e_j, n_j)$,其中 $n_i$ 和 $n_j$ 都是不同素数的乘积,则个体 $i$ 不需要改变数据组的大小就可以向个体 $j$ 发送签名信息 $P$,发送信息如下:\n\n$$E_{k_j}(D_{k_i}(P)) \\text{ 如果 } n_i < n_j$$\n\nD_{k_j}(E_{k_i}(P)) \\text{ 如果 } n_i > n_j.$$b) 个体 $j$ 怎样才能恢复 $P$?c) 个体 $j$ 怎样确认某个信息来自个体 $i$?d) 令 $k_i=(11, 47 \\cdot 61)$ 和 $k_j=(13, 43 \\cdot 59)$。利用 (a) 部分描述的方法,如果信息是REGARDSFRED,个体 $i$ 发送给个体 $j$ 的是什么?如果信息是REGARDSZELDA,个体 $j$ 发送给个体 $i$ 的是什么?"
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 901,
+      "source_line_end": 901,
+      "candidate_stem_md": "利用本书中描述的类型为 $(2, 3)$ 的门限方案将主密钥 $K=5$ 分解为三个影子,如例8.21所述,其中 $p=7$,$m_1=11$,$m_2=12$,$m_3=17$ 和 $t=14$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 利用本书中描述的类型为 $(2, 3)$ 的门限方案将主密钥 $K=5$ 分解为三个影子,如例8.21所述,其中 $p=7$,$m_1=11$,$m_2=12$,$m_3=17$ 和 $t=14$."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 901,
+      "source_line_end": 901,
+      "candidate_stem_md": "利用本书中描述的类型为 $(2, 3)$ 的门限方案将主密钥 $K=3$ 分解为三个影子,其中 $p=5$,$m_1=8$,$m_2=9$,$m_3=11$ 和 $t=13$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 利用本书中描述的类型为 $(2, 3)$ 的门限方案将主密钥 $K=3$ 分解为三个影子,其中 $p=5$,$m_1=8$,$m_2=9$,$m_3=11$ 和 $t=13$."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 901,
+      "source_line_end": 901,
+      "candidate_stem_md": "说明怎样从习题10的建立的三个影子中的每一对恢复主密钥 $K$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 说明怎样从习题10的建立的三个影子中的每一对恢复主密钥 $K$."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 901,
+      "source_line_end": 903,
+      "candidate_stem_md": "说明怎样从习题11的建立的三个影子中的每一对恢复主密钥 $K$.\n\n第8章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 说明怎样从习题11的建立的三个影子中的每一对恢复主密钥 $K$.\n\n第8章"
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 903,
+      "source_line_end": 904,
+      "candidate_stem_md": "建立一个书中描述类型为(3, 5)的门限方案. 利用此方案将主密钥 $K=22$ 分解为五个影子, 并说明怎样才能从其中三个影子来恢复主密钥.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 建立一个书中描述类型为(3, 5)的门限方案. 利用此方案将主密钥 $K=22$ 分解为五个影子, 并说明怎样才能从其中三个影子来恢复主密钥."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

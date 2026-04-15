@@ -1,0 +1,37 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch09__9.6习题__计算和研究__l1180",
+  "section_flags": [
+    "dropped_general_container_instruction"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求小于1000的整数的通用指数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1181,
+      "source_line_end": 1181,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求至少有4个不同素因子的卡迈克尔数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1181,
+      "source_line_end": 1182,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:15:22+00:00"
+}

@@ -1,0 +1,134 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 10,
+  "chapter_title": "原根与整数的阶的应用",
+  "section_title": "10.2埃尔伽莫密码系统",
+  "container_title": "10.2节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第10章-原根与整数的阶的应用.md",
+  "source_line_start": 333,
+  "source_line_end": 339,
+  "raw_markdown": "1. 利用埃尔伽莫密码系统加密消息HAPPYBIRTHDAY, 其中公钥为 $(p, r, b) = (2551, 6, 33)$. 说明如何利\n\n第10章\n\n用私钥 $a=13$ 解密所得密文.2. 利用埃尔伽莫密码系统加密消息DONOTPASSGO,其中公钥为 $(p, r, b) = (2591, 7, 591)$. 展示如何利用私钥 $a=99$ 解密所得密文.3. 已知利用公钥为 $(p, r, b) = (2713, 5, 193)$ 的埃尔伽莫密码系统加密的消息为:$(2161, 660)$,$(2161, 1284)$,$(2161, 1467)$,利用私钥 $a=17$ 解密此消息.4. 已知利用公钥为 $(p, r, b) = (2677, 2, 1410)$ 的埃尔伽莫密码系统加密的消息为:$(1061, 2185)$,$(1061, 733)$,$(1061, 1096)$,利用私钥 $a=133$ 解密此消息.5. 已知公钥 $(p, r, b) = (2657, 3, 801)$,私钥 $a=211$ 和用来构造签名的整数 $k=101$. 利用埃尔伽莫签名方案对明文消息 $P=823$ 签名,并验证签名的有效性.6. 已知公钥 $(p, r, b) = (2543, 5, 1615)$,私钥 $a=99$ 和用来构造签名的整数 $k=257$. 利用埃尔伽莫签名方案对明文消息 $P=2525$ 签名,并验证签名的有效性.7. 证明,若用埃尔伽莫密码系统加密两个不同的明文 $P_1$ 和 $P_2$ 时使用了同一个随机数 $k$,则知道明文 $P_1$ 就能推出明文 $P_2$.8. 证明,在埃尔伽莫签名方案中,若用同一个随机数 $k$ 签名两个不同的消息,产生的签名分别为 $(\\gamma_1, s_1)$ 和 $(\\gamma_2, s_2)$,则只要 $s_1 \\neqs_2 \\pmod{p-1}$,就能从这些签名求得 $k$. 并且证明,一旦知道 $k$ 就能轻易获取私钥 $a$.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 334,
+      "source_line_end": 338,
+      "candidate_stem_md": "利用埃尔伽莫密码系统加密消息HAPPYBIRTHDAY, 其中公钥为 $(p, r, b) = (2551, 6, 33)$. 说明如何利\n\n第10章\n\n用私钥 $a=13$ 解密所得密文.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 利用埃尔伽莫密码系统加密消息HAPPYBIRTHDAY, 其中公钥为 $(p, r, b) = (2551, 6, 33)$. 说明如何利\n\n第10章\n\n用私钥 $a=13$ 解密所得密文."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 338,
+      "source_line_end": 338,
+      "candidate_stem_md": "利用埃尔伽莫密码系统加密消息DONOTPASSGO,其中公钥为 $(p, r, b) = (2591, 7, 591)$. 展示如何利用私钥 $a=99$ 解密所得密文.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 利用埃尔伽莫密码系统加密消息DONOTPASSGO,其中公钥为 $(p, r, b) = (2591, 7, 591)$. 展示如何利用私钥 $a=99$ 解密所得密文."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 338,
+      "source_line_end": 338,
+      "candidate_stem_md": "已知利用公钥为 $(p, r, b) = (2713, 5, 193)$ 的埃尔伽莫密码系统加密的消息为:$(2161, 660)$,$(2161, 1284)$,$(2161, 1467)$,利用私钥 $a=17$ 解密此消息.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 已知利用公钥为 $(p, r, b) = (2713, 5, 193)$ 的埃尔伽莫密码系统加密的消息为:$(2161, 660)$,$(2161, 1284)$,$(2161, 1467)$,利用私钥 $a=17$ 解密此消息."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 338,
+      "source_line_end": 338,
+      "candidate_stem_md": "已知利用公钥为 $(p, r, b) = (2677, 2, 1410)$ 的埃尔伽莫密码系统加密的消息为:$(1061, 2185)$,$(1061, 733)$,$(1061, 1096)$,利用私钥 $a=133$ 解密此消息.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 已知利用公钥为 $(p, r, b) = (2677, 2, 1410)$ 的埃尔伽莫密码系统加密的消息为:$(1061, 2185)$,$(1061, 733)$,$(1061, 1096)$,利用私钥 $a=133$ 解密此消息."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 338,
+      "source_line_end": 338,
+      "candidate_stem_md": "已知公钥 $(p, r, b) = (2657, 3, 801)$,私钥 $a=211$ 和用来构造签名的整数 $k=101$. 利用埃尔伽莫签名方案对明文消息 $P=823$ 签名,并验证签名的有效性.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 已知公钥 $(p, r, b) = (2657, 3, 801)$,私钥 $a=211$ 和用来构造签名的整数 $k=101$. 利用埃尔伽莫签名方案对明文消息 $P=823$ 签名,并验证签名的有效性."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 338,
+      "source_line_end": 338,
+      "candidate_stem_md": "已知公钥 $(p, r, b) = (2543, 5, 1615)$,私钥 $a=99$ 和用来构造签名的整数 $k=257$. 利用埃尔伽莫签名方案对明文消息 $P=2525$ 签名,并验证签名的有效性.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 已知公钥 $(p, r, b) = (2543, 5, 1615)$,私钥 $a=99$ 和用来构造签名的整数 $k=257$. 利用埃尔伽莫签名方案对明文消息 $P=2525$ 签名,并验证签名的有效性."
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 338,
+      "source_line_end": 338,
+      "candidate_stem_md": "证明,若用埃尔伽莫密码系统加密两个不同的明文 $P_1$ 和 $P_2$ 时使用了同一个随机数 $k$,则知道明文 $P_1$ 就能推出明文 $P_2$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 证明,若用埃尔伽莫密码系统加密两个不同的明文 $P_1$ 和 $P_2$ 时使用了同一个随机数 $k$,则知道明文 $P_1$ 就能推出明文 $P_2$."
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 338,
+      "source_line_end": 339,
+      "candidate_stem_md": "证明,在埃尔伽莫签名方案中,若用同一个随机数 $k$ 签名两个不同的消息,产生的签名分别为 $(\\gamma_1, s_1)$ 和 $(\\gamma_2, s_2)$,则只要 $s_1 \\neqs_2 \\pmod{p-1}$,就能从这些签名求得 $k$. 并且证明,一旦知道 $k$ 就能轻易获取私钥 $a$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 证明,在埃尔伽莫签名方案中,若用同一个随机数 $k$ 签名两个不同的消息,产生的签名分别为 $(\\gamma_1, s_1)$ 和 $(\\gamma_2, s_2)$,则只要 $s_1 \\neqs_2 \\pmod{p-1}$,就能从这些签名求得 $k$. 并且证明,一旦知道 $k$ 就能轻易获取私钥 $a$."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

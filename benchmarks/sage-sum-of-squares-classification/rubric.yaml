@@ -1,0 +1,9 @@
+case_count: 5
+success_requires:
+- Two-square construction and test modes agree on existence.
+- Three-square and four-square modes return deterministic witnesses or null.
+- Counting mode returns the unordered nonnegative representations.
+reject_requires:
+- Malformed sum-of-squares payloads are rejected.
+notes:
+- The family is deliberately exact and finite; it does not attempt theorem proving.

@@ -1,0 +1,358 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 1,
+  "chapter_title": "整数",
+  "section_title": "1.2和与积",
+  "container_title": "1.2节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第01章-整数.md",
+  "source_line_start": 296,
+  "source_line_end": 320,
+  "raw_markdown": "1. 求下列和式的值.a) $\\sum_{j=1}^{5} j^2$b) $\\sum_{j=1}^{5} (-3)$c) $\\sum_{j=1}^{5} 1/(j+1)$\n\n2. 求下列和式的值.a) $\\sum_{j=0}^{4} 3$b) $\\sum_{j=0}^{4} (j-3)$c) $\\sum_{j=0}^{4} (j+1)/(j+2)$\n\n3. 求下列和式的值.a) $\\sum_{j=1}^{8} 2^j$b) $\\sum_{j=1}^{8} 5(-3)^j$c) $\\sum_{j=1}^{8} 3(-1/2)^j$\n\n4. 求下列和式的值.a) $\\sum_{j=0}^{10} 8 \\cdot 3^j$b) $\\sum_{j=0}^{10} (-2)^{j+1}$c) $\\sum_{j=0}^{10} (1/3)^j$\n\n* 5. 用 $n$ 以及 $[\\sqrt{n}]$ 表达求和 $\\sum_{k=1}^{n} [\\sqrt{k}]$ 公式,并证明.6. 把两个三角阵列组合在一起,其中一个是 $n$ 行而另外一个是 $n-1$ 行,形成一个正方形阵列 (下图所示为 $n=4$ 的情形),证明 $t_{n-1} + t_n = n^2$,这里 $t_n$ 是第 $n$ 个三角数.\n\n整数\n\n7. 把两个三角阵列组合在一起,每个都是 $n$ 行,形成一个有 $n$ 乘 $n+1$ 个点的矩形阵列(下图所示为 $n=4$ 的情形),证明 $2t_n=n(n+1)$,从而得到 $t_n=n(n+1)/2$.\n\n五边形数(pentagonalnumbers)$p_1, p_2, \\cdots, p_k, \\cdots$ 记录的是 $k$ 个嵌套在一起的五边形中点的个数,如下图所示.\n\n8. 证明 $p_1=1$,而对 $k \\geqslant 2, p_k=p_{k-1}+(3k-2)$. 从而 $p_n=\\sum_{k=1}^{n}(3k-2)$.9. 证明第 $(n-1)$ 个三角数与第 $n$ 个平方数之和为第 $n$ 个五边形数.10. a) 用与三角数、平方数、五边形数类似的方法定义六边形数.(注意六边形是个有六个边的多边形.)b) 求六边形数的公式.11. a) 用与三角数、平方数、五边形数类似的方法定义七边形数.(注意七边形是有七个边的多边形.)b) 求七边形数的公式.四面体数(tetrahedralnumbers)$T_1, T_2, T_3, \\cdots, T_k, \\cdots$ 记录的是 $k$ 个嵌套在一起的四面体的面上点的个数,如下图所示.\n\n12. 证明第 $n$ 个四面体数是前 $n$ 个三角数之和.13. 求第 $n$ 个四面体数的公式并证明之.14. 当 $n$ 分别等于前十个正整数时求 $n!$.15. 把整数 $100!, 100^{100}, 2^{100}$ 和 $(50!)^2$ 按从小到大的顺序排列. 证明你的结果是正确的.16. 把下面各乘积用 $\\prod_{i=1}^{n} a_i$ 表达,其中 $k$ 为一个常数.a) $\\prod_{i=1}^{n} ka_i$b) $\\prod_{i=1}^{n} ia_i$c) $\\prod_{i=1}^{n} a_i^k$\n\n第1章\n\n17. 使用恒等式 $\\frac{1}{k(k+1)} = \\frac{1}{k} - \\frac{1}{k+1}$ 计算 $\\sum_{k=1}^{n} \\frac{1}{k(k+1)}$.18. 使用恒等式 $\\frac{1}{k^2-1} = \\frac{1}{2} \\left( \\frac{1}{k-1} - \\frac{1}{k+1} \\right)$ 计算 $\\sum_{k=2}^{n} \\frac{1}{k^2-1}$.19. 用类似于例1.19的方法和公式求 $\\sum_{k=1}^{n} k^2$ 的公式.20. 用类似于例1.19的方法以及该例与习题19的结果, 求 $\\sum_{k=1}^{n} k^3$ 的公式.21. 不用计算各项的乘积, 证明a) $10! = 6!7!$b) $10! = 7!5!3!$c) $16! = 14!5!2!$d) $9! = 7!3!3!2!$22. 设 $a_1, a_2, \\cdots, a_n$ 为正整数. 设 $b = (a_1!a_2!\\cdotsa_n!) - 1$, $c = a_1!a_2!\\cdotsa_n!$. 证明 $c! = a_1!a_2!\\cdotsa_n!b!$.23. 求所有满足 $x! + y! = z!$ 的正整数 $x, y$ 和 $z$.24. 求下面各乘积的值.a) $\\prod_{j=2}^{n} (1 - 1/j)$b) $\\prod_{j=2}^{n} (1 - 1/j^2)$",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 297,
+      "source_line_end": 298,
+      "candidate_stem_md": "求下列和式的值.a) $\\sum_{j=1}^{5} j^2$b) $\\sum_{j=1}^{5} (-3)$c) $\\sum_{j=1}^{5} 1/(j+1)$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求下列和式的值.a) $\\sum_{j=1}^{5} j^2$b) $\\sum_{j=1}^{5} (-3)$c) $\\sum_{j=1}^{5} 1/(j+1)$"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 299,
+      "source_line_end": 300,
+      "candidate_stem_md": "求下列和式的值.a) $\\sum_{j=0}^{4} 3$b) $\\sum_{j=0}^{4} (j-3)$c) $\\sum_{j=0}^{4} (j+1)/(j+2)$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 求下列和式的值.a) $\\sum_{j=0}^{4} 3$b) $\\sum_{j=0}^{4} (j-3)$c) $\\sum_{j=0}^{4} (j+1)/(j+2)$"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 301,
+      "source_line_end": 302,
+      "candidate_stem_md": "求下列和式的值.a) $\\sum_{j=1}^{8} 2^j$b) $\\sum_{j=1}^{8} 5(-3)^j$c) $\\sum_{j=1}^{8} 3(-1/2)^j$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 求下列和式的值.a) $\\sum_{j=1}^{8} 2^j$b) $\\sum_{j=1}^{8} 5(-3)^j$c) $\\sum_{j=1}^{8} 3(-1/2)^j$"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 303,
+      "source_line_end": 305,
+      "candidate_stem_md": "求下列和式的值.a) $\\sum_{j=0}^{10} 8 \\cdot 3^j$b) $\\sum_{j=0}^{10} (-2)^{j+1}$c) $\\sum_{j=0}^{10} (1/3)^j$\n\n*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 求下列和式的值.a) $\\sum_{j=0}^{10} 8 \\cdot 3^j$b) $\\sum_{j=0}^{10} (-2)^{j+1}$c) $\\sum_{j=0}^{10} (1/3)^j$\n\n*"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 305,
+      "source_line_end": 305,
+      "candidate_stem_md": "用 $n$ 以及 $[\\sqrt{n}]$ 表达求和 $\\sum_{k=1}^{n} [\\sqrt{k}]$ 公式,并证明.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 用 $n$ 以及 $[\\sqrt{n}]$ 表达求和 $\\sum_{k=1}^{n} [\\sqrt{k}]$ 公式,并证明."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 305,
+      "source_line_end": 308,
+      "candidate_stem_md": "把两个三角阵列组合在一起,其中一个是 $n$ 行而另外一个是 $n-1$ 行,形成一个正方形阵列 (下图所示为 $n=4$ 的情形),证明 $t_{n-1} + t_n = n^2$,这里 $t_n$ 是第 $n$ 个三角数.\n\n整数",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 把两个三角阵列组合在一起,其中一个是 $n$ 行而另外一个是 $n-1$ 行,形成一个正方形阵列 (下图所示为 $n=4$ 的情形),证明 $t_{n-1} + t_n = n^2$,这里 $t_n$ 是第 $n$ 个三角数.\n\n整数"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 309,
+      "source_line_end": 312,
+      "candidate_stem_md": "把两个三角阵列组合在一起,每个都是 $n$ 行,形成一个有 $n$ 乘 $n+1$ 个点的矩形阵列(下图所示为 $n=4$ 的情形),证明 $2t_n=n(n+1)$,从而得到 $t_n=n(n+1)/2$.\n\n五边形数(pentagonalnumbers)$p_1, p_2, \\cdots, p_k, \\cdots$ 记录的是 $k$ 个嵌套在一起的五边形中点的个数,如下图所示.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 把两个三角阵列组合在一起,每个都是 $n$ 行,形成一个有 $n$ 乘 $n+1$ 个点的矩形阵列(下图所示为 $n=4$ 的情形),证明 $2t_n=n(n+1)$,从而得到 $t_n=n(n+1)/2$.\n\n五边形数(pentagonalnumbers)$p_1, p_2, \\cdots, p_k, \\cdots$ 记录的是 $k$ 个嵌套在一起的五边形中点的个数,如下图所示."
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 313,
+      "source_line_end": 313,
+      "candidate_stem_md": "证明 $p_1=1$,而对 $k \\geqslant 2, p_k=p_{k-1}+(3k-2)$. 从而 $p_n=\\sum_{k=1}^{n}(3k-2)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 证明 $p_1=1$,而对 $k \\geqslant 2, p_k=p_{k-1}+(3k-2)$. 从而 $p_n=\\sum_{k=1}^{n}(3k-2)$."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 313,
+      "source_line_end": 313,
+      "candidate_stem_md": "证明第 $(n-1)$ 个三角数与第 $n$ 个平方数之和为第 $n$ 个五边形数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 证明第 $(n-1)$ 个三角数与第 $n$ 个平方数之和为第 $n$ 个五边形数."
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 313,
+      "source_line_end": 313,
+      "candidate_stem_md": "a) 用与三角数、平方数、五边形数类似的方法定义六边形数.(注意六边形是个有六个边的多边形.)b) 求六边形数的公式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. a) 用与三角数、平方数、五边形数类似的方法定义六边形数.(注意六边形是个有六个边的多边形.)b) 求六边形数的公式."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 313,
+      "source_line_end": 314,
+      "candidate_stem_md": "a) 用与三角数、平方数、五边形数类似的方法定义七边形数.(注意七边形是有七个边的多边形.)b) 求七边形数的公式.四面体数(tetrahedralnumbers)$T_1, T_2, T_3, \\cdots, T_k, \\cdots$ 记录的是 $k$ 个嵌套在一起的四面体的面上点的个数,如下图所示.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. a) 用与三角数、平方数、五边形数类似的方法定义七边形数.(注意七边形是有七个边的多边形.)b) 求七边形数的公式.四面体数(tetrahedralnumbers)$T_1, T_2, T_3, \\cdots, T_k, \\cdots$ 记录的是 $k$ 个嵌套在一起的四面体的面上点的个数,如下图所示."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 315,
+      "source_line_end": 315,
+      "candidate_stem_md": "证明第 $n$ 个四面体数是前 $n$ 个三角数之和.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 证明第 $n$ 个四面体数是前 $n$ 个三角数之和."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 315,
+      "source_line_end": 315,
+      "candidate_stem_md": "求第 $n$ 个四面体数的公式并证明之.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 求第 $n$ 个四面体数的公式并证明之."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 315,
+      "source_line_end": 315,
+      "candidate_stem_md": "当 $n$ 分别等于前十个正整数时求 $n!$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 当 $n$ 分别等于前十个正整数时求 $n!$."
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 315,
+      "source_line_end": 315,
+      "candidate_stem_md": "把整数 $100!, 100^{100}, 2^{100}$ 和 $(50!)^2$ 按从小到大的顺序排列. 证明你的结果是正确的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 把整数 $100!, 100^{100}, 2^{100}$ 和 $(50!)^2$ 按从小到大的顺序排列. 证明你的结果是正确的."
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 315,
+      "source_line_end": 318,
+      "candidate_stem_md": "把下面各乘积用 $\\prod_{i=1}^{n} a_i$ 表达,其中 $k$ 为一个常数.a) $\\prod_{i=1}^{n} ka_i$b) $\\prod_{i=1}^{n} ia_i$c) $\\prod_{i=1}^{n} a_i^k$\n\n第1章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 把下面各乘积用 $\\prod_{i=1}^{n} a_i$ 表达,其中 $k$ 为一个常数.a) $\\prod_{i=1}^{n} ka_i$b) $\\prod_{i=1}^{n} ia_i$c) $\\prod_{i=1}^{n} a_i^k$\n\n第1章"
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 319,
+      "source_line_end": 319,
+      "candidate_stem_md": "使用恒等式 $\\frac{1}{k(k+1)} = \\frac{1}{k} - \\frac{1}{k+1}$ 计算 $\\sum_{k=1}^{n} \\frac{1}{k(k+1)}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. 使用恒等式 $\\frac{1}{k(k+1)} = \\frac{1}{k} - \\frac{1}{k+1}$ 计算 $\\sum_{k=1}^{n} \\frac{1}{k(k+1)}$."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 319,
+      "source_line_end": 319,
+      "candidate_stem_md": "使用恒等式 $\\frac{1}{k^2-1} = \\frac{1}{2} \\left( \\frac{1}{k-1} - \\frac{1}{k+1} \\right)$ 计算 $\\sum_{k=2}^{n} \\frac{1}{k^2-1}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 使用恒等式 $\\frac{1}{k^2-1} = \\frac{1}{2} \\left( \\frac{1}{k-1} - \\frac{1}{k+1} \\right)$ 计算 $\\sum_{k=2}^{n} \\frac{1}{k^2-1}$."
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "item_type": "exercise",
+      "source_line_start": 319,
+      "source_line_end": 319,
+      "candidate_stem_md": "用类似于例1.19的方法和公式求 $\\sum_{k=1}^{n} k^2$ 的公式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. 用类似于例1.19的方法和公式求 $\\sum_{k=1}^{n} k^2$ 的公式."
+    },
+    {
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "item_type": "exercise",
+      "source_line_start": 319,
+      "source_line_end": 319,
+      "candidate_stem_md": "用类似于例1.19的方法以及该例与习题19的结果, 求 $\\sum_{k=1}^{n} k^3$ 的公式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "20. 用类似于例1.19的方法以及该例与习题19的结果, 求 $\\sum_{k=1}^{n} k^3$ 的公式."
+    },
+    {
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "item_type": "exercise",
+      "source_line_start": 319,
+      "source_line_end": 319,
+      "candidate_stem_md": "不用计算各项的乘积, 证明a) $10! = 6!7!$b) $10! = 7!5!3!$c) $16! = 14!5!2!$d) $9! = 7!3!3!2!$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "21. 不用计算各项的乘积, 证明a) $10! = 6!7!$b) $10! = 7!5!3!$c) $16! = 14!5!2!$d) $9! = 7!3!3!2!$"
+    },
+    {
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "item_type": "exercise",
+      "source_line_start": 319,
+      "source_line_end": 319,
+      "candidate_stem_md": "设 $a_1, a_2, \\cdots, a_n$ 为正整数. 设 $b = (a_1!a_2!\\cdotsa_n!) - 1$, $c = a_1!a_2!\\cdotsa_n!$. 证明 $c! = a_1!a_2!\\cdotsa_n!b!$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "22. 设 $a_1, a_2, \\cdots, a_n$ 为正整数. 设 $b = (a_1!a_2!\\cdotsa_n!) - 1$, $c = a_1!a_2!\\cdotsa_n!$. 证明 $c! = a_1!a_2!\\cdotsa_n!b!$."
+    },
+    {
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "item_type": "exercise",
+      "source_line_start": 319,
+      "source_line_end": 319,
+      "candidate_stem_md": "求所有满足 $x! + y! = z!$ 的正整数 $x, y$ 和 $z$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "23. 求所有满足 $x! + y! = z!$ 的正整数 $x, y$ 和 $z$."
+    },
+    {
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "item_type": "exercise",
+      "source_line_start": 319,
+      "source_line_end": 320,
+      "candidate_stem_md": "求下面各乘积的值.a) $\\prod_{j=2}^{n} (1 - 1/j)$b) $\\prod_{j=2}^{n} (1 - 1/j^2)$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "24. 求下面各乘积的值.a) $\\prod_{j=2}^{n} (1 - 1/j)$b) $\\prod_{j=2}^{n} (1 - 1/j^2)$"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 4,
+  "chapter_title": "同余",
+  "section_title": "本章导言",
+  "container_title": "4.1节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第04章-同余.md",
+  "source_line_start": 156,
+  "source_line_end": 242,
+  "raw_markdown": "1. 证明下列同余式成立.a) $13 \\equiv1 \\pmod2$b) $22 \\equiv7 \\pmod5$c) $91 \\equiv0 \\pmod{13}$d) $69 \\equiv62 \\pmod7$e) $-2 \\equiv1 \\pmod3$f) $-3 \\equiv30 \\pmod{11}$g) $111 \\equiv -9 \\pmod{40}$h) $666 \\equiv0 \\pmod{37}$\n\n2. 判断下列每对整数是否模7同余.a) 1, 15 b) 0, 42 c) 2, 99 d) -1, 8 e) -9, 5 f) -1, 699\n\n3. 对于哪些整数 $m$ 下列命题为真?a) $27 \\equiv5 \\pmodm$b) $1000 \\equiv1 \\pmodm$c) $1331 \\equiv0 \\pmodm$\n\n4. 证明:若 $a$ 是偶数,则 $a^2 \\equiv0 \\pmod4$,若 $a$ 是奇数,则 $a^2 \\equiv1 \\pmod4$.\n\n第4章\n\n5. 证明:若 $a$ 是奇数,则 $a^2 \\equiv1 \\pmod8$.6. 求下列整数模13的最小非负剩余.a) 22 b) 100 c) 1001 d) $-1$e) $-100$f) $-1000$7. 求 $1! + 2! + \\cdots + 100!$ 的模下列整数的最小正剩余.a) 2 b) 7 c) 12 d) 25 8. 证明:若 $a, b, m$ 和 $n$ 是整数,$m > 0, n > 0, n \\mid m$,且 $a \\equivb \\pmodm$,则 $a \\equivb \\pmodn$.9. 证明:若 $a, b, c$ 和 $m$ 是整数,$c > 0, m > 0$,且 $a \\equivb \\pmodm$,则 $ac \\equivbc \\pmod{mc}$.10. 证明:若 $a, b$ 和 $c$ 是整数,$c > 0$,且 $a \\equivb \\pmodc$,则 $(a, c) = (b, c)$.11. 证明:若对 $j = 1, 2, \\cdots, n$,有 $a_j \\equivb_j \\pmodm$,其中 $m$ 是正整数,$a_j, b_j$ 是整数,$j = 1, 2, \\cdots, n$,则a) $\\sum_{j=1}^{n} a_j \\equiv \\sum_{j=1}^{n} b_j \\pmodm$.b) $\\prod_{j=1}^{n} a_j \\equiv \\prod_{j=1}^{n} b_j \\pmodm$.在习题12 ~ 14中,利用模6的最小非负剩余代表同余类,构造模6的算术表.12. 构造模6的加法表.13. 构造模6的减法表.14. 构造模6的乘法表.15. 一个钟表在下列情况下是什么时刻?a) 11点后29小时.b) 2点后100小时.c) 6点前50小时.16. 哪些十进制数字作为一个整数的四次幂的最后一位数字出现?17. $a, b$ 是整数,$p$ 是素数,你能从 $a^2 \\equivb^2 \\pmodp$ 得出什么结论?18. 设 $a, b, k$ 和 $m$ 是整数,$k > 0, m > 0, (a, m) = 1$. 证明,若 $a^k \\equivb^k \\pmodm$ 且 $a^{k+1} \\equivb^{k+1} \\pmodm$,则 $a \\equivb \\pmodm$. 若去掉条件 $(a, m) = 1$,结论 $a \\equivb \\pmodm$ 还成立吗?19. 证明:若 $n$ 是正奇数,则\n\n$$1 + 2 + 3 + \\cdots + (n - 1) \\equiv0 \\pmodn.$$\n\nn$ 是偶数时还成立吗?20. 证明:若 $n$ 是正奇数,或 $n$ 是能被4整除的正整数,则\n\n$$1^3 + 2^3 + 3^3 + \\cdots + (n - 1)^3 \\equiv0 \\pmodn.$$\n\nn$ 是不被4整除的偶数还成立吗?21.\n\n$$1^2 + 2^2 + 3^2 + \\cdots + (n - 1)^2 \\equiv0 \\pmodn$$\n\n对哪些正整数 $n$ 成立?22. 用数学归纳法证明,若 $n$ 是正整数,则 $4^n \\equiv1 + 3n \\pmod9$.23. 用数学归纳法证明,若 $n$ 是正整数,则 $5^n \\equiv1 + 4n \\pmod{16}$.24. 给出全是奇数的模13的完全剩余系.25. 证明:若 $n \\equiv3 \\pmod4$,则 $n$ 不是两整数的平方和.26. 证明:若 $p$ 是素数,则同余方程 $x^2 \\equivx \\pmodp$ 仅有的解是使得 $x \\equiv1$ 或 $0 \\pmodp$ 的整数 $x$.27. 证明:若 $p$ 是素数且 $k$ 是正整数,则同余方程 $x^2 \\equivx \\pmod{p^k}$ 仅有的解是使得 $x \\equiv1$ 或 $0 \\pmod{p^k}$ 的整数 $x$.28. 求下列整数的模47的最小正剩余.\n\n同余\n\na) $2^{32}$b) $2^{47}$c) $2^{200}$\n\n29. 设 $m_1, m_2^*, \\cdots, m_k$ 是两两互素的正整数. 令 $M = m_1m_2 \\cdotsm_k$, $M_j = M/m_j$, $j=1, 2, \\cdots, k$. 证明当 $a_1, a_2, \\cdots, a_k$ 分别取遍模 $m_1, m_2, \\cdots, m_k$ 的完全剩余系时,\n\n$$M_1a_1 + M_2a_2 + \\cdots + M_ka_k$$\n\n取遍模 $M$ 的完全剩余系.\n\n30. 解释如何从 $u+v$ 的模 $m$ 最小正剩余求出 $u+v$, 其中 $u, v$ 是小于 $m$ 的正整数. (提示: 假设 $u \\leqslant v$, 分别考虑 $u+v$ 的最小正剩余小于 $u$ 和大于 $v$ 的两种情形.)\n\n31. 在字长为 $w$ 的计算机上, $n < w/2$ 时的模 $n$ 乘法可以如下施行. 设 $T = [\\sqrt{n} + 1/2]$, $t = T^2 - n$. 对每次计算, 证明所需的全部计算机算术都不超过字长. (这一方法被海德(Head) [He80]描述过.)a) 证明 $|t| \\leqslant T$.b) 证明: 若 $x$ 和 $y$ 是小于 $n$ 的非负整数, 则\n\n$$x = aT + b, \\quad y = cT + d,$$\n\n其中 $a, b, c$ 和 $d$ 是整数, 满足 $0 \\leqslant a \\leqslant T$, $0 \\leqslant b < T$, $0 \\leqslant c \\leqslant T$ 和 $0 \\leqslant d < T$.c) 设 $z = ad + bc (\\bmodn)$, 使得 $0 \\leqslant z < n$. 证明\n\n$$xy = act + zT + bd (\\bmodn).$$\n\nd) 设 $ac = eT + f$, 其中 $e$ 和 $f$ 是满足 $0 \\leqslant e \\leqslant T$ 和 $0 \\leqslant f < T$ 的整数. 证明\n\n$$xy \\equiv (z + et)T + ft + bd (\\bmodn).$$\n\ne) 设 $v = z + et (\\bmodn)$ 使得 $0 \\leqslant v < n$. 证明有\n\n$$v = gT + h,$$\n\n其中 $g$ 和 $h$ 是满足 $0 \\leqslant g \\leqslant T$ 和 $0 \\leqslant h < T$ 的整数, 且使得\n\n$$xy \\equivhT + (f + g)t + bd (\\bmodn).$$\n\nf) 用下面的方法证明, (e) 中同余式的右边的计算不会超过字长: 首先求 $j$ 使得\n\n$$j \\equiv (f + g)t (\\bmodn)$$\n\n且 $0 \\leqslant j < n$, 然后求 $k$ 使得\n\n$$k \\equivj + bd (\\bmodn)$$\n\n且 $0 \\leqslant k < n$, 从而有\n\n$$xy \\equivhT + k (\\bmodn).$$\n\n这将给出想要的结果.\n\n32. 设计一个模指数运算的算法, 其中乘幂是以3为基的展式.\n\n33. 求下列最小正剩余.a) $3^{10}$ 模11 b) $2^{12}$ 模13 c) $5^{16}$ 模17 d) $3^{22}$ 模23 e) 你能从上述同余式提出一个定理吗?\n\n34. 求下列最小正剩余.a) $6!$ 模7 b) $10!$ 模11 c) $12!$ 模13 d) $16!$ 模17 e) 你能从上述同余式提出一个定理吗?\n\n* 35. 证明对每个正整数 $m$, 都有无穷多斐波那契数 $f_n$ 使得 $m$ 整除 $f_n$. (提示: 证明斐波那契数的模 $m$ 最小正剩余的序列是重复的.)\n\n36. 利用数学归纳法证明定理4.7.\n\n37. 证明计算两个小于 $m$ 的正整数之积模 $m$ 的最小正剩余需要 $O(\\log^2m)$ 次位运算.\n\n第4章\n\n* 38. 五个人和一只猴子遇海难留在一座小岛上. 这些人收集了一堆椰子准备第二天早晨均分. 其中的一个人不信任其他的人, 夜里起来把椰子分成五等份, 剩余的一个椰子给了猴子. 最后他把自己的一份藏起来. 其他四个人也在夜里做了同样的事情, 将找到的椰子分成五等份, 恰好剩的一个给猴子, 再将自己的一份藏起来. 到了早晨, 这些人把剩下的椰子分成五等份, 剩下了一个给猴子. 问这些人一开始最少收集了多少椰子?* 39. 设有 $n$ 个人和 $k$ 只猴子, 且每次每只猴子都得到一个椰子, 回答习题38的问题.我们称多项式 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余, 若 $f(x)$ 和 $g(x)$ 中对应的 $x$ 的各方幂的系数模 $n$ 同余. 例如, $11x^3+x^2+2$ 和 $x^3-4x^2+5x+22$ 作为多项式模5同余. 记号 $f(x) \\equivg(x) \\pmodn$ 常用来表示 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余. 在习题40~44中, 假设 $n$ 是大于1的整数, 且所有的多项式都是整系数的.40. a) 证明: 若 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余, 则对每个整数 $a$, 都有 $f(a) \\equivg(a) \\pmodn$.b) 证明: 若对每个整数 $a$, 都有 $f(a) \\equivg(a) \\pmodn$, 不一定有 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余.41. 证明: 若 $f_1(x)$ 和 $g_1(x)$ 作为多项式模 $n$ 同余, 且 $f_2(x)$ 和 $g_2(x)$ 作为多项式模 $n$ 同余, 则a) $(f_1+f_2)(x)$ 和 $(g_1+g_2)(x)$ 作为多项式模 $n$ 同余.b) $(f_1f_2)(x)$ 和 $(g_1g_2)(x)$ 作为多项式模 $n$ 同余.42. 证明: 若 $f(x)$ 是整系数多项式, 且 $f(a) \\equiv0 \\pmodn$, 则存在整系数多项式 $g(x)$, 使得 $f(x)$ 和 $(x-a)g(x)$ 作为多项式模 $n$ 同余.43. 设 $p$ 是素数, $f(x)$ 是整系数多项式, $a_1, a_2, \\cdots, a_k$ 模 $p$ 非同余, 且对 $j=1, 2, \\cdots, k$, 有 $f(a_j) \\equiv0 \\pmodp$. 证明存在整系数多项式 $g(x)$, 使得 $f(x)$ 和 $(x-a_1)(x-a_2)\\cdots(x-a_k)g(x)$ 作为多项式模 $p$ 同余.44. 利用习题43证明, 若 $p$ 是素数, $f(x)$ 是整系数多项式, $x$ 的最高次幂 $x^n$ 的系数能被 $p$ 整除, 则同余方程 $f(x) \\equiv0 \\pmodp$ 至多有 $p$ 个模 $p$ 不同余的解.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 157,
+      "source_line_end": 158,
+      "candidate_stem_md": "证明下列同余式成立.a) $13 \\equiv1 \\pmod2$b) $22 \\equiv7 \\pmod5$c) $91 \\equiv0 \\pmod{13}$d) $69 \\equiv62 \\pmod7$e) $-2 \\equiv1 \\pmod3$f) $-3 \\equiv30 \\pmod{11}$g) $111 \\equiv -9 \\pmod{40}$h) $666 \\equiv0 \\pmod{37}$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 证明下列同余式成立.a) $13 \\equiv1 \\pmod2$b) $22 \\equiv7 \\pmod5$c) $91 \\equiv0 \\pmod{13}$d) $69 \\equiv62 \\pmod7$e) $-2 \\equiv1 \\pmod3$f) $-3 \\equiv30 \\pmod{11}$g) $111 \\equiv -9 \\pmod{40}$h) $666 \\equiv0 \\pmod{37}$"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 159,
+      "source_line_end": 160,
+      "candidate_stem_md": "判断下列每对整数是否模7同余.a) 1, 15 b) 0, 42 c) 2, 99 d) -1, 8 e) -9, 5 f) -1, 699",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 判断下列每对整数是否模7同余.a) 1, 15 b) 0, 42 c) 2, 99 d) -1, 8 e) -9, 5 f) -1, 699"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 161,
+      "source_line_end": 162,
+      "candidate_stem_md": "对于哪些整数 $m$ 下列命题为真?a) $27 \\equiv5 \\pmodm$b) $1000 \\equiv1 \\pmodm$c) $1331 \\equiv0 \\pmodm$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 对于哪些整数 $m$ 下列命题为真?a) $27 \\equiv5 \\pmodm$b) $1000 \\equiv1 \\pmodm$c) $1331 \\equiv0 \\pmodm$"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 163,
+      "source_line_end": 166,
+      "candidate_stem_md": "证明:若 $a$ 是偶数,则 $a^2 \\equiv0 \\pmod4$,若 $a$ 是奇数,则 $a^2 \\equiv1 \\pmod4$.\n\n第4章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 证明:若 $a$ 是偶数,则 $a^2 \\equiv0 \\pmod4$,若 $a$ 是奇数,则 $a^2 \\equiv1 \\pmod4$.\n\n第4章"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "证明:若 $a$ 是奇数,则 $a^2 \\equiv1 \\pmod8$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 证明:若 $a$ 是奇数,则 $a^2 \\equiv1 \\pmod8$."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "求下列整数模13的最小非负剩余.a) 22 b) 100 c) 1001 d) $-1$e) $-100$f) $-1000$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 求下列整数模13的最小非负剩余.a) 22 b) 100 c) 1001 d) $-1$e) $-100$f) $-1000$"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "求 $1! + 2! + \\cdots + 100!$ 的模下列整数的最小正剩余.a) 2 b) 7 c) 12 d) 25",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 求 $1! + 2! + \\cdots + 100!$ 的模下列整数的最小正剩余.a) 2 b) 7 c) 12 d) 25"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "证明:若 $a, b, m$ 和 $n$ 是整数,$m > 0, n > 0, n \\mid m$,且 $a \\equivb \\pmodm$,则 $a \\equivb \\pmodn$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 证明:若 $a, b, m$ 和 $n$ 是整数,$m > 0, n > 0, n \\mid m$,且 $a \\equivb \\pmodm$,则 $a \\equivb \\pmodn$."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "证明:若 $a, b, c$ 和 $m$ 是整数,$c > 0, m > 0$,且 $a \\equivb \\pmodm$,则 $ac \\equivbc \\pmod{mc}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 证明:若 $a, b, c$ 和 $m$ 是整数,$c > 0, m > 0$,且 $a \\equivb \\pmodm$,则 $ac \\equivbc \\pmod{mc}$."
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "证明:若 $a, b$ 和 $c$ 是整数,$c > 0$,且 $a \\equivb \\pmodc$,则 $(a, c) = (b, c)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 证明:若 $a, b$ 和 $c$ 是整数,$c > 0$,且 $a \\equivb \\pmodc$,则 $(a, c) = (b, c)$."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "证明:若对 $j = 1, 2, \\cdots, n$,有 $a_j \\equivb_j \\pmodm$,其中 $m$ 是正整数,$a_j, b_j$ 是整数,$j = 1, 2, \\cdots, n$,则a) $\\sum_{j=1}^{n} a_j \\equiv \\sum_{j=1}^{n} b_j \\pmodm$.b) $\\prod_{j=1}^{n} a_j \\equiv \\prod_{j=1}^{n} b_j \\pmodm$.在习题12 ~ 14中,利用模6的最小非负剩余代表同余类,构造模6的算术表.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 证明:若对 $j = 1, 2, \\cdots, n$,有 $a_j \\equivb_j \\pmodm$,其中 $m$ 是正整数,$a_j, b_j$ 是整数,$j = 1, 2, \\cdots, n$,则a) $\\sum_{j=1}^{n} a_j \\equiv \\sum_{j=1}^{n} b_j \\pmodm$.b) $\\prod_{j=1}^{n} a_j \\equiv \\prod_{j=1}^{n} b_j \\pmodm$.在习题12 ~ 14中,利用模6的最小非负剩余代表同余类,构造模6的算术表."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "构造模6的加法表.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 构造模6的加法表."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "构造模6的减法表.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 构造模6的减法表."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "构造模6的乘法表.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 构造模6的乘法表."
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "一个钟表在下列情况下是什么时刻?a) 11点后29小时.b) 2点后100小时.c) 6点前50小时.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 一个钟表在下列情况下是什么时刻?a) 11点后29小时.b) 2点后100小时.c) 6点前50小时."
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "哪些十进制数字作为一个整数的四次幂的最后一位数字出现?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 哪些十进制数字作为一个整数的四次幂的最后一位数字出现?"
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "$a, b$ 是整数,$p$ 是素数,你能从 $a^2 \\equivb^2 \\pmodp$ 得出什么结论?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. $a, b$ 是整数,$p$ 是素数,你能从 $a^2 \\equivb^2 \\pmodp$ 得出什么结论?"
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 167,
+      "candidate_stem_md": "设 $a, b, k$ 和 $m$ 是整数,$k > 0, m > 0, (a, m) = 1$. 证明,若 $a^k \\equivb^k \\pmodm$ 且 $a^{k+1} \\equivb^{k+1} \\pmodm$,则 $a \\equivb \\pmodm$. 若去掉条件 $(a, m) = 1$,结论 $a \\equivb \\pmodm$ 还成立吗?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 设 $a, b, k$ 和 $m$ 是整数,$k > 0, m > 0, (a, m) = 1$. 证明,若 $a^k \\equivb^k \\pmodm$ 且 $a^{k+1} \\equivb^{k+1} \\pmodm$,则 $a \\equivb \\pmodm$. 若去掉条件 $(a, m) = 1$,结论 $a \\equivb \\pmodm$ 还成立吗?"
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "item_type": "exercise",
+      "source_line_start": 167,
+      "source_line_end": 169,
+      "candidate_stem_md": "证明:若 $n$ 是正奇数,则\n\n$$1 + 2 + 3 + \\cdots + (n -",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. 证明:若 $n$ 是正奇数,则\n\n$$1 + 2 + 3 + \\cdots + (n -"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 20,
+      "item_type": "exercise",
+      "source_line_start": 169,
+      "source_line_end": 171,
+      "candidate_stem_md": "\\equiv0 \\pmodn.$$\n\nn$ 是偶数时还成立吗?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) \\equiv0 \\pmodn.$$\n\nn$ 是偶数时还成立吗?"
+    },
+    {
+      "item_label": "20",
+      "ordinal_in_container": 21,
+      "item_type": "exercise",
+      "source_line_start": 171,
+      "source_line_end": 179,
+      "candidate_stem_md": "证明:若 $n$ 是正奇数,或 $n$ 是能被4整除的正整数,则\n\n$$1^3 + 2^3 + 3^3 + \\cdots + (n - 1)^3 \\equiv0 \\pmodn.$$\n\nn$ 是不被4整除的偶数还成立吗?21.\n\n$$1^2 + 2^2 + 3^2 + \\cdots + (n - 1)^2 \\equiv0 \\pmodn$$\n\n对哪些正整数 $n$ 成立?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "20. 证明:若 $n$ 是正奇数,或 $n$ 是能被4整除的正整数,则\n\n$$1^3 + 2^3 + 3^3 + \\cdots + (n - 1)^3 \\equiv0 \\pmodn.$$\n\nn$ 是不被4整除的偶数还成立吗?21.\n\n$$1^2 + 2^2 + 3^2 + \\cdots + (n - 1)^2 \\equiv0 \\pmodn$$\n\n对哪些正整数 $n$ 成立?"
+    },
+    {
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "item_type": "exercise",
+      "source_line_start": 179,
+      "source_line_end": 179,
+      "candidate_stem_md": "用数学归纳法证明,若 $n$ 是正整数,则 $4^n \\equiv1 + 3n \\pmod9$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "22. 用数学归纳法证明,若 $n$ 是正整数,则 $4^n \\equiv1 + 3n \\pmod9$."
+    },
+    {
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "item_type": "exercise",
+      "source_line_start": 179,
+      "source_line_end": 179,
+      "candidate_stem_md": "用数学归纳法证明,若 $n$ 是正整数,则 $5^n \\equiv1 + 4n \\pmod{16}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "23. 用数学归纳法证明,若 $n$ 是正整数,则 $5^n \\equiv1 + 4n \\pmod{16}$."
+    },
+    {
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "item_type": "exercise",
+      "source_line_start": 179,
+      "source_line_end": 179,
+      "candidate_stem_md": "给出全是奇数的模13的完全剩余系.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "24. 给出全是奇数的模13的完全剩余系."
+    },
+    {
+      "item_label": "25",
+      "ordinal_in_container": 25,
+      "item_type": "exercise",
+      "source_line_start": 179,
+      "source_line_end": 179,
+      "candidate_stem_md": "证明:若 $n \\equiv3 \\pmod4$,则 $n$ 不是两整数的平方和.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "25. 证明:若 $n \\equiv3 \\pmod4$,则 $n$ 不是两整数的平方和."
+    },
+    {
+      "item_label": "26",
+      "ordinal_in_container": 26,
+      "item_type": "exercise",
+      "source_line_start": 179,
+      "source_line_end": 179,
+      "candidate_stem_md": "证明:若 $p$ 是素数,则同余方程 $x^2 \\equivx \\pmodp$ 仅有的解是使得 $x \\equiv1$ 或 $0 \\pmodp$ 的整数 $x$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "26. 证明:若 $p$ 是素数,则同余方程 $x^2 \\equivx \\pmodp$ 仅有的解是使得 $x \\equiv1$ 或 $0 \\pmodp$ 的整数 $x$."
+    },
+    {
+      "item_label": "27",
+      "ordinal_in_container": 27,
+      "item_type": "exercise",
+      "source_line_start": 179,
+      "source_line_end": 179,
+      "candidate_stem_md": "证明:若 $p$ 是素数且 $k$ 是正整数,则同余方程 $x^2 \\equivx \\pmod{p^k}$ 仅有的解是使得 $x \\equiv1$ 或 $0 \\pmod{p^k}$ 的整数 $x$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "27. 证明:若 $p$ 是素数且 $k$ 是正整数,则同余方程 $x^2 \\equivx \\pmod{p^k}$ 仅有的解是使得 $x \\equiv1$ 或 $0 \\pmod{p^k}$ 的整数 $x$."
+    },
+    {
+      "item_label": "28",
+      "ordinal_in_container": 28,
+      "item_type": "exercise",
+      "source_line_start": 179,
+      "source_line_end": 184,
+      "candidate_stem_md": "求下列整数的模47的最小正剩余.\n\n同余\n\na) $2^{32}$b) $2^{47}$c) $2^{200}$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "28. 求下列整数的模47的最小正剩余.\n\n同余\n\na) $2^{32}$b) $2^{47}$c) $2^{200}$"
+    },
+    {
+      "item_label": "29",
+      "ordinal_in_container": 29,
+      "item_type": "exercise",
+      "source_line_start": 185,
+      "source_line_end": 190,
+      "candidate_stem_md": "设 $m_1, m_2^*, \\cdots, m_k$ 是两两互素的正整数. 令 $M = m_1m_2 \\cdotsm_k$, $M_j = M/m_j$, $j=1, 2, \\cdots, k$. 证明当 $a_1, a_2, \\cdots, a_k$ 分别取遍模 $m_1, m_2, \\cdots, m_k$ 的完全剩余系时,\n\n$$M_1a_1 + M_2a_2 + \\cdots + M_ka_k$$\n\n取遍模 $M$ 的完全剩余系.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "29. 设 $m_1, m_2^*, \\cdots, m_k$ 是两两互素的正整数. 令 $M = m_1m_2 \\cdotsm_k$, $M_j = M/m_j$, $j=1, 2, \\cdots, k$. 证明当 $a_1, a_2, \\cdots, a_k$ 分别取遍模 $m_1, m_2, \\cdots, m_k$ 的完全剩余系时,\n\n$$M_1a_1 + M_2a_2 + \\cdots + M_ka_k$$\n\n取遍模 $M$ 的完全剩余系."
+    },
+    {
+      "item_label": "30",
+      "ordinal_in_container": 30,
+      "item_type": "exercise",
+      "source_line_start": 191,
+      "source_line_end": 192,
+      "candidate_stem_md": "解释如何从 $u+v$ 的模 $m$ 最小正剩余求出 $u+v$, 其中 $u, v$ 是小于 $m$ 的正整数. (提示: 假设 $u \\leqslant v$, 分别考虑 $u+v$ 的最小正剩余小于 $u$ 和大于 $v$ 的两种情形.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "30. 解释如何从 $u+v$ 的模 $m$ 最小正剩余求出 $u+v$, 其中 $u, v$ 是小于 $m$ 的正整数. (提示: 假设 $u \\leqslant v$, 分别考虑 $u+v$ 的最小正剩余小于 $u$ 和大于 $v$ 的两种情形.)"
+    },
+    {
+      "item_label": "31",
+      "ordinal_in_container": 31,
+      "item_type": "exercise",
+      "source_line_start": 193,
+      "source_line_end": 226,
+      "candidate_stem_md": "在字长为 $w$ 的计算机上, $n < w/2$ 时的模 $n$ 乘法可以如下施行. 设 $T = [\\sqrt{n} + 1/2]$, $t = T^2 - n$. 对每次计算, 证明所需的全部计算机算术都不超过字长. (这一方法被海德(Head) [He80]描述过.)a) 证明 $|t| \\leqslant T$.b) 证明: 若 $x$ 和 $y$ 是小于 $n$ 的非负整数, 则\n\n$$x = aT + b, \\quad y = cT + d,$$\n\n其中 $a, b, c$ 和 $d$ 是整数, 满足 $0 \\leqslant a \\leqslant T$, $0 \\leqslant b < T$, $0 \\leqslant c \\leqslant T$ 和 $0 \\leqslant d < T$.c) 设 $z = ad + bc (\\bmodn)$, 使得 $0 \\leqslant z < n$. 证明\n\n$$xy = act + zT + bd (\\bmodn).$$\n\nd) 设 $ac = eT + f$, 其中 $e$ 和 $f$ 是满足 $0 \\leqslant e \\leqslant T$ 和 $0 \\leqslant f < T$ 的整数. 证明\n\n$$xy \\equiv (z + et)T + ft + bd (\\bmodn).$$\n\ne) 设 $v = z + et (\\bmodn)$ 使得 $0 \\leqslant v < n$. 证明有\n\n$$v = gT + h,$$\n\n其中 $g$ 和 $h$ 是满足 $0 \\leqslant g \\leqslant T$ 和 $0 \\leqslant h < T$ 的整数, 且使得\n\n$$xy \\equivhT + (f + g)t + bd (\\bmodn).$$\n\nf) 用下面的方法证明, (e) 中同余式的右边的计算不会超过字长: 首先求 $j$ 使得\n\n$$j \\equiv (f + g)t (\\bmodn)$$\n\n且 $0 \\leqslant j < n$, 然后求 $k$ 使得\n\n$$k \\equivj + bd (\\bmodn)$$\n\n且 $0 \\leqslant k < n$, 从而有\n\n$$xy \\equivhT + k (\\bmodn).$$\n\n这将给出想要的结果.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "31. 在字长为 $w$ 的计算机上, $n < w/2$ 时的模 $n$ 乘法可以如下施行. 设 $T = [\\sqrt{n} + 1/2]$, $t = T^2 - n$. 对每次计算, 证明所需的全部计算机算术都不超过字长. (这一方法被海德(Head) [He80]描述过.)a) 证明 $|t| \\leqslant T$.b) 证明: 若 $x$ 和 $y$ 是小于 $n$ 的非负整数, 则\n\n$$x = aT + b, \\quad y = cT + d,$$\n\n其中 $a, b, c$ 和 $d$ 是整数, 满足 $0 \\leqslant a \\leqslant T$, $0 \\leqslant b < T$, $0 \\leqslant c \\leqslant T$ 和 $0 \\leqslant d < T$.c) 设 $z = ad + bc (\\bmodn)$, 使得 $0 \\leqslant z < n$. 证明\n\n$$xy = act + zT + bd (\\bmodn).$$\n\nd) 设 $ac = eT + f$, 其中 $e$ 和 $f$ 是满足 $0 \\leqslant e \\leqslant T$ 和 $0 \\leqslant f < T$ 的整数. 证明\n\n$$xy \\equiv (z + et)T + ft + bd (\\bmodn).$$\n\ne) 设 $v = z + et (\\bmodn)$ 使得 $0 \\leqslant v < n$. 证明有\n\n$$v = gT + h,$$\n\n其中 $g$ 和 $h$ 是满足 $0 \\leqslant g \\leqslant T$ 和 $0 \\leqslant h < T$ 的整数, 且使得\n\n$$xy \\equivhT + (f + g)t + bd (\\bmodn).$$\n\nf) 用下面的方法证明, (e) 中同余式的右边的计算不会超过字长: 首先求 $j$ 使得\n\n$$j \\equiv (f + g)t (\\bmodn)$$\n\n且 $0 \\leqslant j < n$, 然后求 $k$ 使得\n\n$$k \\equivj + bd (\\bmodn)$$\n\n且 $0 \\leqslant k < n$, 从而有\n\n$$xy \\equivhT + k (\\bmodn).$$\n\n这将给出想要的结果."
+    },
+    {
+      "item_label": "32",
+      "ordinal_in_container": 32,
+      "item_type": "exercise",
+      "source_line_start": 227,
+      "source_line_end": 228,
+      "candidate_stem_md": "设计一个模指数运算的算法, 其中乘幂是以3为基的展式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "32. 设计一个模指数运算的算法, 其中乘幂是以3为基的展式."
+    },
+    {
+      "item_label": "33",
+      "ordinal_in_container": 33,
+      "item_type": "exercise",
+      "source_line_start": 229,
+      "source_line_end": 230,
+      "candidate_stem_md": "求下列最小正剩余.a) $3^{10}$ 模11 b) $2^{12}$ 模13 c) $5^{16}$ 模17 d) $3^{22}$ 模23 e) 你能从上述同余式提出一个定理吗?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "33. 求下列最小正剩余.a) $3^{10}$ 模11 b) $2^{12}$ 模13 c) $5^{16}$ 模17 d) $3^{22}$ 模23 e) 你能从上述同余式提出一个定理吗?"
+    },
+    {
+      "item_label": "34",
+      "ordinal_in_container": 34,
+      "item_type": "exercise",
+      "source_line_start": 231,
+      "source_line_end": 233,
+      "candidate_stem_md": "求下列最小正剩余.a) $6!$ 模7 b) $10!$ 模11 c) $12!$ 模13 d) $16!$ 模17 e) 你能从上述同余式提出一个定理吗?\n\n*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "34. 求下列最小正剩余.a) $6!$ 模7 b) $10!$ 模11 c) $12!$ 模13 d) $16!$ 模17 e) 你能从上述同余式提出一个定理吗?\n\n*"
+    },
+    {
+      "item_label": "35",
+      "ordinal_in_container": 35,
+      "item_type": "exercise",
+      "source_line_start": 233,
+      "source_line_end": 234,
+      "candidate_stem_md": "证明对每个正整数 $m$, 都有无穷多斐波那契数 $f_n$ 使得 $m$ 整除 $f_n$. (提示: 证明斐波那契数的模 $m$ 最小正剩余的序列是重复的.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "35. 证明对每个正整数 $m$, 都有无穷多斐波那契数 $f_n$ 使得 $m$ 整除 $f_n$. (提示: 证明斐波那契数的模 $m$ 最小正剩余的序列是重复的.)"
+    },
+    {
+      "item_label": "36",
+      "ordinal_in_container": 36,
+      "item_type": "exercise",
+      "source_line_start": 235,
+      "source_line_end": 235,
+      "candidate_stem_md": "利用数学归纳法证明定理4.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "36. 利用数学归纳法证明定理4."
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 37,
+      "item_type": "exercise",
+      "source_line_start": 235,
+      "source_line_end": 236,
+      "candidate_stem_md": "",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7."
+    },
+    {
+      "item_label": "37",
+      "ordinal_in_container": 38,
+      "item_type": "exercise",
+      "source_line_start": 237,
+      "source_line_end": 241,
+      "candidate_stem_md": "证明计算两个小于 $m$ 的正整数之积模 $m$ 的最小正剩余需要 $O(\\log^2m)$ 次位运算.\n\n第4章\n\n*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "37. 证明计算两个小于 $m$ 的正整数之积模 $m$ 的最小正剩余需要 $O(\\log^2m)$ 次位运算.\n\n第4章\n\n*"
+    },
+    {
+      "item_label": "38",
+      "ordinal_in_container": 39,
+      "item_type": "exercise",
+      "source_line_start": 241,
+      "source_line_end": 241,
+      "candidate_stem_md": "五个人和一只猴子遇海难留在一座小岛上. 这些人收集了一堆椰子准备第二天早晨均分. 其中的一个人不信任其他的人, 夜里起来把椰子分成五等份, 剩余的一个椰子给了猴子. 最后他把自己的一份藏起来. 其他四个人也在夜里做了同样的事情, 将找到的椰子分成五等份, 恰好剩的一个给猴子, 再将自己的一份藏起来. 到了早晨, 这些人把剩下的椰子分成五等份, 剩下了一个给猴子. 问这些人一开始最少收集了多少椰子?*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "38. 五个人和一只猴子遇海难留在一座小岛上. 这些人收集了一堆椰子准备第二天早晨均分. 其中的一个人不信任其他的人, 夜里起来把椰子分成五等份, 剩余的一个椰子给了猴子. 最后他把自己的一份藏起来. 其他四个人也在夜里做了同样的事情, 将找到的椰子分成五等份, 恰好剩的一个给猴子, 再将自己的一份藏起来. 到了早晨, 这些人把剩下的椰子分成五等份, 剩下了一个给猴子. 问这些人一开始最少收集了多少椰子?*"
+    },
+    {
+      "item_label": "39",
+      "ordinal_in_container": 40,
+      "item_type": "exercise",
+      "source_line_start": 241,
+      "source_line_end": 241,
+      "candidate_stem_md": "设有 $n$ 个人和 $k$ 只猴子, 且每次每只猴子都得到一个椰子, 回答习题38的问题.我们称多项式 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余, 若 $f(x)$ 和 $g(x)$ 中对应的 $x$ 的各方幂的系数模 $n$ 同余. 例如, $11x^3+x^2+2$ 和 $x^3-4x^2+5x+22$ 作为多项式模5同余. 记号 $f(x) \\equivg(x) \\pmodn$ 常用来表示 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余. 在习题40~44中, 假设 $n$ 是大于1的整数, 且所有的多项式都是整系数的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "39. 设有 $n$ 个人和 $k$ 只猴子, 且每次每只猴子都得到一个椰子, 回答习题38的问题.我们称多项式 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余, 若 $f(x)$ 和 $g(x)$ 中对应的 $x$ 的各方幂的系数模 $n$ 同余. 例如, $11x^3+x^2+2$ 和 $x^3-4x^2+5x+22$ 作为多项式模5同余. 记号 $f(x) \\equivg(x) \\pmodn$ 常用来表示 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余. 在习题40~44中, 假设 $n$ 是大于1的整数, 且所有的多项式都是整系数的."
+    },
+    {
+      "item_label": "40",
+      "ordinal_in_container": 41,
+      "item_type": "exercise",
+      "source_line_start": 241,
+      "source_line_end": 241,
+      "candidate_stem_md": "a) 证明: 若 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余, 则对每个整数 $a$, 都有 $f(a) \\equivg(a) \\pmodn$.b) 证明: 若对每个整数 $a$, 都有 $f(a) \\equivg(a) \\pmodn$, 不一定有 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "40. a) 证明: 若 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余, 则对每个整数 $a$, 都有 $f(a) \\equivg(a) \\pmodn$.b) 证明: 若对每个整数 $a$, 都有 $f(a) \\equivg(a) \\pmodn$, 不一定有 $f(x)$ 和 $g(x)$ 作为多项式模 $n$ 同余."
+    },
+    {
+      "item_label": "41",
+      "ordinal_in_container": 42,
+      "item_type": "exercise",
+      "source_line_start": 241,
+      "source_line_end": 241,
+      "candidate_stem_md": "证明: 若 $f_1(x)$ 和 $g_1(x)$ 作为多项式模 $n$ 同余, 且 $f_2(x)$ 和 $g_2(x)$ 作为多项式模 $n$ 同余, 则a) $(f_1+f_2)(x)$ 和 $(g_1+g_2)(x)$ 作为多项式模 $n$ 同余.b) $(f_1f_2)(x)$ 和 $(g_1g_2)(x)$ 作为多项式模 $n$ 同余.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "41. 证明: 若 $f_1(x)$ 和 $g_1(x)$ 作为多项式模 $n$ 同余, 且 $f_2(x)$ 和 $g_2(x)$ 作为多项式模 $n$ 同余, 则a) $(f_1+f_2)(x)$ 和 $(g_1+g_2)(x)$ 作为多项式模 $n$ 同余.b) $(f_1f_2)(x)$ 和 $(g_1g_2)(x)$ 作为多项式模 $n$ 同余."
+    },
+    {
+      "item_label": "42",
+      "ordinal_in_container": 43,
+      "item_type": "exercise",
+      "source_line_start": 241,
+      "source_line_end": 241,
+      "candidate_stem_md": "证明: 若 $f(x)$ 是整系数多项式, 且 $f(a) \\equiv0 \\pmodn$, 则存在整系数多项式 $g(x)$, 使得 $f(x)$ 和 $(x-a)g(x)$ 作为多项式模 $n$ 同余.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "42. 证明: 若 $f(x)$ 是整系数多项式, 且 $f(a) \\equiv0 \\pmodn$, 则存在整系数多项式 $g(x)$, 使得 $f(x)$ 和 $(x-a)g(x)$ 作为多项式模 $n$ 同余."
+    },
+    {
+      "item_label": "43",
+      "ordinal_in_container": 44,
+      "item_type": "exercise",
+      "source_line_start": 241,
+      "source_line_end": 241,
+      "candidate_stem_md": "设 $p$ 是素数, $f(x)$ 是整系数多项式, $a_1, a_2, \\cdots, a_k$ 模 $p$ 非同余, 且对 $j=1, 2, \\cdots, k$, 有 $f(a_j) \\equiv0 \\pmodp$. 证明存在整系数多项式 $g(x)$, 使得 $f(x)$ 和 $(x-a_1)(x-a_2)\\cdots(x-a_k)g(x)$ 作为多项式模 $p$ 同余.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "43. 设 $p$ 是素数, $f(x)$ 是整系数多项式, $a_1, a_2, \\cdots, a_k$ 模 $p$ 非同余, 且对 $j=1, 2, \\cdots, k$, 有 $f(a_j) \\equiv0 \\pmodp$. 证明存在整系数多项式 $g(x)$, 使得 $f(x)$ 和 $(x-a_1)(x-a_2)\\cdots(x-a_k)g(x)$ 作为多项式模 $p$ 同余."
+    },
+    {
+      "item_label": "44",
+      "ordinal_in_container": 45,
+      "item_type": "exercise",
+      "source_line_start": 241,
+      "source_line_end": 242,
+      "candidate_stem_md": "利用习题43证明, 若 $p$ 是素数, $f(x)$ 是整系数多项式, $x$ 的最高次幂 $x^n$ 的系数能被 $p$ 整除, 则同余方程 $f(x) \\equiv0 \\pmodp$ 至多有 $p$ 个模 $p$ 不同余的解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "44. 利用习题43证明, 若 $p$ 是素数, $f(x)$ 是整系数多项式, $x$ 的最高次幂 $x^n$ 的系数能被 $p$ 整除, 则同余方程 $f(x) \\equiv0 \\pmodp$ 至多有 $p$ 个模 $p$ 不同余的解."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

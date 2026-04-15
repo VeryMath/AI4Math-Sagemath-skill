@@ -1,0 +1,106 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 8,
+  "chapter_title": "密码学",
+  "section_title": "8.5背包密码",
+  "container_title": "程序设计",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第08章-密码学.md",
+  "source_line_start": 740,
+  "source_line_end": 742,
+  "raw_markdown": "用Maple、Mathematica或选择一种编程语言来计算以下问题:1. 用试错法解决背包问题.2. 解决包含超递增序列的背包问题.3. 利用背包密码加密信息.4. 破解用背包密码加密的信息.5. 利用包含不同模的模幂乘法生成的序列的背包密码加密和解密信息.6. 解决包含两两互素整数序列的积性背包问题 (见习题14).",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 741,
+      "source_line_end": 741,
+      "candidate_stem_md": "用试错法解决背包问题.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 用试错法解决背包问题."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 741,
+      "source_line_end": 741,
+      "candidate_stem_md": "解决包含超递增序列的背包问题.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 解决包含超递增序列的背包问题."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 741,
+      "source_line_end": 741,
+      "candidate_stem_md": "利用背包密码加密信息.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 利用背包密码加密信息."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 741,
+      "source_line_end": 741,
+      "candidate_stem_md": "破解用背包密码加密的信息.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 破解用背包密码加密的信息."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "programming",
+      "source_line_start": 741,
+      "source_line_end": 741,
+      "candidate_stem_md": "利用包含不同模的模幂乘法生成的序列的背包密码加密和解密信息.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 利用包含不同模的模幂乘法生成的序列的背包密码加密和解密信息."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "programming",
+      "source_line_start": 741,
+      "source_line_end": 742,
+      "candidate_stem_md": "解决包含两两互素整数序列的积性背包问题 (见习题14).",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 解决包含两两互素整数序列的积性背包问题 (见习题14)."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

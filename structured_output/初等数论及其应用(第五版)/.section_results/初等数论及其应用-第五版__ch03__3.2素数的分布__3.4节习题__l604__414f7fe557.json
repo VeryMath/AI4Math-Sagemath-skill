@@ -1,0 +1,517 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch03__3.2素数的分布__3.4节习题__l604",
+  "section_flags": [
+    "dropped_running_headers",
+    "dropped_general_intro_text_for_items_9_13",
+    "dropped_general_intro_text_for_items_14_18",
+    "dropped_general_intro_text_for_items_21_22",
+    "dropped_subsection_headings_and_instructions",
+    "dropped_next_section_nonexercise_content_after_programming_item_7",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "用欧几里得算法求下列整数的最大公因子.a) (45, 75)b) (102, 222)c) (666, 1414)d) (20785, 44350)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 605,
+      "source_line_end": 605,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "用欧几里得算法求下列整数的最大公因子.a) (51, 87)b) (105, 300)c) (981, 1234)d) (34709, 100313)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 605,
+      "source_line_end": 608,
+      "validation_flags": [
+        "missing_solution_text",
+        "removed_running_header"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "对于习题1中的每一对整数,用它们的线性组合表示它们的最大公因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "对于习题2中的每一对整数,用它们的线性组合表示它们的最大公因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "求下面每组整数的最大公因子.a) 6, 10, 15 b) 70, 98, 105 c) 280, 330, 405, 490",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "求下面每组整数的最大公因子.a) 15, 35, 90 b) 300, 2160, 5040 c) 1240, 6660, 15540, 19980",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text",
+        "trimmed_after_item_end"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "对于习题5中的每一组整数,用它们的线性组合表示它们的最大公因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "对于习题6中的每一组整数,用它们的线性组合表示它们的最大公因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 611,
+      "validation_flags": [
+        "missing_solution_text",
+        "trimmed_after_item_end"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "用上述算法求 (2106, 8318).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 613,
+      "source_line_end": 613,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "证明这个算法总是可以计算出两个正整数的最大公因子.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 613,
+      "source_line_end": 613,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "如果 $a = (2^n - (-1)^n)/3$, $b = 2(2^{n-1} - (-1)^{n-1})/3$, 当 $n$ 是正整数的时候,用这个算法求 $(a, b)$ 需要多少步?*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 613,
+      "source_line_end": 613,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "证明用这个算法求 $(a, b)$ 的时候,在化简中用到的减法的步数不会超过 $1 + \\lceil \\log_2 \\max(a, b) \\rceil$.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 613,
+      "source_line_end": 613,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "设计一种用两个正整数的平衡三进制展开的算法来求它们的最大公因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 613,
+      "source_line_end": 616,
+      "validation_flags": [
+        "missing_solution_text",
+        "trimmed_after_item_end"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "用最小余数算法求 (384, 226).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 617,
+      "source_line_end": 617,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "证明最小余数算法总是可以计算出两个整数的最大公因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 617,
+      "source_line_end": 617,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "证明最小余数算法至少也是和欧几里得算法的速度一样快. (提示:首先证明:如果 $a, b$ 是正整数且 $2b < a$, 那么用最小余数算法求 $(a, b)$ 的步数不会多于用它来求 $(a, a-b)$.)*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 617,
+      "source_line_end": 617,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "求一列整数 $v_0, v_1, v_2, \\cdots$, 使得用最小余数算法求 $(v_{n+1}, v_{n+2})$ 恰好需要 $n$ 步除法.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 617,
+      "source_line_end": 617,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "证明用最小余数算法求两个正整数的最大公因子需要的除法步数小于两个整数中较小者的位数乘 $8/3$ 再加上 $4/3$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 617,
+      "source_line_end": 621,
+      "validation_flags": [
+        "missing_solution_text",
+        "removed_running_header"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "令 $m, n$ 是正整数且 $a$ 是大于1的整数. 证明 $(a^m - 1, a^n - 1) = a^{(m, n)} - 1$.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 621,
+      "source_line_end": 621,
+      "validation_flags": [
+        "missing_solution_text",
+        "reconstructed_from_split_ocr_line"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "stem_md": "证明:如果 $m, n$ 是正整数,那么 $(f_m, f_n) = f_{(m, n)}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 621,
+      "source_line_end": 624,
+      "validation_flags": [
+        "missing_solution_text",
+        "trimmed_after_item_end"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "stem_md": "证明从整数对 $\\{a, b\\}$ 开始改变的序列,最后一定是以 $\\{0, (a, b)\\}$ 结束.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 625,
+      "source_line_end": 625,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "stem_md": "证明:如果游戏是从整数对 $\\{a, b\\}$ 开始的话,那么当 $a = b$ 或 $a > b(1 + \\sqrt{5})/2$ 时第一个玩家会赢;否则第二个玩家会赢. (提示:首先证明:如果 $y < x \\leqslant y(1 + \\sqrt{5})/2$,那么存在唯一的改变从 $\\{x, y\\}$ 到整数对 $\\{z, y\\}$,其中 $y > z(1 + \\sqrt{5})/2$.)*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 625,
+      "source_line_end": 625,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "stem_md": "证明用欧几里得算法求两个正整数的 $a, b$ $a > b$ 最大公因子所需的位运算次数为 $O((\\log_2a)^2)$. (提示:首先证明计算一个正整数 $q$ 除以正整数 $d$ 所需要的计算复杂度为 $O(\\log d \\log q)$.)*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 625,
+      "source_line_end": 625,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "stem_md": "$a, b$ 是正整数,令 $r_j$ 和 $q_j (j = 1, 2, \\cdots, n)$ 是这一节中欧几里得算法给出的各步的余数和商.a) 求 $\\sum_{j=1}^nr_jq_j$.b) 求 $\\sum_{j=1}^nr_j^2q_j$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 625,
+      "source_line_end": 625,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "25",
+      "ordinal_in_container": 25,
+      "stem_md": "假设 $a, b$ 是两个整数数且 $a \\geqslant b$. 令 $q_i$ 和 $r_i$ $(i = 1, 2, \\cdots, n)$ 是欧几里得算法中各步的余数和商,其中 $r_n$ 是最后一个非零余数. 令 $Q_i = \\begin{pmatrix} q_i & 1 \\\\ 1 & 0 \\end{pmatrix}$ 和 $Q = \\prod_{i=0}^nQ_i$. 证明 $\\begin{pmatrix} a \\\\ b \\end{pmatrix} = Q \\begin{pmatrix} r_n \\\\ 0 \\end{pmatrix}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 625,
+      "source_line_end": 625,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 26,
+      "stem_md": "求 $(9\\,876\\,543\\,210, 123\\,456\\,789)$,$(11\\,111\\,111\\,111, 1\\,000\\,000\\,001)$ 和 $(45\\,666\\,020\\,043\\,321, 73\\,433\\,510\\,078\\,091\\,009)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 629,
+      "source_line_end": 629,
+      "validation_flags": [
+        "missing_solution_text",
+        "subsection_calculation_and_research",
+        "duplicate_item_label_within_container"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 27,
+      "stem_md": "自己选择几对大的正整数验证拉梅定理.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 629,
+      "source_line_end": 629,
+      "validation_flags": [
+        "missing_solution_text",
+        "subsection_calculation_and_research",
+        "duplicate_item_label_within_container"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 28,
+      "stem_md": "选择几对大的正整数,比较欧几里得算法和习题9的导言中所给出的算法以及习题14的导言给出的最小余数算法求最大公因子所需的步数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 629,
+      "source_line_end": 629,
+      "validation_flags": [
+        "missing_solution_text",
+        "subsection_calculation_and_research",
+        "duplicate_item_label_within_container"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 29,
+      "stem_md": "估计一对正整数 $(a, b)$ 互素的比例,分别对 $a$ 和 $b$ 不超过1000,不超过10000,不超过100000和不超过1000000进行估计. 为了实现估计,你可能需要检测随机选择的少量的这种数对(关于伪随机数的内容参看10.1节). 你能从上述证据推出什么猜想?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 629,
+      "source_line_end": 632,
+      "validation_flags": [
+        "missing_solution_text",
+        "subsection_calculation_and_research",
+        "trimmed_after_item_end",
+        "duplicate_item_label_within_container"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 30,
+      "stem_md": "用欧几里得算法求两个整数的最大公因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 633,
+      "source_line_end": 633,
+      "validation_flags": [
+        "missing_solution_text",
+        "subsection_programming",
+        "duplicate_item_label_within_container"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 31,
+      "stem_md": "用习题14的导言中给出的改进的欧几里得算法求两个整数的最大公因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 633,
+      "source_line_end": 633,
+      "validation_flags": [
+        "missing_solution_text",
+        "subsection_programming",
+        "duplicate_item_label_within_container"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 32,
+      "stem_md": "用没有除法运算的算法求两个整数的最大公因子(见习题9的导言).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 633,
+      "source_line_end": 633,
+      "validation_flags": [
+        "missing_solution_text",
+        "subsection_programming",
+        "duplicate_item_label_within_container"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 33,
+      "stem_md": "求多于两个整数的最大公因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 633,
+      "source_line_end": 633,
+      "validation_flags": [
+        "missing_solution_text",
+        "subsection_programming",
+        "duplicate_item_label_within_container"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 34,
+      "stem_md": "用两个整数的线性组合表示它们的最大公因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 633,
+      "source_line_end": 633,
+      "validation_flags": [
+        "missing_solution_text",
+        "subsection_programming",
+        "duplicate_item_label_within_container"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 35,
+      "stem_md": "用整数的线性组合表示多于两个整数的最大公因子.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 633,
+      "source_line_end": 633,
+      "validation_flags": [
+        "missing_solution_text",
+        "subsection_programming",
+        "duplicate_item_label_within_container"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 36,
+      "stem_md": "试玩习题21的导言中给出的欧几里得游戏.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 633,
+      "source_line_end": 645,
+      "validation_flags": [
+        "missing_solution_text",
+        "subsection_programming",
+        "trimmed_after_item_end",
+        "removed_next_section_start",
+        "duplicate_item_label_within_container"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T06:57:41+00:00"
+}

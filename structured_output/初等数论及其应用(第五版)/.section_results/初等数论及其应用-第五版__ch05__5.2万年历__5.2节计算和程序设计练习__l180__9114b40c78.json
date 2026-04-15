@@ -1,0 +1,24 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch05__5.2万年历__5.2节计算和程序设计练习__l180",
+  "section_flags": [
+    "dropped_general_text"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求在1800年到2300年间每个月的第十三天是星期五的月份的个数.你能根据你发现的现象提出并证明一个猜想吗?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 181,
+      "source_line_end": 182,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:03:43+00:00"
+}

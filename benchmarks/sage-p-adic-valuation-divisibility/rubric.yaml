@@ -1,0 +1,8 @@
+case_count: 3
+success_requires:
+- Valuation mode returns exact exponents.
+- Divisibility mode returns stable truth values and quotients.
+reject_requires:
+- Malformed valuation payloads are rejected.
+notes:
+- This family covers both scalar and multi-item divisibility tables.

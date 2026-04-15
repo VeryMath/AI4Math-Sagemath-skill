@@ -1,0 +1,106 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 9,
+  "chapter_title": "原根",
+  "section_title": "9.4指数的算术",
+  "container_title": "9.4节计算和程序设计练习",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第09章-原根.md",
+  "source_line_start": 842,
+  "source_line_end": 848,
+  "raw_markdown": "计算和研究用Maple或Mathematica之类的计算程序, 或你所编写的程序来进行下面的计算和研究.1. 求整数 $n$, 对随机选取的基 $b$, $1 \\leqslant b \\leqslant n-1$, $n$ 为强伪素数的概率接近1/4.程序设计用Maple、Mathematica或选择一种语言来编程计算以下问题:1. 构建一个模为整数的某一原根的指数表.2. 用指数来解具有 $ax^k \\equivc (\\pmodm)$ 形式的同余方程, 其中 $a, b, c$ 和 $m$ 都是整数且 $c > 0, m > 0$, 并且 $m$ 存在原根.3. 若 $m$ 和 $k$ 都是正整数且 $m$ 有原根, 找出 $m$ 的 $k$ 次剩余.4. 求2的幂的指数系 (参见习题11前的介绍).\n\n原根\n\n5. 求任意正整数的指数系(参见习题14前的介绍).",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 843,
+      "source_line_end": 843,
+      "candidate_stem_md": "求整数 $n$, 对随机选取的基 $b$, $1 \\leqslant b \\leqslant n-1$, $n$ 为强伪素数的概率接近1/4.程序设计用Maple、Mathematica或选择一种语言来编程计算以下问题:",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求整数 $n$, 对随机选取的基 $b$, $1 \\leqslant b \\leqslant n-1$, $n$ 为强伪素数的概率接近1/4.程序设计用Maple、Mathematica或选择一种语言来编程计算以下问题:"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 843,
+      "source_line_end": 843,
+      "candidate_stem_md": "构建一个模为整数的某一原根的指数表.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 构建一个模为整数的某一原根的指数表."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 843,
+      "source_line_end": 843,
+      "candidate_stem_md": "用指数来解具有 $ax^k \\equivc (\\pmodm)$ 形式的同余方程, 其中 $a, b, c$ 和 $m$ 都是整数且 $c > 0, m > 0$, 并且 $m$ 存在原根.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 用指数来解具有 $ax^k \\equivc (\\pmodm)$ 形式的同余方程, 其中 $a, b, c$ 和 $m$ 都是整数且 $c > 0, m > 0$, 并且 $m$ 存在原根."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 843,
+      "source_line_end": 843,
+      "candidate_stem_md": "若 $m$ 和 $k$ 都是正整数且 $m$ 有原根, 找出 $m$ 的 $k$ 次剩余.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 若 $m$ 和 $k$ 都是正整数且 $m$ 有原根, 找出 $m$ 的 $k$ 次剩余."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 5,
+      "item_type": "programming",
+      "source_line_start": 843,
+      "source_line_end": 846,
+      "candidate_stem_md": "求2的幂的指数系 (参见习题11前的介绍).\n\n原根",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 求2的幂的指数系 (参见习题11前的介绍).\n\n原根"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 6,
+      "item_type": "programming",
+      "source_line_start": 847,
+      "source_line_end": 848,
+      "candidate_stem_md": "求任意正整数的指数系(参见习题14前的介绍).",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 求任意正整数的指数系(参见习题14前的介绍)."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

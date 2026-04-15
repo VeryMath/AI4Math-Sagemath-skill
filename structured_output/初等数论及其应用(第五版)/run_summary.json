@@ -1,0 +1,21 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "source_dir": "/home/yihong_wei/2026wsl/jiajiao/ocr_math/output/初等数论及其应用(第五版)",
+  "output_dir": "/home/yihong_wei/2026wsl/jiajiao/ocr_math/structured_output/初等数论及其应用(第五版)",
+  "total_containers": 204,
+  "successful_containers": 204,
+  "failed_containers": 0,
+  "reused_containers": 2,
+  "item_count": 1917,
+  "item_type_counts": {
+    "example": 224,
+    "exercise": 1376,
+    "programming": 317
+  },
+  "review_queue_count": 204,
+  "limit_containers_per_book": null,
+  "codex_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "max_workers": 4,
+  "generated_at": "2026-04-14T07:27:04+00:00"
+}

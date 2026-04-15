@@ -1,0 +1,162 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 11,
+  "chapter_title": "二次剩余",
+  "section_title": "本章导言",
+  "container_title": "计算和研究",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第11章-二次剩余.md",
+  "source_line_start": 348,
+  "source_line_end": 352,
+  "raw_markdown": "用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.\n\n1. 求下列勒让德符号的值:$\\left(\\frac{1521}{451\\,879}\\right)$,$\\left(\\frac{222\\,344}{21\\,155\\,500\\,207}\\right)$,$\\left(\\frac{6\\,818\\,811}{15\\,454\\,356\\,666\\,611}\\right)$.2. 证明对素数 $p=30\\,059\\,924\\,764\\,123$ 有 $\\left(\\frac{q}{p}\\right) = -1$,其中 $q$ 为满足 $2 < q < 181$ 的素数.3. 设 $n$ 是正整数,称整数 $x_1, x_2, \\cdots, x_n$ 的集合为二次剩余链,若这些数的连续子集的和均为二次剩余. 证明 $1, 4, 45, 94, 261, 310, 344, 387, 393, 394, 456$ 构成模631的二次剩余链.(注意:共需检验66个值.)4. 求出每个小于1000的素数的最小二次非剩余.5. 随机选取100个大于100000小于1000000的素数,和100个大于100000000小于1000000000的素数,求出它们的最小二次非剩余. 根据所得数据,你能提出什么猜想吗?6. 利用数值结果,确定对哪些奇素数 $p$,$p$ 的满足 $1 \\leqslant a \\leqslant (p-1)/2$ 的二次剩余 $a$ 比满足 $(p+1)/2 \\leqslant a \\leqslant p-1$ 的多.7. 设 $p$ 是满足 $p \\equiv3 \\pmod4$ 的素数. 已经证明了若 $R$ 是 $p$ 的连续二次剩余的最大数目,$N$ 为 $p$ 的连续二次非剩余的最大数目,则 $R = N < \\sqrt{p}$. 验证这一结论对小于1000的此类型的所有素数都成立.8. 设 $p$ 是满足 $p \\equiv1 \\pmod4$ 的素数. 人们猜想,若 $N$ 是 $p$ 的连续二次非剩余的最大数目,则当 $p$ 充分大时有 $N < \\sqrt{p}$. 找出此猜想成立的证据. 对哪些较小的素数此不等式不成立?9. 求出4609126的四个模 $14\\,438\\,821 = 4003 \\cdot 3607$ 平方根.10. 求出11535的模142661平方根. 哪个是142661的二次剩余?",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 351,
+      "source_line_end": 351,
+      "candidate_stem_md": "求下列勒让德符号的值:$\\left(\\frac{1521}{451\\,879}\\right)$,$\\left(\\frac{222\\,344}{21\\,155\\,500\\,207}\\right)$,$\\left(\\frac{6\\,818\\,811}{15\\,454\\,356\\,666\\,611}\\right)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求下列勒让德符号的值:$\\left(\\frac{1521}{451\\,879}\\right)$,$\\left(\\frac{222\\,344}{21\\,155\\,500\\,207}\\right)$,$\\left(\\frac{6\\,818\\,811}{15\\,454\\,356\\,666\\,611}\\right)$."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 351,
+      "source_line_end": 351,
+      "candidate_stem_md": "证明对素数 $p=30\\,059\\,924\\,764\\,123$ 有 $\\left(\\frac{q}{p}\\right) = -1$,其中 $q$ 为满足 $2 < q < 181$ 的素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 证明对素数 $p=30\\,059\\,924\\,764\\,123$ 有 $\\left(\\frac{q}{p}\\right) = -1$,其中 $q$ 为满足 $2 < q < 181$ 的素数."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 351,
+      "source_line_end": 351,
+      "candidate_stem_md": "设 $n$ 是正整数,称整数 $x_1, x_2, \\cdots, x_n$ 的集合为二次剩余链,若这些数的连续子集的和均为二次剩余. 证明 $1, 4, 45, 94, 261, 310, 344, 387, 393, 394, 456$ 构成模631的二次剩余链.(注意:共需检验66个值.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 设 $n$ 是正整数,称整数 $x_1, x_2, \\cdots, x_n$ 的集合为二次剩余链,若这些数的连续子集的和均为二次剩余. 证明 $1, 4, 45, 94, 261, 310, 344, 387, 393, 394, 456$ 构成模631的二次剩余链.(注意:共需检验66个值.)"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 351,
+      "source_line_end": 351,
+      "candidate_stem_md": "求出每个小于1000的素数的最小二次非剩余.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 求出每个小于1000的素数的最小二次非剩余."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "programming",
+      "source_line_start": 351,
+      "source_line_end": 351,
+      "candidate_stem_md": "随机选取100个大于100000小于1000000的素数,和100个大于100000000小于1000000000的素数,求出它们的最小二次非剩余. 根据所得数据,你能提出什么猜想吗?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 随机选取100个大于100000小于1000000的素数,和100个大于100000000小于1000000000的素数,求出它们的最小二次非剩余. 根据所得数据,你能提出什么猜想吗?"
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "programming",
+      "source_line_start": 351,
+      "source_line_end": 351,
+      "candidate_stem_md": "利用数值结果,确定对哪些奇素数 $p$,$p$ 的满足 $1 \\leqslant a \\leqslant (p-1)/2$ 的二次剩余 $a$ 比满足 $(p+1)/2 \\leqslant a \\leqslant p-1$ 的多.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 利用数值结果,确定对哪些奇素数 $p$,$p$ 的满足 $1 \\leqslant a \\leqslant (p-1)/2$ 的二次剩余 $a$ 比满足 $(p+1)/2 \\leqslant a \\leqslant p-1$ 的多."
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "programming",
+      "source_line_start": 351,
+      "source_line_end": 351,
+      "candidate_stem_md": "设 $p$ 是满足 $p \\equiv3 \\pmod4$ 的素数. 已经证明了若 $R$ 是 $p$ 的连续二次剩余的最大数目,$N$ 为 $p$ 的连续二次非剩余的最大数目,则 $R = N < \\sqrt{p}$. 验证这一结论对小于1000的此类型的所有素数都成立.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 设 $p$ 是满足 $p \\equiv3 \\pmod4$ 的素数. 已经证明了若 $R$ 是 $p$ 的连续二次剩余的最大数目,$N$ 为 $p$ 的连续二次非剩余的最大数目,则 $R = N < \\sqrt{p}$. 验证这一结论对小于1000的此类型的所有素数都成立."
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "programming",
+      "source_line_start": 351,
+      "source_line_end": 351,
+      "candidate_stem_md": "设 $p$ 是满足 $p \\equiv1 \\pmod4$ 的素数. 人们猜想,若 $N$ 是 $p$ 的连续二次非剩余的最大数目,则当 $p$ 充分大时有 $N < \\sqrt{p}$. 找出此猜想成立的证据. 对哪些较小的素数此不等式不成立?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 设 $p$ 是满足 $p \\equiv1 \\pmod4$ 的素数. 人们猜想,若 $N$ 是 $p$ 的连续二次非剩余的最大数目,则当 $p$ 充分大时有 $N < \\sqrt{p}$. 找出此猜想成立的证据. 对哪些较小的素数此不等式不成立?"
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "programming",
+      "source_line_start": 351,
+      "source_line_end": 351,
+      "candidate_stem_md": "求出4609126的四个模 $14\\,438\\,821 = 4003 \\cdot 3607$ 平方根.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 求出4609126的四个模 $14\\,438\\,821 = 4003 \\cdot 3607$ 平方根."
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "programming",
+      "source_line_start": 351,
+      "source_line_end": 352,
+      "candidate_stem_md": "求出11535的模142661平方根. 哪个是142661的二次剩余?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 求出11535的模142661平方根. 哪个是142661的二次剩余?"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

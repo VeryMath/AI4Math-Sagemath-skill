@@ -1,0 +1,61 @@
+---
+name: sage-totient-factorization
+description: Factor integers and compute Euler's totient function for Chapter 7 style tasks.
+compatibility: opencode
+metadata:
+  category: tool_contract
+  tags:
+    - number-theory
+    - sage
+    - totient
+    - batch-v1
+---
+
+# Sage Totient / Factorization
+
+## What this skill does
+
+- Produces the prime factorization of a positive integer.
+- Computes Euler's totient from that factorization.
+- Returns factorization in a stable sorted format.
+
+## When to use
+
+- The prompt asks for a prime factorization and `φ(n)`.
+- The task references Euler's totient function in a computational way.
+
+## Tool contract
+
+Invoke:
+
+`.venv/bin/python "../../../toolchains/adapters/sage-totient-factorization/run.py" --input <json>`
+
+## Input schema
+
+- Required inputs: `n`
+
+## Expected output
+
+- Top-level output fields: `status`, `factorization`, `phi`, `diagnostics`, `reason`
+
+Canonical reject reasons:
+
+- `invalid_positive_integer`
+
+## Benchmark-aligned example
+
+Input:
+
+```json
+{"n": 1001}
+```
+
+Expected benchmark surface:
+
+```json
+{"status": "ok", "factorization": [[7, 1], [11, 1], [13, 1]], "phi": 720}
+```
+
+## Failure handling
+
+- Non-positive integers: reject.

@@ -1,0 +1,186 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 1,
+  "chapter_title": "整数",
+  "section_title": "本章导言",
+  "container_title": "例题",
+  "container_kind": "example",
+  "default_item_type": "example",
+  "source_file": "output/初等数论及其应用(第五版)/第01章-整数.md",
+  "source_line_start": 4,
+  "source_line_end": 170,
+  "raw_markdown": "在最一般的意义下,数论研究各种数集合的性质. 在本章中我们讨论某些特别重要的数的集合,包括整数、有理数和代数数集合. 我们将简单介绍用有理数逼近实数的概念,也介绍序列(特别是整数序列)的概念,包括古希腊人所研究的一些垛积数序列. 一个常见问题是如何由一些初始项来判定一个特别的整数序列. 我们将简单讨论一下如何解决这种问题.\n\n利用序列概念,我们定义可数集合并且证明有理数集合是可数的. 我们也引进了求和符号和求积符号,建立一些有用的求和公式.\n\n数学归纳法是数论(和许多数学分支)的最重要证明方法之一. 我们讨论数学归纳法的两种形式,说明如何用它们来证明各种结果,并且解释数学归纳法为什么是一种有效的证明手段.\n\n然后我们介绍著名的斐波那契(Fibonacci)序列,讲述引出这种数的原始问题. 我们将建立与斐波那契数有关的一些恒等式和不等式,其中有些证明就使用了数学归纳法.\n\n本章最后一节讲述数论的一个基本概念:整除性. 我们建立整数除法的基本性质,包括“带余除法”. 还解释如何用最大整数函数来表示一个整数去除另一个整数的商和余数. (也讲述了最大整数函数许多有用的性质.)1.1数和序列\n\n本节将介绍一些基础知识,它们在本书中通篇使用. 特别地,我们将涉及数论中所研究的重要的数集合、整数序列的概念、求和与求积符号.数\n\n首先,我们介绍一些不同类型的数. 整数是集合 $\\{\\cdots, -3, -2, -1, 0, 1, 2, 3, \\cdots\\}$ 中的数. 整数在数论的研究中扮演着重要的角色. 关于正整数的一个性质是值得关注的.\n\n良序性质(TheWell-OrderingProperty) 每个非空的正整数集合都有一个最小元.\n\n良序性质看起来是显然的,但是在1.3节中我们将看到这是能够帮助我们证明关于整数集合的许多结果的一个基本性质.\n\n良序性质可以作为定义正整数集合的公理,或者由一组公理推导出来. (附录A列出了整数集合的这组公理.) 我们说正整数集合是良序的. 但是所有整数的集合不是良序的,因为在有些整数集合中没有最小的元素,例如负整数的集合,小于100的偶数集合和全体整数的集合.\n\n在数论学习中的另一类重要的数是那些可以被写为整数的比的数的集合.\n\n定义如果存在整数 $p$ 和 $q \\neq0$,使得 $r = p/q$,则称实数 $r$ 是有理数. 如果 $r$ 不是有理的,则称为无理数.\n\n例1.1 $-22/7, 0 = 0/1, 2/17$ 和 $1111/41$ 都是有理数. $\\blacktriangleleft$\n\n注意每个整数 $n$ 都是有理数,因为 $n = n/1$. 无理数的例子有 $\\sqrt{2}$,$\\pi$ 和e. 我们可以用正整\n\n第1章\n\n数集合的良序性质证明$\\sqrt{2}$是无理数. 我们给出的证明, 尽管技巧性较强, 但不是证明$\\sqrt{2}$是无理数的最简单的方法. 读者可以参考我们在第4章给出的证明, 那是基于第4章中所给出的概念. ($e$是无理数的证明作为习题44. 关于$\\pi$是无理数的证明并不容易, 请参考[HaWr79].)\n\n定理1.1 $\\sqrt{2}$是无理数.\n\n证明假设$\\sqrt{2}$是有理数, 那么存在正整数$a$和$b$使得$\\sqrt{2}=a/b$. 因此, $S = \\{ k\\sqrt{2} \\mid k \\text{ 和 } k\\sqrt{2} \\text{ 为正整数} \\}$是一个非空的正整数集合(非空是因为$a=b\\sqrt{2}$是$S$的一个元素). 因此, 由良序性质, $S$有最小元, 记为$s=t\\sqrt{2}$.\n\n$$s\\sqrt{2}-s = s\\sqrt{2}-t\\sqrt{2} = (s-t)\\sqrt{2}.$$\n\n由于$s\\sqrt{2}=2t$和$s$都是整数, $s\\sqrt{2}-s = s\\sqrt{2}-t\\sqrt{2} = (s-t)\\sqrt{2}$也必须是整数. 进一步, 这个数是正的, 这是因为$s\\sqrt{2}-s=s(\\sqrt{2}-1)$并且$\\sqrt{2}>1$. 而这个数又小于$s$, 这是因为$s=t\\sqrt{2}$, $s\\sqrt{2}=2t$并且$\\sqrt{2}<2$. 这与$s$是$S$中的最小元矛盾. 因此$\\sqrt{2}$是无理数. $\\blacksquare$\n\n整数集合、正整数集合、有理数集合和实数集合通常分别记为$\\mathbb{Z}$, $\\mathbb{Z}^+$, $\\mathbb{Q}$和$\\mathbb{R}$. 我们也用$x \\in S$来表示$x$属于集合$S$. 在本书中我们偶尔会用这些记号.\n\n这里我们简要地提及几种其他类型的数, 之后在第12章才会再涉及它们.\n\n定义数$\\alpha$称为代数数, 如果它是整系数多项式的根; 也就是说, $\\alpha$是代数数, 如果存在整数$a_0, \\cdots, a_n$使得$a_n \\alpha^n + a_{n-1} \\alpha^{n-1} + \\cdots + a_0 = 0$. 如果数$\\alpha$不是代数数, 称之为超越数.\n\n例1.2无理数$\\sqrt{2}$是代数数, 因为它是多项式$x^2-2$的根. $\\blacktriangleleft$\n\n注意每个有理数都是代数数, 这是因为数$a/b$是多项式$bx-a$的根, 这里$a, b$是整数且$b \\neq0$. 在第12章中, 我们将给出超越数的一个例子. $e$和$\\pi$也是超越数, 但是这些事实的证明超出了本书的范围(可参看[HaWr79]).最大整数函数\n\n在数论中我们用一个特别的符号来表示小于或等于一个给定的实数的最大整数.\n\n定义实数$x$的最大整数 (greatestinteger) 记为$[x]$, 是小于或等于$x$的最大整数, 即$[x]$是满足\n\n$$[x] \\leqslant x < [x] + 1$$\n\n的整数.\n\n例1.3 $[5/2]=2, [-5/2]=-3, [\\pi]=3, [-2]=-2, [0]=0$. $\\blacktriangleleft$\n\n注记最大整数函数也被称为取整函数 (floorfunction). 在计算机科学中通常用记号$\\lfloorx \\rfloor$来代替$[x]$. 上整数函数 (ceilingfunction) 是在计算机科学中常用的相关函数. 一个实数$x$的上整数函数记为$\\lceilx \\rceil$, 是大于或等于$x$的最小整数. 例如$\\lceil5/2 \\rceil = 3, \\lceil -5/2 \\rceil = -2$.\n\n最大整数函数出现在许多情况下. 除了在数论中有重要应用之外, 我们在这本书中也会看到, 它在计算机科学的一个分支——算法分析中也扮演着重要角色. 下面的例子体现了这个函数的一个非常有用的性质. 最大整数函数的其他性质可参看本节后的习题和[GrKnPa94].\n\n例1.4证明: 如果$n$是整数, 则对于任意实数$x$, 都有$[x+n] = [x]+n$. 为了证明这个\n\n整数\n\n性质,设 $[x]=m$,则 $m$ 是整数,即 $m \\leqslant x < m+1$。我们在这个不等式上加 $n$ 得到 $m+n \\leqslant x+n < m+n+1$。这说明 $m+n=[x]+n$ 是小于或等于 $x+n$ 的最大整数,从而 $[x+n]=[x]+n$。 $\\blacktriangleleft$\n\n定义实数 $x$ 的分数部分 (fractionalpart) 记为 $\\{x\\}$,是 $x$ 与 $[x]$ 的差,即 $\\{x\\} = x - [x]$。\n\n由于 $[x] \\leqslant x < [x]+1$,从而对任意实数 $x$,$0 \\leqslant \\{x\\} = x - [x] < 1$,因为 $x = [x] + \\{x\\}$,所以 $x$ 的最大取整也叫做 $x$ 的整数部分。\n\n例1.5 $\\{5/4\\} = 5/4 - [5/4] = 5/4 - 1 = 1/4$. $\\{-2/3\\} = -2/3 - [-2/3] = -2/3 - (-1) = 1/3$. $\\blacktriangleleft$\n\n丢番图逼近\n\n我们知道一个实数和与之最接近的整数的距离不超过 $1/2$。但是我们可否证明一个实数的前 $k$ 个倍数中的某一个一定更接近某个整数?数论中一个很重要的部分称为丢番图逼近,正是研究这类问题的。特别地,丢番图逼近着重于用有理数逼近实数的问题。(丢番图这个词来自于希腊数学家丢番图 (Diophantus),他的传记见13.1节。)\n\n这里我们将要证明在实数 $\\alpha$ 的前 $n$ 个倍数中必有一个实数与最接近它的整数的距离小于 $1/n$。这个证明是基于德国数学家狄利克雷 (Dirichlet) 提出的鸽笼原理 (pigeonholeprinciple)。简单地说,这个原理告诉我们,如果有比盒子多的物体,那么当我们要把这些物体放进盒子中时,至少有两个物体被放入同一个盒子里。尽管这个想法看起来特别简单,但是它在数论和组合数学中非常有用。我们现在陈述并证明这个重要的事实。如果你所拥有的鸽子数多于鸽笼数,那么必有两只鸽子栖息在同一个鸽笼中,因此我们把它称为鸽笼原理。\n\n定理1.2 (鸽笼原理) 如果把 $k+1$ 或者更多的物体放入 $k$ 个盒子中,那么至少有一个盒子中有两个或者更多的物体。\n\n证明如果 $k$ 个盒子中的任何一个中都没有多于一个的物体,那么所有物体的总数至多为 $k$。这个矛盾说明有一个盒子中至少有两个或者更多的物体。 $\\blacksquare$\n\n现在我们来叙述并证明狄利克雷逼近定理,它能够保证一个实数的前 $n$ 个倍数之一必定在某个整数的 $1/n$ 邻域内。我们给出的证明说明了鸽笼原理很有用。(关于鸽笼原理的更多应用参见 [Ro03]。)(注意在证明中我们用到了绝对值函数 (absolutevaluefunction),在这里我们先回顾一下,$|x|$ 即 $x$ 的绝对值,当 $x \\geqslant 0$ 时等于 $x$,当 $x < 0$ 时等于 $-x$。$|x-y|$ 给出了 $x$ 与 $y$ 的距离。)\n\n定理1.3 (狄利克雷逼近定理) 如果 $\\alpha$ 是一个实数,$n$ 是一个正整数,则存在整数 $a$ 和 $b$,$1 \\leqslant a \\leqslant n$,使得 $|a\\alpha - b| < 1/n$。\n\n证明考虑 $n+1$ 个数 $0, \\{\\alpha\\}, \\{2\\alpha\\}, \\cdots, \\{n\\alpha\\}$。这 $n+1$ 个数是 $j\\alpha, j=0, 1, \\cdots, n$ 的分数部分,所以 $0 \\leqslant \\{j\\alpha\\} < 1, j=0, 1, \\cdots, n$。这 $n+1$ 个数中的每一个都位于 $n$ 个互不相交的区间 $0 \\leqslant x < 1/n, 1/n \\leqslant x < 2/n, \\cdots, (j-1)/n \\leqslant x < j/n, \\cdots, (n-1)/n \\leqslant x < 1$ 中的一个。由于我们考虑的是 $n+1$ 个数,但是仅有 $n$ 个区间,鸽笼原理告诉我们至少有两个数位于同一个区间中。由于这些区间的长度都等于 $1/n$,并且不包含右端点,所以位于同一区间中的两个\n\n$\\ominus$ 狄利克雷并未把定理1.2称为鸽笼原理,而是用德语称为Schubfachprinzip,译为英语是抽屉原理 (drawerprinciple)。狄利克雷的传记见3.1节。\n\n第1章\n\n数的距离小于 $1/n$,从而存在整数 $j$ 和 $k$,$0 \\leqslant j < k \\leqslant n$,使得 $|\\{k\\alpha\\} - \\{j\\alpha\\}| < 1/n$。现在设 $a = k - j$,$b = [k\\alpha] - [j\\alpha]$。由于 $0 \\leqslant j < k \\leqslant n$,可见 $1 \\leqslant a \\leqslant n$。而且\n\n$$\\begin{aligned}|a\\alpha - b| &= |(k - j)\\alpha - ([k\\alpha] - [j\\alpha])| \\\\&= |(k\\alpha - [k\\alpha]) - (j\\alpha - [j\\alpha])| \\\\&= |\\{k\\alpha\\} - \\{j\\alpha\\}| < 1/n.\\end{aligned}$$\n\n这样我们就找到了想要的整数 $a$ 和 $b$,$1 \\leqslant a \\leqslant n$ 使得 $|a\\alpha - b| < 1/n$。\n\n例1.6假定 $\\alpha = \\sqrt{2}$ 且 $n = 6$。我们发现 $1 \\cdot \\sqrt{2} \\approx1.414$,$2 \\cdot \\sqrt{2} \\approx2.828$,$3 \\cdot \\sqrt{2} \\approx4.243$,$4 \\cdot \\sqrt{2} \\approx5.657$,$5 \\cdot \\sqrt{2} \\approx7.071$,$6 \\cdot \\sqrt{2} \\approx8.485$。在这些数中 $5 \\cdot \\sqrt{2}$ 的分数部分最小。我们看到 $|5 \\cdot \\sqrt{2} - 7| \\approx |7.071 - 7| = 0.071 \\leqslant 1/6$。所以如果 $\\alpha = \\sqrt{2}$,$n = 6$,那么我们可以取 $a = 5$,$b = 7$,从而使得 $|a\\alpha - b| < 1/n$。\n\n对于定理1.3我们采取的是狄利克雷1834年的原始证明。把定理1.3中的 $1/n$ 替换为 $1/(n+1)$,可以得到一个更强的结论。它的证明并不困难(见习题32)。进一步,在习题34中我们展示如何用狄利克雷逼近定理来证明对于一个无理数 $\\alpha$,存在无数多个不同的有理数 $p/q$ 使得 $|\\alpha - p/q| < 1/q^2$,以及其他丢番图逼近的重要结果。我们将在第12章再回到这个话题。\n\n序列\n\n序列 $\\{a_n\\}$ 是一列数 $a_1, a_2, a_3, \\cdots$。序列中的项可以用映射 $f(i) = a_i$ 跟正整数集合建立起一一映射(onetoonecorrespondence,也被称为双射,它既是单射又是满射。)我们在研究数论时会考虑一些特殊的整数序列。在下面的例子中我们将介绍一些有用的序列。\n\n例1.7序列 $\\{a_n\\}$,这里 $a_n = n^2$,由 $1, 4, 9, 16, 25, 36, 49, 64, \\cdots$ 开始。这就是整数平方序列。序列 $\\{b_n\\}$,这里 $b_n = 2^n$,由 $2, 4, 8, 16, 32, 64, 128, 256, \\cdots$ 开始。这是2的乘方序列。序列 $\\{c_n\\}$,这里当 $n$ 是奇数时 $c_n = 0$,当 $n$ 是偶数时 $c_n = 1$,由 $0, 1, 0, 1, 0, 1, 0, 1, \\cdots$ 开始。\n\n有一些序列每个后继的项都是由前一项乘一个共同因子得到的。例如,在2的乘方序列中每一项都是由前一项乘2得到的。这导出了下面的定义。\n\n定义等比数列(geometricprogression)是形式为 $a, ar, ar^2, ar^3, \\cdots$ 的序列,其中初始项(initialterm)$a$ 和公比(commonratio)$r$ 都是实数。\n\n例1.8序列 $\\{a_n\\}$,这里 $a_n = 3 \\cdot 5^n (n = 0, 1, 2, \\cdots)$ 是一个等比数列,初始项是3,公比为5。(注意这个序列是由项 $a_0$ 开始的。项的下标可以从0或者我们选择的其他任何整数开始。)\n\n数论中的一个常见问题是如何寻找构造序列的通项公式或者规则,即使仅有很少的几项是已知的(例如寻找第 $n$ 个三角数 $1 + 2 + 3 + \\cdots + n$ 的公式)。尽管一个序列的几个初始项不能决定这个序列,但是知道前几项有助于我们猜测通项公式或规则。考虑下面的例子。\n\n例1.9猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前8项是 $4, 11, 18, 25, 32, 39, 46, 53$。我们注意由第二项开始的每一项都是由前一项加7得到的。因此第 $n$ 项应该为初始项加 $7(n-1)$。一个合理的猜测是 $a_n = 4 + 7(n-1) = 7n - 3$。\n\n整数\n\n例1.9中给出的序列是一个等差数列(arithmeticprogression),即形式为 $a, a+d, a+2d, \\cdots, a+nd, \\cdots$ 的序列. 例1.9中的序列是 $a=4, d=7$ 的特殊形式.\n\n例1.10猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前8项是5, 11, 29, 83, 245, 731, 2189, 6563. 我们注意到每一项都接近前一项的3倍,暗示着在 $a_n$ 的通项公式中有项 $3^n$. 对于 $n=1, 2, 3, \\cdots$, 整数 $3^n$ 分别为3, 9, 27, 81, 243, 729, 2187, 6561. 比较这两个序列,我们会发现产生这个序列的公式为 $a_n = 3^n + 2$.◄\n\n例1.11猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前10项是1, 1, 2, 3, 5, 8, 13, 21, 34, 55. 从不同的角度观察这个序列,我们注意到这个序列中前两项之后的每一项都是它之前两项的和. 也就是说,我们发现 $a_n = a_{n-1} + a_{n-2}, 3 \\leqslant n \\leqslant 10$. 这是一个递归定义序列的例子,将在1.3节中讨论. 在这个例子中列出的项是斐波那契序列的前几项,这个序列将在1.4节中讨论.◄\n\n整数序列在数论中的许多地方出现. 在这些序列中我们将会研究斐波那契数,素数(第3章)和完全数(在3.7节中介绍). 除了数论,整数序列还出现在很多其他学科中. 尼尔·斯劳恩(NeilSloane)总结了超过8000个整数序列的各种分类方式,与西蒙·普洛夫(SimonPlouffe)共同创立了整数序列百科全书(TheEncyclopediaofIntegerSequences)([SIPI95]). 在网上可以找到这个清单的一个扩展版本和一个程序,可以用来寻找与输入的几个起始项匹配的序列. 你会发现在你今后的数论(和其他学科)学习中这是一个很有价值的资源.\n\n我们现在定义什么是可数集,并且证明一个集合可数当且仅当它的元素可以被列为一个序列.\n\n定义. 一个集合可数(countable),如果它是有限的或者是无穷的但与正整数集合之间存在一个一一映射. 如果一个集合不是可数的,则称为不可数(uncountable).\n\n一个无穷集合是可数的当且仅当其中的元素可以排成一个由正整数标记的序列. 为了看到这一点,只要注意从正整数集合到一个集合 $S$ 的一一映射 $f$ 其实就是把集合中的元素列成序列 $a_1, a_2, \\cdots, a_n, \\cdots$, 其中 $a_i = f(i)$.\n\n例1.12整数集合是可数的,因为整数可以被列出来,由0开始,接下来是1和 -1, 2和 -2, 如此继续下去. 这样产生一个序列 $0, 1, -1, 2, -2, 3, -3, \\cdots$, 这里 $a_1 = 0, a_{2n} = n, a_{2n+1} = -n, n = 1, 2, \\cdots$.◄\n\n有理数集合是否可数?这个问题第一眼看上去,似乎在正整数集合跟有理数集合之间不存在一一映射. 然而,其中确实存在一个映射,如下述定理所述:\n\n定理1.4有理数集合是可数的.\n\n证明我们可以将有理数作为一个序列的项列举如下:首先,我们将全部有理数排列成一个二维阵列,如图1.1所示. 我们将第一行放置分母为1的所有分数,它们的分子按照例1.12的顺序放置. 接下来,我们按照图1.1的顺序,将所有分数序列列举在连续的对角线上. 最后,我们将所有用来表示已经列举过的有理数的分数删除. (例如,并不列举2/2,因为已经列举了1/1.)\n\n第1章\n\n$$\n\\begin{array}{ccccccc}\n& \\nearrow & & \\nearrow & & \\nearrow & \\\\\n\\frac{0}{1} & & \\frac{1}{1} & & \\frac{-1}{1} & & \\frac{2}{1} & & \\frac{-2}{1} & & \\frac{3}{1} \\\\\n& \\swarrow & & \\swarrow & & \\swarrow & & \\swarrow & \\\\\n\\frac{0}{2} & & \\frac{1}{2} & & \\frac{-1}{2} & & \\frac{2}{2} & & \\frac{-2}{2} & & \\frac{3}{2} & \\cdots \\\\\n& \\nearrow & & \\nearrow & & \\nearrow & & \\nearrow & \\\\\n\\frac{0}{3} & & \\frac{1}{3} & & \\frac{-1}{3} & & \\frac{2}{3} & & \\frac{-2}{3} & & \\frac{3}{3} & \\cdots \\\\\n& \\swarrow & & \\swarrow & & \\swarrow & & \\swarrow & \\\\\n\\frac{0}{4} & & \\frac{1}{4} & & \\frac{-1}{4} & & \\frac{2}{4} & & \\frac{-2}{4} & & \\frac{3}{4} & \\cdots \\\\\n\\vdots & & \\vdots & & \\vdots & & \\vdots & & \\vdots & & \\vdots & \\ddots\n\\end{array}\n$$\n\n图1.1列举有理数\n\n所得序列的初始几项是 $0/1=0$, $1/1=1$, $-1/1=-1$, $1/2$, $1/3$, $-1/2$, $2/1=2$, $-2/1=-2$, $-1/3$, $1/4$, 等等. 此过程将全部有理数列举为一个序列的项, 请读者自行补充证明细节. $\\blacksquare$",
+  "candidate_item_starts": [
+    {
+      "item_label": "例1.1",
+      "ordinal_in_container": 1,
+      "item_type": "example",
+      "source_line_start": 29,
+      "source_line_end": 30,
+      "candidate_stem_md": "$-22/7, 0 = 0/1, 2/17$ 和 $1111/41$ 都是有理数. $\\blacktriangleleft$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例1.1 $-22/7, 0 = 0/1, 2/17$ 和 $1111/41$ 都是有理数. $\\blacktriangleleft$"
+    },
+    {
+      "item_label": "例1.2",
+      "ordinal_in_container": 2,
+      "item_type": "example",
+      "source_line_start": 51,
+      "source_line_end": 52,
+      "candidate_stem_md": "无理数$\\sqrt{2}$是代数数, 因为它是多项式$x^2-2$的根. $\\blacktriangleleft$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例1.2无理数$\\sqrt{2}$是代数数, 因为它是多项式$x^2-2$的根. $\\blacktriangleleft$"
+    },
+    {
+      "item_label": "例1.3",
+      "ordinal_in_container": 3,
+      "item_type": "example",
+      "source_line_start": 63,
+      "source_line_end": 64,
+      "candidate_stem_md": "$[5/2]=2, [-5/2]=-3, [\\pi]=3, [-2]=-2, [0]=0$. $\\blacktriangleleft$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例1.3 $[5/2]=2, [-5/2]=-3, [\\pi]=3, [-2]=-2, [0]=0$. $\\blacktriangleleft$"
+    },
+    {
+      "item_label": "例1.4",
+      "ordinal_in_container": 4,
+      "item_type": "example",
+      "source_line_start": 69,
+      "source_line_end": 72,
+      "candidate_stem_md": "证明: 如果$n$是整数, 则对于任意实数$x$, 都有$[x+n] = [x]+n$. 为了证明这个",
+      "candidate_solution_md": "整数",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例1.4证明: 如果$n$是整数, 则对于任意实数$x$, 都有$[x+n] = [x]+n$. 为了证明这个\n\n整数"
+    },
+    {
+      "item_label": "例1.5",
+      "ordinal_in_container": 5,
+      "item_type": "example",
+      "source_line_start": 79,
+      "source_line_end": 80,
+      "candidate_stem_md": "$\\{5/4\\} = 5/4 - [5/4] = 5/4 - 1 = 1/4$. $\\{-2/3\\} = -2/3 - [-2/3] = -2/3 - (-1) = 1/3$. $\\blacktriangleleft$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例1.5 $\\{5/4\\} = 5/4 - [5/4] = 5/4 - 1 = 1/4$. $\\{-2/3\\} = -2/3 - [-2/3] = -2/3 - (-1) = 1/3$. $\\blacktriangleleft$"
+    },
+    {
+      "item_label": "例1.6",
+      "ordinal_in_container": 6,
+      "item_type": "example",
+      "source_line_start": 107,
+      "source_line_end": 108,
+      "candidate_stem_md": "假定 $\\alpha = \\sqrt{2}$ 且 $n = 6$。我们发现 $1 \\cdot \\sqrt{2} \\approx1.414$,$2 \\cdot \\sqrt{2} \\approx2.828$,$3 \\cdot \\sqrt{2} \\approx4.243$,$4 \\cdot \\sqrt{2} \\approx5.657$,$5 \\cdot \\sqrt{2} \\approx7.071$,$6 \\cdot \\sqrt{2} \\approx8.485$。在这些数中 $5 \\cdot \\sqrt{2}$ 的分数部分最小。我们看到 $|5 \\cdot \\sqrt{2} - 7| \\approx |7.071 - 7| = 0.071 \\leqslant 1/6$。所以如果 $\\alpha = \\sqrt{2}$,$n = 6$,那么我们可以取 $a = 5$,$b = 7$,从而使得 $|a\\alpha - b| < 1/n$。",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例1.6假定 $\\alpha = \\sqrt{2}$ 且 $n = 6$。我们发现 $1 \\cdot \\sqrt{2} \\approx1.414$,$2 \\cdot \\sqrt{2} \\approx2.828$,$3 \\cdot \\sqrt{2} \\approx4.243$,$4 \\cdot \\sqrt{2} \\approx5.657$,$5 \\cdot \\sqrt{2} \\approx7.071$,$6 \\cdot \\sqrt{2} \\approx8.485$。在这些数中 $5 \\cdot \\sqrt{2}$ 的分数部分最小。我们看到 $|5 \\cdot \\sqrt{2} - 7| \\approx |7.071 - 7| = 0.071 \\leqslant 1/6$。所以如果 $\\alpha = \\sqrt{2}$,$n = 6$,那么我们可以取 $a = 5$,$b = 7$,从而使得 $|a\\alpha - b| < 1/n$。"
+    },
+    {
+      "item_label": "例1.7",
+      "ordinal_in_container": 7,
+      "item_type": "example",
+      "source_line_start": 115,
+      "source_line_end": 116,
+      "candidate_stem_md": "序列 $\\{a_n\\}$,这里 $a_n = n^2$,由 $1, 4, 9, 16, 25, 36, 49, 64, \\cdots$ 开始。这就是整数平方序列。序列 $\\{b_n\\}$,这里 $b_n = 2^n$,由 $2, 4, 8, 16, 32, 64, 128, 256, \\cdots$ 开始。这是2的乘方序列。序列 $\\{c_n\\}$,这里当 $n$ 是奇数时 $c_n = 0$,当 $n$ 是偶数时 $c_n = 1$,由 $0, 1, 0, 1, 0, 1, 0, 1, \\cdots$ 开始。",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例1.7序列 $\\{a_n\\}$,这里 $a_n = n^2$,由 $1, 4, 9, 16, 25, 36, 49, 64, \\cdots$ 开始。这就是整数平方序列。序列 $\\{b_n\\}$,这里 $b_n = 2^n$,由 $2, 4, 8, 16, 32, 64, 128, 256, \\cdots$ 开始。这是2的乘方序列。序列 $\\{c_n\\}$,这里当 $n$ 是奇数时 $c_n = 0$,当 $n$ 是偶数时 $c_n = 1$,由 $0, 1, 0, 1, 0, 1, 0, 1, \\cdots$ 开始。"
+    },
+    {
+      "item_label": "例1.8",
+      "ordinal_in_container": 8,
+      "item_type": "example",
+      "source_line_start": 121,
+      "source_line_end": 122,
+      "candidate_stem_md": "序列 $\\{a_n\\}$,这里 $a_n = 3 \\cdot 5^n (n = 0, 1, 2, \\cdots)$ 是一个等比数列,初始项是3,公比为5。(注意这个序列是由项 $a_0$ 开始的。项的下标可以从0或者我们选择的其他任何整数开始。)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例1.8序列 $\\{a_n\\}$,这里 $a_n = 3 \\cdot 5^n (n = 0, 1, 2, \\cdots)$ 是一个等比数列,初始项是3,公比为5。(注意这个序列是由项 $a_0$ 开始的。项的下标可以从0或者我们选择的其他任何整数开始。)"
+    },
+    {
+      "item_label": "例1.9",
+      "ordinal_in_container": 9,
+      "item_type": "example",
+      "source_line_start": 125,
+      "source_line_end": 130,
+      "candidate_stem_md": "猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前8项是 $4, 11, 18, 25, 32, 39, 46, 53$。我们注意由第二项开始的每一项都是由前一项加7得到的。因此第 $n$ 项应该为初始项加 $7(n-1)$。一个合理的猜测是 $a_n = 4 + 7(n-1) = 7n - 3$。",
+      "candidate_solution_md": "整数\n例1.9中给出的序列是一个等差数列(arithmeticprogression),即形式为 $a, a+d, a+2d, \\cdots, a+nd, \\cdots$ 的序列. 例1.9中的序列是 $a=4, d=7$ 的特殊形式.",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例1.9猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前8项是 $4, 11, 18, 25, 32, 39, 46, 53$。我们注意由第二项开始的每一项都是由前一项加7得到的。因此第 $n$ 项应该为初始项加 $7(n-1)$。一个合理的猜测是 $a_n = 4 + 7(n-1) = 7n - 3$。\n\n整数\n\n例1.9中给出的序列是一个等差数列(arithmeticprogression),即形式为 $a, a+d, a+2d, \\cdots, a+nd, \\cdots$ 的序列. 例1.9中的序列是 $a=4, d=7$ 的特殊形式."
+    },
+    {
+      "item_label": "例1.10",
+      "ordinal_in_container": 10,
+      "item_type": "example",
+      "source_line_start": 131,
+      "source_line_end": 132,
+      "candidate_stem_md": "猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前8项是5, 11, 29, 83, 245, 731, 2189, 6563. 我们注意到每一项都接近前一项的3倍,暗示着在 $a_n$ 的通项公式中有项 $3^n$. 对于 $n=1, 2, 3, \\cdots$, 整数 $3^n$ 分别为3, 9, 27, 81, 243, 729, 2187, 6561. 比较这两个序列,我们会发现产生这个序列的公式为 $a_n = 3^n + 2$.◄",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例1.10猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前8项是5, 11, 29, 83, 245, 731, 2189, 6563. 我们注意到每一项都接近前一项的3倍,暗示着在 $a_n$ 的通项公式中有项 $3^n$. 对于 $n=1, 2, 3, \\cdots$, 整数 $3^n$ 分别为3, 9, 27, 81, 243, 729, 2187, 6561. 比较这两个序列,我们会发现产生这个序列的公式为 $a_n = 3^n + 2$.◄"
+    },
+    {
+      "item_label": "例1.11",
+      "ordinal_in_container": 11,
+      "item_type": "example",
+      "source_line_start": 133,
+      "source_line_end": 134,
+      "candidate_stem_md": "猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前10项是1, 1, 2, 3, 5, 8, 13, 21, 34, 55. 从不同的角度观察这个序列,我们注意到这个序列中前两项之后的每一项都是它之前两项的和. 也就是说,我们发现 $a_n = a_{n-1} + a_{n-2}, 3 \\leqslant n \\leqslant 10$. 这是一个递归定义序列的例子,将在1.3节中讨论. 在这个例子中列出的项是斐波那契序列的前几项,这个序列将在1.4节中讨论.◄",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例1.11猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前10项是1, 1, 2, 3, 5, 8, 13, 21, 34, 55. 从不同的角度观察这个序列,我们注意到这个序列中前两项之后的每一项都是它之前两项的和. 也就是说,我们发现 $a_n = a_{n-1} + a_{n-2}, 3 \\leqslant n \\leqslant 10$. 这是一个递归定义序列的例子,将在1.3节中讨论. 在这个例子中列出的项是斐波那契序列的前几项,这个序列将在1.4节中讨论.◄"
+    },
+    {
+      "item_label": "例1.12",
+      "ordinal_in_container": 12,
+      "item_type": "example",
+      "source_line_start": 143,
+      "source_line_end": 144,
+      "candidate_stem_md": "整数集合是可数的,因为整数可以被列出来,由0开始,接下来是1和 -1, 2和 -2, 如此继续下去. 这样产生一个序列 $0, 1, -1, 2, -2, 3, -3, \\cdots$, 这里 $a_1 = 0, a_{2n} = n, a_{2n+1} = -n, n = 1, 2, \\cdots$.◄",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例1.12整数集合是可数的,因为整数可以被列出来,由0开始,接下来是1和 -1, 2和 -2, 如此继续下去. 这样产生一个序列 $0, 1, -1, 2, -2, 3, -3, \\cdots$, 这里 $a_1 = 0, a_{2n} = n, a_{2n+1} = -n, n = 1, 2, \\cdots$.◄"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

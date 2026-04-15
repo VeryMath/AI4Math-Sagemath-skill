@@ -1,0 +1,615 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch14__本章导言__14.1节习题__l198",
+  "section_flags": [
+    "non_item_text_dropped",
+    "page_header_removed",
+    "inline_definition_text_removed",
+    "inline_intro_text_removed"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "化简下列表达式,并将其表示为高斯整数 $a + b\\mathrm{i}$ 的形式.a) $(2 + \\mathrm{i})^2(3 + \\mathrm{i})$b) $(2 - 3\\mathrm{i})^3$c) $-\\mathrm{i}(-\\mathrm{i} + 3)^3$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "化简下列表达式,并将其表示为高斯整数 $a + b\\mathrm{i}$ 的形式.a) $(-1 + \\mathrm{i})^3(1 + \\mathrm{i})^3$b) $(3 + 2\\mathrm{i})(3 - \\mathrm{i})^2$c) $(2 + \\mathrm{i})^2(5 - \\mathrm{i})^3$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "判定下列4种情况中哪些高斯整数 $\\alpha$ 能够整除 $\\beta$.a) $\\alpha = 2 - \\mathrm{i}$, $\\beta = 5 + 5\\mathrm{i}$.b) $\\alpha = 1 - \\mathrm{i}$, $\\beta = 8$.c) $\\alpha = 5$, $\\beta = 2 + 3\\mathrm{i}$.d) $\\alpha = 3 + 2\\mathrm{i}$, $\\beta = 26$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "判定下列4种情况中哪些高斯整数 $\\alpha$ 能够整除 $\\beta$.a) $\\alpha = 3$, $\\beta = 4 + 7\\mathrm{i}$.b) $\\alpha = 2 + \\mathrm{i}$, $\\beta = 15$.c) $\\alpha = 5 + 3\\mathrm{i}$, $\\beta = 30 + 6\\mathrm{i}$.d) $\\alpha = 11 + 4\\mathrm{i}$, $\\beta = 274$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "给出所有能够被 $4 + 3\\mathrm{i}$ 整除的高斯整数的表达式,并且在平面中将这些高斯整数标示出来.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "给出所有能够被 $4 - \\mathrm{i}$ 整除的高斯整数的表达式,并且在平面中将这些高斯整数标示出来.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "证明:若 $\\alpha$, $\\beta$, $\\gamma$ 是高斯整数,且 $\\alpha \\mid \\beta$, $\\beta \\mid \\gamma$,则 $\\alpha \\mid \\gamma$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "证明:若 $\\alpha$, $\\beta$, $\\gamma$, $\\mu$ 和 $\\nu$ 是高斯整数,且 $\\gamma \\mid \\alpha$ 和 $\\gamma \\mid \\beta$,则 $\\gamma \\mid (\\mu\\alpha + \\nu\\beta)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "证明:若 $\\varepsilon$ 是高斯整数中的单位,则 $\\varepsilon^5 = \\varepsilon$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "找出所有的高斯整数 $\\alpha = a + b\\mathrm{i}$,使得 $\\alpha$ 的共轭 $\\overline{\\alpha} = a - b\\mathrm{i}$ 是 $\\alpha$ 的相伴.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "证明:若 $\\alpha$ 和 $\\beta$ 是高斯整数,$\\alpha \\mid \\beta$ 且 $\\beta \\mid \\alpha$,则 $\\alpha$ 和 $\\beta$ 是相伴的.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "证明:若 $\\alpha$ 和 $\\beta$ 是高斯整数,且 $\\alpha \\mid \\beta$,则 $N(\\alpha) \\mid N(\\beta)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "missing_solution_text",
+        "trailing_non_item_text_removed"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "假设 $N(\\alpha) \\mid N(\\beta)$,其中 $\\alpha$ 和 $\\beta$ 是高斯整数. 是否一定有 $\\alpha \\mid \\beta$?若是,请给出证明. 否则,请举出反例.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "证明:若 $\\alpha \\mid \\beta$,其中 $\\alpha$ 和 $\\beta$ 是高斯整数,则 $\\overline{\\alpha} \\mid \\overline{\\beta}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "证明:若 $\\alpha = a + \\mathrm{b}i$ 是非零高斯整数,则 $\\alpha$ 恰有一个相伴 $\\beta = c + d\\mathrm{i}$ (包括 $\\alpha$ 自身),其中 $c > 0, d \\geqslant 0$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "对下列每一组 $\\alpha$ 和 $\\beta$,利用定理14.6的证明中的构造方法找出 $\\alpha$ 被 $\\beta$ 除的商 $\\gamma$ 和余数 $\\rho$,并验证 $N(\\rho) < N(\\beta)$.a) $\\alpha = 14 + 17\\mathrm{i}, \\beta = 2 + 3\\mathrm{i}$b) $\\alpha = 7 - 19\\mathrm{i}, \\beta = 3 - 4\\mathrm{i}$c) $\\alpha = 33, \\beta = 5 + \\mathrm{i}$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "对下列每一组 $\\alpha$ 和 $\\beta$,利用定理14.6的证明中的构造方法找出 $\\alpha$ 被 $\\beta$ 除的商 $\\gamma$ 和余数 $\\rho$,并验证 $N(\\rho) < N(\\beta)$.a) $\\alpha = 24 - 9\\mathrm{i}, \\beta = 3 + 3\\mathrm{i}$b) $\\alpha = 18 + 15\\mathrm{i}, \\beta = 3 + 4\\mathrm{i}$c) $\\alpha = 87\\mathrm{i}, \\beta = 11 - 2\\mathrm{i}$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "对习题16中每一组 $\\alpha$ 和 $\\beta$,找出一组不同于定理14.6证明中的构造方法得出的高斯整数 $\\gamma$ 和 $\\rho$,使得 $\\alpha = \\beta\\gamma + \\rho$,且 $N(\\rho) < N(\\beta)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "对习题17中每一组 $\\alpha$ 和 $\\beta$,找出一组不同于定理14.6证明中的构造方法得出的高斯整数 $\\gamma$ 和 $\\rho$,使得 $\\alpha = \\beta\\gamma + \\rho$,且 $N(\\rho) < N(\\beta)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "stem_md": "证明:对于任意一组高斯整数 $\\alpha$ 和 $\\beta$,$\\beta \\neq0$ 且 $\\beta \\nmid \\alpha$,都至少存在两组不同的高斯整数 $\\gamma$ 和 $\\rho$,使得 $\\alpha = \\beta\\gamma + \\rho$,且 $N(\\rho) < N(\\beta)$.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "stem_md": "设 $\\alpha$ 和 $\\beta$ 是高斯整数,且 $\\beta \\neq0$,求所有满足下面条件的高斯整数 $\\gamma$ 和 $\\rho$ 的可能的数目,要求 $\\alpha = \\beta\\gamma + \\rho$,且 $N(\\rho) < N(\\beta)$. (提示:用几何方法来分析,通过观察 $\\alpha/\\beta$ 在包含它的那个方块中的位置以及与格子的四个顶点的距离.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "stem_md": "证明:若一个形如 $r + s\\mathrm{i}$ 的数是代数整数,其中 $r, s$ 是有理数,则 $r$ 和 $s$ 是整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "stem_md": "证明:若 $1 + \\mathrm{i}$ 整除高斯整数 $a + b\\mathrm{i}$,则 $a, b$ 同为奇数,或者同为偶数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "stem_md": "证明:若 $\\pi$ 是高斯素数,则 $N(\\pi) = 2$ 或者 $N(\\pi) \\equiv1 \\pmod4$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "25",
+      "ordinal_in_container": 25,
+      "stem_md": "找出所有形如 $\\alpha^2 + 1$ 的高斯素数,其中 $\\alpha$ 是高斯整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "26",
+      "ordinal_in_container": 26,
+      "stem_md": "证明:若 $a + b\\mathrm{i}$ 是高斯素数,则 $b + a\\mathrm{i}$ 也是高斯素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "27",
+      "ordinal_in_container": 27,
+      "stem_md": "利用例14.6中证明3是高斯素数的方法来证明有理素数7也是高斯素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "28",
+      "ordinal_in_container": 28,
+      "stem_md": "证明:任意形如 $4k + 3$ 的有理素数 $p$ 都是高斯素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "29",
+      "ordinal_in_container": 29,
+      "stem_md": "设 $\\alpha$ 为非零高斯整数,既不是单位也不是素数. 证明:存在高斯整数 $\\beta$ 使得 $\\beta \\mid \\alpha$ 且 $1 < N(\\beta) \\leqslant \\sqrt{N(\\alpha)}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "30",
+      "ordinal_in_container": 30,
+      "stem_md": "解释如何利用埃拉托色尼筛法找出所有范数小于给定界的高斯素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "31",
+      "ordinal_in_container": 31,
+      "stem_md": "找出范数小于100的所有高斯素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "32",
+      "ordinal_in_container": 32,
+      "stem_md": "在平面的格点上标示出所有范数小于200的高斯素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text",
+        "trailing_non_item_text_removed"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "33",
+      "ordinal_in_container": 33,
+      "stem_md": "假设 $\\mu$ 是非零高斯整数,证明下述性质成立.a) 若 $\\alpha$ 是高斯整数,则 $\\alpha \\equiv \\alpha \\pmod \\mu$.b) 若 $\\alpha \\equiv \\beta \\pmod \\mu$,则 $\\beta \\equiv \\alpha \\pmod \\mu$.c) 若 $\\alpha \\equiv \\beta \\pmod \\mu$ 且 $\\beta \\equiv \\gamma \\pmod \\mu$,则 $\\alpha \\equiv \\gamma \\pmod \\mu$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "34",
+      "ordinal_in_container": 34,
+      "stem_md": "假设 $\\alpha \\equiv \\beta \\pmod \\mu$ 且 $\\gamma \\equiv \\delta \\pmod \\mu$,其中 $\\alpha, \\beta, \\gamma, \\delta$ 和 $\\mu$ 是高斯整数,且 $\\mu \\neq0$. 证明下述性质成立.a) $\\alpha + \\gamma \\equiv \\beta + \\delta \\pmod \\mu$b) $\\alpha - \\gamma \\equiv \\beta - \\delta \\pmod \\mu$c) $\\alpha\\gamma \\equiv \\beta\\delta \\pmod \\mu$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 203,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "35",
+      "ordinal_in_container": 35,
+      "stem_md": "证明:计算两个高斯整数 $\\alpha = a_1 + \\mathrm{i}b_1$ 和 $\\beta = a_2 + \\mathrm{i}b_2$ 的乘积,可以通过只做有理整数的3次乘法和5次加减\n\n高斯整数法得到,而不是如课文所示的用4次乘法. (提示:一种方法是利用乘积$(a_1+b_1)(a_2+b_2)$;另一种方法是利用乘积$b_2(a_1+b_1)$.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 203,
+      "source_line_end": 205,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "36",
+      "ordinal_in_container": 36,
+      "stem_md": "设$a$和$b$都是实数,令$\\{a+bi\\} = \\{a\\} + \\{b\\}\\mathrm{i}$,其中$\\{x\\}$是最靠近实数$x$的整数,若分数部分为$1/2$,则舍去分数部分. 证明:若$z$是复数,则$N(z-\\{z\\}) \\leqslant 1/2$,并且不存在比$\\{z\\}$更靠近$z$的高斯整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "validation_flags": [
+        "missing_solution_text",
+        "trailing_non_item_text_removed"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "37",
+      "ordinal_in_container": 37,
+      "stem_md": "a) 列出高斯-斐波那契序列中$k=0, 1, 2, 3, 4, 5$的项(回忆,$f_0=0$).b) 对$k=2, 3, \\cdots$,证明$G_k = G_{k-1} + G_{k-2}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "38",
+      "ordinal_in_container": 38,
+      "stem_md": "对任意非负整数$k$,证明$N(G_k) = f_{2k+1}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "39",
+      "ordinal_in_container": 39,
+      "stem_md": "证明$G_{n+2}G_{n+1} - G_{n+3}G_n = (-1)^n(2+\\mathrm{i})$对任意正整数$n$成立.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "40",
+      "ordinal_in_container": 40,
+      "stem_md": "证明:任意高斯整数均可写成$a_n(-1+\\mathrm{i})^n + a_{n-1}(-1+\\mathrm{i})^{n-1} + \\cdots + a_1(-1+\\mathrm{i}) + a_0$的形式,其中$a_j=0$或$1$,这里$j=0, 1, \\cdots, n-1, n$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "41",
+      "ordinal_in_container": 41,
+      "stem_md": "证明:若$\\alpha$形如$r+s\\mathrm{i}$,其中$r, s$是有理数,并且$\\alpha$是首一二二次整系数多项式的根,则$\\alpha$是高斯整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "42",
+      "ordinal_in_container": 42,
+      "stem_md": "若$\\pi = a+b\\mathrm{i}$是高斯素数,而且$(a+1)+b\\mathrm{i}, (a-1)+b\\mathrm{i}, a+(b+1)\\mathrm{i}, a+(b-1)\\mathrm{i}$中有一个也是高斯素数,则能得到什么结论?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "43",
+      "ordinal_in_container": 43,
+      "stem_md": "证明:若$\\pi_1 = a-1+b\\mathrm{i}, \\pi_2 = a+1+b\\mathrm{i}, \\pi_3 = a+(b-1)\\mathrm{i}, \\pi_4 = a+(b+1)\\mathrm{i}$都是高斯素数,而且$|a| + |b| > 5$,则$5$整除$a$和$b$,并且$a, b$均不为$0$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "44",
+      "ordinal_in_container": 44,
+      "stem_md": "说明可以用列出所有高斯整数$a+b\\mathrm{i}$的乘积的方法来构造一个不包含高斯素数的高斯整数块,其中$a, b$是有理整数,$0 \\leqslant a \\leqslant m, 0 \\leqslant b \\leqslant n$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "45",
+      "ordinal_in_container": 45,
+      "stem_md": "找出所有的高斯整数$\\alpha, \\beta$和$\\gamma$使得$\\alpha\\beta\\gamma = \\alpha+\\beta+\\gamma = 1$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "46",
+      "ordinal_in_container": 46,
+      "stem_md": "证明:若$\\pi$是高斯素数,并且$N(\\pi) \\neq2$,则$\\pi$恰有一个相伴模$4$同余于$1$或$3+2\\mathrm{i}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 205,
+      "source_line_end": 206,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:25:48+00:00"
+}

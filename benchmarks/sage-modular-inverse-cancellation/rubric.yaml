@@ -1,0 +1,8 @@
+case_count: 3
+success_requires:
+- Invertible cases return an actual inverse witness.
+- Non-invertible cases expose the gcd obstruction cleanly.
+reject_requires:
+- Malformed modular-inverse payloads are rejected.
+notes:
+- This is the first proof-checkable family in the full-book pipeline.

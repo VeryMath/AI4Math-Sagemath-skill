@@ -1,0 +1,64 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 5,
+  "chapter_title": "同余的应用",
+  "section_title": "5.4散列函数",
+  "container_title": "程序设计",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第05章-同余的应用.md",
+  "source_line_start": 332,
+  "source_line_end": 334,
+  "raw_markdown": "利用Maple、Mathematica或选择一种计算机语言编写程序,为学生的文件分配存储地址. 利用散列函数 $h(k)=k(\\bmod1021)$,$0 \\leqslant h(k)<1021$,其中关键词是学生的社会安全号码.1. 当发生冲突时,将发生冲突的文件链接在一起.2. 利用 $h_{j}(k)=h(k)+j(\\bmod1021)(j=0,1,2, \\cdots)$ 作为检测序列.3. 利用检测序列 $h_{j}(k)=h(k)+j \\cdot g(k)(\\bmod1021)$,$j=0,1,2, \\cdots$,其中 $g(k)=1+k(\\bmod1019)$.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 333,
+      "source_line_end": 333,
+      "candidate_stem_md": "当发生冲突时,将发生冲突的文件链接在一起.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 当发生冲突时,将发生冲突的文件链接在一起."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 333,
+      "source_line_end": 333,
+      "candidate_stem_md": "利用 $h_{j}(k)=h(k)+j(\\bmod1021)(j=0,1,2, \\cdots)$ 作为检测序列.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 利用 $h_{j}(k)=h(k)+j(\\bmod1021)(j=0,1,2, \\cdots)$ 作为检测序列."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 333,
+      "source_line_end": 334,
+      "candidate_stem_md": "利用检测序列 $h_{j}(k)=h(k)+j \\cdot g(k)(\\bmod1021)$,$j=0,1,2, \\cdots$,其中 $g(k)=1+k(\\bmod1019)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 利用检测序列 $h_{j}(k)=h(k)+j \\cdot g(k)(\\bmod1021)$,$j=0,1,2, \\cdots$,其中 $g(k)=1+k(\\bmod1019)$."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

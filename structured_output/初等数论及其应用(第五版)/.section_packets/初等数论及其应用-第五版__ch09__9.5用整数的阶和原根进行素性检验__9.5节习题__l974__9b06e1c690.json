@@ -1,0 +1,258 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 9,
+  "chapter_title": "原根",
+  "section_title": "9.5用整数的阶和原根进行素性检验",
+  "container_title": "9.5节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第09章-原根.md",
+  "source_line_start": 974,
+  "source_line_end": 1012,
+  "raw_markdown": "1. 用费马小定理的卢卡斯逆命题证明101是一个素数, 取 $x=2$.2. 用费马小定理的卢卡斯逆命题证明211是一个素数, 取 $x=2$.9.18.1, 取 $x=3$, 证明233是一个素数.9.18.1, 取 $x=3$, 证明257是一个素数.5. 证明: 如果存在一个整数 $x$ 满足\n\n$$x^{2^{2^n}} \\equiv1 \\pmod{F_n}$$\n\n和\n\n$$x^{2(2^n-1)} \\not\\equiv1 \\pmod{F_n},$$\n\n那么费马数 $F_n = 2^{2^n} + 1$ 是一个素数.*6. 设 $n$ 是一个正整数. 证明: 如果 $n-1$ 的素因子分解是 $n-1 = p_1^{a_1} p_2^{a_2} \\cdotsp_t^{a_t}$, 且对于 $j=1, 2, \\cdots, t$, 存在一个整数 $x_j$ 满足\n\n$$x_j^{(n-1)/p_j} \\not\\equiv1 \\pmodn$$\n\n和\n\n$$x_j^{n-1} \\equiv1 \\pmodn,$$\n\n那么整数 $n$ 是一个素数.*7. 设 $n$ 是一个正整数且满足\n\n$$n-1 = m \\prod_{j=1}^rq_j^{a_j},$$\n\n其中 $m$ 是一个正整数, $a_1, a_2, \\cdots, a_r$ 是正整数且 $q_1, q_2, \\cdots, q_r$ 是大于1的两两互素的整数. 特别地, 对正整数 $b_1, b_2, \\cdots, b_r$, 存在整数 $x_1, x_2, \\cdots, x_r$ 使得\n\n$$x_j^{n-1} \\equiv1 \\pmodn$$\n\n和\n\n$$(x_j^{(n-1)/q_j} - 1, n) = 1$$\n\n对 $j=1, 2, \\cdots, r$ 都成立. 这里 $q_j$ 的每个素因子都大于等于 $b_j$, $j=1, 2, \\cdots, r$. 且有\n\n$$n < (1 + \\prod_{j=1}^rb_j^{a_j})^2.$$\n\n证明 $n$ 是一个素数.8. 用波克林顿素性检验法来证明7057是一个素数. (提示: 在 $7057 - 1 = 7056 = FR$ 的分解中取 $F = 2^4 \\cdot 3^2 =$\n\n原根\n\n144和 $R=49$.)9. 用波克林顿素性检验法来证明9929是一个素数. (提示: 在 $9929-1=9928=FR$ 的分解中取 $F=136=2^3 \\cdot 17$ 和 $R=73$.)10. 用庞特检验法来证明449是一个素数.11. 用庞特检验法来证明3329是一个素数.* 12. 证明: 如果 $n-1=FR$, 其中 $(F, R)=1$. $B$ 是一个整数满足 $FB>\\sqrt{n}$ 且 $R$ 没有比 $B$ 小的素因子; 对 $F$ 的每个素因子 $q$, 存在一个整数 $a$ 满足 $a^{n-1} \\equiv1(\\bmodn)$ 和 $(a^{(n-1)/q}-1, n)=1$; 又若存在一个比1大的整数 $b$ 满足 $b^{n-1} \\equiv1(\\bmodn)$ 和 $(b^F-1, n)=1$, 那么 $n$ 是一个素数.* 13. 假设 $n=hq^k+1$, 其中 $q$ 是一个素数且 $q^k>h$. 证明: 如果存在一个整数 $a$ 满足 $a^{n-1} \\equiv1(\\bmodn)$ 和 $(a^{(n-1)/q}-1, n)=1$, 那么 $n$ 是一个素数.* 14. 谢尔宾斯基数 (Sierpinskinumber) 是正奇数 $k$, 使得所有形如 $k2^n+1$ 的数都是合数, 这里 $n$ 是大于1的整数. 证明78557是谢尔宾斯基基数.9.5节计算和程序设计练习",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 975,
+      "source_line_end": 975,
+      "candidate_stem_md": "用费马小定理的卢卡斯逆命题证明101是一个素数, 取 $x=2$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 用费马小定理的卢卡斯逆命题证明101是一个素数, 取 $x=2$."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 975,
+      "source_line_end": 975,
+      "candidate_stem_md": "用费马小定理的卢卡斯逆命题证明211是一个素数, 取 $x=2$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 用费马小定理的卢卡斯逆命题证明211是一个素数, 取 $x=2$."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 975,
+      "source_line_end": 975,
+      "candidate_stem_md": "",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 975,
+      "source_line_end": 975,
+      "candidate_stem_md": "1, 取 $x=3$, 证明233是一个素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18.1, 取 $x=3$, 证明233是一个素数."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 975,
+      "source_line_end": 975,
+      "candidate_stem_md": "",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 975,
+      "source_line_end": 975,
+      "candidate_stem_md": "1, 取 $x=3$, 证明257是一个素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18.1, 取 $x=3$, 证明257是一个素数."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 975,
+      "source_line_end": 983,
+      "candidate_stem_md": "证明: 如果存在一个整数 $x$ 满足\n\n$$x^{2^{2^n}} \\equiv1 \\pmod{F_n}$$\n\n和\n\n$$x^{2(2^n-1)} \\not\\equiv1 \\pmod{F_n},$$\n\n那么费马数 $F_n = 2^{2^n} + 1$ 是一个素数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 证明: 如果存在一个整数 $x$ 满足\n\n$$x^{2^{2^n}} \\equiv1 \\pmod{F_n}$$\n\n和\n\n$$x^{2(2^n-1)} \\not\\equiv1 \\pmod{F_n},$$\n\n那么费马数 $F_n = 2^{2^n} + 1$ 是一个素数.*"
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 983,
+      "source_line_end": 991,
+      "candidate_stem_md": "设 $n$ 是一个正整数. 证明: 如果 $n-1$ 的素因子分解是 $n-1 = p_1^{a_1} p_2^{a_2} \\cdotsp_t^{a_t}$, 且对于 $j=1, 2, \\cdots, t$, 存在一个整数 $x_j$ 满足\n\n$$x_j^{(n-1)/p_j} \\not\\equiv1 \\pmodn$$\n\n和\n\n$$x_j^{n-1} \\equiv1 \\pmodn,$$\n\n那么整数 $n$ 是一个素数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 设 $n$ 是一个正整数. 证明: 如果 $n-1$ 的素因子分解是 $n-1 = p_1^{a_1} p_2^{a_2} \\cdotsp_t^{a_t}$, 且对于 $j=1, 2, \\cdots, t$, 存在一个整数 $x_j$ 满足\n\n$$x_j^{(n-1)/p_j} \\not\\equiv1 \\pmodn$$\n\n和\n\n$$x_j^{n-1} \\equiv1 \\pmodn,$$\n\n那么整数 $n$ 是一个素数.*"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 991,
+      "source_line_end": 1007,
+      "candidate_stem_md": "设 $n$ 是一个正整数且满足\n\n$$n-1 = m \\prod_{j=1}^rq_j^{a_j},$$\n\n其中 $m$ 是一个正整数, $a_1, a_2, \\cdots, a_r$ 是正整数且 $q_1, q_2, \\cdots, q_r$ 是大于1的两两互素的整数. 特别地, 对正整数 $b_1, b_2, \\cdots, b_r$, 存在整数 $x_1, x_2, \\cdots, x_r$ 使得\n\n$$x_j^{n-1} \\equiv1 \\pmodn$$\n\n和\n\n$$(x_j^{(n-1)/q_j} - 1, n) = 1$$\n\n对 $j=1, 2, \\cdots, r$ 都成立. 这里 $q_j$ 的每个素因子都大于等于 $b_j$, $j=1, 2, \\cdots, r$. 且有\n\n$$n < (1 + \\prod_{j=1}^rb_j^{a_j})^2.$$",
+      "candidate_solution_md": "证明 $n$ 是一个素数.",
+      "candidate_solution_kind": "hint",
+      "candidate_flags": [],
+      "raw_md": "7. 设 $n$ 是一个正整数且满足\n\n$$n-1 = m \\prod_{j=1}^rq_j^{a_j},$$\n\n其中 $m$ 是一个正整数, $a_1, a_2, \\cdots, a_r$ 是正整数且 $q_1, q_2, \\cdots, q_r$ 是大于1的两两互素的整数. 特别地, 对正整数 $b_1, b_2, \\cdots, b_r$, 存在整数 $x_1, x_2, \\cdots, x_r$ 使得\n\n$$x_j^{n-1} \\equiv1 \\pmodn$$\n\n和\n\n$$(x_j^{(n-1)/q_j} - 1, n) = 1$$\n\n对 $j=1, 2, \\cdots, r$ 都成立. 这里 $q_j$ 的每个素因子都大于等于 $b_j$, $j=1, 2, \\cdots, r$. 且有\n\n$$n < (1 + \\prod_{j=1}^rb_j^{a_j})^2.$$\n\n证明 $n$ 是一个素数."
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 1007,
+      "source_line_end": 1011,
+      "candidate_stem_md": "用波克林顿素性检验法来证明7057是一个素数. (提示: 在 $7057 - 1 = 7056 = FR$ 的分解中取 $F = 2^4 \\cdot 3^2 =$\n\n原根\n\n144和 $R=49$.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 用波克林顿素性检验法来证明7057是一个素数. (提示: 在 $7057 - 1 = 7056 = FR$ 的分解中取 $F = 2^4 \\cdot 3^2 =$\n\n原根\n\n144和 $R=49$.)"
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 1011,
+      "source_line_end": 1011,
+      "candidate_stem_md": "用波克林顿素性检验法来证明9929是一个素数. (提示: 在 $9929-1=9928=FR$ 的分解中取 $F=136=2^3 \\cdot 17$ 和 $R=73$.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 用波克林顿素性检验法来证明9929是一个素数. (提示: 在 $9929-1=9928=FR$ 的分解中取 $F=136=2^3 \\cdot 17$ 和 $R=73$.)"
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 1011,
+      "source_line_end": 1011,
+      "candidate_stem_md": "用庞特检验法来证明449是一个素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 用庞特检验法来证明449是一个素数."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 1011,
+      "source_line_end": 1011,
+      "candidate_stem_md": "用庞特检验法来证明3329是一个素数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 用庞特检验法来证明3329是一个素数.*"
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 1011,
+      "source_line_end": 1011,
+      "candidate_stem_md": "证明: 如果 $n-1=FR$, 其中 $(F, R)=1$. $B$ 是一个整数满足 $FB>\\sqrt{n}$ 且 $R$ 没有比 $B$ 小的素因子; 对 $F$ 的每个素因子 $q$, 存在一个整数 $a$ 满足 $a^{n-1} \\equiv1(\\bmodn)$ 和 $(a^{(n-1)/q}-1, n)=1$; 又若存在一个比1大的整数 $b$ 满足 $b^{n-1} \\equiv1(\\bmodn)$ 和 $(b^F-1, n)=1$, 那么 $n$ 是一个素数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 证明: 如果 $n-1=FR$, 其中 $(F, R)=1$. $B$ 是一个整数满足 $FB>\\sqrt{n}$ 且 $R$ 没有比 $B$ 小的素因子; 对 $F$ 的每个素因子 $q$, 存在一个整数 $a$ 满足 $a^{n-1} \\equiv1(\\bmodn)$ 和 $(a^{(n-1)/q}-1, n)=1$; 又若存在一个比1大的整数 $b$ 满足 $b^{n-1} \\equiv1(\\bmodn)$ 和 $(b^F-1, n)=1$, 那么 $n$ 是一个素数.*"
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 1011,
+      "source_line_end": 1011,
+      "candidate_stem_md": "假设 $n=hq^k+1$, 其中 $q$ 是一个素数且 $q^k>h$. 证明: 如果存在一个整数 $a$ 满足 $a^{n-1} \\equiv1(\\bmodn)$ 和 $(a^{(n-1)/q}-1, n)=1$, 那么 $n$ 是一个素数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 假设 $n=hq^k+1$, 其中 $q$ 是一个素数且 $q^k>h$. 证明: 如果存在一个整数 $a$ 满足 $a^{n-1} \\equiv1(\\bmodn)$ 和 $(a^{(n-1)/q}-1, n)=1$, 那么 $n$ 是一个素数.*"
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 1011,
+      "source_line_end": 1011,
+      "candidate_stem_md": "谢尔宾斯基数 (Sierpinskinumber) 是正奇数 $k$, 使得所有形如 $k2^n+1$ 的数都是合数, 这里 $n$ 是大于1的整数. 证明78557是谢尔宾斯基基数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 谢尔宾斯基数 (Sierpinskinumber) 是正奇数 $k$, 使得所有形如 $k2^n+1$ 的数都是合数, 这里 $n$ 是大于1的整数. 证明78557是谢尔宾斯基基数."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 1011,
+      "source_line_end": 1012,
+      "candidate_stem_md": "5节计算和程序设计练习",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9.5节计算和程序设计练习"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

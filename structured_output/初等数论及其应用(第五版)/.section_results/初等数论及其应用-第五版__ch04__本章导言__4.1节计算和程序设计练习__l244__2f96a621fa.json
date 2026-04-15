@@ -1,0 +1,37 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch04__本章导言__4.1节计算和程序设计练习__l244",
+  "section_flags": [
+    "dropped_general_intro_text"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求 $7651^{891}$ 模10403的最小正剩余.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 245,
+      "source_line_end": 245,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求 $7651^{201}$ 模10403的最小正剩余.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 245,
+      "source_line_end": 246,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T06:59:06+00:00"
+}

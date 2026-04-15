@@ -1,0 +1,327 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch02__本章导言__2.2节习题__l317",
+  "section_flags": [
+    "dropped_running_headers",
+    "dropped_non_item_section_heading",
+    "dropped_following_section_content",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求 $(10111011)_2$ 加上 $(1100111011)_2$ 的和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求 $(1000100011101)_2$ 加上 $(1111110101111)_2$ 的和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "求 $(1111000011)_2$ 减去 $(11010111)_2$ 的差.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "求 $(1101101100)_2$ 减去 $(101110101)_2$ 的差.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "求 $(11101)_2$ 乘以 $(110001)_2$ 的积.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "求 $(1110111)_2$ 乘以 $(10011011)_2$ 的积.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "求 $(110011111)_2$ 除以 $(1101)_2$ 的商和余数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "求 $(110100111)_2$ 除以 $(11101)_2$ 的商和余数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "求 $(1234321)_5$ 加上 $(2030104)_5$ 的和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "求 $(4434201)_5$ 减去 $(434421)_5$ 的差.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "求 $(1234)_5$ 乘以 $(3002)_5$ 的积.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "求 $(14321)_5$ 除以 $(334)_5$ 的商和余数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "求 $(ABAB)_{16}$ 加上 $(BABA)_{16}$ 的和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "求 $(FEED)_{16}$ 减去 $(CAFE)_{16}$ 的差.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "求 $(FACE)_{16}$ 乘以 $(BAD)_{16}$ 的积.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "求 $(BEADED)_{16}$ 除以 $(ABBA)_{16}$ 的商和余数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "解释如何在字长为1000的计算机上实现整数18235187和22135674的加法、减法和乘法.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "写出基于 $(-2)$ 表示的整数的基本运算的算法(见2.1节的习题8).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "如何从两个整数的补1表示得到它们的和的补1表示?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "stem_md": "如何从两个整数的补1表示得到它们的差的补1表示?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 318,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "stem_md": "给出康托展开的加法算法和减法算法(见2.1节习题28前面的导言).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 318,
+      "source_line_end": 321,
+      "validation_flags": [
+        "dropped_running_header",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "stem_md": "一打 (dozen) 等于12,一罗 (gross) 等于 $12^2$。用12为基或十二进制 (duodecimal) 算法,回答下列问题。a) 如果从11罗3打鸡蛋中取出3罗7打零4个鸡蛋,还剩下多少鸡蛋?b) 如果每卡车有2罗3打零7个鸡蛋,共往超市运送5卡车,那么一共运了多少鸡蛋?c) 如果11罗10打零6个鸡蛋被分成等数量的3堆,那么每堆有多少鸡蛋?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 322,
+      "source_line_end": 322,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "stem_md": "对于十进制展开为 $(a_na_{n-1} \\cdotsa_1a_0)$ 且末位数字 $a_0 = 5$ 的整数,求其平方的一个众所周知的规则是求乘积 $(a_na_{n-1} \\cdotsa_1)_{10} [(a_na_{n-1} \\cdotsa_1)_{10} + 1]$ 并在最后添上数字 $(25)_{10}$。例如,我们看到 $(165)^2$ 的十进制展开由 $16 \\cdot 17 = 272$ 开始,所以 $(165)^2 = 27225$。证明这个规则是有效的。",
+      "solution_md": "证明这个规则是有效的。",
+      "solution_kind": "solution",
+      "source_line_start": 322,
+      "source_line_end": 322,
+      "validation_flags": [
+        "rejoined_inline_proof_request_into_stem"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "stem_md": "在这个习题中,我们推广习题23中给出的规则,来求 $2B$ 进制展开且末位数字为 $B$ 的整数的平方,这里 $B$ 为正整数。证明整数 $(a_na_{n-1} \\cdotsa_1a_0)_{2B}$ 的 $2B$ 进制展开式中前面的数字为 $(a_na_{n-1} \\cdotsa_1)_{2B} [(a_na_{n-1} \\cdotsa_1)_{2B} + 1]$,当 $B$ 为偶数时,后面的数字为 $B/2$ 和 $0$;当 $B$ 为奇数时,后面的数字为 $(B-1)/2$ 和 $B$。",
+      "solution_md": "证明整数 $(a_na_{n-1} \\cdotsa_1a_0)_{2B}$ 的 $2B$ 进制展开式中前面的数字为 $(a_na_{n-1} \\cdotsa_1)_{2B} [(a_na_{n-1} \\cdotsa_1)_{2B} + 1]$,当 $B$ 为偶数时,后面的数字为 $B/2$ 和 $0$;当 $B$ 为奇数时,后面的数字为 $(B-1)/2$ 和 $B$。",
+      "solution_kind": "solution",
+      "source_line_start": 322,
+      "source_line_end": 322,
+      "validation_flags": [
+        "rejoined_inline_proof_request_into_stem"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T06:55:31+00:00"
+}

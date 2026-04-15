@@ -1,0 +1,64 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 3,
+  "chapter_title": "素数和最大公因子",
+  "section_title": "3.2素数的分布",
+  "container_title": "计算和研究",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第03章-素数和最大公因子.md",
+  "source_line_start": 1092,
+  "source_line_end": 1094,
+  "raw_markdown": "用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.1. 使用试除法,求你选择的大于10000的一些整数的素因子分解.2. 使用费马因子分解,求你选择的大于10000的一些整数的素因子分解.3. 使用定理3.20分解费马数 $F_6$ 和 $F_7$.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 1093,
+      "source_line_end": 1093,
+      "candidate_stem_md": "使用试除法,求你选择的大于10000的一些整数的素因子分解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 使用试除法,求你选择的大于10000的一些整数的素因子分解."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 1093,
+      "source_line_end": 1093,
+      "candidate_stem_md": "使用费马因子分解,求你选择的大于10000的一些整数的素因子分解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 使用费马因子分解,求你选择的大于10000的一些整数的素因子分解."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 1093,
+      "source_line_end": 1094,
+      "candidate_stem_md": "使用定理3.20分解费马数 $F_6$ 和 $F_7$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 使用定理3.20分解费马数 $F_6$ 和 $F_7$."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 14,
+  "chapter_title": "高斯整数",
+  "section_title": "14.2最大公因子和唯一因子分解",
+  "container_title": "程序设计",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第14章-高斯整数.md",
+  "source_line_start": 396,
+  "source_line_end": 398,
+  "raw_markdown": "用Maple、Mathematica或选择一种语言编程完成以下问题:1. 利用高斯整数的欧几里得算法来求两个高斯整数的最大公因子.2. 将两个高斯整数的最大公因子表成它们的线性组合的形式.3. 基于高斯整数的带余除法证明过程中求商和余数的方法,确定高斯整数的欧几里得算法中计算步骤的数目.4. 将高斯整数唯一分解成单位与高斯素数乘积的形式,并使得分解中的每一个高斯素数都位于第一象限.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 397,
+      "source_line_end": 397,
+      "candidate_stem_md": "利用高斯整数的欧几里得算法来求两个高斯整数的最大公因子.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 利用高斯整数的欧几里得算法来求两个高斯整数的最大公因子."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 397,
+      "source_line_end": 397,
+      "candidate_stem_md": "将两个高斯整数的最大公因子表成它们的线性组合的形式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 将两个高斯整数的最大公因子表成它们的线性组合的形式."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 397,
+      "source_line_end": 397,
+      "candidate_stem_md": "基于高斯整数的带余除法证明过程中求商和余数的方法,确定高斯整数的欧几里得算法中计算步骤的数目.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 基于高斯整数的带余除法证明过程中求商和余数的方法,确定高斯整数的欧几里得算法中计算步骤的数目."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 397,
+      "source_line_end": 398,
+      "candidate_stem_md": "将高斯整数唯一分解成单位与高斯素数乘积的形式,并使得分解中的每一个高斯素数都位于第一象限.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 将高斯整数唯一分解成单位与高斯素数乘积的形式,并使得分解中的每一个高斯素数都位于第一象限."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

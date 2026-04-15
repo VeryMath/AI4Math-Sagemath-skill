@@ -1,0 +1,170 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch01__本章导言__例题__l4",
+  "section_flags": [
+    "dropped_non_item_text",
+    "dropped_definitions_theorems_notes_and_section_prose",
+    "dropped_running_headers_or_page_artifacts"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例1.1",
+      "ordinal_in_container": 1,
+      "stem_md": "$-22/7, 0 = 0/1, 2/17$ 和 $1111/41$ 都是有理数. $\\blacktriangleleft$",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 29,
+      "source_line_end": 30,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.2",
+      "ordinal_in_container": 2,
+      "stem_md": "无理数$\\sqrt{2}$是代数数, 因为它是多项式$x^2-2$的根. $\\blacktriangleleft$",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 51,
+      "source_line_end": 52,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.3",
+      "ordinal_in_container": 3,
+      "stem_md": "$[5/2]=2, [-5/2]=-3, [\\pi]=3, [-2]=-2, [0]=0$. $\\blacktriangleleft$",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 63,
+      "source_line_end": 64,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.4",
+      "ordinal_in_container": 4,
+      "stem_md": "证明: 如果$n$是整数, 则对于任意实数$x$, 都有$[x+n] = [x]+n$. 为了证明这个",
+      "solution_md": "性质,设 $[x]=m$,则 $m$ 是整数,即 $m \\leqslant x < m+1$。我们在这个不等式上加 $n$ 得到 $m+n \\leqslant x+n < m+n+1$。这说明 $m+n=[x]+n$ 是小于或等于 $x+n$ 的最大整数,从而 $[x+n]=[x]+n$。 $\\blacktriangleleft$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 69,
+      "source_line_end": 72,
+      "validation_flags": [
+        "interrupted_by_running_header",
+        "removed_running_header_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.5",
+      "ordinal_in_container": 5,
+      "stem_md": "$\\{5/4\\} = 5/4 - [5/4] = 5/4 - 1 = 1/4$. $\\{-2/3\\} = -2/3 - [-2/3] = -2/3 - (-1) = 1/3$. $\\blacktriangleleft$",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 79,
+      "source_line_end": 80,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.6",
+      "ordinal_in_container": 6,
+      "stem_md": "假定 $\\alpha = \\sqrt{2}$ 且 $n = 6$。我们发现 $1 \\cdot \\sqrt{2} \\approx1.414$,$2 \\cdot \\sqrt{2} \\approx2.828$,$3 \\cdot \\sqrt{2} \\approx4.243$,$4 \\cdot \\sqrt{2} \\approx5.657$,$5 \\cdot \\sqrt{2} \\approx7.071$,$6 \\cdot \\sqrt{2} \\approx8.485$。在这些数中 $5 \\cdot \\sqrt{2}$ 的分数部分最小。我们看到 $|5 \\cdot \\sqrt{2} - 7| \\approx |7.071 - 7| = 0.071 \\leqslant 1/6$。所以如果 $\\alpha = \\sqrt{2}$,$n = 6$,那么我们可以取 $a = 5$,$b = 7$,从而使得 $|a\\alpha - b| < 1/n$。",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 107,
+      "source_line_end": 108,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.7",
+      "ordinal_in_container": 7,
+      "stem_md": "序列 $\\{a_n\\}$,这里 $a_n = n^2$,由 $1, 4, 9, 16, 25, 36, 49, 64, \\cdots$ 开始。这就是整数平方序列。序列 $\\{b_n\\}$,这里 $b_n = 2^n$,由 $2, 4, 8, 16, 32, 64, 128, 256, \\cdots$ 开始。这是2的乘方序列。序列 $\\{c_n\\}$,这里当 $n$ 是奇数时 $c_n = 0$,当 $n$ 是偶数时 $c_n = 1$,由 $0, 1, 0, 1, 0, 1, 0, 1, \\cdots$ 开始。",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 115,
+      "source_line_end": 116,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.8",
+      "ordinal_in_container": 8,
+      "stem_md": "序列 $\\{a_n\\}$,这里 $a_n = 3 \\cdot 5^n (n = 0, 1, 2, \\cdots)$ 是一个等比数列,初始项是3,公比为5。(注意这个序列是由项 $a_0$ 开始的。项的下标可以从0或者我们选择的其他任何整数开始。)",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 121,
+      "source_line_end": 122,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.9",
+      "ordinal_in_container": 9,
+      "stem_md": "猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前8项是 $4, 11, 18, 25, 32, 39, 46, 53$。我们注意由第二项开始的每一项都是由前一项加7得到的。因此第 $n$ 项应该为初始项加 $7(n-1)$。一个合理的猜测是 $a_n = 4 + 7(n-1) = 7n - 3$。",
+      "solution_md": "例1.9中给出的序列是一个等差数列(arithmeticprogression),即形式为 $a, a+d, a+2d, \\cdots, a+nd, \\cdots$ 的序列. 例1.9中的序列是 $a=4, d=7$ 的特殊形式.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 125,
+      "source_line_end": 130,
+      "validation_flags": [
+        "removed_running_header_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.10",
+      "ordinal_in_container": 10,
+      "stem_md": "猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前8项是5, 11, 29, 83, 245, 731, 2189, 6563. 我们注意到每一项都接近前一项的3倍,暗示着在 $a_n$ 的通项公式中有项 $3^n$. 对于 $n=1, 2, 3, \\cdots$, 整数 $3^n$ 分别为3, 9, 27, 81, 243, 729, 2187, 6561. 比较这两个序列,我们会发现产生这个序列的公式为 $a_n = 3^n + 2$.◄",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 131,
+      "source_line_end": 132,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.11",
+      "ordinal_in_container": 11,
+      "stem_md": "猜测 $a_n$ 的公式,这里序列 $\\{a_n\\}$ 的前10项是1, 1, 2, 3, 5, 8, 13, 21, 34, 55. 从不同的角度观察这个序列,我们注意到这个序列中前两项之后的每一项都是它之前两项的和. 也就是说,我们发现 $a_n = a_{n-1} + a_{n-2}, 3 \\leqslant n \\leqslant 10$. 这是一个递归定义序列的例子,将在1.3节中讨论. 在这个例子中列出的项是斐波那契序列的前几项,这个序列将在1.4节中讨论.◄",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 133,
+      "source_line_end": 134,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.12",
+      "ordinal_in_container": 12,
+      "stem_md": "整数集合是可数的,因为整数可以被列出来,由0开始,接下来是1和 -1, 2和 -2, 如此继续下去. 这样产生一个序列 $0, 1, -1, 2, -2, 3, -3, \\cdots$, 这里 $a_1 = 0, a_{2n} = n, a_{2n+1} = -n, n = 1, 2, \\cdots$.◄",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 143,
+      "source_line_end": 144,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T03:58:56+00:00"
+}

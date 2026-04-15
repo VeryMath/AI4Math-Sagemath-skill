@@ -1,0 +1,8 @@
+case_count: 3
+success_requires:
+  - Rational inputs are expanded to canonical simple continued fractions.
+  - Convergents are returned in order and the bounded best approximation is stable.
+reject_requires:
+  - Zero denominators are rejected.
+notes:
+  - The pilot uses rational continued fractions first; `e` support is reserved for the next phase.

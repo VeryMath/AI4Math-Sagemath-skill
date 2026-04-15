@@ -1,0 +1,1244 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch03__3.2素数的分布__3.5节习题__l784",
+  "section_flags": [
+    "discarded_page_headers_or_running_headers",
+    "discarded_biographical_or_expository_text",
+    "discarded_general_definitions_not_attached_to_single_item",
+    "stopped_at_next_container_3_5节计算和程序设计练习",
+    "repaired_split_or_truncated_candidate_boundaries",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求下面每个整数的素因子分解.a) 36b) 39c) 100d) 289e) 222f) 256 g) 515h) 989i) 5040j) 8000k) 9555l) 9999",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 785,
+      "source_line_end": 785,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求111111的素因子分解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 785,
+      "source_line_end": 785,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "求4849845的素因子分解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 785,
+      "source_line_end": 785,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "求下面每个整数的所有素因子.a) 100000b) 10500000c) 10! d) $\\binom{30}{10}$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 785,
+      "source_line_end": 785,
+      "validation_flags": [
+        "removed_page_header",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "求下面每个整数的所有素因子.a) 196608 b) 7290000 c) 20!d) $\\binom{50}{25}$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 789,
+      "source_line_end": 789,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "证明一个整数 $n$ 的素因子分解中所有的幂次都是偶数当且仅当 $n$ 是一个完全平方数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "哪些正整数恰有三个正因子?哪些恰有四个正因子?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "证明每个正整数都可以写成一个平方数和一个无平方因子数的乘积.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "整数 $n$ 被称为重幂的(powerful), 如果当素数 $p$ 能整除 $n$ 时, $p^2$ 也能整除 $n$. 证明每个重幂数都可以写成完全平方数和三次方数的乘积.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "证明: 如果 $a$ 和 $b$ 是正整数且 $a^3 \\mid b^2$, 则 $a \\mid b$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "removed_following_general_definition",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "证明: 如果 $p^a \\parallelm$, $p^b \\paralleln$, 则 $p^{a+b} \\parallelmn$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "证明: 如果 $p^a \\parallelm$, 则 $p^{ka} \\parallelm^k$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "证明: 如果 $p^a \\parallelm$, $p^b \\paralleln$, 且 $a \\neqb$, 则 $p^{\\min(a,b)} \\parallel (m+n)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "设 $n$ 为正整数. 证明出现在 $n!$ 的素因子分解中的素数 $p$ 的幂为$[n/p] + [n/p^2] + [n/p^3] + \\cdots$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "用习题14来求 $20!$ 的素因子分解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "在十进制表示中 $1000!$ 的后面有多少个零?在八进制的表示中呢?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "求在十进制表示所有使得 $n!$ 的末尾恰有74个零的所有正整数 $n$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "证明: 如果 $n$ 为正整数, 那么 $n!$ 的十进制表示不可能恰以153, 154或155个零结尾.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "removed_following_general_definition",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "证明: 如果 $\\alpha = a + b\\sqrt{-5}$, $\\beta = c + d\\sqrt{-5}$, 其中 $a, b, c$ 和 $d$ 为整数, 则 $N(\\alpha\\beta) = N(\\alpha)N(\\beta)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "stem_md": "一个形为 $a + b\\sqrt{-5}$ 的数为素的, 如果它不能够被写成数 $\\alpha$ 和 $\\beta$ 的乘积, 这里 $\\alpha$ 和 $\\beta$ 都不等于 $\\pm1$. 证明数2是一个形如 $a + b\\sqrt{-5}$ 的素数. (提示: 由 $N(2) = N(\\alpha)N(\\beta)$ 开始, 并应用习题19.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "stem_md": "用类似于在习题20中的推理来证明3是形如 $a + b\\sqrt{-5}$ 的素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "stem_md": "用类似于在习题20中的推理来证明 $1 \\pm \\sqrt{-5}$ 是形如 $a + b\\sqrt{-5}$ 的素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "stem_md": "求两种不同的方法把数21分解为形如 $a + b\\sqrt{-5}$ 的素数, 其中 $a$ 和 $b$ 为整数.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "stem_md": "证明所有形如 $a + b\\sqrt{-6}$ 的数集, 其中 $a$ 和 $b$ 为整数, 不具有唯一分解性质.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "removed_following_general_definition",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "25",
+      "ordinal_in_container": 25,
+      "stem_md": "证明 $H$ 中两个元素的积仍然在 $H$ 中.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "validation_flags": [
+        "removed_following_biographical_text",
+        "undefined_symbol_from_discarded_general_text",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "26",
+      "ordinal_in_container": 26,
+      "stem_md": "$H$ 中的元素 $h \\neq1$ 被称为希尔伯特素数 (Hilbertprime) (是根据德国著名数学家大卫·希尔伯特的名字命名的), 如果它能被写成 $H$ 中两个整数的乘积的唯一方法是 $h = h \\cdot 1 = 1 \\cdot h$. 求20个最小的希尔伯特素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "27",
+      "ordinal_in_container": 27,
+      "stem_md": "证明 $H$ 中的每个元素都可以被分解成希尔伯特素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "28",
+      "ordinal_in_container": 28,
+      "stem_md": "通过求693的两种不同的分解为希尔伯特素数的方式证明, 把 $H$ 中的元素分解为希尔伯特素数的方式不是唯一的.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "29",
+      "ordinal_in_container": 29,
+      "stem_md": "哪些正整数 $n$ 可以被所有不超过 $\\sqrt{n}$ 的整数整除?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "30",
+      "ordinal_in_container": 30,
+      "stem_md": "求下面每对整数的最小公倍数.a) 8, 12 b) 14, 15 c) 28, 35 d) 111, 300 e) 256, 5040 f) 343, 999",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "31",
+      "ordinal_in_container": 31,
+      "stem_md": "求下面每对整数的最小公倍数.a) 7, 11 b) 12, 18 c) 25, 30 d) 101, 333 e) 1331, 5005 f) 5040, 7700",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "32",
+      "ordinal_in_container": 32,
+      "stem_md": "求下面每对整数的最大公因子和最小公倍数.a) $2 \\cdot 3^25^3$, $2^23^37^2$b) $2 \\cdot 3 \\cdot 5 \\cdot 7$, $7 \\cdot 11 \\cdot 13$c) $2^83^65^411^{13}$, $2 \\cdot 3 \\cdot 5 \\cdot 11 \\cdot 13$d) $41^{101} 47^{43} 103^{1001}$, $41^{11} 43^{47} 83^{111}$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "33",
+      "ordinal_in_container": 33,
+      "stem_md": "求下面每对整数的最大公因子和最小公倍数.a) $2^23^35^37^7$, $2^73^55^37^2$b) $2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13$, $17 \\cdot 19 \\cdot 23 \\cdot 29$c) $2^95^711^{13}$, $2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13$d) $41^{11} 79^{111} 101^{1001}$, $41^{11} 83^{111} 101^{1000}$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "34",
+      "ordinal_in_container": 34,
+      "stem_md": "证明正整数 $a$ 和 $b$ 的每个公倍数都可以被 $a$ 和 $b$ 的最小公倍数整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "35",
+      "ordinal_in_container": 35,
+      "stem_md": "周期蝉是一种有着非常长时间的幼虫阶段和很短的成虫生命的昆虫. 对每种幼虫周期为17年的周期蝉, 存在一种相似的幼虫周期为13年的周期蝉. 如果1900年在某一特别的地区出现了17年和13年的两种蝉, 那么它们下次都出现在这个地区将是什么时候?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "36",
+      "ordinal_in_container": 36,
+      "stem_md": "哪对整数 $a$ 和 $b$ 有最大公因子18和最小公倍数540?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "37",
+      "ordinal_in_container": 37,
+      "stem_md": "证明: 如果 $a, b$ 为正整数, 则 $(a, b) \\mid [a, b]$. 什么时候 $(a, b) = [a, b]$?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "38",
+      "ordinal_in_container": 38,
+      "stem_md": "证明: 如果 $a, b$ 为正整数, 则存在 $a$ 的因子 $c$ 和 $b$ 的因子 $d$, 使得 $(c, d) = 1$ 且 $cd = [a, b]$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "39",
+      "ordinal_in_container": 39,
+      "stem_md": "证明: 如果 $a, b$ 和 $c$ 为整数, 则 $[a, b] \\mid c$ 当且仅当 $a \\mid c$ 且 $b \\mid c$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "40",
+      "ordinal_in_container": 40,
+      "stem_md": "用引理3.4证明: 如果 $p$ 为素数, $a$ 为整数且 $p \\mid a^2$, 则 $p \\mid a$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "41",
+      "ordinal_in_container": 41,
+      "stem_md": "证明: 如果 $p$ 为素数, $a$ 为整数, 且 $n$ 为正整数使得 $p \\mid a^n$, 则 $p \\mid a$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "42",
+      "ordinal_in_container": 42,
+      "stem_md": "证明: 如果 $a, b$ 和 $c$ 为整数, 且 $c \\mid ab$, 则 $c \\mid (a, c)(b, c)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "43",
+      "ordinal_in_container": 43,
+      "stem_md": "a) 证明: 如果 $a$ 和 $b$ 为正整数, $(a, b) = 1$, 则对所有正整数 $n$, 均有 $(a^n, b^n) = 1$.b) 用 (a) 中结果证明: 如果 $a$ 和 $b$ 为满足 $a^n \\mid b^n$ 的整数, 其中 $n$ 为正整数, 则 $a \\mid b$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "44",
+      "ordinal_in_container": 44,
+      "stem_md": "证明 $\\sqrt[3]{5}$ 为无理数:a) 用类似于例3.20的方法证明;b) 用定理3.18.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "reconstructed_from_split_candidate",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "45",
+      "ordinal_in_container": 45,
+      "stem_md": "证明 $\\sqrt{2} + \\sqrt{3}$ 为无理数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "46",
+      "ordinal_in_container": 46,
+      "stem_md": "证明 $\\log_23$ 为无理数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "47",
+      "ordinal_in_container": 47,
+      "stem_md": "证明 $\\log_pb$ 为无理数, 其中 $p$ 为素数, $b$ 为正整数, 且不是 $p$ 的二阶或更高阶幂.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "48",
+      "ordinal_in_container": 48,
+      "stem_md": "设 $n$ 为大于1的正整数. 证明 $1 + \\frac{1}{2} + \\frac{1}{3} + \\cdots + \\frac{1}{n}$ 不是整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "49",
+      "ordinal_in_container": 49,
+      "stem_md": "证明: 如果 $a$ 和 $b$ 为正整数, 则 $(a, b) = (a + b, [a, b])$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "50",
+      "ordinal_in_container": 50,
+      "stem_md": "求两个整数, 其和为798, 最小公倍数为10780. (提示: 利用习题49.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "validation_flags": [
+        "reconstructed_from_split_candidate",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "51",
+      "ordinal_in_container": 51,
+      "stem_md": "证明:如果 $a, b$ 和 $c$ 为正整数,则 $([a, b], c) = [(a, c), (b, c)], [(a, b), c] = ([a, c], [b, c])$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 801,
+      "source_line_end": 801,
+      "validation_flags": [
+        "removed_following_general_definition",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "52",
+      "ordinal_in_container": 52,
+      "stem_md": "求 $[6, 10, 15]$ 和 $[7, 11, 13]$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 801,
+      "source_line_end": 801,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "53",
+      "ordinal_in_container": 53,
+      "stem_md": "证明 $[a_1, a_2, \\cdots, a_{n-1}, a_n] = [[a_1, a_2, \\cdots, a_{n-1}], a_n]$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 801,
+      "source_line_end": 801,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "54",
+      "ordinal_in_container": 54,
+      "stem_md": "设 $n$ 为正整数,问有多少对正整数满足 $[a, b] = n$?(提示:考虑 $n$ 的素因子分解.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 801,
+      "source_line_end": 801,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "55",
+      "ordinal_in_container": 55,
+      "stem_md": "a) 证明:如果 $a, b$ 和 $c$ 为正整数,则\n\n$$\\max(a, b, c) = a + b + c - \\min(a, b) - \\min(a, c) - \\min(b, c) + \\min(a, b, c).$$\n\nb) 用 (a) 的结果证明\n\n$$[a, b, c] = \\frac{abc(a, b, c)}{(a, b)(a, c)(b, c)}.$$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 801,
+      "source_line_end": 808,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "56",
+      "ordinal_in_container": 56,
+      "stem_md": "推广习题55的结果,求一个关于 $(a_1, a_2, \\cdots, a_n)$ 和 $[a_1, a_2, \\cdots, a_n]$ 的公式,其中 $a_1, a_2, \\cdots, a_n$ 为正整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "57",
+      "ordinal_in_container": 57,
+      "stem_md": "证明:如果 $a, b$ 和 $c$ 为正整数,则 $(a, b, c)[ab, ac, bc] = abc$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "58",
+      "ordinal_in_container": 58,
+      "stem_md": "证明:如果 $a, b$ 和 $c$ 为正整数,则 $[a, b, c](ab, ac, bc) = abc$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "59",
+      "ordinal_in_container": 59,
+      "stem_md": "证明:如果 $a, b$ 和 $c$ 为正整数,则 $([a, b], [a, c][b, c]) = [(a, b), (a, c), (b, c)]$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "60",
+      "ordinal_in_container": 60,
+      "stem_md": "证明存在无穷多形如 $6k+5$ 的素数,其中 $k$ 为正整数.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "61",
+      "ordinal_in_container": 61,
+      "stem_md": "证明:如果 $a$ 和 $b$ 为正整数,则等差数列 $a, a+b, a+2b, \\cdots$ 包含任意数目的相继的合数项.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "62",
+      "ordinal_in_container": 62,
+      "stem_md": "求下列整数的素因子分解.a) $10^6 - 1$b) $10^8 - 1$c) $2^{15} - 1$d) $2^{24} - 1$e) $2^{30} - 1$f) $2^{36} - 1$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "63",
+      "ordinal_in_container": 63,
+      "stem_md": "一个折扣店卖一款照相机,价格低于其正常的零售价99美元,但高于1美元. 如果他们卖出了价值8137美元的照相机,并且打折的照相机价格是个整数,那么他们一共卖出多少部照相机?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "64",
+      "ordinal_in_container": 64,
+      "stem_md": "一个出版公司卖出了价值375961美元的某种书. 如果这种书的价格为大于1美元的整数,那么他们一共卖出了多少本这种书?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "65",
+      "ordinal_in_container": 65,
+      "stem_md": "如果一个商店以促销价卖出价值139499美元的一批电子管理器,管理器的价格是介于300美元和1美元之间的一个整数,那么他们一共卖出了多少电子管理器?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "66",
+      "ordinal_in_container": 66,
+      "stem_md": "证明:如果 $a$ 和 $b$ 为正整数,则 $a^2 \\mid b^2$ 意味着 $a \\mid b$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "67",
+      "ordinal_in_container": 67,
+      "stem_md": "证明:如果 $a, b$ 和 $c$ 为正整数,且 $(a, b) = 1, ab = c^n$,则存在正整数 $d$ 和 $e$,使得 $a = d^n, b = e^n$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "68",
+      "ordinal_in_container": 68,
+      "stem_md": "证明:如果 $a_1, a_2, \\cdots, a_n$ 为两两互素的整数,则 $[a_1, a_2, \\cdots, a_n] = a_1a_2 \\cdotsa_n$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "69",
+      "ordinal_in_container": 69,
+      "stem_md": "证明在由 $n+1$ 个不超过 $2n$ 的正整数构成的任意集合中,必存在一个整数能够整除这个集合中的另一个整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "70",
+      "ordinal_in_container": 70,
+      "stem_md": "证明只要 $m$ 和 $n$ 为正整数,则 $(m+n)!/m!n!$ 为整数.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "71",
+      "ordinal_in_container": 71,
+      "stem_md": "求方程 $m^n = n^m$ 的所有解,其中 $m$ 和 $n$ 为整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "72",
+      "ordinal_in_container": 72,
+      "stem_md": "设 $p_1, p_2, \\cdots, p_n$ 为前 $n$ 个素数,设 $m$ 为满足 $1 < m < n$ 的一个整数,$Q$ 为这列数中 $m$ 个素数的乘积,$R$ 为剩下的素数的乘积. 证明 $Q+R$ 不能被这列数中任何一个素数整除,且必存在素因子不在这列数中. 这样我们就可以推出有无穷多个素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "73",
+      "ordinal_in_container": 73,
+      "stem_md": "本习题给出存在无穷多个素数的另一个证明. 假定恰有 $r$ 个素数 $p_1, p_2, \\cdots, p_r$. 设 $Q_k = \\left( \\prod_{j=1}^rp_j \\right) / p_k$, $k=1, 2, \\cdots, r$. 设 $S = \\sum_{j=1}^rQ_j$. 证明 $S$ 必存在一个素因子不在这 $r$ 个素数中. 这样就得到素数有无穷多的结论. (这个证明是由G. Métrod在1917年发表的.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "validation_flags": [
+        "removed_running_header",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "74",
+      "ordinal_in_container": 74,
+      "stem_md": "证明:如果 $p$ 为素数且 $1 \\leqslant k < p$,则二项式系数 $\\binom{p}{k}$ 能够被 $p$ 整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 813,
+      "source_line_end": 814,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "75",
+      "ordinal_in_container": 75,
+      "stem_md": "证明在 $n!$ 的素因子分解中,存在至少一个素因子的方幂为1. 其中 $n$ 为整数,$n > 1$. (提示:利用伯特兰公设.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 815,
+      "source_line_end": 815,
+      "validation_flags": [
+        "reconstructed_from_split_candidate",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "76",
+      "ordinal_in_container": 76,
+      "stem_md": "假定 $p_1, \\cdots, p_j$ 为按照升序列出的前 $j$ 个素数. 记 $N(x)$ 为不超过整数 $x$ 且不能被大于 $p_j$ 的素数整除的整数 $n$ 的个数.a) 证明不能被大于 $p_j$ 的素数整除的每个整数都可以写成 $n = r^2s$ 的形式,其中 $s$ 为无平方因子整数.b) 观察由 $p_k^{e_k}$ 的乘积构成的整数 $n$ 的素因子分解,证明只存在 $2^j$ 个如 (a) 中所述的 $s$ 的可能值,其中 $0 \\leqslant k \\leqslant j$, $e_k$ 为0或1.c) 证明:如果 $n \\leqslant x$,则 $r \\leqslant \\sqrt{n} \\leqslant \\sqrt{x}$,其中 $r$ 是 (a) 中的数. 这样得到存在不超过 $\\sqrt{x}$ 个可能的 $r$ 的值. 因此 $N(x) \\leqslant 2^j \\sqrt{x}$.d) 证明:如果素数的数目有限,$p_j$ 为最大的素数,则对所有整数 $x$,都有 $N(x) = x$.e) 根据 (c) 和 (d) 证明 $x \\leqslant 2^j \\sqrt{x}$,因此对所有 $x$, $x \\leqslant 2^{2j}$,导致矛盾. 这样我们得到一定存在无穷多个素数.\n\n*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 819,
+      "source_line_end": 821,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "77",
+      "ordinal_in_container": 77,
+      "stem_md": "本习题基于A. Auric在1915年发表的由算术基本定理发展出的一个存在无穷多个素数的证明. 假定恰存在 $r$ 个素数,$p_1 < p_2 < \\cdots < p_r$. 假设 $n$ 为正整数,设 $Q = p_r^n$.a) 证明满足 $1 \\leqslant m \\leqslant Q$ 的整数 $m$ 可以被唯一地写成 $m = p_1^{e_1} p_2^{e_2} \\cdotsp_r^{e_r}$,其中 $e_i \\geqslant 0$, $i = 1, 2, \\cdots, r$. 进一步,证明对于这样分解的整数 $m$, $p_1^{e_1} \\leqslant m \\leqslant Q = p_r^n$.b) 设 $C = (\\log p_r) / (\\log p_1)$. 证明对于 $i = 1, 2, \\cdots, r$,有 $e_i \\leqslant nC$,并且 $Q$ 不超过整数 $m$ 的素幂分解中的次数构成的 $r$ 元组 $(e_1, e_2, \\cdots, e_r)$ 的个数,其中 $1 \\leqslant m \\leqslant Q$.c) 从 (b) 中得到 $Q = p_r^n \\leqslant (Cn + 1)^r \\leqslant n^r (C + 1)^r$.d) 证明 (c) 中的不等式对 $n$ 的充分大的值不成立. 这样就得到一定存在无穷多个素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 821,
+      "source_line_end": 824,
+      "validation_flags": [
+        "removed_following_general_definition",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "78",
+      "ordinal_in_container": 78,
+      "stem_md": "对所有不超过12的正整数,求 $S(n)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 825,
+      "source_line_end": 826,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "79",
+      "ordinal_in_container": 79,
+      "stem_md": "对 $n = 40, 41$ 和43,求 $S(n)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 827,
+      "source_line_end": 828,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "80",
+      "ordinal_in_container": 80,
+      "stem_md": "证明只要 $p$ 为素数,则 $S(p) = p$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 829,
+      "source_line_end": 829,
+      "validation_flags": [
+        "removed_following_general_definition",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "81",
+      "ordinal_in_container": 81,
+      "stem_md": "对所有不超过11的正整数 $n$,求 $a(n)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 833,
+      "source_line_end": 833,
+      "validation_flags": [
+        "removed_trailing_marker",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "82",
+      "ordinal_in_container": 82,
+      "stem_md": "求 $a(12)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 836,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "83",
+      "ordinal_in_container": 83,
+      "stem_md": "证明只要 $p$ 为素数,则 $a(p) = p$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 837,
+      "source_line_end": 837,
+      "validation_flags": [
+        "removed_following_general_definition",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "84",
+      "ordinal_in_container": 84,
+      "stem_md": "对 $n$ 的下列值求 $\\text{rad}(n)$.a) 300 b) 44 c) 44004 d) 128128",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 841,
+      "source_line_end": 842,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "85",
+      "ordinal_in_container": 85,
+      "stem_md": "证明当 $n$ 为正整数时,$\\text{rad}(n) = n$ 当且仅当 $n$ 是无平方因子的.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 843,
+      "source_line_end": 844,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "86",
+      "ordinal_in_container": 86,
+      "stem_md": "当 $n$ 为正整数时,$\\text{rad}(n!)$ 的值是什么?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 845,
+      "source_line_end": 846,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "87",
+      "ordinal_in_container": 87,
+      "stem_md": "对所有的正整数 $m$ 和 $n$,证明 $\\text{rad}(mn) \\leqslant \\text{rad}(n) \\text{rad}(m)$. 对哪些正整数 $m$ 和 $n$ 等式成立?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 847,
+      "source_line_end": 847,
+      "validation_flags": [
+        "removed_following_general_text",
+        "removed_page_header",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "88",
+      "ordinal_in_container": 88,
+      "stem_md": "设 $p$ 为素数,$n$ 为正整数. 证明 $\\binom{2n}{n}$ 恰好被 $p$ 整除 $(\\lfloor2n/p \\rfloor - 2\\lfloorn/p \\rfloor) + (\\lfloor2n/p^2 \\rfloor - 2\\lfloorn/p^2 \\rfloor) + \\cdots + (\\lfloor2n/p^t \\rfloor - 2\\lfloorn/p^t \\rfloor)$ 次,其中 $t = \\lfloor \\log_p2n \\rfloor$. 因此如果 $p'$ 整除 $\\binom{2n}{n}$,则 $p' \\leqslant 2n$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 853,
+      "source_line_end": 854,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "89",
+      "ordinal_in_container": 89,
+      "stem_md": "利用习题88证明\n\n$$\\binom{2n}{n} \\leqslant (2n)^{\\pi(2n)}.$$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 855,
+      "source_line_end": 858,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "90",
+      "ordinal_in_container": 90,
+      "stem_md": "证明在 $n$ 和 $2n$ 之间的所有素数的乘积介于 $\\binom{2n}{n}$ 和 $n^{\\pi(2n) - \\pi(n)}$ 之间.(提示:使用如下事实,即 $n$ 和 $2n$ 之间的每个素数都能够整除 $(2n)!$,而不能整除 $(n!)^2$.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 859,
+      "source_line_end": 860,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "91",
+      "ordinal_in_container": 91,
+      "stem_md": "利用习题89和90来证明\n\n$$\\pi(2n) - \\pi(n) < n \\log 4 / \\log n.$$\n\n*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 861,
+      "source_line_end": 865,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "92",
+      "ordinal_in_container": 92,
+      "stem_md": "利用习题91来证明\n\n$$\\begin{aligned} \\pi(2n) &= (\\pi(2n) - \\pi(n)) + (\\pi(n) - \\pi(n/2)) + (\\pi(n/2) - \\pi(n/4)) \\\\ &+ \\cdots \\leqslant n \\log 64 / \\log n. \\end{aligned}$$\n\n*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 865,
+      "source_line_end": 869,
+      "validation_flags": [
+        "reconstructed_from_split_candidate",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "93",
+      "ordinal_in_container": 93,
+      "stem_md": "利用习题89和92来证明存在正常数 $c_1$ 和 $c_2$,使得\n\n$$c_1x / \\log x < \\pi(x) < c_2x / \\log x$$\n\n对所有 $x \\geqslant 2$ 成立. (将此结果与3.2节定理3.4所叙述的素数定理给出的更强的结论进行比较.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 869,
+      "source_line_end": 873,
+      "validation_flags": [
+        "stopped_before_next_container",
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T06:59:48+00:00"
+}

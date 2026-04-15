@@ -1,0 +1,118 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch14__本章导言__例题__l4",
+  "section_flags": [
+    "contains_non_item_intro_text",
+    "contains_definitions_and_theorems_outside_examples",
+    "contains_page_headers_or_section_headers_removed",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例14.1",
+      "ordinal_in_container": 1,
+      "stem_md": "由于 $(2-\\mathrm{i})(5+3\\mathrm{i}) = 13+\\mathrm{i}$,故有 $2-\\mathrm{i} \\mid 13+\\mathrm{i}$。但是 $3+2\\mathrm{i} \\nmid6+5\\mathrm{i}$,因为",
+      "solution_md": "$$\\frac{6+5\\mathrm{i}}{3+2\\mathrm{i}} = \\frac{(6+5\\mathrm{i})(3-2\\mathrm{i})}{(3+2\\mathrm{i})(3-2\\mathrm{i})} = \\frac{28+3\\mathrm{i}}{13} = \\frac{28}{13} + \\frac{3\\mathrm{i}}{13}$$\n\n不是高斯整数.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 59,
+      "source_line_end": 64,
+      "validation_flags": []
+    },
+    {
+      "item_type": "example",
+      "item_label": "例14.2",
+      "ordinal_in_container": 2,
+      "stem_md": "可以看出对任意高斯整数 $a+b\\mathrm{i}$,均有 $-\\mathrm{i} \\mid (a+b\\mathrm{i})$,这是因为不论 $a, b$ 取何整数值,都有 $a+b\\mathrm{i} = -\\mathrm{i}(-b+a\\mathrm{i})$。除了 $-\\mathrm{i}$ 之外,能够整除任意一个高斯整数的只有 $1, -1$ 和 $\\mathrm{i}$。在本节的后半部分,我们将会看到为什么会是这样.",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 65,
+      "source_line_end": 66,
+      "validation_flags": [
+        "no_explicit_solution_split",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例14.3",
+      "ordinal_in_container": 3,
+      "stem_md": "能够被 $3+2\\mathrm{i}$ 整除的高斯整数是 $(3+2\\mathrm{i})(a+b\\mathrm{i})$,其中 $a, b$ 是有理整数。注意到 $(3+2\\mathrm{i})(a+b\\mathrm{i}) = 3a+2\\mathrm{i}a+3\\mathrm{i}b+2\\mathrm{i}^2b = (3a-2b) + \\mathrm{i}(2a+3b)$.我们在图14.1中标示出了这些高斯整数.\n\n<!-- Image (173, 373, 781, 703) -->\n\n图14.1被 $3+2\\mathrm{i}$ 整除的高斯整数",
+      "solution_md": "<!-- Image (173, 373, 781, 703) -->\n图14.1被 $3+2\\mathrm{i}$ 整除的高斯整数\n高斯整数的整除也满足有理整数整除的一些相同的性质。例如,若 $\\alpha, \\beta$ 和 $\\gamma$ 是高斯整数,$\\alpha \\mid \\beta, \\beta \\mid \\gamma$,则 $\\alpha \\mid \\gamma$。再者,若 $\\alpha, \\beta, \\gamma, \\nu$ 和 $\\mu$ 是高斯整数,$\\gamma \\mid \\alpha, \\gamma \\mid \\beta$,则 $\\gamma \\mid (\\mu\\alpha + \\nu\\beta)$。这些性质留给读者自行验证.\n在有理整数中,恰有两个整数是1的因子,就是1和 -1。现在我们要决定哪些高斯整数是1的因子。首先,我们给出下述定义.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 67,
+      "source_line_end": 76,
+      "validation_flags": [
+        "trimmed_trailing_non_example_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例14.4",
+      "ordinal_in_container": 4,
+      "stem_md": "高斯整数 $-2+3\\mathrm{i}$ 的相伴是 $-2+3\\mathrm{i}, -(-2+3\\mathrm{i})=2-3\\mathrm{i}, \\mathrm{i}(-2+3\\mathrm{i})=-2\\mathrm{i}+3\\mathrm{i}^2=-3-2\\mathrm{i}$ 和 $-\\mathrm{i}(-2+3\\mathrm{i})=2\\mathrm{i}-3\\mathrm{i}^2=3+2\\mathrm{i}$. $\\blacktriangleleft$",
+      "solution_md": "一个有理整数是素数当且仅当它不能被除了 $1, -1$, 它自身及其相反数以外的其他整数整除. 为了定义高斯素数, 我们希望整除性能忽略掉单位和相伴.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 97,
+      "source_line_end": 100,
+      "validation_flags": [
+        "trimmed_trailing_section_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例14.5",
+      "ordinal_in_container": 5,
+      "stem_md": "我们可以用定理14.5来证明 $2-\\mathrm{i}$ 是高斯素数, 因为 $N(2-\\mathrm{i})=2^2+1^2=5$, 而",
+      "solution_md": "5是有理素数. 再由 $5=(2+\\mathrm{i})(2-\\mathrm{i})$ 可知, 5不是高斯素数. 类似地, $2+3\\mathrm{i}$ 是高斯素数, 因为 $N(2+3\\mathrm{i})=2^{2}+3^{2}=13$, 而13是有理素数. 进而13不是高斯素数, 因为 $13=(2+3\\mathrm{i})(2-3\\mathrm{i})$.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 115,
+      "source_line_end": 120,
+      "validation_flags": [
+        "dropped_page_header"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例14.6",
+      "ordinal_in_container": 6,
+      "stem_md": "整数3是高斯素数, 我们下面会给出证明, 但是 $N(3)=N(3+0\\mathrm{i})=3^{2}+0^{2}=9$ 不是有理素数. 现在证明3是高斯素数. 假设 $3=(a+b\\mathrm{i})(c+d\\mathrm{i})$, 其中 $a+b\\mathrm{i}$ 和 $c+d\\mathrm{i}$ 不是单位. 等式两边同时取范数, 我们有",
+      "solution_md": "$$N(3)=N((a+b\\mathrm{i})\\cdot(c+d\\mathrm{i})).$$\n\n由定理14.1的 (ii) 可得\n\n$$9=N(a+\\mathrm{i}b)N(c+\\mathrm{i}d).$$\n\n因为 $a+\\mathrm{i}b$ 和 $c+\\mathrm{i}d$ 都不是单位, $N(a+\\mathrm{i}b)\\neq1$, $N(c+\\mathrm{i}d)\\neq1$, 所以 $N(a+\\mathrm{i}b)=N(c+\\mathrm{i}d)=3$. 也就是说 $N(a+\\mathrm{i}b)=a^{2}+b^{2}=3$, 而这是不可能的, 因为3不是两个有理整数的平方和. 从而证明了3是高斯素数.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 123,
+      "source_line_end": 134,
+      "validation_flags": [
+        "trimmed_trailing_section_transition"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例14.7",
+      "ordinal_in_container": 7,
+      "stem_md": "为判断2是否是高斯素数, 我们来看是否存在非单位高斯整数 $\\alpha$ 和 $\\beta$ 使得 $2=\\alpha\\beta$, 其中 $\\alpha=a+\\mathrm{i}b$, $\\beta=c+\\mathrm{i}d$. 若 $2=\\alpha\\beta$, 取范数, 则有",
+      "solution_md": "$$N(2)=N(\\alpha)N(\\beta).$$\n\n因为 $N(2)=N(2+0\\mathrm{i})=2^{2}+0^{2}=4$, 所以有\n\n$$N(\\alpha)N(\\beta)=(a^{2}+b^{2})(c^{2}+d^{2})=4.$$\n\n由 $\\alpha$ 和 $\\beta$ 都不是单位可知 $N(\\alpha)\\neq1$, $N(\\beta)\\neq1$. 这表明 $a^{2}+b^{2}=c^{2}+d^{2}=2$, 所以 $a$, $b$, $c$, $d$ 只能取1或 $-1$. 因此, $\\alpha$ 和 $\\beta$ 只可能是 $1+\\mathrm{i}$, $-1+\\mathrm{i}$, $1-\\mathrm{i}$ 或 $-1-\\mathrm{i}$. 通过验证, 我们发现, 当 $\\alpha=1+\\mathrm{i}$, $\\beta=1-\\mathrm{i}$ 时, 有 $2=\\alpha\\beta$. 因此我们断定2不是高斯素数, 因为有 $2=(1+\\mathrm{i})(1-\\mathrm{i})$.\n\n由于 $N(1+\\mathrm{i})=N(1-\\mathrm{i})=2$, 而2是素数, 由定理14.5即可得知 $1+\\mathrm{i}$ 和 $1-\\mathrm{i}$ 都是高斯素数.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 135,
+      "source_line_end": 154,
+      "validation_flags": [
+        "trimmed_trailing_section_summary_and_next_section_intro"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例14.8",
+      "ordinal_in_container": 8,
+      "stem_md": "说明了如何计算定理14.6的证明过程中的商和余数. 这个例子也表明了这些取值并非是唯一的,从而意味着存在其他可能的值也满足定理的结论.\n\n令 $\\alpha = 13 + 20\\mathrm{i}$, $\\beta = -3 + 5\\mathrm{i}$. 我们按照定理14.6的证明中的步骤来找 $\\gamma$ 和 $\\rho$ 使得 $\\alpha = \\beta\\gamma + \\rho$,而且 $N(\\rho) < N(\\beta)$,也就是 $13 + 20\\mathrm{i} = (-3 + 5\\mathrm{i})\\gamma + \\rho$ 且 $0 \\leqslant N(\\rho) < N(-3 + 5\\mathrm{i}) = 34$. 首先,用 $\\beta$ 去除 $\\alpha$ 可得",
+      "solution_md": "$$\\frac{13 + 20\\mathrm{i}}{-3 + 5\\mathrm{i}} = \\frac{61}{34} - \\frac{125}{34}\\mathrm{i}.$$\n\n然后,我们找到最接近 $\\frac{61}{34}$ 和 $-\\frac{125}{34}$ 的整数,分别是2和 -4. 因此,我们可以取 $\\gamma = 2 - 4\\mathrm{i}$ 作为商. 对应的余数为 $\\rho = \\alpha - \\beta\\gamma = (13 + 20\\mathrm{i}) - (-3 + 5\\mathrm{i})\\gamma = (13 + 20\\mathrm{i}) - (-3 + 5\\mathrm{i})(2 - 4\\mathrm{i}) = -1 - 2\\mathrm{i}$. 通过计算 $N(-1 - 2\\mathrm{i}) = 5 < N(-3 + 5\\mathrm{i}) = 34$ 可知 $N(\\rho) < N(\\beta)$.\n\n除了按照定理14.6的证明构造出来的 $\\gamma$ 和 $\\rho$ 以外,还可以选择其他的值,同样也满足带余除法的结论. 例如,我们可以取 $\\gamma = 2 - 3\\mathrm{i}$, $\\rho = 4 + \\mathrm{i}$,这是因为 $13 + 20\\mathrm{i} = (-3 + 5\\mathrm{i})(2 - 3\\mathrm{i}) + (4 + \\mathrm{i})$,而且 $N(4 + \\mathrm{i}) = 17 < N(-3 + 5\\mathrm{i}) = 34$. (参看习题19.)◄",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 187,
+      "source_line_end": 196,
+      "validation_flags": [
+        "merged_duplicate_candidate_split_same_example",
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:24:53+00:00"
+}

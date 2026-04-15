@@ -1,0 +1,50 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch08__8.1习题__8.1节计算和程序设计练习__l108",
+  "section_flags": [
+    "dropped_container_intro_text"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "找出不同英文文本中字母的出现频率, 例如一个计算机程序或者一本小说.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 109,
+      "source_line_end": 109,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "用仿射变换加密某信息, 用其作为密文请你的同学破解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 109,
+      "source_line_end": 109,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "利用字母频率分析, 破解你的同学用仿射变换加密的信息.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 109,
+      "source_line_end": 110,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:09:17+00:00"
+}

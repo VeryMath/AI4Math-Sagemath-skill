@@ -1,0 +1,400 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 3,
+  "chapter_title": "素数和最大公因子",
+  "section_title": "3.2素数的分布",
+  "container_title": "3.6节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第03章-素数和最大公因子.md",
+  "source_line_start": 1030,
+  "source_line_end": 1090,
+  "raw_markdown": "1. 求下面正整数的素因子分解.a) 33776925 \\quad b) 210733237 \\quad c) 1359170111 2. 求下面正整数的素因子分解.a) 33108075 \\quad b) 7300977607 \\quad c) 4165073376607 3. 利用费马分解方法,分解下面的正整数.a) 143 \\quad b) 2279 \\quad c) 43 \\quad d) 11413 4. 利用费马分解方法,分解下面的正整数.a) 8051 \\quad b) 73 \\quad c) 46009 \\quad d) 11021 \\quad e) 3200399 \\quad f) 24681023 5. 证明完全平方数的最后两个十进制数字一定是下列数对之一:00, e1, e4, 25, o6, e9,其中e表示任意偶数字,o表示任意奇数字. (提示:证明 $n^2, (50+n)^2$ 和 $(50-n)^2$ 都有相同的末尾数字,因此考虑那些在范围 $0 \\leqslant n \\leqslant 25$ 中的整数 $n$.)6. 解释为什么习题5的结果可以被用来加速费马因子分解方法.\n\n素数和最大公因子\n\n7. 证明:如果 $n$ 的最小素因子为 $p$,则对于 $x>(n+p^2)/(2p)$,除了 $x=(n+1)/2$ 这个例外,$x^2-n$ 都不是完全平方数.\n\n习题8~10包含Draim因子分解方法. 为了使用这个方法来寻找正整数 $n=n_1$ 的因子,我们由使用带余除法开始,得到\n\n$$n_1 = 3q_1 + r_1, \\quad 0 \\leqslant r_1 < 3.$$\n\n令 $m_1 = n_1$,取\n\n$$m_2 = m_1 - 2q_1, \\quad n_2 = m_2 + r_1.$$\n\n我们再次应用带余除法,得到\n\n$$n_2 = 5q_2 + r_2, \\quad 0 \\leqslant r_2 < 5,$$\n\n并且取\n\n$$m_3 = m_2 - 2q_2, \\quad n_3 = m_3 + r_2.$$\n\n反复应用带余除法递推下去,记\n\n$$n_k = (2k+1)q_k + r_k, \\quad 0 \\leqslant r_k < 2k+1,$$\n\n并定义\n\n$$m_k = m_{k-1} - 2q_{k-1}, \\quad n_k = m_k + r_{k-1}.$$\n\n当得到余数 $r_k=0$ 时停止.\n\n8. 证明 $n_k = kn_1 - (2k+1)(q_1+q_2+\\cdots+q_{k-1})$,$m_k = n_1 - 2(q_1+q_2+\\cdots+q_{k-1})$.\n\n9. 证明:如果 $(2k+1) \\mid n$,则 $(2k+1) \\mid n_k$ 且 $n = (2k+1)m_{k+1}$.\n\n10. 用Draim分解法分解5899.\n\n在习题11~13中,我们给出被称为欧拉算法的一个因子分解方法. 当被分解的整数为奇数且能够用两种不同方法写成两个平方数的和时,可以应用这个方法. 设 $n$ 为奇数,且设 $n=a^2+b^2=c^2+d^2$,其中 $a$ 和 $c$ 为正奇数,$b$ 和 $d$ 为正偶数.\n\n11. 设 $u=(a-c, b-d)$. 证明 $u$ 为偶数,且如果 $r=(a-c)/u$,$s=(d-b)/u$,则 $(r, s)=1$,$r(a+c)=s(d+b)$,且 $s \\mid (a+c)$.\n\n12. 设 $sv=a+c$. 证明 $rv=d+b$,$v=(a+c, d+b)$,且 $v$ 为偶数.\n\n13. 证明 $n$ 可以被分解为 $n = [(\\mu/2)^2 + (v/2)^2](r^2+s^2)$.\n\n14. 用欧拉算法分解下列整数.a) $221 = 10^2 + 11^2 = 5^2 + 14^2$b) $2501 = 50^2 + 1^2 = 49^2 + 10^2$c) $1\\,000\\,009 = 1000^2 + 3^2 = 972^2 + 235^2$\n\n15. 证明通过等式 $4x^4+1 = (2x^2+2x+1)(2x^2-2x+1)$,容易证明所有形如 $2^{4n+2}+1$ 的数都可以被分解. 应用这个等式分解 $2^{18}+1$.\n\n16. 证明:如果 $a$ 为正整数且 $a^m+1$ 为奇素数,则对某正整数 $n$,$m=2^n$.(提示:回顾等式 $a^m+1 = (a^k+1)(a^{k(l-1)} - a^{k(l-2)} + \\cdots - a^k + 1)$,其中 $m=kl$ 且 $l$ 为奇数.)\n\n17. 证明:如果 $n \\geqslant 2$,则 $F_n = 2^{2^n}+1$ 的十进制展式中最后一个数位是7.(提示:用数学归纳法证明 $2^{2^n}$ 的最后一个十进制数位为6.)\n\n18. 使用 $F_4 = 2^{2^4}+1 = 65\\,537$ 的每个素因子都形如 $2^5k+1 = 64k+1$ 的这一事实,验证 $F_4$ 为素数.(你应该只需作一次试除法.)\n\n第3章\n\n19. 使用 $F_5 = 2^{2^5} + 1$ 的每个素因子都形如 $2^7k + 1 = 128k + 1$ 的这一事实,证明 $F_5$ 的素分解为 $F_5 = 641 \\cdot 6\\,700\\,417$.20. 求所有形如 $2^{2^n} + 5$ 的素数,这里 $n$ 为非负整数.21. 估计费马数 $F_n$ 的十进制展开数的位数.*22. $n$ 和 $F_n$ 的最大公因子是什么?其中 $n$ 为正整数. 证明你的结论的正确性.23. 证明形如 $2^m + 1$,其中 $m$ 为正整数,且为一个正整数的幂次(即形如 $n^k$,其中 $n$ 和 $k$ 为正整数且 $k \\geqslant 2$)的唯一整数出现在 $m = 3$ 时.24. 用费马因子分解法分解 $kn$,其中 $k$ 是一个较小的正整数,有时比用这个方法分解 $n$ 还简单. 证明用费马因子分解法分解 $901$,且分解 $3 \\cdot 901 = 2703$ 比分解 $901$ 更简单.3.6节计算和程序设计练习",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 1031,
+      "source_line_end": 1031,
+      "candidate_stem_md": "求下面正整数的素因子分解.a) 33776925 \\quad b) 210733237 \\quad c) 1359170111",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求下面正整数的素因子分解.a) 33776925 \\quad b) 210733237 \\quad c) 1359170111"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 1031,
+      "source_line_end": 1031,
+      "candidate_stem_md": "求下面正整数的素因子分解.a) 33108075 \\quad b) 7300977607 \\quad c) 4165073376607",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 求下面正整数的素因子分解.a) 33108075 \\quad b) 7300977607 \\quad c) 4165073376607"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 1031,
+      "source_line_end": 1031,
+      "candidate_stem_md": "利用费马分解方法,分解下面的正整数.a) 143 \\quad b) 2279 \\quad c) 43 \\quad d) 11413",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 利用费马分解方法,分解下面的正整数.a) 143 \\quad b) 2279 \\quad c) 43 \\quad d) 11413"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 1031,
+      "source_line_end": 1031,
+      "candidate_stem_md": "利用费马分解方法,分解下面的正整数.a) 8051 \\quad b) 73 \\quad c) 46009 \\quad d) 11021 \\quad e) 3200399 \\quad f) 24681023",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 利用费马分解方法,分解下面的正整数.a) 8051 \\quad b) 73 \\quad c) 46009 \\quad d) 11021 \\quad e) 3200399 \\quad f) 24681023"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 1031,
+      "source_line_end": 1031,
+      "candidate_stem_md": "证明完全平方数的最后两个十进制数字一定是下列数对之一:00, e1, e4, 25, o6, e9,其中e表示任意偶数字,o表示任意奇数字. (提示:证明 $n^2, (50+n)^2$ 和 $(50-n)^2$ 都有相同的末尾数字,因此考虑那些在范围 $0 \\leqslant n \\leqslant 25$ 中的整数 $n$.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 证明完全平方数的最后两个十进制数字一定是下列数对之一:00, e1, e4, 25, o6, e9,其中e表示任意偶数字,o表示任意奇数字. (提示:证明 $n^2, (50+n)^2$ 和 $(50-n)^2$ 都有相同的末尾数字,因此考虑那些在范围 $0 \\leqslant n \\leqslant 25$ 中的整数 $n$.)"
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 1031,
+      "source_line_end": 1034,
+      "candidate_stem_md": "解释为什么习题5的结果可以被用来加速费马因子分解方法.\n\n素数和最大公因子",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 解释为什么习题5的结果可以被用来加速费马因子分解方法.\n\n素数和最大公因子"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 1035,
+      "source_line_end": 1062,
+      "candidate_stem_md": "证明:如果 $n$ 的最小素因子为 $p$,则对于 $x>(n+p^2)/(2p)$,除了 $x=(n+1)/2$ 这个例外,$x^2-n$ 都不是完全平方数.\n\n习题8~10包含Draim因子分解方法. 为了使用这个方法来寻找正整数 $n=n_1$ 的因子,我们由使用带余除法开始,得到\n\n$$n_1 = 3q_1 + r_1, \\quad 0 \\leqslant r_1 < 3.$$\n\n令 $m_1 = n_1$,取\n\n$$m_2 = m_1 - 2q_1, \\quad n_2 = m_2 + r_1.$$\n\n我们再次应用带余除法,得到\n\n$$n_2 = 5q_2 + r_2, \\quad 0 \\leqslant r_2 < 5,$$\n\n并且取\n\n$$m_3 = m_2 - 2q_2, \\quad n_3 = m_3 + r_2.$$\n\n反复应用带余除法递推下去,记\n\n$$n_k = (2k+1)q_k + r_k, \\quad 0 \\leqslant r_k < 2k+1,$$\n\n并定义\n\n$$m_k = m_{k-1} - 2q_{k-1}, \\quad n_k = m_k + r_{k-1}.$$\n\n当得到余数 $r_k=0$ 时停止.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 证明:如果 $n$ 的最小素因子为 $p$,则对于 $x>(n+p^2)/(2p)$,除了 $x=(n+1)/2$ 这个例外,$x^2-n$ 都不是完全平方数.\n\n习题8~10包含Draim因子分解方法. 为了使用这个方法来寻找正整数 $n=n_1$ 的因子,我们由使用带余除法开始,得到\n\n$$n_1 = 3q_1 + r_1, \\quad 0 \\leqslant r_1 < 3.$$\n\n令 $m_1 = n_1$,取\n\n$$m_2 = m_1 - 2q_1, \\quad n_2 = m_2 + r_1.$$\n\n我们再次应用带余除法,得到\n\n$$n_2 = 5q_2 + r_2, \\quad 0 \\leqslant r_2 < 5,$$\n\n并且取\n\n$$m_3 = m_2 - 2q_2, \\quad n_3 = m_3 + r_2.$$\n\n反复应用带余除法递推下去,记\n\n$$n_k = (2k+1)q_k + r_k, \\quad 0 \\leqslant r_k < 2k+1,$$\n\n并定义\n\n$$m_k = m_{k-1} - 2q_{k-1}, \\quad n_k = m_k + r_{k-1}.$$\n\n当得到余数 $r_k=0$ 时停止."
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 1063,
+      "source_line_end": 1064,
+      "candidate_stem_md": "证明 $n_k = kn_1 - (2k+1)(q_1+q_2+\\cdots+q_{k-1})$,$m_k = n_1 - 2(q_1+q_2+\\cdots+q_{k-1})$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 证明 $n_k = kn_1 - (2k+1)(q_1+q_2+\\cdots+q_{k-1})$,$m_k = n_1 - 2(q_1+q_2+\\cdots+q_{k-1})$."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 1065,
+      "source_line_end": 1065,
+      "candidate_stem_md": "证明:如果 $(2k+",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 证明:如果 $(2k+"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 1065,
+      "source_line_end": 1065,
+      "candidate_stem_md": "\\mid n$,则 $(2k+",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) \\mid n$,则 $(2k+"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 1065,
+      "source_line_end": 1066,
+      "candidate_stem_md": "\\mid n_k$ 且 $n = (2k+1)m_{k+1}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) \\mid n_k$ 且 $n = (2k+1)m_{k+1}$."
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 1067,
+      "source_line_end": 1070,
+      "candidate_stem_md": "用Draim分解法分解5899.\n\n在习题11~13中,我们给出被称为欧拉算法的一个因子分解方法. 当被分解的整数为奇数且能够用两种不同方法写成两个平方数的和时,可以应用这个方法. 设 $n$ 为奇数,且设 $n=a^2+b^2=c^2+d^2$,其中 $a$ 和 $c$ 为正奇数,$b$ 和 $d$ 为正偶数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 用Draim分解法分解5899.\n\n在习题11~13中,我们给出被称为欧拉算法的一个因子分解方法. 当被分解的整数为奇数且能够用两种不同方法写成两个平方数的和时,可以应用这个方法. 设 $n$ 为奇数,且设 $n=a^2+b^2=c^2+d^2$,其中 $a$ 和 $c$ 为正奇数,$b$ 和 $d$ 为正偶数."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 1071,
+      "source_line_end": 1072,
+      "candidate_stem_md": "设 $u=(a-c, b-d)$. 证明 $u$ 为偶数,且如果 $r=(a-c)/u$,$s=(d-b)/u$,则 $(r, s)=1$,$r(a+c)=s(d+b)$,且 $s \\mid (a+c)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 设 $u=(a-c, b-d)$. 证明 $u$ 为偶数,且如果 $r=(a-c)/u$,$s=(d-b)/u$,则 $(r, s)=1$,$r(a+c)=s(d+b)$,且 $s \\mid (a+c)$."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 1073,
+      "source_line_end": 1074,
+      "candidate_stem_md": "设 $sv=a+c$. 证明 $rv=d+b$,$v=(a+c, d+b)$,且 $v$ 为偶数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 设 $sv=a+c$. 证明 $rv=d+b$,$v=(a+c, d+b)$,且 $v$ 为偶数."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 1075,
+      "source_line_end": 1076,
+      "candidate_stem_md": "证明 $n$ 可以被分解为 $n = [(\\mu/2)^2 + (v/2)^2](r^2+s^2)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 证明 $n$ 可以被分解为 $n = [(\\mu/2)^2 + (v/2)^2](r^2+s^2)$."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 1077,
+      "source_line_end": 1078,
+      "candidate_stem_md": "用欧拉算法分解下列整数.a) $221 = 10^2 + 11^2 = 5^2 + 14^2$b) $2501 = 50^2 + 1^2 = 49^2 + 10^2$c) $1\\,000\\,009 = 1000^2 + 3^2 = 972^2 + 235^2$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 用欧拉算法分解下列整数.a) $221 = 10^2 + 11^2 = 5^2 + 14^2$b) $2501 = 50^2 + 1^2 = 49^2 + 10^2$c) $1\\,000\\,009 = 1000^2 + 3^2 = 972^2 + 235^2$"
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 1079,
+      "source_line_end": 1080,
+      "candidate_stem_md": "证明通过等式 $4x^4+1 = (2x^2+2x+1)(2x^2-2x+1)$,容易证明所有形如 $2^{4n+2}+1$ 的数都可以被分解. 应用这个等式分解 $2^{18}+1$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 证明通过等式 $4x^4+1 = (2x^2+2x+1)(2x^2-2x+1)$,容易证明所有形如 $2^{4n+2}+1$ 的数都可以被分解. 应用这个等式分解 $2^{18}+1$."
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 1081,
+      "source_line_end": 1082,
+      "candidate_stem_md": "证明:如果 $a$ 为正整数且 $a^m+1$ 为奇素数,则对某正整数 $n$,$m=2^n$.(提示:回顾等式 $a^m+1 = (a^k+1)(a^{k(l-1)} - a^{k(l-2)} + \\cdots - a^k + 1)$,其中 $m=kl$ 且 $l$ 为奇数.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 证明:如果 $a$ 为正整数且 $a^m+1$ 为奇素数,则对某正整数 $n$,$m=2^n$.(提示:回顾等式 $a^m+1 = (a^k+1)(a^{k(l-1)} - a^{k(l-2)} + \\cdots - a^k + 1)$,其中 $m=kl$ 且 $l$ 为奇数.)"
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 19,
+      "item_type": "exercise",
+      "source_line_start": 1083,
+      "source_line_end": 1084,
+      "candidate_stem_md": "证明:如果 $n \\geqslant 2$,则 $F_n = 2^{2^n}+1$ 的十进制展式中最后一个数位是7.(提示:用数学归纳法证明 $2^{2^n}$ 的最后一个十进制数位为6.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. 证明:如果 $n \\geqslant 2$,则 $F_n = 2^{2^n}+1$ 的十进制展式中最后一个数位是7.(提示:用数学归纳法证明 $2^{2^n}$ 的最后一个十进制数位为6.)"
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 20,
+      "item_type": "exercise",
+      "source_line_start": 1085,
+      "source_line_end": 1088,
+      "candidate_stem_md": "使用 $F_4 = 2^{2^4}+1 = 65\\,537$ 的每个素因子都形如 $2^5k+1 = 64k+1$ 的这一事实,验证 $F_4$ 为素数.(你应该只需作一次试除法.)\n\n第3章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 使用 $F_4 = 2^{2^4}+1 = 65\\,537$ 的每个素因子都形如 $2^5k+1 = 64k+1$ 的这一事实,验证 $F_4$ 为素数.(你应该只需作一次试除法.)\n\n第3章"
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 21,
+      "item_type": "exercise",
+      "source_line_start": 1089,
+      "source_line_end": 1089,
+      "candidate_stem_md": "使用 $F_5 = 2^{2^5} + 1$ 的每个素因子都形如 $2^7k + 1 = 128k + 1$ 的这一事实,证明 $F_5$ 的素分解为 $F_5 = 641 \\cdot 6\\,700\\,417$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. 使用 $F_5 = 2^{2^5} + 1$ 的每个素因子都形如 $2^7k + 1 = 128k + 1$ 的这一事实,证明 $F_5$ 的素分解为 $F_5 = 641 \\cdot 6\\,700\\,417$."
+    },
+    {
+      "item_label": "20",
+      "ordinal_in_container": 22,
+      "item_type": "exercise",
+      "source_line_start": 1089,
+      "source_line_end": 1089,
+      "candidate_stem_md": "求所有形如 $2^{2^n} + 5$ 的素数,这里 $n$ 为非负整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "20. 求所有形如 $2^{2^n} + 5$ 的素数,这里 $n$ 为非负整数."
+    },
+    {
+      "item_label": "21",
+      "ordinal_in_container": 23,
+      "item_type": "exercise",
+      "source_line_start": 1089,
+      "source_line_end": 1089,
+      "candidate_stem_md": "估计费马数 $F_n$ 的十进制展开数的位数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "21. 估计费马数 $F_n$ 的十进制展开数的位数.*"
+    },
+    {
+      "item_label": "22",
+      "ordinal_in_container": 24,
+      "item_type": "exercise",
+      "source_line_start": 1089,
+      "source_line_end": 1089,
+      "candidate_stem_md": "$n$ 和 $F_n$ 的最大公因子是什么?其中 $n$ 为正整数. 证明你的结论的正确性.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "22. $n$ 和 $F_n$ 的最大公因子是什么?其中 $n$ 为正整数. 证明你的结论的正确性."
+    },
+    {
+      "item_label": "23",
+      "ordinal_in_container": 25,
+      "item_type": "exercise",
+      "source_line_start": 1089,
+      "source_line_end": 1089,
+      "candidate_stem_md": "证明形如 $2^m + 1$,其中 $m$ 为正整数,且为一个正整数的幂次(即形如 $n^k$,其中 $n$ 和 $k$ 为正整数且 $k \\geqslant 2$)的唯一整数出现在 $m = 3$ 时.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "23. 证明形如 $2^m + 1$,其中 $m$ 为正整数,且为一个正整数的幂次(即形如 $n^k$,其中 $n$ 和 $k$ 为正整数且 $k \\geqslant 2$)的唯一整数出现在 $m = 3$ 时."
+    },
+    {
+      "item_label": "24",
+      "ordinal_in_container": 26,
+      "item_type": "exercise",
+      "source_line_start": 1089,
+      "source_line_end": 1089,
+      "candidate_stem_md": "用费马因子分解法分解 $kn$,其中 $k$ 是一个较小的正整数,有时比用这个方法分解 $n$ 还简单. 证明用费马因子分解法分解 $901$,且分解 $3 \\cdot 901 = 2703$ 比分解 $901$ 更简单.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "24. 用费马因子分解法分解 $kn$,其中 $k$ 是一个较小的正整数,有时比用这个方法分解 $n$ 还简单. 证明用费马因子分解法分解 $901$,且分解 $3 \\cdot 901 = 2703$ 比分解 $901$ 更简单."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 27,
+      "item_type": "exercise",
+      "source_line_start": 1089,
+      "source_line_end": 1090,
+      "candidate_stem_md": "6节计算和程序设计练习",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3.6节计算和程序设计练习"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

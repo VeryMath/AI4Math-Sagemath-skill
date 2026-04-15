@@ -1,0 +1,78 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 6,
+  "chapter_title": "特殊的同余式",
+  "section_title": "本章导言",
+  "container_title": "程序设计",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第06章-特殊的同余式.md",
+  "source_line_start": 122,
+  "source_line_end": 124,
+  "raw_markdown": "用Maple、Mathematica或选择一种语言来编程计算以下问题:1. 找出小于给定的整数 $n$ 的所有威尔逊素数.2. 找出满足 $2^{p-1} \\equiv1 \\pmod{p^2}$ 的小于给定的整数 $n$ 的所有素数 $p$.3. 通过费马小定理解模数是素数的线性同余方程.4. 利用波拉德 $p-1$ 法分解给定的正整数 $n$.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 123,
+      "source_line_end": 123,
+      "candidate_stem_md": "找出小于给定的整数 $n$ 的所有威尔逊素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 找出小于给定的整数 $n$ 的所有威尔逊素数."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 123,
+      "source_line_end": 123,
+      "candidate_stem_md": "找出满足 $2^{p-1} \\equiv1 \\pmod{p^2}$ 的小于给定的整数 $n$ 的所有素数 $p$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 找出满足 $2^{p-1} \\equiv1 \\pmod{p^2}$ 的小于给定的整数 $n$ 的所有素数 $p$."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 123,
+      "source_line_end": 123,
+      "candidate_stem_md": "通过费马小定理解模数是素数的线性同余方程.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 通过费马小定理解模数是素数的线性同余方程."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 123,
+      "source_line_end": 124,
+      "candidate_stem_md": "利用波拉德 $p-1$ 法分解给定的正整数 $n$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 利用波拉德 $p-1$ 法分解给定的正整数 $n$."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

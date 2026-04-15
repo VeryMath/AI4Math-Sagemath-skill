@@ -1,0 +1,317 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch09__9.4指数的算术__9.4节习题__l830",
+  "section_flags": [
+    "dropped_non_item_general_text_between_10_and_11",
+    "dropped_non_item_general_text_between_13_and_14",
+    "dropped_page_header",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "写出模23的对原根5的指数表.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 831,
+      "source_line_end": 831,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "解下列同余方程.a) $3x^5 \\equiv1(\\bmod23)$b) $3x^{14} \\equiv2(\\bmod23)$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 831,
+      "source_line_end": 831,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "解下列同余方程.a) $3^x \\equiv2(\\bmod23)$b) $13^x \\equiv5(\\bmod23)$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 831,
+      "source_line_end": 831,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "哪个正整数$a$使得同余方程$ax^4 \\equiv2(\\bmod13)$有解?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 831,
+      "source_line_end": 831,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "哪个正整数$b$使得同余方程$8x^7 \\equivb(\\bmod29)$有解?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 831,
+      "source_line_end": 831,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "利用模13的以2为底的指数表,解同余方程$2^x \\equivx(\\bmod13)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 831,
+      "source_line_end": 831,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "解同余方程$x^x \\equivx(\\bmod23)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 831,
+      "source_line_end": 831,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "证明:如果$p$是一个以$r$为原根的奇素数,那么$\\operatorname{ind}_r(p-1)=(p-1) / 2$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 831,
+      "source_line_end": 831,
+      "validation_flags": [
+        "missing_solution_text",
+        "candidate_split_repaired"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "假设$p$是一个奇素数. 证明同余方程$x^4 \\equiv-1(\\bmodp)$有解当且仅当$p$形如$8k+1$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 831,
+      "source_line_end": 831,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "证明有无限多个素数形如$8k+1$. (提示:假设$p_1, p_2, \\cdots, p_n$是仅有的具有这种形式的素数. 令$Q=\\left(2p_1, p_2 \\cdotsp_n\\right)^k+1$. 证明$Q$一定有一个不同与$p_1, p_2, \\cdots, p_n$的奇素因子,但是由习题9,这个素数又有$8k+1$的形式,由此得出矛盾.)",
+      "solution_md": "",
+      "solution_kind": "hint",
+      "source_line_start": 831,
+      "source_line_end": 835,
+      "validation_flags": [
+        "missing_solution_text",
+        "following_general_text_dropped"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "确定7和9对模16的指数系.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 835,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "同指数的运算规则一样, 制定模 $2^k$ 的指数系的积和幂的运算规则.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 835,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "利用模32的指数系来解同余方程 $7x^9 \\equiv11 (\\pmod{32})$ 和 $3^x \\equiv17 (\\pmod{32})$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 835,
+      "validation_flags": [
+        "missing_solution_text",
+        "following_general_text_dropped"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "证明: 如果 $n$ 是一个正整数, 那么每个整数对模 $n$ 都有唯一的一个指数系.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 835,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "确定17和41 (mod120) 的指数系 (在计算过程中, 利用2作为120的素因子5的一个原根).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 835,
+      "validation_flags": [
+        "missing_solution_text",
+        "candidate_split_repaired"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "同指数的运算规则一样, 制定模 $n$ 的指数系的积和幂的运算规则.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 835,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "利用模60的指数系来解同余方程 $11x^7 \\equiv43 (\\pmod{60})$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 835,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "设 $p$ 是一个素数且 $p > 3$. 证明: 如果 $p \\equiv2 (\\pmod3)$, 那么每个不被3整除的整数是模 $p$ 的三次剩余; 如果 $p \\equiv1 (\\pmod3)$, 则整数 $a$ 是模 $p$ 的三次剩余当且仅当 $a^{(p-1)/3} \\equiv1 (\\pmodp)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 835,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "设 $e$ 是一个正整数且 $e \\geqslant 2$. 证明: 如果 $k$ 是一个正奇数, 那么每个奇数 $a$ 都是模 $2^e$ 的 $k$ 次剩余.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 835,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "stem_md": "设 $e$ 是一个正整数且 $e \\geqslant 2$. 证明: 如果 $k$ 是一个偶数, 那么整数 $a$ 是模 $2^e$ 的 $k$ 次剩余当且仅当 $a \\equiv1 (\\pmod{(4k, 2^e)})$.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 835,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "stem_md": "设 $e$ 是一个正整数且 $e \\geqslant 2$. 证明: 如果 $k$ 为正整数, 则模 $2^e$ 的 $k$ 次不同余的个数是\n\n$$ \\frac{2^{e-1}}{(k, 2)(k, 2^{e-2})}. $$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 835,
+      "source_line_end": 838,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "stem_md": "设 $N = 2^ju$ 是一个正整数, 其中 $j$ 为非负整数且 $u$ 是正奇数, 令 $p-1 = 2^st$, 其中 $s$ 和 $t$ 均为正整数且 $t$ 是奇数. 证明: 同余方程 $x^N \\equiv -1 (\\pmodp)$, 当 $0 \\leqslant j \\leqslant s-1$ 时共有 $2^j (t, u)$ 个不同余的解, 且在其他情况下无解.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 839,
+      "source_line_end": 839,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "stem_md": "a) 证明: 对随机选定的基 $b$ 且 $1 \\leqslant b \\leqslant n-1$, $n$ 是一个强伪素数的概率大约是1/4仅当 $n$ 的素因子分解有形式 $n = p_1p_2$, 其中 $p_1 = 1 + 2q_1$, $p_2 = 1 + 4q_2$, $q_1$ 和 $q_2$ 为奇素数; 或者 $n$ 的素因子分解形如 $n = p_1p_2p_3$, $p_1 = 1 + 2q_1$, $p_2 = 1 + 2q_2$, $p_3 = 1 + 2q_3$, $q_1, q_2$ 和 $q_3$ 是奇素数.b) 求 $n = 49\\,939.99\\,877$ 对随机选定的基 $b$ 且 $1 \\leqslant b \\leqslant n-1$, $n$ 是一个强伪素数的概率是多少?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 839,
+      "source_line_end": 840,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:14:57+00:00"
+}

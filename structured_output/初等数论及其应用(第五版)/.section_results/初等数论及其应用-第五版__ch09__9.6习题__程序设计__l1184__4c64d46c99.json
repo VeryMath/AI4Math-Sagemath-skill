@@ -1,0 +1,63 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch09__9.6习题__程序设计__l1184",
+  "section_flags": [
+    "discarded_container_instruction"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求一个正整数的最小通用指数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1185,
+      "source_line_end": 1185,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求一个整数,使它对模 $n$ 的阶恰好为 $n$ 的最小通用指数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1185,
+      "source_line_end": 1185,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "给定一个正整数 $M$,求最小通用指数为 $M$ 的所有正整数 $n$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1185,
+      "source_line_end": 1185,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "用习题9中的方法解线性同余方程.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1185,
+      "source_line_end": 1185,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:15:30+00:00"
+}

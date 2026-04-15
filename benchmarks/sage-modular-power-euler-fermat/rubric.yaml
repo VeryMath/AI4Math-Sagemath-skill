@@ -1,0 +1,8 @@
+case_count: 3
+success_requires:
+- Large exponents are reduced to the exact modular residue.
+- Radix-last-digit questions return the final digit as a residue.
+reject_requires:
+- Invalid modulus and radix payloads are rejected.
+notes:
+- The family is benchmarked on the exact residue surface, not on prose theorem explanations.

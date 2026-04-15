@@ -1,0 +1,92 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 7,
+  "chapter_title": "乘性函数",
+  "section_title": "7.8.1给出下面的公式.定理7.9设正整数 $n$ 有素因子分解 $n=p_1^{a_1}p_2^{a_2}\\cdotsp_s^{a_s}$. 那么",
+  "container_title": "程序设计",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第07章-乘性函数.md",
+  "source_line_start": 284,
+  "source_line_end": 286,
+  "raw_markdown": "用Maple、Mathematica或选择一种语言编程完成以下问题:1. 给定正整数 $n$,计算 $n$ 的正因子个数 $\\tau(n)$.2. 给定正整数 $n$,计算 $n$ 的正因子之和 $\\sigma(n)$.3. 给定正整数 $n$ 和正整数 $k$,计算 $n$ 的正因子的 $k$ 次幂之和 $\\sigma_k(n)$.4. 给定正整数 $n$,计算习题28定义的整数 $r$.5. 给定正整数 $n$,确定 $n$ 是否是高度合数.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 285,
+      "source_line_end": 285,
+      "candidate_stem_md": "给定正整数 $n$,计算 $n$ 的正因子个数 $\\tau(n)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 给定正整数 $n$,计算 $n$ 的正因子个数 $\\tau(n)$."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 285,
+      "source_line_end": 285,
+      "candidate_stem_md": "给定正整数 $n$,计算 $n$ 的正因子之和 $\\sigma(n)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 给定正整数 $n$,计算 $n$ 的正因子之和 $\\sigma(n)$."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 285,
+      "source_line_end": 285,
+      "candidate_stem_md": "给定正整数 $n$ 和正整数 $k$,计算 $n$ 的正因子的 $k$ 次幂之和 $\\sigma_k(n)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 给定正整数 $n$ 和正整数 $k$,计算 $n$ 的正因子的 $k$ 次幂之和 $\\sigma_k(n)$."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 285,
+      "source_line_end": 285,
+      "candidate_stem_md": "给定正整数 $n$,计算习题28定义的整数 $r$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 给定正整数 $n$,计算习题28定义的整数 $r$."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "programming",
+      "source_line_start": 285,
+      "source_line_end": 286,
+      "candidate_stem_md": "给定正整数 $n$,确定 $n$ 是否是高度合数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 给定正整数 $n$,确定 $n$ 是否是高度合数."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch05__5.4散列函数__例题__l218",
+  "section_flags": [
+    "discarded_page_headers",
+    "discarded_general_exposition_not_belonging_to_example"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例5.11",
+      "ordinal_in_container": 1,
+      "stem_md": "在我们的例子中利用社会安全号码, 且 $m = 4969$ 和 $m - 2 = 4967$ 均是素数. 则检测序列是:",
+      "solution_md": "$$h_j(k) \\equivh(k) + j \\cdot g(k) \\pmod{4969},$$\n\n其中 $0 \\leqslant h_j(k) < 4969$, $h(k) \\equivk \\pmod{4969}$ 和 $g(k) \\equivk+1 \\pmod{4967}$.假设我们希望能给具有下列社会安全号码的学生文件分配存储地址:\n\n$$k_1 = 344\\ 401\\ 659 \\quad k_2 = 325\\ 510\\ 778$$\n\nk_3 = 212\\ 228\\ 844 \\quad k_4 = 329\\ 938\\ 157\n\n$$k_5 = 047\\ 900\\ 151 \\quad k_6 = 372\\ 500\\ 191$$\n\nk_7 = 034\\ 367\\ 980 \\quad k_8 = 546\\ 332\\ 190\n\n$$k_9 = 509\\ 496\\ 993 \\quad k_{10} = 132\\ 489\\ 973$$\n\n因为 $k_1 \\equiv269$, $k_2 \\equiv1526$ 和 $k_3 \\equiv2854 \\pmod{4969}$, 首先分别分配三个文件的地址为269, 1526和2854.因 $k_4 \\equiv1526 \\pmod{4969}$, 但存储地址1526已经被占用, 则计算 $h_1(k_4) \\equivh(k_4) + g(k_4) = 1526 + 216 = 1742 \\pmod{4969}$, 这是因为 $g(k_4) \\equiv1 + k_4 \\equiv216 \\pmod{4967}$.因为地址1742是自由的, 分配给第四个文件这个地址. 第五、六、七、八个文件分别可以分配到合适的地址: 3960, 4075, 2376和578, 这是因为 $k_5 \\equiv3960$, $k_6 \\equiv4075$, $k_7 \\equiv2376$, $k_8 \\equiv578 \\pmod{4969}$.可以发现 $k_9 \\equiv578 \\pmod{4969}$. 由于地址578已经被占据, 计算 $h_1(k_9) \\equivh(k_9) + g(k_9) = 578 + 2002 = 2580 \\pmod{4969}$, 其中 $g(k_9) \\equiv1 + k_9 \\equiv2002 \\pmod{4967}$. 因此分配给第九个文件的自由地址是2580.最后, 发现 $k_{10} \\equiv1526 \\pmod{4969}$. 但地址1526被占用, 计算 $h_1(k_{10}) \\equivh(k_{10}) + g(k_{10}) = 1526 + 216 = 1742 \\pmod{4969}$, 这是因为 $g(k_{10} \\equiv1 + k_{10} \\equiv216 \\pmod{4967})$, 但地址1742也被占据. 因此, 继续寻找 $h_2(k_{10}) \\equivh(k_{10}) + 2g(k_{10}) \\equiv1958 \\pmod{4969}$, 并将第十个文件分配在这个空闲的地址.表5.2列出了利用社会安全号码对学生文件进行的地址分配. 在表中, 文件地址用黑体显示.\n\n表5.2学生文件的散列函数| 社会安全号码 | $h(k)$ | $h_1(k)$ | $h_2(k)$ || :--- | :--- | :--- | :--- || 344401659 | 269 | | || 325510778 | 1526 | | || 212228844 | 2854 | | || 329938157 | 1526 | 1742 | || 047900151 | 3960 | | || 372500191 | 4075 | | || 034367980 | 2376 | | || 546332190 | 578 | | || 509496993 | 578 | 2580 | || 132489973 | 1526 | 1742 | 1958 |",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 251,
+      "source_line_end": 271,
+      "validation_flags": [
+        "removed_page_header_from_solution",
+        "excluded_following_general_theory_after_example"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:04:56+00:00"
+}

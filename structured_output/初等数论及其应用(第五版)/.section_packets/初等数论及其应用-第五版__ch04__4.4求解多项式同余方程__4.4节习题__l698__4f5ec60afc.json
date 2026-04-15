@@ -1,0 +1,204 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 4,
+  "chapter_title": "同余",
+  "section_title": "4.4求解多项式同余方程",
+  "container_title": "4.4节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第04章-同余.md",
+  "source_line_start": 698,
+  "source_line_end": 704,
+  "raw_markdown": "1. 求下列同余方程的所有解.a) $x^2 + 4x + 2 \\equiv0 \\pmod7$b) $x^2 + 4x + 2 \\equiv0 \\pmod{49}$c) $x^2 + 4x + 2 \\equiv0 \\pmod{343}$\n\n同余\n\n2. 求下列同余方程的所有解.a) $x^3 + 8x^2 - x - 1 \\equiv0 \\pmod{11}$b) $x^3 + 8x^2 - x - 1 \\equiv0 \\pmod{121}$c) $x^3 + 8x^2 - x - 1 \\equiv0 \\pmod{1331}$3. 求解同余方程 $x^2 + x + 47 \\equiv0 \\pmod{2401}$. (注意, $2401 = 7^4$.)4. 求 $x^2 + x + 34 \\equiv0 \\pmod{81}$ 的解.5. 求 $13x^7 - 42x - 649 \\equiv0 \\pmod{1323}$ 的所有解.6. 求 $x^8 - x^4 + 1001 \\equiv0 \\pmod{539}$ 的所有解.7. 求 $x^4 + 2x + 36 \\equiv0 \\pmod{4375}$ 的所有解.8. 求 $x^6 - 2x^5 - 35 \\equiv0 \\pmod{6125}$ 的所有解.9. 同余方程 $5x^3 + x^2 + x + 1 \\equiv0 \\pmod{64}$ 有多少不同余的解?10. 同余方程 $x^5 + x - 6 \\equiv0 \\pmod{144}$ 有多少不同余的解?11. 设整数 $a$ 和素数 $p$ 使得 $(a, p) = 1$. 对所有正整数 $k$, 利用亨泽尔引理求解同余方程 $ax \\equiv1 \\pmod{p^k}$.* 12. a) 设 $f(x)$ 是整系数多项式. 设 $p$ 是素数, $k$ 是正整数, $j$ 是整数, 满足 $k \\geqslant 2j + 1$. 设 $a$ 是 $f(a) \\equiv0 \\pmod{p^j}$ 的一个解, 其中 $p^j$ 恰好整除 $f'(a)$. 证明: 若 $b \\equiva \\pmod{p^{k-j}}$, 则 $f(b) \\equivf(a) \\pmod{p^k}$, $p^j$ 恰好整除 $f'(b)$, 且存在唯一模 $p$ 的 $t$ 使得 $f(a + tp^{k-j}) \\equiv0 \\pmod{p^{k+1}}$. (提示: 利用泰勒展开证明, $f(a + tp^{k-j}) = f(a) + tp^{k-j}f'(a) \\pmod{p^{2k-2j}}$.)b) 证明 (a) 的假设成立时, $f(x) \\equiv0 \\pmod{p^k}$ 的解可以提升为模 $p$ 的任意次幂的解.* 13. 对于正整数 $j$, $x^2 + x + 223 \\equiv0 \\pmod{3^j}$ 有多少个解? (提示: 先求得模 $3^3$ 的所有解, 再利用习题12.)",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 699,
+      "source_line_end": 702,
+      "candidate_stem_md": "求下列同余方程的所有解.a) $x^2 + 4x + 2 \\equiv0 \\pmod7$b) $x^2 + 4x + 2 \\equiv0 \\pmod{49}$c) $x^2 + 4x + 2 \\equiv0 \\pmod{343}$\n\n同余",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求下列同余方程的所有解.a) $x^2 + 4x + 2 \\equiv0 \\pmod7$b) $x^2 + 4x + 2 \\equiv0 \\pmod{49}$c) $x^2 + 4x + 2 \\equiv0 \\pmod{343}$\n\n同余"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "求下列同余方程的所有解.a) $x^3 + 8x^2 - x - 1 \\equiv0 \\pmod{11}$b) $x^3 + 8x^2 - x - 1 \\equiv0 \\pmod{121}$c) $x^3 + 8x^2 - x - 1 \\equiv0 \\pmod{1331}$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 求下列同余方程的所有解.a) $x^3 + 8x^2 - x - 1 \\equiv0 \\pmod{11}$b) $x^3 + 8x^2 - x - 1 \\equiv0 \\pmod{121}$c) $x^3 + 8x^2 - x - 1 \\equiv0 \\pmod{1331}$"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "求解同余方程 $x^2 + x + 47 \\equiv0 \\pmod{2401}$. (注意, $2401 = 7^4$.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 求解同余方程 $x^2 + x + 47 \\equiv0 \\pmod{2401}$. (注意, $2401 = 7^4$.)"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "求 $x^2 + x + 34 \\equiv0 \\pmod{81}$ 的解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 求 $x^2 + x + 34 \\equiv0 \\pmod{81}$ 的解."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "求 $13x^7 - 42x - 649 \\equiv0 \\pmod{1323}$ 的所有解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 求 $13x^7 - 42x - 649 \\equiv0 \\pmod{1323}$ 的所有解."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "求 $x^8 - x^4 + 1001 \\equiv0 \\pmod{539}$ 的所有解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 求 $x^8 - x^4 + 1001 \\equiv0 \\pmod{539}$ 的所有解."
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "求 $x^4 + 2x + 36 \\equiv0 \\pmod{4375}$ 的所有解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 求 $x^4 + 2x + 36 \\equiv0 \\pmod{4375}$ 的所有解."
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "求 $x^6 - 2x^5 - 35 \\equiv0 \\pmod{6125}$ 的所有解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 求 $x^6 - 2x^5 - 35 \\equiv0 \\pmod{6125}$ 的所有解."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "同余方程 $5x^3 + x^2 + x + 1 \\equiv0 \\pmod{64}$ 有多少不同余的解?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 同余方程 $5x^3 + x^2 + x + 1 \\equiv0 \\pmod{64}$ 有多少不同余的解?"
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "同余方程 $x^5 + x - 6 \\equiv0 \\pmod{144}$ 有多少不同余的解?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 同余方程 $x^5 + x - 6 \\equiv0 \\pmod{144}$ 有多少不同余的解?"
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "设整数 $a$ 和素数 $p$ 使得 $(a, p) = 1$. 对所有正整数 $k$, 利用亨泽尔引理求解同余方程 $ax \\equiv1 \\pmod{p^k}$.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 设整数 $a$ 和素数 $p$ 使得 $(a, p) = 1$. 对所有正整数 $k$, 利用亨泽尔引理求解同余方程 $ax \\equiv1 \\pmod{p^k}$.*"
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "a) 设 $f(x)$ 是整系数多项式. 设 $p$ 是素数, $k$ 是正整数, $j$ 是整数, 满足 $k \\geqslant 2j + 1$. 设 $a$ 是 $f(a) \\equiv0 \\pmod{p^j}$ 的一个解, 其中 $p^j$ 恰好整除 $f'(a)$. 证明: 若 $b \\equiva \\pmod{p^{k-j}}$, 则 $f(b) \\equivf(a) \\pmod{p^k}$, $p^j$ 恰好整除 $f'(b)$, 且存在唯一模 $p$ 的 $t$ 使得 $f(a + tp^{k-j}) \\equiv0 \\pmod{p^{k+1}}$. (提示: 利用泰勒展开证明, $f(a + tp^{k-j}) = f(a) + tp^{k-j}f'(a) \\pmod{p^{2k-2j}}$.)b) 证明 (a) 的假设成立时, $f(x) \\equiv0 \\pmod{p^k}$ 的解可以提升为模 $p$ 的任意次幂的解.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. a) 设 $f(x)$ 是整系数多项式. 设 $p$ 是素数, $k$ 是正整数, $j$ 是整数, 满足 $k \\geqslant 2j + 1$. 设 $a$ 是 $f(a) \\equiv0 \\pmod{p^j}$ 的一个解, 其中 $p^j$ 恰好整除 $f'(a)$. 证明: 若 $b \\equiva \\pmod{p^{k-j}}$, 则 $f(b) \\equivf(a) \\pmod{p^k}$, $p^j$ 恰好整除 $f'(b)$, 且存在唯一模 $p$ 的 $t$ 使得 $f(a + tp^{k-j}) \\equiv0 \\pmod{p^{k+1}}$. (提示: 利用泰勒展开证明, $f(a + tp^{k-j}) = f(a) + tp^{k-j}f'(a) \\pmod{p^{2k-2j}}$.)b) 证明 (a) 的假设成立时, $f(x) \\equiv0 \\pmod{p^k}$ 的解可以提升为模 $p$ 的任意次幂的解.*"
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 703,
+      "source_line_end": 704,
+      "candidate_stem_md": "对于正整数 $j$, $x^2 + x + 223 \\equiv0 \\pmod{3^j}$ 有多少个解? (提示: 先求得模 $3^3$ 的所有解, 再利用习题12.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 对于正整数 $j$, $x^2 + x + 223 \\equiv0 \\pmod{3^j}$ 有多少个解? (提示: 先求得模 $3^3$ 的所有解, 再利用习题12.)"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

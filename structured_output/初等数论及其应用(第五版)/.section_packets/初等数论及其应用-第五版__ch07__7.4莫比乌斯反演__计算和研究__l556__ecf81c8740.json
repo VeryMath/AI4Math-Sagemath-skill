@@ -1,0 +1,64 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 7,
+  "chapter_title": "乘性函数",
+  "section_title": "7.4莫比乌斯反演",
+  "container_title": "计算和研究",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第07章-乘性函数.md",
+  "source_line_start": 556,
+  "source_line_end": 558,
+  "raw_markdown": "用Maple或Mathematica之类的计算程序, 或你所编写的程序来进行下面的计算和研究.1. 求出 $\\mu(n)$ 在下列 $n$ 处的值.a) 421602180943 b) 186728732190 c) 737842183177 2. 计算Mertens函数 $M(n)$ 在下列各整数处的值. (见习题7前面 $M(n)$ 的定义.)a) 1000 b) 10000 c) 100000 3. 1897年, F. Mertens提出了一个著名猜想: 对所有正整数 $n$, Mertens函数 $M(n)$ 满足 $|M(n)| < \\sqrt{n}$. 这被称为Mertens猜想, 但被A. Odlyzko和H. teRiele (见 [Odte85]) 于1985年否证了. 找出尽可能大的整数 $n$ 使得这个猜想成立. 不要想着找反例, 因为这个猜想不成立处的最小正整数也是相当的大. 已知在小于 $3.21 \\cdot 10^{64}$ 的正整数中存在反例. 在证明该猜想不成立之前, 人们已经用计算机检验出直到整数 $10^{10}$ 都是成立的. 这说明有时大量的证据反而是个误导, 因为该猜想的最小反例处的整数太大了.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 557,
+      "source_line_end": 557,
+      "candidate_stem_md": "求出 $\\mu(n)$ 在下列 $n$ 处的值.a) 421602180943 b) 186728732190 c) 737842183177",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求出 $\\mu(n)$ 在下列 $n$ 处的值.a) 421602180943 b) 186728732190 c) 737842183177"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 557,
+      "source_line_end": 557,
+      "candidate_stem_md": "计算Mertens函数 $M(n)$ 在下列各整数处的值. (见习题7前面 $M(n)$ 的定义.)a) 1000 b) 10000 c) 100000",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 计算Mertens函数 $M(n)$ 在下列各整数处的值. (见习题7前面 $M(n)$ 的定义.)a) 1000 b) 10000 c) 100000"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 557,
+      "source_line_end": 558,
+      "candidate_stem_md": "1897年, F. Mertens提出了一个著名猜想: 对所有正整数 $n$, Mertens函数 $M(n)$ 满足 $|M(n)| < \\sqrt{n}$. 这被称为Mertens猜想, 但被A. Odlyzko和H. teRiele (见 [Odte85]) 于1985年否证了. 找出尽可能大的整数 $n$ 使得这个猜想成立. 不要想着找反例, 因为这个猜想不成立处的最小正整数也是相当的大. 已知在小于 $3.21 \\cdot 10^{64}$ 的正整数中存在反例. 在证明该猜想不成立之前, 人们已经用计算机检验出直到整数 $10^{10}$ 都是成立的. 这说明有时大量的证据反而是个误导, 因为该猜想的最小反例处的整数太大了.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 1897年, F. Mertens提出了一个著名猜想: 对所有正整数 $n$, Mertens函数 $M(n)$ 满足 $|M(n)| < \\sqrt{n}$. 这被称为Mertens猜想, 但被A. Odlyzko和H. teRiele (见 [Odte85]) 于1985年否证了. 找出尽可能大的整数 $n$ 使得这个猜想成立. 不要想着找反例, 因为这个猜想不成立处的最小正整数也是相当的大. 已知在小于 $3.21 \\cdot 10^{64}$ 的正整数中存在反例. 在证明该猜想不成立之前, 人们已经用计算机检验出直到整数 $10^{10}$ 都是成立的. 这说明有时大量的证据反而是个误导, 因为该猜想的最小反例处的整数太大了."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch11__11.4欧拉伪素数__计算和研究__l1122",
+  "section_flags": [
+    "dropped_container_intro_text"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求所有小于1000000的以2为基的欧拉伪素数. 将基变为3, 5, 7和11, 解同样的问题. 基于你的结果设计一种素性检验法.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1123,
+      "source_line_end": 1123,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求10个位数在50到60之间的整数, 它们“几乎是素数”, 因为它们能通过多于20次索洛韦-斯特拉森概率素性检验.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1123,
+      "source_line_end": 1124,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:19:20+00:00"
+}

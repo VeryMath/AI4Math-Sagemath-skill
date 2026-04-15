@@ -1,0 +1,37 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch12__12.4循环连分数__程序设计__l1458",
+  "section_flags": [
+    "dropped_container_intro_text"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "由一个循环简单连分数,求出其对应的二次无理数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1461,
+      "source_line_end": 1461,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求一个二次无理数所对应的循环简单连分数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1461,
+      "source_line_end": 1462,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:22:01+00:00"
+}

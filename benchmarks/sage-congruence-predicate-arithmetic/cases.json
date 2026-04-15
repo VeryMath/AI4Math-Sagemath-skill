@@ -1,0 +1,94 @@
+{
+  "coverage": [
+    "pairwise_mod_7",
+    "moduli_27_eq_5",
+    "moduli_1000_eq_1"
+  ],
+  "cases": [
+    {
+      "case_id": "pairwise_mod_7",
+      "input": {
+        "mode": "pairwise_congruence",
+        "modulus": 7,
+        "pairs": [
+          [
+            1,
+            15
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            2,
+            99
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "pairwise_congruence",
+        "results": [
+          {
+            "a": 1,
+            "b": 15,
+            "is_congruent": true,
+            "difference_modulus": 0
+          },
+          {
+            "a": 0,
+            "b": 42,
+            "is_congruent": true,
+            "difference_modulus": 0
+          },
+          {
+            "a": 2,
+            "b": 99,
+            "is_congruent": false,
+            "difference_modulus": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "moduli_27_eq_5",
+      "input": {
+        "mode": "moduli_for_congruence",
+        "a": 27,
+        "b": 5
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "moduli_for_congruence",
+        "moduli": [
+          1,
+          2,
+          11,
+          22
+        ]
+      }
+    },
+    {
+      "case_id": "moduli_1000_eq_1",
+      "input": {
+        "mode": "moduli_for_congruence",
+        "a": 1000,
+        "b": 1
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "moduli_for_congruence",
+        "moduli": [
+          1,
+          3,
+          9,
+          27,
+          37,
+          111,
+          333,
+          999
+        ]
+      }
+    }
+  ]
+}

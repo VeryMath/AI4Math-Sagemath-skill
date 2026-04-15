@@ -1,0 +1,288 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 12,
+  "chapter_title": "十进制分数与连分数",
+  "section_title": "12.4循环连分数",
+  "container_title": "12.4节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第12章-十进制分数与连分数.md",
+  "source_line_start": 1410,
+  "source_line_end": 1448,
+  "raw_markdown": "1. 求下列各数的简单连分数.a) $\\sqrt{7}$ b) $\\sqrt{11}$ c) $\\sqrt{23}$ d) $\\sqrt{47}$ e) $\\sqrt{59}$ f) $\\sqrt{94}$2. 求下列各数的简单连分数.a) $\\sqrt{101}$ b) $\\sqrt{103}$ c) $\\sqrt{107}$ d) $\\sqrt{201}$ e) $\\sqrt{203}$ f) $\\sqrt{209}$3. 求下列各数的简单连分数.a) $1+\\sqrt{2}$ b) $(2+\\sqrt{5})/3$ c) $(5-\\sqrt{7})/4$4. 求下列各数的简单连分数.\n\n第12章\n\na) $(1+\\sqrt{3})/2$b) $(14+\\sqrt{37})/3$c) $(13-\\sqrt{2})/7$\n\n5. 求下列各简单连分数所对应的二次无理数.a) $[2; 1, \\overline{5}]$b) $[2; \\overline{1, 5}]$c) $[\\overline{2; 1, 5}]$\n\n6. 求下列各简单连分数所对应的二次无理数.a) $[1; 2, \\overline{3}]$b) $[1; \\overline{2, 3}]$c) $[\\overline{1; 2, 3}]$\n\n7. 求下列各简单连分数所对应的二次无理数.a) $[3; \\overline{6}]$b) $[4; \\overline{8}]$c) $[5; \\overline{10}]$d) $[6; \\overline{12}]$\n\n8. a) 设 $d$ 为一个正整数. 证明 $\\sqrt{d^2+1}$ 的简单连分数为 $[d; \\overline{2d}]$.b) 用 (a) 的结论, 求出 $\\sqrt{101}$, $\\sqrt{290}$ 和 $\\sqrt{2210}$ 的简单连分数.\n\n9. 设 $d$ 为一个整数, $d \\geqslant 2$.a) 证明 $\\sqrt{d^2-1}$ 的简单连分数为 $[d-1; \\overline{1, 2d-2}]$.b) 证明 $\\sqrt{d^2-d}$ 的简单连分数为 $[d-1; \\overline{2, 2d-2}]$.c) 用 (a) 和 (b) 的结论, 求出 $\\sqrt{99}$, $\\sqrt{110}$, $\\sqrt{272}$ 和 $\\sqrt{600}$ 的简单连分数.\n\n10. a) 证明: 如果 $d$ 为一个整数, $d \\geqslant 3$, 那么 $\\sqrt{d^2-2}$ 简单连分数为 $[d-1; \\overline{1, d-2, 1, 2d-2}]$.b) 证明: 如果 $d$ 为一个正整数, 那么 $\\sqrt{d^2+2}$ 简单连分数为 $[d; \\overline{d, 2d}]$.c) 求出 $\\sqrt{47}$, $\\sqrt{51}$ 和 $\\sqrt{287}$ 的简单连分数表示.\n\n11. 设 $d$ 为一个正奇数.a) 证明: 如果 $d > 1$, 那么 $\\sqrt{d^2+4}$ 的简单连分数为 $[d; \\overline{(d-1)/2, 1, 1, (d-1)/2, 2d}]$.b) 证明: 如果 $d > 3$, 那么 $\\sqrt{d^2-4}$ 的简单连分数为 $[d-1; \\overline{1, (d-3)/2, 2, (d-3)/2, 1, 2d-2}]$.\n\n12. 证明: $\\sqrt{d}$ 的简单连分数的循环节长度为1当且仅当 $d=a^2+1$, 其中 $d$ 为正整数, $a$ 为非负整数.\n\n13. 证明: $\\sqrt{d}$ 的简单连分数的循环节长度为2当且仅当 $d=a^2+b$, 其中 $d$ 为正整数, $a, b$ 为整数, $b > 1$, 并且 $b \\mid 2a$.\n\n14. 证明: 如果 $\\alpha_1 = (a_1 + b_1\\sqrt{d})/c_1$ 和 $\\alpha_2 = (a_2 + b_2\\sqrt{d})/c_2$ 是二次无理数, 那么下面各式成立.a) $(\\alpha_1 + \\alpha_2)' = \\alpha_1' + \\alpha_2'$b) $(\\alpha_1 - \\alpha_2)' = \\alpha_1' - \\alpha_2'$c) $(\\alpha_1 \\alpha_2)' = \\alpha_1' \\cdot \\alpha_2'$\n\n15. 下面哪些二次无理数有纯循环连分数?a) $1+\\sqrt{5}$b) $2+\\sqrt{8}$c) $4+\\sqrt{17}$d) $(11-\\sqrt{10})/9$e) $(3+\\sqrt{23})/2$f) $(17+\\sqrt{188})/3$\n\n16. 设 $\\alpha = (a+\\sqrt{b})/c$, 其中 $a, b$ 和 $c$ 为整数, $b > 0$, 并且 $b$ 不是完全平方数. 证明: $\\alpha$ 为一个既约二次无理数当且仅当 $0 < a < \\sqrt{b}$ 且 $\\sqrt{b}-a < c < \\sqrt{b}+a < 2\\sqrt{b}$.\n\n17. 证明: 如果 $\\alpha$ 是一个既约二次无理数, 那么 $-1/\\alpha'$ 也是一个既约二次无理数.\n\n* 18. 设 $k$ 为一个正整数. 证明: 不存在无穷多个正整数 $D$, 使得 $\\sqrt{D}$ 的简单连分数展开式的循环节长度为 $k$.(提示: 令 $a_1=2$, $a_2=5$, 并且对于 $k \\geqslant 3$, 令 $a_k = 2a_{k-1} + a_{k-2}$. 证明: 如果 $D = (ta_k+1)^2 + 2ta_{k-1} + 1$, 其中 $t$ 为一非负整数, 那么 $\\sqrt{D}$ 的循环节长度就为 $k+1$.)\n\n* 19. 设 $k$ 为一个正整数. 令 $D_k = (3^k+1)^2+3$. 证明 $\\sqrt{D_k}$ 的简单连分数的循环节长度为 $6k$.\n\n十进制分数与连分数",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 1411,
+      "source_line_end": 1411,
+      "candidate_stem_md": "求下列各数的简单连分数.a) $\\sqrt{7}$ b) $\\sqrt{11}$ c) $\\sqrt{23}$ d) $\\sqrt{47}$ e) $\\sqrt{59}$ f) $\\sqrt{94}$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求下列各数的简单连分数.a) $\\sqrt{7}$ b) $\\sqrt{11}$ c) $\\sqrt{23}$ d) $\\sqrt{47}$ e) $\\sqrt{59}$ f) $\\sqrt{94}$"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 1411,
+      "source_line_end": 1411,
+      "candidate_stem_md": "求下列各数的简单连分数.a) $\\sqrt{101}$ b) $\\sqrt{103}$ c) $\\sqrt{107}$ d) $\\sqrt{201}$ e) $\\sqrt{203}$ f) $\\sqrt{209}$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 求下列各数的简单连分数.a) $\\sqrt{101}$ b) $\\sqrt{103}$ c) $\\sqrt{107}$ d) $\\sqrt{201}$ e) $\\sqrt{203}$ f) $\\sqrt{209}$"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 1411,
+      "source_line_end": 1411,
+      "candidate_stem_md": "求下列各数的简单连分数.a) $1+\\sqrt{2}$ b) $(2+\\sqrt{5})/3$ c) $(5-\\sqrt{7})/4$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 求下列各数的简单连分数.a) $1+\\sqrt{2}$ b) $(2+\\sqrt{5})/3$ c) $(5-\\sqrt{7})/4$"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 1411,
+      "source_line_end": 1416,
+      "candidate_stem_md": "求下列各数的简单连分数.\n\n第12章\n\na) $(1+\\sqrt{3})/2$b) $(14+\\sqrt{37})/3$c) $(13-\\sqrt{2})/7$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 求下列各数的简单连分数.\n\n第12章\n\na) $(1+\\sqrt{3})/2$b) $(14+\\sqrt{37})/3$c) $(13-\\sqrt{2})/7$"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 1417,
+      "source_line_end": 1418,
+      "candidate_stem_md": "求下列各简单连分数所对应的二次无理数.a) $[2; 1, \\overline{5}]$b) $[2; \\overline{1, 5}]$c) $[\\overline{2; 1, 5}]$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 求下列各简单连分数所对应的二次无理数.a) $[2; 1, \\overline{5}]$b) $[2; \\overline{1, 5}]$c) $[\\overline{2; 1, 5}]$"
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 1419,
+      "source_line_end": 1420,
+      "candidate_stem_md": "求下列各简单连分数所对应的二次无理数.a) $[1; 2, \\overline{3}]$b) $[1; \\overline{2, 3}]$c) $[\\overline{1; 2, 3}]$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 求下列各简单连分数所对应的二次无理数.a) $[1; 2, \\overline{3}]$b) $[1; \\overline{2, 3}]$c) $[\\overline{1; 2, 3}]$"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 1421,
+      "source_line_end": 1422,
+      "candidate_stem_md": "求下列各简单连分数所对应的二次无理数.a) $[3; \\overline{6}]$b) $[4; \\overline{8}]$c) $[5; \\overline{10}]$d) $[6; \\overline{12}]$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 求下列各简单连分数所对应的二次无理数.a) $[3; \\overline{6}]$b) $[4; \\overline{8}]$c) $[5; \\overline{10}]$d) $[6; \\overline{12}]$"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 1423,
+      "source_line_end": 1424,
+      "candidate_stem_md": "a) 设 $d$ 为一个正整数. 证明 $\\sqrt{d^2+1}$ 的简单连分数为 $[d; \\overline{2d}]$.b) 用 (a) 的结论, 求出 $\\sqrt{101}$, $\\sqrt{290}$ 和 $\\sqrt{2210}$ 的简单连分数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. a) 设 $d$ 为一个正整数. 证明 $\\sqrt{d^2+1}$ 的简单连分数为 $[d; \\overline{2d}]$.b) 用 (a) 的结论, 求出 $\\sqrt{101}$, $\\sqrt{290}$ 和 $\\sqrt{2210}$ 的简单连分数."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 1425,
+      "source_line_end": 1426,
+      "candidate_stem_md": "设 $d$ 为一个整数, $d \\geqslant 2$.a) 证明 $\\sqrt{d^2-1}$ 的简单连分数为 $[d-1; \\overline{1, 2d-2}]$.b) 证明 $\\sqrt{d^2-d}$ 的简单连分数为 $[d-1; \\overline{2, 2d-2}]$.c) 用 (a) 和 (b) 的结论, 求出 $\\sqrt{99}$, $\\sqrt{110}$, $\\sqrt{272}$ 和 $\\sqrt{600}$ 的简单连分数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 设 $d$ 为一个整数, $d \\geqslant 2$.a) 证明 $\\sqrt{d^2-1}$ 的简单连分数为 $[d-1; \\overline{1, 2d-2}]$.b) 证明 $\\sqrt{d^2-d}$ 的简单连分数为 $[d-1; \\overline{2, 2d-2}]$.c) 用 (a) 和 (b) 的结论, 求出 $\\sqrt{99}$, $\\sqrt{110}$, $\\sqrt{272}$ 和 $\\sqrt{600}$ 的简单连分数."
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 1427,
+      "source_line_end": 1428,
+      "candidate_stem_md": "a) 证明: 如果 $d$ 为一个整数, $d \\geqslant 3$, 那么 $\\sqrt{d^2-2}$ 简单连分数为 $[d-1; \\overline{1, d-2, 1, 2d-2}]$.b) 证明: 如果 $d$ 为一个正整数, 那么 $\\sqrt{d^2+2}$ 简单连分数为 $[d; \\overline{d, 2d}]$.c) 求出 $\\sqrt{47}$, $\\sqrt{51}$ 和 $\\sqrt{287}$ 的简单连分数表示.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. a) 证明: 如果 $d$ 为一个整数, $d \\geqslant 3$, 那么 $\\sqrt{d^2-2}$ 简单连分数为 $[d-1; \\overline{1, d-2, 1, 2d-2}]$.b) 证明: 如果 $d$ 为一个正整数, 那么 $\\sqrt{d^2+2}$ 简单连分数为 $[d; \\overline{d, 2d}]$.c) 求出 $\\sqrt{47}$, $\\sqrt{51}$ 和 $\\sqrt{287}$ 的简单连分数表示."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 1429,
+      "source_line_end": 1430,
+      "candidate_stem_md": "设 $d$ 为一个正奇数.a) 证明: 如果 $d > 1$, 那么 $\\sqrt{d^2+4}$ 的简单连分数为 $[d; \\overline{(d-1)/2, 1, 1, (d-1)/2, 2d}]$.b) 证明: 如果 $d > 3$, 那么 $\\sqrt{d^2-4}$ 的简单连分数为 $[d-1; \\overline{1, (d-3)/2, 2, (d-3)/2, 1, 2d-2}]$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 设 $d$ 为一个正奇数.a) 证明: 如果 $d > 1$, 那么 $\\sqrt{d^2+4}$ 的简单连分数为 $[d; \\overline{(d-1)/2, 1, 1, (d-1)/2, 2d}]$.b) 证明: 如果 $d > 3$, 那么 $\\sqrt{d^2-4}$ 的简单连分数为 $[d-1; \\overline{1, (d-3)/2, 2, (d-3)/2, 1, 2d-2}]$."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 1431,
+      "source_line_end": 1432,
+      "candidate_stem_md": "证明: $\\sqrt{d}$ 的简单连分数的循环节长度为1当且仅当 $d=a^2+1$, 其中 $d$ 为正整数, $a$ 为非负整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 证明: $\\sqrt{d}$ 的简单连分数的循环节长度为1当且仅当 $d=a^2+1$, 其中 $d$ 为正整数, $a$ 为非负整数."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 1433,
+      "source_line_end": 1434,
+      "candidate_stem_md": "证明: $\\sqrt{d}$ 的简单连分数的循环节长度为2当且仅当 $d=a^2+b$, 其中 $d$ 为正整数, $a, b$ 为整数, $b > 1$, 并且 $b \\mid 2a$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 证明: $\\sqrt{d}$ 的简单连分数的循环节长度为2当且仅当 $d=a^2+b$, 其中 $d$ 为正整数, $a, b$ 为整数, $b > 1$, 并且 $b \\mid 2a$."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 1435,
+      "source_line_end": 1436,
+      "candidate_stem_md": "证明: 如果 $\\alpha_1 = (a_1 + b_1\\sqrt{d})/c_1$ 和 $\\alpha_2 = (a_2 + b_2\\sqrt{d})/c_2$ 是二次无理数, 那么下面各式成立.a) $(\\alpha_1 + \\alpha_2)' = \\alpha_1' + \\alpha_2'$b) $(\\alpha_1 - \\alpha_2)' = \\alpha_1' - \\alpha_2'$c) $(\\alpha_1 \\alpha_2)' = \\alpha_1' \\cdot \\alpha_2'$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 证明: 如果 $\\alpha_1 = (a_1 + b_1\\sqrt{d})/c_1$ 和 $\\alpha_2 = (a_2 + b_2\\sqrt{d})/c_2$ 是二次无理数, 那么下面各式成立.a) $(\\alpha_1 + \\alpha_2)' = \\alpha_1' + \\alpha_2'$b) $(\\alpha_1 - \\alpha_2)' = \\alpha_1' - \\alpha_2'$c) $(\\alpha_1 \\alpha_2)' = \\alpha_1' \\cdot \\alpha_2'$"
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 1437,
+      "source_line_end": 1438,
+      "candidate_stem_md": "下面哪些二次无理数有纯循环连分数?a) $1+\\sqrt{5}$b) $2+\\sqrt{8}$c) $4+\\sqrt{17}$d) $(11-\\sqrt{10})/9$e) $(3+\\sqrt{23})/2$f) $(17+\\sqrt{188})/3$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 下面哪些二次无理数有纯循环连分数?a) $1+\\sqrt{5}$b) $2+\\sqrt{8}$c) $4+\\sqrt{17}$d) $(11-\\sqrt{10})/9$e) $(3+\\sqrt{23})/2$f) $(17+\\sqrt{188})/3$"
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 1439,
+      "source_line_end": 1440,
+      "candidate_stem_md": "设 $\\alpha = (a+\\sqrt{b})/c$, 其中 $a, b$ 和 $c$ 为整数, $b > 0$, 并且 $b$ 不是完全平方数. 证明: $\\alpha$ 为一个既约二次无理数当且仅当 $0 < a < \\sqrt{b}$ 且 $\\sqrt{b}-a < c < \\sqrt{b}+a < 2\\sqrt{b}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 设 $\\alpha = (a+\\sqrt{b})/c$, 其中 $a, b$ 和 $c$ 为整数, $b > 0$, 并且 $b$ 不是完全平方数. 证明: $\\alpha$ 为一个既约二次无理数当且仅当 $0 < a < \\sqrt{b}$ 且 $\\sqrt{b}-a < c < \\sqrt{b}+a < 2\\sqrt{b}$."
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 1441,
+      "source_line_end": 1443,
+      "candidate_stem_md": "证明: 如果 $\\alpha$ 是一个既约二次无理数, 那么 $-1/\\alpha'$ 也是一个既约二次无理数.\n\n*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. 证明: 如果 $\\alpha$ 是一个既约二次无理数, 那么 $-1/\\alpha'$ 也是一个既约二次无理数.\n\n*"
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 1443,
+      "source_line_end": 1445,
+      "candidate_stem_md": "设 $k$ 为一个正整数. 证明: 不存在无穷多个正整数 $D$, 使得 $\\sqrt{D}$ 的简单连分数展开式的循环节长度为 $k$.(提示: 令 $a_1=2$, $a_2=5$, 并且对于 $k \\geqslant 3$, 令 $a_k = 2a_{k-1} + a_{k-2}$. 证明: 如果 $D = (ta_k+1)^2 + 2ta_{k-1} + 1$, 其中 $t$ 为一非负整数, 那么 $\\sqrt{D}$ 的循环节长度就为 $k+1$.)\n\n*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 设 $k$ 为一个正整数. 证明: 不存在无穷多个正整数 $D$, 使得 $\\sqrt{D}$ 的简单连分数展开式的循环节长度为 $k$.(提示: 令 $a_1=2$, $a_2=5$, 并且对于 $k \\geqslant 3$, 令 $a_k = 2a_{k-1} + a_{k-2}$. 证明: 如果 $D = (ta_k+1)^2 + 2ta_{k-1} + 1$, 其中 $t$ 为一非负整数, 那么 $\\sqrt{D}$ 的循环节长度就为 $k+1$.)\n\n*"
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "item_type": "exercise",
+      "source_line_start": 1445,
+      "source_line_end": 1448,
+      "candidate_stem_md": "设 $k$ 为一个正整数. 令 $D_k = (3^k+1)^2+3$. 证明 $\\sqrt{D_k}$ 的简单连分数的循环节长度为 $6k$.\n\n十进制分数与连分数",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. 设 $k$ 为一个正整数. 令 $D_k = (3^k+1)^2+3$. 证明 $\\sqrt{D_k}$ 的简单连分数的循环节长度为 $6k$.\n\n十进制分数与连分数"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

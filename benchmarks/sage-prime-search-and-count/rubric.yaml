@@ -1,0 +1,10 @@
+case_count: 4
+success_requires:
+- Interval and counting modes return the exact prime data.
+- Twin-prime search returns stable ordered pairs.
+- Explicit progression verification distinguishes prime and non-prime progressions
+  exactly.
+reject_requires:
+- Malformed prime-search payloads are rejected.
+notes:
+- This template intentionally concentrates the most reusable Chapter 3 coverage.

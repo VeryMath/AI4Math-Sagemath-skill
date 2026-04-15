@@ -1,0 +1,7 @@
+case_count: 3
+success_requires:
+- All incongruent solutions are returned in sorted order.
+reject_requires:
+- Malformed quadratic-congruence payloads are rejected.
+notes:
+- This family complements the existing quadratic-residue family.

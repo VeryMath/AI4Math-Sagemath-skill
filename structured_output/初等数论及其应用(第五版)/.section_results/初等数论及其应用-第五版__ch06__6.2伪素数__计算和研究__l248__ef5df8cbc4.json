@@ -1,0 +1,63 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch06__6.2伪素数__计算和研究__l248",
+  "section_flags": [
+    "discarded_general_instruction_text"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求正整数 $n, n \\leqslant 100$,使得整数 $n \\cdot 2^n - 1$ 是素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 249,
+      "source_line_end": 249,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "找出尽可能多的具有形式 $(6m+1)(12m+1)(18m+1)$ 的卡迈克尔数,其中 $6m+1, 12m+1, 18m+1$ 均是素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 249,
+      "source_line_end": 249,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "找出尽可能多以2为基的偶的伪素数,且该数是三个素数的乘积. 你认为这样的数会有无穷多个吗?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 249,
+      "source_line_end": 249,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "具有形式 $n \\cdot 2^n + 1$ 的整数叫库仑数 (Cullennumber),其中 $n$ 是大于1的正整数. 你可以找到一个素的库仑数吗?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 249,
+      "source_line_end": 250,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:06:21+00:00"
+}
