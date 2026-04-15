@@ -1,0 +1,78 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 4,
+  "chapter_title": "同余",
+  "section_title": "4.3中国剩余定理在本节和4.5节中,我们讨论联立的同余方程组. 我们将研究两种类型的方程组:第一种类型有两个或更多具有不同模的一元线性同余方程;第二种类型的同余方程变元数多于一,且方程数多于一,但是方程的模相同.首先,我们考虑仅有一个未知数但有不同模的同余方程组. 这样的方程组来源于古代中国难题,例如下面取自成书于公元3世纪晚期的《孙子算经》的问题. 求一个数,它被3除余1,被5除余2,被7除余3. 这个难题导致下面的同余方程组:",
+  "container_title": "4.3节计算和程序设计练习",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第04章-同余.md",
+  "source_line_start": 538,
+  "source_line_end": 540,
+  "raw_markdown": "计算和研究用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.1. 求解同余方程组 $x \\equiv1 \\pmod{12\\,341\\,234\\,567}$, $x \\equiv2 \\pmod{750\\,000\\,057}$, $x \\equiv3 \\pmod{1\\,099\\,511\\,627\\,776}$.2. 求解同余方程组 $x \\equiv5269 \\pmod{40\\,320}$, $x \\equiv1248 \\pmod{11\\,111}$, $x \\equiv16\\,645 \\pmod{30\\,003}$, $x \\equiv2911 \\pmod{12\\,321}$.3. 利用本节的习题13构造100个连续的正整数的序列,其中每个整数都被一个完全平方数整除. 你能找出具有这种性质的更小的一组数吗?4. 求同余方程覆盖集(如习题30的导言定义),分别使得同余方程的最小模是3;同余方程的最小模是6;同余方程的最小模是8.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 539,
+      "source_line_end": 539,
+      "candidate_stem_md": "求解同余方程组 $x \\equiv1 \\pmod{12\\,341\\,234\\,567}$, $x \\equiv2 \\pmod{750\\,000\\,057}$, $x \\equiv3 \\pmod{1\\,099\\,511\\,627\\,776}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求解同余方程组 $x \\equiv1 \\pmod{12\\,341\\,234\\,567}$, $x \\equiv2 \\pmod{750\\,000\\,057}$, $x \\equiv3 \\pmod{1\\,099\\,511\\,627\\,776}$."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 539,
+      "source_line_end": 539,
+      "candidate_stem_md": "求解同余方程组 $x \\equiv5269 \\pmod{40\\,320}$, $x \\equiv1248 \\pmod{11\\,111}$, $x \\equiv16\\,645 \\pmod{30\\,003}$, $x \\equiv2911 \\pmod{12\\,321}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 求解同余方程组 $x \\equiv5269 \\pmod{40\\,320}$, $x \\equiv1248 \\pmod{11\\,111}$, $x \\equiv16\\,645 \\pmod{30\\,003}$, $x \\equiv2911 \\pmod{12\\,321}$."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 539,
+      "source_line_end": 539,
+      "candidate_stem_md": "利用本节的习题13构造100个连续的正整数的序列,其中每个整数都被一个完全平方数整除. 你能找出具有这种性质的更小的一组数吗?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 利用本节的习题13构造100个连续的正整数的序列,其中每个整数都被一个完全平方数整除. 你能找出具有这种性质的更小的一组数吗?"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 539,
+      "source_line_end": 540,
+      "candidate_stem_md": "求同余方程覆盖集(如习题30的导言定义),分别使得同余方程的最小模是3;同余方程的最小模是6;同余方程的最小模是8.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 求同余方程覆盖集(如习题30的导言定义),分别使得同余方程的最小模是3;同余方程的最小模是6;同余方程的最小模是8."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

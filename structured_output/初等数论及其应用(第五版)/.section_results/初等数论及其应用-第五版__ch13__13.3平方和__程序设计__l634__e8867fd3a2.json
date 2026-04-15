@@ -1,0 +1,40 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch13__13.3平方和__程序设计__l634",
+  "section_flags": [
+    "dropped_non_item_text",
+    "cross_section_contamination_after_programming_items",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "确定一个正整数 $n$ 是否可以表示为两个整数的平方和, 如果可以的话, 给出其具体的表示形式.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 635,
+      "source_line_end": 635,
+      "validation_flags": [
+        "missing_solution_text",
+        "trailing_ocr_marker"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "给定一个正整数 $n$, 将 $n$ 表示为四个整数的平方和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 635,
+      "source_line_end": 635,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:23:49+00:00"
+}

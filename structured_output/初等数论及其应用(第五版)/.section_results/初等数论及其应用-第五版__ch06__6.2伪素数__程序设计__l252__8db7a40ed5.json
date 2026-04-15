@@ -1,0 +1,111 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch06__6.2伪素数__程序设计__l252",
+  "section_flags": [
+    "discarded_non_item_text_after_exercises",
+    "next_section_content_included_in_container_raw_markdown",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "给定一个正整数 $n$,确定 $n$ 是否满足同余式 $b^{n-1} \\equiv1 \\pmodn$,其中 $b$ 是小于 $n$ 的正整数. 若满足,则 $n$ 或者是一个素数或者是一个以 $b$ 为基的伪素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 253,
+      "source_line_end": 253,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_approximate_single_line_ocr"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "给定一个正整数 $n$,确定 $n$ 是否能通过以 $b$ 为基的米勒检验. 若满足,则 $n$ 或者是素数或者是以 $b$ 为基的强伪素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 253,
+      "source_line_end": 253,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_approximate_single_line_ocr"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "基于以2, 3, 5和7为基的米勒检验,完成小于 $25 \\cdot 10^9$ 的整数的素性检验. (利用定理6.9下面的注.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 253,
+      "source_line_end": 253,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_approximate_single_line_ocr"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "基于以2, 3, 5, 7和11为基的米勒检验,完成小于2152302898747的整数的素性检验. (利用定理6.9下面的注.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 253,
+      "source_line_end": 253,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_approximate_single_line_ocr"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "基于以2, 3, 5, 7, 11, 13和17为基的米勒检验,完成小于341550071728321的整数的素性检验. (利用定理6.9下面的注.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 253,
+      "source_line_end": 253,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_approximate_single_line_ocr"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "给定一个奇正整数 $n$,确定 $n$ 能否通过拉宾概率素性检验.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 253,
+      "source_line_end": 253,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_approximate_single_line_ocr"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "给定一个正整数 $n$,找出所有小于 $n$ 的卡迈克尔数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 253,
+      "source_line_end": 253,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_approximate_single_line_ocr"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:07:02+00:00"
+}

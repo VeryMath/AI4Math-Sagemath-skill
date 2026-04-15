@@ -1,0 +1,240 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 9,
+  "chapter_title": "原根",
+  "section_title": "9.2素数的原根",
+  "container_title": "计算和研究",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第09章-原根.md",
+  "source_line_start": 264,
+  "source_line_end": 526,
+  "raw_markdown": "用Maple或Mathematica之类的计算程序, 或你所编写的程序来进行下面的计算和研究.1. 确定素数10007, 10009, 10037各自的最小的原根.\n\n原根\n\n2. 艾尔多斯 (Erdős) 曾经猜想对任意一个足够大的素数 $p$ 都存在一个素数 $q$ 是 $p$ 的一个原根. 对这个猜想你能够找到什么数据上的支持? 对哪些小素数 $p$ 这个猜想是错误的?程序设计用Maple、Mathematica或选择一种语言来编程计算以下问题:1. 给定一个素数 $p$, 利用习题13来确定 $p$ 的一个原根.2. 实现在习题18中所讲述的门限方案.9.3原根的存在性\n\n在前面的章节已经证明每个素数都有一个原根. 而这一节将会确定所有存在原根的正整数. 首先证明每个奇素数的幂都有原根.模 $p^2$ 的原根, $p$ 为素数证明每个奇素数的幂都有原根的第一步是要证明每个奇素数的平方都有原根.定理9.9如果 $p$ 是一个奇素数且有原根 $r$, 那么 $r$ 或 $r+p$ 是模 $p^2$ 的一个原根.证明因为 $r$ 是模 $p$ 的一个原根, 因此有\n\n$$ \\text{ord}_pr = \\phi(p) = p - 1. $$\n\n假设 $n = \\text{ord}_{p^2} r$, 则有\n\n$$ r^n \\equiv1 \\pmod{p^2}. $$\n\n因为同余于 $p^2$ 的数一定同余于 $p$, 故有\n\n$$ r^n \\equiv1 \\pmodp. $$\n\n根据定理9.1, 由于 $p - 1 = \\text{ord}_pr$, 因此\n\n$$ p - 1 \\mid n. $$\n\n另一方面, 由推论9.1.1可知\n\n$$ n \\mid \\phi(p^2). $$\n\n由于 $\\phi(p^2) = p(p-1)$, 因此 $n \\mid p(p-1)$. 又由于 $p - 1 \\mid n$, 则 $n = p - 1$ 或者 $n = p(p - 1)$. 如果 $n = p(p - 1)$, 而 $\\text{ord}_{p^2} r = \\phi(p^2)$, 那么 $r$ 是模 $p^2$ 的一个原根. 如若不然, 则有 $n = p - 1$, 因此\n\n$$ r^{p-1} \\equiv1 \\pmod{p^2}. \\tag{9.1} $$\n\n令 $s = r + p$. 由于 $s \\equivr \\pmodp$, $s$ 也是模 $p$ 的一个原根. 因此 $\\text{ord}_{p^2} s$ 为 $p - 1$ 或 $p(p - 1)$. 我们将通过证明 $\\text{ord}_{p^2} s = p - 1$ 是错误的, 得到 $\\text{ord}_{p^2} s = p(p - 1)$.为了证明 $\\text{ord}_{p^2} s \\neqp - 1$, 首先利用二项式定理得\n\n$$ \\begin{aligned} s^{p-1} = (r + p)^{p-1} &= r^{p-1} + (p - 1)r^{p-2}p + \\binom{p-1}{2}r^{p-3}p^2 + \\cdots + p^{p-1} \\\\ &\\equivr^{p-1} + (p - 1)p \\cdot r^{p-2} \\pmod{p^2}. \\end{aligned} $$\n\n因此, 利用 (9.1), 可以得到\n\n$$ s^{p-1} \\equiv1 + (p - 1)p \\cdot r^{p-2} \\equiv1 - pr^{p-2} \\pmod{p^2}. $$\n\n从最后一个同余式可知\n\n$$ s^{p-1} \\not\\equiv1 \\pmod{p^2}. $$\n\n第9章\n\n若不然,记 $s^{p-1} \\equiv1 (\\bmodp^2)$,则 $pr^{p-2} \\equiv0 (\\bmodp^2)$。最后一个同余式表明 $r^{p-2} \\equiv0 (\\bmodp)$,这与 $p \\nmidr$ 矛盾(由于 $r$ 是 $p$ 的一个原根)。\n\n由于 $\\text{ord}_{p^2}s \\neqp-1$,可知 $\\text{ord}_{p^2}s = p(p-1) = \\phi(p^2)$。因此 $s = r + p$ 是模 $p^2$ 的一个原根。 $\\blacksquare$\n\n例9.13素数 $p=7$ 以 $r=3$ 为一个原根。从定理9.9的证明过程可以得知,或者 $\\text{ord}_{49}3 = 6$ 或者 $\\text{ord}_{49}3 = 42$。然而,\n\n$$r^{p-1} = 3^6 \\not\\equiv1 (\\bmod49).$$\n\n故有 $\\text{ord}_{49}3 = 42$。因此3也是 $p^2 = 49$ 的一个原根。 $\\blacktriangleleft$\n\n当 $r$ 是模 $p$ 的一个原根时,同余式\n\n$$r^{p-1} \\equiv1 (\\bmodp^2)$$\n\n很少成立。因此,模 $p$ 的原根 $r$ 同时是模 $p^2$ 的原根的情形很少发生。当这种情况出现时,定理9.9表明 $r+p$ 是模 $p^2$ 的一个原根。下面的例子说明了这种情况。\n\n例9.14令 $p=487$。对模487的原根10有\n\n$$10^{486} \\equiv1 (\\bmod487^2).$$\n\n因此,10不是模 $487^2$ 的一个原根。但是定理9.9却表明 $497 = 10 + 487$ 是模 $487^2$ 的一个原根。 $\\blacktriangleleft$\n\n模 $p^k$ 的原根,$p$ 为素数且 $k$ 是一个正整数下面将会证明每个奇素数的任意次幂都有原根。\n\n定理9.10假设 $p$ 是一个奇素数。那么对任意的正整数 $k$ 都存在模 $p^k$ 的原根。而且,如果 $r$ 是模 $p^2$ 的一个原根,那么对任意的正整数 $k$,$r$ 也是模 $p^k$ 的一个原根。\n\n证明由定理9.9得知,素数 $p$ 有一个原根 $r$,同时也是模 $p^2$ 的一个原根,因此有\n\n$$r^{p-1} \\not\\equiv1 (\\bmodp^2). \\tag{9.2}$$\n\n利用数学归纳法,我们将会证明对这个原根 $r$,\n\n$$r^{p^{k-2}(p-1)} \\not\\equiv1 (\\bmodp^k) \\tag{9.3}$$\n\n对所有的正整数 $k \\geqslant 2$ 都成立。\n\n一旦有了这个同余式,可以根据下面的推理来证明 $r$ 也是模 $p^k$ 的一个原根。令\n\n$$n = \\text{ord}_{p^k}r.$$\n\n由定理8.1得知 $n \\mid \\phi(p^k)$。又根据定理7.3得 $\\phi(p^k) = p^{k-1}(p-1)$。因此有 $n \\mid p^{k-1}(p-1)$。另一方面,由于\n\n$$r^n \\equiv1 (\\bmodp^k),$$\n\n立即得知\n\n$$r^n \\equiv1 (\\bmodp).$$\n\n根据定理9.1,由于 $\\phi(p) = p-1$,故 $p-1 \\mid n$。既然有 $p-1 \\mid n$ 和 $n \\mid p^{k-1}(p-1)$,于是得 $n = p^t(p-1)$,其中 $t$ 是一个满足 $0 \\leqslant t \\leqslant k-1$ 的整数。若当 $t \\leqslant k-2$ 时有 $n = p^t(p-1)$,那么\n\n$$r^{p^{k-2}(p-1)} = (r^{p^t(p-1)})^{p^{k-2-t}} \\equiv1 (\\bmodp^k),$$\n\n这与 (9.3) 矛盾。因此 $\\text{ord}_{p^k}r = p^{k-1}(p-1) = \\phi(p^k)$。所以 $r$ 也是模 $p^k$ 的一个原根。\n\n剩下的只是要用数学归纳法来证明 (9.3)。$k=2$ 的情形可直接由 (9.2) 得出。现在假设要\n\n原根证明的结论对整数 $k \\geqslant 2$ 成立. 则有\n\n$$r^{p^{k-2}(p-1)} \\not\\equiv1 \\pmod{p^k}.$$\n\n由 $(r, p)=1$ 可得 $(r, p^{k-1})=1$. 故由欧拉定理可得\n\n$$r^{p^{k-2}(p-1)} = r^{\\phi(p^{k-1})} \\equiv1 \\pmod{p^{k-1}}.$$\n\n因此存在一个整数 $d$ 满足\n\n$$r^{p^{k-2}(p-1)} = 1 + dp^{k-1},$$\n\n其中 $p \\nmidd$, 因为上式是由假设 $r^{p^{k-2}(p-1)} \\not\\equiv1 \\pmod{p^k}$ 推出的. 由二项式定理和对 $p$ 是奇素数的假设, 对上式两边同时取 $p$ 次幂, 得到\n\n$$\\begin{aligned} r^{p^{k-1}(p-1)} &= (1 + dp^{k-1})^p \\\\ &= 1 + p(dp^{k-1}) + \\binom{p}{2} (dp^{k-1})^2 + \\cdots + (dp^{k-1})^p \\\\ &\\equiv1 + dp^k \\pmod{p^{k+1}}. \\end{aligned}$$\n\n由 $p \\nmidd$ 可知\n\n$$r^{p^{k-1}(p-1)} \\not\\equiv1 \\pmod{p^{k+1}}.$$\n\n根据归纳法原理, 定理得证. $\\blacksquare$\n\n例9.15从例9.13得知, $r=3$ 是模7和 $7^2$ 的一个原根. 因此, 对所有正整数 $k$, 定理9.10表明 $r=3$ 也是模 $7^k$ 的一个原根. $\\blacktriangleleft$\n\n模 $2^k$ 的原根现在来讨论模为2的幂的原根的问题. 已知2和 $2^2=4$ 都存在原根, 它们的原根分别为1和3. 而对2的高次幂, 情况就完全不同了. 下面将会证明, 对这些模2的高次幂不存在原根.\n\n定理9.11如果 $a$ 是一个奇数, 且 $k$ 是一个整数, $k \\geqslant 3$. 那么有下式成立:\n\n$$a^{\\phi(2^k)/2} = a^{2^{k-2}} \\equiv1 \\pmod{2^k}.$$\n\n证明用数学归纳法来证明这个结论. 如果 $a$ 是一个奇数, 则有 $a=2b+1$, 其中 $b$ 是一个整数. 因此有\n\n$$a^2 = (2b+1)^2 = 4b^2 + 4b + 1 = 4b(b+1) + 1.$$\n\n因为 $b$ 和 $b+1$ 中有一个是偶数, 故有 $8 \\mid 4b(b+1)$. 由4.1节习题5知道\n\n$$a^2 \\equiv1 \\pmod8.$$\n\n这是当 $k=3$ 时的同余关系式.现在来完成归纳法的证明. 假设有\n\n$$a^{2^{k-2}} \\equiv1 \\pmod{2^k}.$$\n\n那么就存在一个整数 $d$ 满足\n\n$$a^{2^{k-2}} = 1 + d \\cdot 2^k.$$\n\n上式两边同时平方得\n\n$$a^{2^{k-1}} = 1 + d2^{k+1} + d^22^{2k}.$$\n\n因此得到\n\n$$a^{2^{k-1}} \\equiv1 \\pmod{2^{k+1}},$$\n\n第9章\n\n由此完成了归纳证明.■定理9.11表明除了2和4以外,其他2的幂都没有原根. 这是因为当 $a$ 是一个奇数时,有 $a^{\\phi(2^k)/2} \\equiv1 \\pmod{2^k}$,故有 $\\text{ord}_{2^k}a \\neq \\phi(2^k)$.虽然当 $k \\geqslant 3$ 时模 $2^k$ 没有原根,但是它们却总有一个元素有最大可能的阶,即为 $\\phi(2^k)/2$. 如下定理所示.定理9.12假设 $k \\geqslant 3$ 是一个整数. 则有\n\n$$ \\text{ord}_{2^k}5 = \\phi(2^k)/2 = 2^{k-2}. $$\n\n证明定理9.11表明,对 $k \\geqslant 3$ 有\n\n$$ 5^{2^{k-2}} \\equiv1 \\pmod{2^k}. $$\n\n从定理9.1得知,$\\text{ord}_{2^k}5 \\mid 2^{k-2}$. 因此,如果证明 $\\text{ord}_{2^k}5 \\nmid2^{k-3}$,就会得到\n\n$$ \\text{ord}_{2^k}5 = 2^{k-2}. $$\n\n为了证明 $\\text{ord}_{2^k}5 \\nmid2^{k-3}$,下面将会用数学归纳法来证明对 $k \\geqslant 3$ 有\n\n$$ 5^{2^{k-3}} \\equiv1 + 2^{k-1} \\not\\equiv1 \\pmod{2^k}. $$\n\n当 $k=3$ 时有\n\n$$ 5 \\equiv1 + 4 \\pmod8. $$\n\n现在假设所要证明的结果对 $k$ 成立,即有\n\n$$ 5^{2^{k-3}} \\equiv1 + 2^{k-1} \\pmod{2^k}. $$\n\n也就是说存在一个正整数 $d$ 满足下式\n\n$$ 5^{2^{k-3}} = (1 + 2^{k-1}) + d2^k. $$\n\n两边同时平方得\n\n$$ 5^{2^{k-2}} = (1 + 2^{k-1})^2 + 2(1 + 2^{k-1})d2^k + (d2^k)^2, $$\n\n因此有\n\n$$ 5^{2^{k-2}} \\equiv (1 + 2^{k-1})^2 = 1 + 2^k + 2^{2k-2} \\equiv1 + 2^k \\pmod{2^{k+1}}. $$\n\n由归纳法原理,可知定理成立. 于是就证明了\n\n$$ \\text{ord}_{2^k}5 = \\phi(2^k)/2. $$\n\n■模为非素数幂的数的原根前面已经证明所有奇素数的幂都有原根,但是2的幂除了2和4之外没有原根. 下面来确定对不是素数幂的整数,也就是可以被两个或更多个素数整除的整数当中什么样的整数存在原根. 我们将会证明不是素数的幂却存在原根的正整数刚好是那些为奇素数的幂2倍的整数.为了缩小所要考察的整数的范围,首先可以得到下面的结果.定理9.13如果正整数 $n$ 不是一个素数的幂或者不是一个素数的幂的2倍,那么 $n$ 不存在原根.证明假设 $n$ 是为正整数且有素幂因子分解如下:\n\n$$ n = p_1^{t_1}p_2^{t_2}\\cdotsp_m^{t_m}. $$\n\n假设 $n$ 有一个原根 $r$. 也就是说有 $(r, n) = 1$ 和 $\\text{ord}_nr = \\phi(n)$. 由于 $(r, n) = 1$,则当 $p^t$ 是 $n$ 的素因子分解中的一项时,有 $(r, p^t) = 1$. 从而根据欧拉定理得到\n\n原根\n\n$$r^{\\phi(p^i)} \\equiv1 \\pmod{p^i}.$$\n\n下面令 $U$ 表示 $\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})$ 的最小公倍数,即有\n\n$$U = [\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})].$$\n\n由于 $\\phi(p_i^{i_i}) \\mid U$,故对 $i=1, 2, \\cdots, m$ 有\n\n$$r^U \\equiv1 \\pmod{p_i^{i_i}}.$$\n\n利用中国剩余定理可得到\n\n$$r^U \\equiv1 \\pmod{n},$$\n\n这就是说有\n\n$$\\text{ord}_nr = \\phi(n) \\leqslant U.$$\n\n由于 $\\phi$ 是乘性函数,由定理7.4可得\n\n$$\\phi(n) = \\phi(p_1^{i_1} p_2^{i_2} \\cdotsp_m^{i_m}) = \\phi(p_1^{i_1}) \\phi(p_2^{i_2}) \\cdots \\phi(p_m^{i_m}).$$\n\n由上式和不等式 $\\phi(n) \\leqslant U$ 立即可得\n\n$$\\phi(p_1^{i_1}) \\phi(p_2^{i_2}) \\cdots \\phi(p_m^{i_m}) \\leqslant [\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})].$$\n\n因为一组整数的乘积小于等于它们的最小公倍数在只有它们是两两互素的时候才成立(此时小于等于就变成了等于),因此整数 $\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})$ 必定是两两互素的.由于 $\\phi(p^t) = p^{t-1}(p-1)$,故 $\\phi(p^t)$ 是偶数在只有 $p$ 是奇数或 $p=2$ 且 $t \\geqslant 2$ 时才成立. 因此,除去 $m=1$ 和 $n$ 是一个素数的幂,以及 $m=2$ 和 $n=2p^t$ 这两种情况外,整数 $\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})$ 是两两不互素的,这里 $p$ 是一个奇素数并且 $t$ 是一个正整数. $\\blacksquare$现在已经把所要考察的对象限制为形如 $n=2p^t$ 的整数,这里 $p$ 是一个奇素数并且 $t$ 是一个正整数. 现在来证明所有这种形式的整数都有原根.定理9.14如果 $p$ 为奇素数并且 $t$ 是正整数,那么 $2p^t$ 存在原根. 事实上,如果 $r$ 是模 $p^t$ 的一个原根且 $r$ 是奇数,那么它同样是模 $2p^t$ 的一个原根;如果 $r$ 是偶数,则 $r+p^t$ 是模 $2p^t$ 的一个原根.证明如果 $r$ 是模 $p^t$ 的一个原根,那么有\n\n$$r^{\\phi(p^t)} \\equiv1 \\pmod{p^t},$$\n\n而且没有比 $\\phi(p^t)$ 小的正次数具有这个性质. 由定理7.4得到 $\\phi(2p^t) = \\phi(2)\\phi(p^t) = \\phi(p^t)$,因此 $r^{\\phi(2p^t)} \\equiv1 \\pmod{p^t}$.如果 $r$ 是奇数,则有\n\n$$r^{\\phi(2p^t)} \\equiv1 \\pmod{2}.$$\n\n因此由推论4.8.1得,$r^{\\phi(2p^t)} \\equiv1 \\pmod{2p^t}$,并且没有比 $\\phi(2p^t)$ 更小的次数满足这个同余式. 若有,那么这个次数一定满足模 $p^t$ 同余于1的同余式,但是这又与 $r$ 是模 $p^t$ 的一个原根矛盾. 因此 $r$ 是模 $2p^t$ 的一个原根.另一方面,如果 $r$ 是一个偶数,则 $r+p^t$ 一定是一个奇数. 则有\n\n$$(r+p^t)^{\\phi(2p^t)} \\equiv1 \\pmod{2}.$$\n\n因为 $r+p^t \\equivr \\pmod{p^t}$,故有\n\n$$(r+p^t)^{\\phi(2p^t)} \\equiv1 \\pmod{p^t}.$$\n\n第9章\n\n从而$(r+p^t)^{\\phi(2p^t)} \\equiv1 \\pmod{2p^t}$,且由于没有比$r+p^t$的更小幂次模$2p^t$同余于1,因此$r+p^t$是模$2p^t$的一个原根. ■\n\n例9.16在这一节前面的部分已经证明对所有的正整数$t$,3是模$7^t$的一个原根. 故由于3是奇数,定理9.14表明,对所有的正整数$t$,3也是模$2 \\cdot 7^t$的一个原根. 例如,3是14的一个原根.\n\n类似地,已知对所有的正整数$t$,2是模$5^t$的一个原根. 因为$2+5^t$是奇数,定理9.14表明,对所有的正整数$t$,$2+5^t$也是模$2 \\cdot 5^t$的一个原根. 例如,27是50的一个原根. ◄\n\n一般情况由前面的推论9.8.1和定理9.10、9.13、9.14,可以得知什么样的正整数才有原根. 即有下面的定理.\n\n定理9.15正整数$n$,$n>1$存在原根当且仅当\n\n$$n = 2, 4, p^t, \\text{或者 } 2p^t,$$\n\n其中$p$为奇素数且$t$是正整数.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 265,
+      "source_line_end": 268,
+      "candidate_stem_md": "确定素数10007, 10009, 10037各自的最小的原根.\n\n原根",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 确定素数10007, 10009, 10037各自的最小的原根.\n\n原根"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 269,
+      "source_line_end": 269,
+      "candidate_stem_md": "艾尔多斯 (Erdős) 曾经猜想对任意一个足够大的素数 $p$ 都存在一个素数 $q$ 是 $p$ 的一个原根. 对这个猜想你能够找到什么数据上的支持? 对哪些小素数 $p$ 这个猜想是错误的?程序设计用Maple、Mathematica或选择一种语言来编程计算以下问题:",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 艾尔多斯 (Erdős) 曾经猜想对任意一个足够大的素数 $p$ 都存在一个素数 $q$ 是 $p$ 的一个原根. 对这个猜想你能够找到什么数据上的支持? 对哪些小素数 $p$ 这个猜想是错误的?程序设计用Maple、Mathematica或选择一种语言来编程计算以下问题:"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 269,
+      "source_line_end": 269,
+      "candidate_stem_md": "给定一个素数 $p$, 利用习题13来确定 $p$ 的一个原根.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 给定一个素数 $p$, 利用习题13来确定 $p$ 的一个原根."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 269,
+      "source_line_end": 269,
+      "candidate_stem_md": "实现在习题18中所讲述的门限方案.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 实现在习题18中所讲述的门限方案."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 5,
+      "item_type": "programming",
+      "source_line_start": 269,
+      "source_line_end": 273,
+      "candidate_stem_md": "3原根的存在性\n\n在前面的章节已经证明每个素数都有一个原根. 而这一节将会确定所有存在原根的正整数. 首先证明每个奇素数的幂都有原根.模 $p^2$ 的原根, $p$ 为素数证明每个奇素数的幂都有原根的第一步是要证明每个奇素数的平方都有原根.定理9.9如果 $p$ 是一个奇素数且有原根 $r$, 那么 $r$ 或 $r+p$ 是模 $p^2$ 的一个原根.证明因为 $r$ 是模 $p$ 的一个原根, 因此有\n\n$$ \\text{ord}_pr = \\phi(p) = p -",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9.3原根的存在性\n\n在前面的章节已经证明每个素数都有一个原根. 而这一节将会确定所有存在原根的正整数. 首先证明每个奇素数的幂都有原根.模 $p^2$ 的原根, $p$ 为素数证明每个奇素数的幂都有原根的第一步是要证明每个奇素数的平方都有原根.定理9.9如果 $p$ 是一个奇素数且有原根 $r$, 那么 $r$ 或 $r+p$ 是模 $p^2$ 的一个原根.证明因为 $r$ 是模 $p$ 的一个原根, 因此有\n\n$$ \\text{ord}_pr = \\phi(p) = p -"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 6,
+      "item_type": "programming",
+      "source_line_start": 273,
+      "source_line_end": 291,
+      "candidate_stem_md": "$$\n\n假设 $n = \\text{ord}_{p^2} r$, 则有\n\n$$ r^n \\equiv1 \\pmod{p^2}. $$\n\n因为同余于 $p^2$ 的数一定同余于 $p$, 故有\n\n$$ r^n \\equiv1 \\pmodp. $$\n\n根据定理9.1, 由于 $p - 1 = \\text{ord}_pr$, 因此\n\n$$ p - 1 \\mid n. $$\n\n另一方面, 由推论9.1.1可知\n\n$$ n \\mid \\phi(p^2). $$\n\n由于 $\\phi(p^",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. $$\n\n假设 $n = \\text{ord}_{p^2} r$, 则有\n\n$$ r^n \\equiv1 \\pmod{p^2}. $$\n\n因为同余于 $p^2$ 的数一定同余于 $p$, 故有\n\n$$ r^n \\equiv1 \\pmodp. $$\n\n根据定理9.1, 由于 $p - 1 = \\text{ord}_pr$, 因此\n\n$$ p - 1 \\mid n. $$\n\n另一方面, 由推论9.1.1可知\n\n$$ n \\mid \\phi(p^2). $$\n\n由于 $\\phi(p^"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 7,
+      "item_type": "programming",
+      "source_line_start": 291,
+      "source_line_end": 311,
+      "candidate_stem_md": "= p(p-1)$, 因此 $n \\mid p(p-1)$. 又由于 $p - 1 \\mid n$, 则 $n = p - 1$ 或者 $n = p(p - 1)$. 如果 $n = p(p - 1)$, 而 $\\text{ord}_{p^2} r = \\phi(p^2)$, 那么 $r$ 是模 $p^2$ 的一个原根. 如若不然, 则有 $n = p - 1$, 因此\n\n$$ r^{p-1} \\equiv1 \\pmod{p^2}. \\tag{9.1} $$\n\n令 $s = r + p$. 由于 $s \\equivr \\pmodp$, $s$ 也是模 $p$ 的一个原根. 因此 $\\text{ord}_{p^2} s$ 为 $p - 1$ 或 $p(p - 1)$. 我们将通过证明 $\\text{ord}_{p^2} s = p - 1$ 是错误的, 得到 $\\text{ord}_{p^2} s = p(p - 1)$.为了证明 $\\text{ord}_{p^2} s \\neqp - 1$, 首先利用二项式定理得\n\n$$ \\begin{aligned} s^{p-1} = (r + p)^{p-1} &= r^{p-1} + (p - 1)r^{p-2}p + \\binom{p-1}{2}r^{p-3}p^2 + \\cdots + p^{p-1} \\\\ &\\equivr^{p-1} + (p - 1)p \\cdot r^{p-2} \\pmod{p^2}. \\end{aligned} $$\n\n因此, 利用 (9.1), 可以得到\n\n$$ s^{p-1} \\equiv1 + (p - 1)p \\cdot r^{p-2} \\equiv1 - pr^{p-2} \\pmod{p^2}. $$\n\n从最后一个同余式可知\n\n$$ s^{p-1} \\not\\equiv1 \\pmod{p^2}. $$\n\n第9章\n\n若不然,记 $s^{p-1} \\equiv1 (\\bmodp^2)$,则 $pr^{p-2} \\equiv0 (\\bmodp^2)$。最后一个同余式表明 $r^{p-2} \\equiv0 (\\bmodp)$,这与 $p \\nmidr$ 矛盾(由于 $r$ 是 $p$ 的一个原根)。\n\n由于 $\\text{ord}_{p^2}s \\neqp-1$,可知 $\\text{ord}_{p^2}s = p(p-",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2) = p(p-1)$, 因此 $n \\mid p(p-1)$. 又由于 $p - 1 \\mid n$, 则 $n = p - 1$ 或者 $n = p(p - 1)$. 如果 $n = p(p - 1)$, 而 $\\text{ord}_{p^2} r = \\phi(p^2)$, 那么 $r$ 是模 $p^2$ 的一个原根. 如若不然, 则有 $n = p - 1$, 因此\n\n$$ r^{p-1} \\equiv1 \\pmod{p^2}. \\tag{9.1} $$\n\n令 $s = r + p$. 由于 $s \\equivr \\pmodp$, $s$ 也是模 $p$ 的一个原根. 因此 $\\text{ord}_{p^2} s$ 为 $p - 1$ 或 $p(p - 1)$. 我们将通过证明 $\\text{ord}_{p^2} s = p - 1$ 是错误的, 得到 $\\text{ord}_{p^2} s = p(p - 1)$.为了证明 $\\text{ord}_{p^2} s \\neqp - 1$, 首先利用二项式定理得\n\n$$ \\begin{aligned} s^{p-1} = (r + p)^{p-1} &= r^{p-1} + (p - 1)r^{p-2}p + \\binom{p-1}{2}r^{p-3}p^2 + \\cdots + p^{p-1} \\\\ &\\equivr^{p-1} + (p - 1)p \\cdot r^{p-2} \\pmod{p^2}. \\end{aligned} $$\n\n因此, 利用 (9.1), 可以得到\n\n$$ s^{p-1} \\equiv1 + (p - 1)p \\cdot r^{p-2} \\equiv1 - pr^{p-2} \\pmod{p^2}. $$\n\n从最后一个同余式可知\n\n$$ s^{p-1} \\not\\equiv1 \\pmod{p^2}. $$\n\n第9章\n\n若不然,记 $s^{p-1} \\equiv1 (\\bmodp^2)$,则 $pr^{p-2} \\equiv0 (\\bmodp^2)$。最后一个同余式表明 $r^{p-2} \\equiv0 (\\bmodp)$,这与 $p \\nmidr$ 矛盾(由于 $r$ 是 $p$ 的一个原根)。\n\n由于 $\\text{ord}_{p^2}s \\neqp-1$,可知 $\\text{ord}_{p^2}s = p(p-"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 8,
+      "item_type": "programming",
+      "source_line_start": 311,
+      "source_line_end": 361,
+      "candidate_stem_md": "= \\phi(p^2)$。因此 $s = r + p$ 是模 $p^2$ 的一个原根。 $\\blacksquare$\n\n例9.13素数 $p=7$ 以 $r=3$ 为一个原根。从定理9.9的证明过程可以得知,或者 $\\text{ord}_{49}3 = 6$ 或者 $\\text{ord}_{49}3 = 42$。然而,\n\n$$r^{p-1} = 3^6 \\not\\equiv1 (\\bmod49).$$\n\n故有 $\\text{ord}_{49}3 = 42$。因此3也是 $p^2 = 49$ 的一个原根。 $\\blacktriangleleft$\n\n当 $r$ 是模 $p$ 的一个原根时,同余式\n\n$$r^{p-1} \\equiv1 (\\bmodp^2)$$\n\n很少成立。因此,模 $p$ 的原根 $r$ 同时是模 $p^2$ 的原根的情形很少发生。当这种情况出现时,定理9.9表明 $r+p$ 是模 $p^2$ 的一个原根。下面的例子说明了这种情况。\n\n例9.14令 $p=487$。对模487的原根10有\n\n$$10^{486} \\equiv1 (\\bmod487^2).$$\n\n因此,10不是模 $487^2$ 的一个原根。但是定理9.9却表明 $497 = 10 + 487$ 是模 $487^2$ 的一个原根。 $\\blacktriangleleft$\n\n模 $p^k$ 的原根,$p$ 为素数且 $k$ 是一个正整数下面将会证明每个奇素数的任意次幂都有原根。\n\n定理9.10假设 $p$ 是一个奇素数。那么对任意的正整数 $k$ 都存在模 $p^k$ 的原根。而且,如果 $r$ 是模 $p^2$ 的一个原根,那么对任意的正整数 $k$,$r$ 也是模 $p^k$ 的一个原根。",
+      "candidate_solution_md": "证明由定理9.9得知,素数 $p$ 有一个原根 $r$,同时也是模 $p^2$ 的一个原根,因此有\n\n$$r^{p-1} \\not\\equiv1 (\\bmodp^2). \\tag{9.2}$$\n\n利用数学归纳法,我们将会证明对这个原根 $r$,\n\n$$r^{p^{k-2}(p-1)} \\not\\equiv1 (\\bmodp^k) \\tag{9.3}$$\n\n对所有的正整数 $k \\geqslant 2$ 都成立。\n\n一旦有了这个同余式,可以根据下面的推理来证明 $r$ 也是模 $p^k$ 的一个原根。令\n\n$$n = \\text{ord}_{p^k}r.$$\n\n由定理8.1得知 $n \\mid \\phi(p^k)$。又根据定理7.3得 $\\phi(p^k) = p^{k-1}(p-1)$。因此有 $n \\mid p^{k-1}(p-1)$。另一方面,由于\n\n$$r^n \\equiv1 (\\bmodp^k),$$\n\n立即得知\n\n$$r^n \\equiv1 (\\bmodp).$$\n\n根据定理9.1,由于 $\\phi(p) = p-1$,故 $p-1 \\mid n$。既然有 $p-1 \\mid n$ 和 $n \\mid p^{k-1}(p-1)$,于是得 $n = p^t(p-1)$,其中 $t$ 是一个满足 $0 \\leqslant t \\leqslant k-1$ 的整数。若当 $t \\leqslant k-2$ 时有 $n = p^t(p-1)$,那么\n\n$$r^{p^{k-2}(p-1)} = (r^{p^t(p-1)})^{p^{k-2-t}} \\equiv1 (\\bmodp^k),$$\n\n这与 (9.",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [],
+      "raw_md": "1) = \\phi(p^2)$。因此 $s = r + p$ 是模 $p^2$ 的一个原根。 $\\blacksquare$\n\n例9.13素数 $p=7$ 以 $r=3$ 为一个原根。从定理9.9的证明过程可以得知,或者 $\\text{ord}_{49}3 = 6$ 或者 $\\text{ord}_{49}3 = 42$。然而,\n\n$$r^{p-1} = 3^6 \\not\\equiv1 (\\bmod49).$$\n\n故有 $\\text{ord}_{49}3 = 42$。因此3也是 $p^2 = 49$ 的一个原根。 $\\blacktriangleleft$\n\n当 $r$ 是模 $p$ 的一个原根时,同余式\n\n$$r^{p-1} \\equiv1 (\\bmodp^2)$$\n\n很少成立。因此,模 $p$ 的原根 $r$ 同时是模 $p^2$ 的原根的情形很少发生。当这种情况出现时,定理9.9表明 $r+p$ 是模 $p^2$ 的一个原根。下面的例子说明了这种情况。\n\n例9.14令 $p=487$。对模487的原根10有\n\n$$10^{486} \\equiv1 (\\bmod487^2).$$\n\n因此,10不是模 $487^2$ 的一个原根。但是定理9.9却表明 $497 = 10 + 487$ 是模 $487^2$ 的一个原根。 $\\blacktriangleleft$\n\n模 $p^k$ 的原根,$p$ 为素数且 $k$ 是一个正整数下面将会证明每个奇素数的任意次幂都有原根。\n\n定理9.10假设 $p$ 是一个奇素数。那么对任意的正整数 $k$ 都存在模 $p^k$ 的原根。而且,如果 $r$ 是模 $p^2$ 的一个原根,那么对任意的正整数 $k$,$r$ 也是模 $p^k$ 的一个原根。\n\n证明由定理9.9得知,素数 $p$ 有一个原根 $r$,同时也是模 $p^2$ 的一个原根,因此有\n\n$$r^{p-1} \\not\\equiv1 (\\bmodp^2). \\tag{9.2}$$\n\n利用数学归纳法,我们将会证明对这个原根 $r$,\n\n$$r^{p^{k-2}(p-1)} \\not\\equiv1 (\\bmodp^k) \\tag{9.3}$$\n\n对所有的正整数 $k \\geqslant 2$ 都成立。\n\n一旦有了这个同余式,可以根据下面的推理来证明 $r$ 也是模 $p^k$ 的一个原根。令\n\n$$n = \\text{ord}_{p^k}r.$$\n\n由定理8.1得知 $n \\mid \\phi(p^k)$。又根据定理7.3得 $\\phi(p^k) = p^{k-1}(p-1)$。因此有 $n \\mid p^{k-1}(p-1)$。另一方面,由于\n\n$$r^n \\equiv1 (\\bmodp^k),$$\n\n立即得知\n\n$$r^n \\equiv1 (\\bmodp).$$\n\n根据定理9.1,由于 $\\phi(p) = p-1$,故 $p-1 \\mid n$。既然有 $p-1 \\mid n$ 和 $n \\mid p^{k-1}(p-1)$,于是得 $n = p^t(p-1)$,其中 $t$ 是一个满足 $0 \\leqslant t \\leqslant k-1$ 的整数。若当 $t \\leqslant k-2$ 时有 $n = p^t(p-1)$,那么\n\n$$r^{p^{k-2}(p-1)} = (r^{p^t(p-1)})^{p^{k-2-t}} \\equiv1 (\\bmodp^k),$$\n\n这与 (9."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 9,
+      "item_type": "programming",
+      "source_line_start": 361,
+      "source_line_end": 361,
+      "candidate_stem_md": "矛盾。因此 $\\text{ord}_{p^k}r = p^{k-1}(p-",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3) 矛盾。因此 $\\text{ord}_{p^k}r = p^{k-1}(p-"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 10,
+      "item_type": "programming",
+      "source_line_start": 361,
+      "source_line_end": 363,
+      "candidate_stem_md": "= \\phi(p^k)$。所以 $r$ 也是模 $p^k$ 的一个原根。\n\n剩下的只是要用数学归纳法来证明 (9.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) = \\phi(p^k)$。所以 $r$ 也是模 $p^k$ 的一个原根。\n\n剩下的只是要用数学归纳法来证明 (9."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 11,
+      "item_type": "programming",
+      "source_line_start": 363,
+      "source_line_end": 363,
+      "candidate_stem_md": "。$k=2$ 的情形可直接由 (9.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3)。$k=2$ 的情形可直接由 (9."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 12,
+      "item_type": "programming",
+      "source_line_start": 363,
+      "source_line_end": 389,
+      "candidate_stem_md": "得出。现在假设要\n\n原根证明的结论对整数 $k \\geqslant 2$ 成立. 则有\n\n$$r^{p^{k-2}(p-1)} \\not\\equiv1 \\pmod{p^k}.$$\n\n由 $(r, p)=1$ 可得 $(r, p^{k-1})=1$. 故由欧拉定理可得\n\n$$r^{p^{k-2}(p-1)} = r^{\\phi(p^{k-1})} \\equiv1 \\pmod{p^{k-1}}.$$\n\n因此存在一个整数 $d$ 满足\n\n$$r^{p^{k-2}(p-1)} = 1 + dp^{k-1},$$\n\n其中 $p \\nmidd$, 因为上式是由假设 $r^{p^{k-2}(p-1)} \\not\\equiv1 \\pmod{p^k}$ 推出的. 由二项式定理和对 $p$ 是奇素数的假设, 对上式两边同时取 $p$ 次幂, 得到\n\n$$\\begin{aligned} r^{p^{k-1}(p-1)} &= (1 + dp^{k-1})^p \\\\ &= 1 + p(dp^{k-1}) + \\binom{p}{2} (dp^{k-1})^2 + \\cdots + (dp^{k-1})^p \\\\ &\\equiv1 + dp^k \\pmod{p^{k+1}}. \\end{aligned}$$\n\n由 $p \\nmidd$ 可知\n\n$$r^{p^{k-1}(p-1)} \\not\\equiv1 \\pmod{p^{k+1}}.$$\n\n根据归纳法原理, 定理得证. $\\blacksquare$\n\n例9.15从例9.13得知, $r=3$ 是模7和 $7^2$ 的一个原根. 因此, 对所有正整数 $k$, 定理9.10表明 $r=3$ 也是模 $7^k$ 的一个原根. $\\blacktriangleleft$\n\n模 $2^k$ 的原根现在来讨论模为2的幂的原根的问题. 已知2和 $2^2=4$ 都存在原根, 它们的原根分别为1和",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2) 得出。现在假设要\n\n原根证明的结论对整数 $k \\geqslant 2$ 成立. 则有\n\n$$r^{p^{k-2}(p-1)} \\not\\equiv1 \\pmod{p^k}.$$\n\n由 $(r, p)=1$ 可得 $(r, p^{k-1})=1$. 故由欧拉定理可得\n\n$$r^{p^{k-2}(p-1)} = r^{\\phi(p^{k-1})} \\equiv1 \\pmod{p^{k-1}}.$$\n\n因此存在一个整数 $d$ 满足\n\n$$r^{p^{k-2}(p-1)} = 1 + dp^{k-1},$$\n\n其中 $p \\nmidd$, 因为上式是由假设 $r^{p^{k-2}(p-1)} \\not\\equiv1 \\pmod{p^k}$ 推出的. 由二项式定理和对 $p$ 是奇素数的假设, 对上式两边同时取 $p$ 次幂, 得到\n\n$$\\begin{aligned} r^{p^{k-1}(p-1)} &= (1 + dp^{k-1})^p \\\\ &= 1 + p(dp^{k-1}) + \\binom{p}{2} (dp^{k-1})^2 + \\cdots + (dp^{k-1})^p \\\\ &\\equiv1 + dp^k \\pmod{p^{k+1}}. \\end{aligned}$$\n\n由 $p \\nmidd$ 可知\n\n$$r^{p^{k-1}(p-1)} \\not\\equiv1 \\pmod{p^{k+1}}.$$\n\n根据归纳法原理, 定理得证. $\\blacksquare$\n\n例9.15从例9.13得知, $r=3$ 是模7和 $7^2$ 的一个原根. 因此, 对所有正整数 $k$, 定理9.10表明 $r=3$ 也是模 $7^k$ 的一个原根. $\\blacktriangleleft$\n\n模 $2^k$ 的原根现在来讨论模为2的幂的原根的问题. 已知2和 $2^2=4$ 都存在原根, 它们的原根分别为1和"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 13,
+      "item_type": "programming",
+      "source_line_start": 389,
+      "source_line_end": 397,
+      "candidate_stem_md": "而对2的高次幂, 情况就完全不同了. 下面将会证明, 对这些模2的高次幂不存在原根.\n\n定理9.11如果 $a$ 是一个奇数, 且 $k$ 是一个整数, $k \\geqslant 3$. 那么有下式成立:\n\n$$a^{\\phi(2^k)/2} = a^{2^{k-2}} \\equiv1 \\pmod{2^k}.$$",
+      "candidate_solution_md": "证明用数学归纳法来证明这个结论. 如果 $a$ 是一个奇数, 则有 $a=2b+1$, 其中 $b$ 是一个整数. 因此有\n\n$$a^2 = (2b+1)^2 = 4b^2 + 4b + 1 = 4b(b+",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [],
+      "raw_md": "3. 而对2的高次幂, 情况就完全不同了. 下面将会证明, 对这些模2的高次幂不存在原根.\n\n定理9.11如果 $a$ 是一个奇数, 且 $k$ 是一个整数, $k \\geqslant 3$. 那么有下式成立:\n\n$$a^{\\phi(2^k)/2} = a^{2^{k-2}} \\equiv1 \\pmod{2^k}.$$\n\n证明用数学归纳法来证明这个结论. 如果 $a$ 是一个奇数, 则有 $a=2b+1$, 其中 $b$ 是一个整数. 因此有\n\n$$a^2 = (2b+1)^2 = 4b^2 + 4b + 1 = 4b(b+"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 14,
+      "item_type": "programming",
+      "source_line_start": 397,
+      "source_line_end": 439,
+      "candidate_stem_md": "+ 1.$$\n\n因为 $b$ 和 $b+1$ 中有一个是偶数, 故有 $8 \\mid 4b(b+1)$. 由4.1节习题5知道\n\n$$a^2 \\equiv1 \\pmod8.$$\n\n这是当 $k=3$ 时的同余关系式.现在来完成归纳法的证明. 假设有\n\n$$a^{2^{k-2}} \\equiv1 \\pmod{2^k}.$$\n\n那么就存在一个整数 $d$ 满足\n\n$$a^{2^{k-2}} = 1 + d \\cdot 2^k.$$\n\n上式两边同时平方得\n\n$$a^{2^{k-1}} = 1 + d2^{k+1} + d^22^{2k}.$$\n\n因此得到\n\n$$a^{2^{k-1}} \\equiv1 \\pmod{2^{k+1}},$$\n\n第9章\n\n由此完成了归纳证明.■定理9.11表明除了2和4以外,其他2的幂都没有原根. 这是因为当 $a$ 是一个奇数时,有 $a^{\\phi(2^k)/2} \\equiv1 \\pmod{2^k}$,故有 $\\text{ord}_{2^k}a \\neq \\phi(2^k)$.虽然当 $k \\geqslant 3$ 时模 $2^k$ 没有原根,但是它们却总有一个元素有最大可能的阶,即为 $\\phi(2^k)/2$. 如下定理所示.定理9.12假设 $k \\geqslant 3$ 是一个整数. 则有\n\n$$ \\text{ord}_{2^k}5 = \\phi(2^k)/2 = 2^{k-2}. $$",
+      "candidate_solution_md": "证明定理9.11表明,对 $k \\geqslant 3$ 有\n\n$$ 5^{2^{k-2}} \\equiv1 \\pmod{2^k}. $$\n\n从定理9.1得知,$\\text{ord}_{2^k}5 \\mid 2^{k-2}$. 因此,如果证明 $\\text{ord}_{2^k}5 \\nmid2^{k-3}$,就会得到\n\n$$ \\text{ord}_{2^k}5 = 2^{k-2}. $$\n\n为了证明 $\\text{ord}_{2^k}5 \\nmid2^{k-3}$,下面将会用数学归纳法来证明对 $k \\geqslant 3$ 有\n\n$$ 5^{2^{k-3}} \\equiv1 + 2^{k-1} \\not\\equiv1 \\pmod{2^k}. $$\n\n当 $k=3$ 时有\n\n$$ 5 \\equiv1 + 4 \\pmod",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [],
+      "raw_md": "1) + 1.$$\n\n因为 $b$ 和 $b+1$ 中有一个是偶数, 故有 $8 \\mid 4b(b+1)$. 由4.1节习题5知道\n\n$$a^2 \\equiv1 \\pmod8.$$\n\n这是当 $k=3$ 时的同余关系式.现在来完成归纳法的证明. 假设有\n\n$$a^{2^{k-2}} \\equiv1 \\pmod{2^k}.$$\n\n那么就存在一个整数 $d$ 满足\n\n$$a^{2^{k-2}} = 1 + d \\cdot 2^k.$$\n\n上式两边同时平方得\n\n$$a^{2^{k-1}} = 1 + d2^{k+1} + d^22^{2k}.$$\n\n因此得到\n\n$$a^{2^{k-1}} \\equiv1 \\pmod{2^{k+1}},$$\n\n第9章\n\n由此完成了归纳证明.■定理9.11表明除了2和4以外,其他2的幂都没有原根. 这是因为当 $a$ 是一个奇数时,有 $a^{\\phi(2^k)/2} \\equiv1 \\pmod{2^k}$,故有 $\\text{ord}_{2^k}a \\neq \\phi(2^k)$.虽然当 $k \\geqslant 3$ 时模 $2^k$ 没有原根,但是它们却总有一个元素有最大可能的阶,即为 $\\phi(2^k)/2$. 如下定理所示.定理9.12假设 $k \\geqslant 3$ 是一个整数. 则有\n\n$$ \\text{ord}_{2^k}5 = \\phi(2^k)/2 = 2^{k-2}. $$\n\n证明定理9.11表明,对 $k \\geqslant 3$ 有\n\n$$ 5^{2^{k-2}} \\equiv1 \\pmod{2^k}. $$\n\n从定理9.1得知,$\\text{ord}_{2^k}5 \\mid 2^{k-2}$. 因此,如果证明 $\\text{ord}_{2^k}5 \\nmid2^{k-3}$,就会得到\n\n$$ \\text{ord}_{2^k}5 = 2^{k-2}. $$\n\n为了证明 $\\text{ord}_{2^k}5 \\nmid2^{k-3}$,下面将会用数学归纳法来证明对 $k \\geqslant 3$ 有\n\n$$ 5^{2^{k-3}} \\equiv1 + 2^{k-1} \\not\\equiv1 \\pmod{2^k}. $$\n\n当 $k=3$ 时有\n\n$$ 5 \\equiv1 + 4 \\pmod"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 15,
+      "item_type": "programming",
+      "source_line_start": 439,
+      "source_line_end": 459,
+      "candidate_stem_md": "$$\n\n现在假设所要证明的结果对 $k$ 成立,即有\n\n$$ 5^{2^{k-3}} \\equiv1 + 2^{k-1} \\pmod{2^k}. $$\n\n也就是说存在一个正整数 $d$ 满足下式\n\n$$ 5^{2^{k-3}} = (1 + 2^{k-1}) + d2^k. $$\n\n两边同时平方得\n\n$$ 5^{2^{k-2}} = (1 + 2^{k-1})^2 + 2(1 + 2^{k-1})d2^k + (d2^k)^2, $$\n\n因此有\n\n$$ 5^{2^{k-2}} \\equiv (1 + 2^{k-1})^2 = 1 + 2^k + 2^{2k-2} \\equiv1 + 2^k \\pmod{2^{k+1}}. $$\n\n由归纳法原理,可知定理成立. 于是就证明了\n\n$$ \\text{ord}_{2^k}5 = \\phi(2^k)/",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. $$\n\n现在假设所要证明的结果对 $k$ 成立,即有\n\n$$ 5^{2^{k-3}} \\equiv1 + 2^{k-1} \\pmod{2^k}. $$\n\n也就是说存在一个正整数 $d$ 满足下式\n\n$$ 5^{2^{k-3}} = (1 + 2^{k-1}) + d2^k. $$\n\n两边同时平方得\n\n$$ 5^{2^{k-2}} = (1 + 2^{k-1})^2 + 2(1 + 2^{k-1})d2^k + (d2^k)^2, $$\n\n因此有\n\n$$ 5^{2^{k-2}} \\equiv (1 + 2^{k-1})^2 = 1 + 2^k + 2^{2k-2} \\equiv1 + 2^k \\pmod{2^{k+1}}. $$\n\n由归纳法原理,可知定理成立. 于是就证明了\n\n$$ \\text{ord}_{2^k}5 = \\phi(2^k)/"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 16,
+      "item_type": "programming",
+      "source_line_start": 459,
+      "source_line_end": 526,
+      "candidate_stem_md": "$$\n\n■模为非素数幂的数的原根前面已经证明所有奇素数的幂都有原根,但是2的幂除了2和4之外没有原根. 下面来确定对不是素数幂的整数,也就是可以被两个或更多个素数整除的整数当中什么样的整数存在原根. 我们将会证明不是素数的幂却存在原根的正整数刚好是那些为奇素数的幂2倍的整数.为了缩小所要考察的整数的范围,首先可以得到下面的结果.定理9.13如果正整数 $n$ 不是一个素数的幂或者不是一个素数的幂的2倍,那么 $n$ 不存在原根.证明假设 $n$ 是为正整数且有素幂因子分解如下:\n\n$$ n = p_1^{t_1}p_2^{t_2}\\cdotsp_m^{t_m}. $$\n\n假设 $n$ 有一个原根 $r$. 也就是说有 $(r, n) = 1$ 和 $\\text{ord}_nr = \\phi(n)$. 由于 $(r, n) = 1$,则当 $p^t$ 是 $n$ 的素因子分解中的一项时,有 $(r, p^t) = 1$. 从而根据欧拉定理得到\n\n原根\n\n$$r^{\\phi(p^i)} \\equiv1 \\pmod{p^i}.$$\n\n下面令 $U$ 表示 $\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})$ 的最小公倍数,即有\n\n$$U = [\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})].$$\n\n由于 $\\phi(p_i^{i_i}) \\mid U$,故对 $i=1, 2, \\cdots, m$ 有\n\n$$r^U \\equiv1 \\pmod{p_i^{i_i}}.$$\n\n利用中国剩余定理可得到\n\n$$r^U \\equiv1 \\pmod{n},$$\n\n这就是说有\n\n$$\\text{ord}_nr = \\phi(n) \\leqslant U.$$\n\n由于 $\\phi$ 是乘性函数,由定理7.4可得\n\n$$\\phi(n) = \\phi(p_1^{i_1} p_2^{i_2} \\cdotsp_m^{i_m}) = \\phi(p_1^{i_1}) \\phi(p_2^{i_2}) \\cdots \\phi(p_m^{i_m}).$$\n\n由上式和不等式 $\\phi(n) \\leqslant U$ 立即可得\n\n$$\\phi(p_1^{i_1}) \\phi(p_2^{i_2}) \\cdots \\phi(p_m^{i_m}) \\leqslant [\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})].$$\n\n因为一组整数的乘积小于等于它们的最小公倍数在只有它们是两两互素的时候才成立(此时小于等于就变成了等于),因此整数 $\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})$ 必定是两两互素的.由于 $\\phi(p^t) = p^{t-1}(p-1)$,故 $\\phi(p^t)$ 是偶数在只有 $p$ 是奇数或 $p=2$ 且 $t \\geqslant 2$ 时才成立. 因此,除去 $m=1$ 和 $n$ 是一个素数的幂,以及 $m=2$ 和 $n=2p^t$ 这两种情况外,整数 $\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})$ 是两两不互素的,这里 $p$ 是一个奇素数并且 $t$ 是一个正整数. $\\blacksquare$现在已经把所要考察的对象限制为形如 $n=2p^t$ 的整数,这里 $p$ 是一个奇素数并且 $t$ 是一个正整数. 现在来证明所有这种形式的整数都有原根.定理9.14如果 $p$ 为奇素数并且 $t$ 是正整数,那么 $2p^t$ 存在原根. 事实上,如果 $r$ 是模 $p^t$ 的一个原根且 $r$ 是奇数,那么它同样是模 $2p^t$ 的一个原根;如果 $r$ 是偶数,则 $r+p^t$ 是模 $2p^t$ 的一个原根.证明如果 $r$ 是模 $p^t$ 的一个原根,那么有\n\n$$r^{\\phi(p^t)} \\equiv1 \\pmod{p^t},$$\n\n而且没有比 $\\phi(p^t)$ 小的正次数具有这个性质. 由定理7.4得到 $\\phi(2p^t) = \\phi(2)\\phi(p^t) = \\phi(p^t)$,因此 $r^{\\phi(2p^t)} \\equiv1 \\pmod{p^t}$.如果 $r$ 是奇数,则有\n\n$$r^{\\phi(2p^t)} \\equiv1 \\pmod{2}.$$\n\n因此由推论4.8.1得,$r^{\\phi(2p^t)} \\equiv1 \\pmod{2p^t}$,并且没有比 $\\phi(2p^t)$ 更小的次数满足这个同余式. 若有,那么这个次数一定满足模 $p^t$ 同余于1的同余式,但是这又与 $r$ 是模 $p^t$ 的一个原根矛盾. 因此 $r$ 是模 $2p^t$ 的一个原根.另一方面,如果 $r$ 是一个偶数,则 $r+p^t$ 一定是一个奇数. 则有\n\n$$(r+p^t)^{\\phi(2p^t)} \\equiv1 \\pmod{2}.$$\n\n因为 $r+p^t \\equivr \\pmod{p^t}$,故有\n\n$$(r+p^t)^{\\phi(2p^t)} \\equiv1 \\pmod{p^t}.$$\n\n第9章\n\n从而$(r+p^t)^{\\phi(2p^t)} \\equiv1 \\pmod{2p^t}$,且由于没有比$r+p^t$的更小幂次模$2p^t$同余于1,因此$r+p^t$是模$2p^t$的一个原根. ■\n\n例9.16在这一节前面的部分已经证明对所有的正整数$t$,3是模$7^t$的一个原根. 故由于3是奇数,定理9.14表明,对所有的正整数$t$,3也是模$2 \\cdot 7^t$的一个原根. 例如,3是14的一个原根.\n\n类似地,已知对所有的正整数$t$,2是模$5^t$的一个原根. 因为$2+5^t$是奇数,定理9.14表明,对所有的正整数$t$,$2+5^t$也是模$2 \\cdot 5^t$的一个原根. 例如,27是50的一个原根. ◄\n\n一般情况由前面的推论9.8.1和定理9.10、9.13、9.14,可以得知什么样的正整数才有原根. 即有下面的定理.\n\n定理9.15正整数$n$,$n>1$存在原根当且仅当\n\n$$n = 2, 4, p^t, \\text{或者 } 2p^t,$$\n\n其中$p$为奇素数且$t$是正整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. $$\n\n■模为非素数幂的数的原根前面已经证明所有奇素数的幂都有原根,但是2的幂除了2和4之外没有原根. 下面来确定对不是素数幂的整数,也就是可以被两个或更多个素数整除的整数当中什么样的整数存在原根. 我们将会证明不是素数的幂却存在原根的正整数刚好是那些为奇素数的幂2倍的整数.为了缩小所要考察的整数的范围,首先可以得到下面的结果.定理9.13如果正整数 $n$ 不是一个素数的幂或者不是一个素数的幂的2倍,那么 $n$ 不存在原根.证明假设 $n$ 是为正整数且有素幂因子分解如下:\n\n$$ n = p_1^{t_1}p_2^{t_2}\\cdotsp_m^{t_m}. $$\n\n假设 $n$ 有一个原根 $r$. 也就是说有 $(r, n) = 1$ 和 $\\text{ord}_nr = \\phi(n)$. 由于 $(r, n) = 1$,则当 $p^t$ 是 $n$ 的素因子分解中的一项时,有 $(r, p^t) = 1$. 从而根据欧拉定理得到\n\n原根\n\n$$r^{\\phi(p^i)} \\equiv1 \\pmod{p^i}.$$\n\n下面令 $U$ 表示 $\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})$ 的最小公倍数,即有\n\n$$U = [\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})].$$\n\n由于 $\\phi(p_i^{i_i}) \\mid U$,故对 $i=1, 2, \\cdots, m$ 有\n\n$$r^U \\equiv1 \\pmod{p_i^{i_i}}.$$\n\n利用中国剩余定理可得到\n\n$$r^U \\equiv1 \\pmod{n},$$\n\n这就是说有\n\n$$\\text{ord}_nr = \\phi(n) \\leqslant U.$$\n\n由于 $\\phi$ 是乘性函数,由定理7.4可得\n\n$$\\phi(n) = \\phi(p_1^{i_1} p_2^{i_2} \\cdotsp_m^{i_m}) = \\phi(p_1^{i_1}) \\phi(p_2^{i_2}) \\cdots \\phi(p_m^{i_m}).$$\n\n由上式和不等式 $\\phi(n) \\leqslant U$ 立即可得\n\n$$\\phi(p_1^{i_1}) \\phi(p_2^{i_2}) \\cdots \\phi(p_m^{i_m}) \\leqslant [\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})].$$\n\n因为一组整数的乘积小于等于它们的最小公倍数在只有它们是两两互素的时候才成立(此时小于等于就变成了等于),因此整数 $\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})$ 必定是两两互素的.由于 $\\phi(p^t) = p^{t-1}(p-1)$,故 $\\phi(p^t)$ 是偶数在只有 $p$ 是奇数或 $p=2$ 且 $t \\geqslant 2$ 时才成立. 因此,除去 $m=1$ 和 $n$ 是一个素数的幂,以及 $m=2$ 和 $n=2p^t$ 这两种情况外,整数 $\\phi(p_1^{i_1}), \\phi(p_2^{i_2}), \\cdots, \\phi(p_m^{i_m})$ 是两两不互素的,这里 $p$ 是一个奇素数并且 $t$ 是一个正整数. $\\blacksquare$现在已经把所要考察的对象限制为形如 $n=2p^t$ 的整数,这里 $p$ 是一个奇素数并且 $t$ 是一个正整数. 现在来证明所有这种形式的整数都有原根.定理9.14如果 $p$ 为奇素数并且 $t$ 是正整数,那么 $2p^t$ 存在原根. 事实上,如果 $r$ 是模 $p^t$ 的一个原根且 $r$ 是奇数,那么它同样是模 $2p^t$ 的一个原根;如果 $r$ 是偶数,则 $r+p^t$ 是模 $2p^t$ 的一个原根.证明如果 $r$ 是模 $p^t$ 的一个原根,那么有\n\n$$r^{\\phi(p^t)} \\equiv1 \\pmod{p^t},$$\n\n而且没有比 $\\phi(p^t)$ 小的正次数具有这个性质. 由定理7.4得到 $\\phi(2p^t) = \\phi(2)\\phi(p^t) = \\phi(p^t)$,因此 $r^{\\phi(2p^t)} \\equiv1 \\pmod{p^t}$.如果 $r$ 是奇数,则有\n\n$$r^{\\phi(2p^t)} \\equiv1 \\pmod{2}.$$\n\n因此由推论4.8.1得,$r^{\\phi(2p^t)} \\equiv1 \\pmod{2p^t}$,并且没有比 $\\phi(2p^t)$ 更小的次数满足这个同余式. 若有,那么这个次数一定满足模 $p^t$ 同余于1的同余式,但是这又与 $r$ 是模 $p^t$ 的一个原根矛盾. 因此 $r$ 是模 $2p^t$ 的一个原根.另一方面,如果 $r$ 是一个偶数,则 $r+p^t$ 一定是一个奇数. 则有\n\n$$(r+p^t)^{\\phi(2p^t)} \\equiv1 \\pmod{2}.$$\n\n因为 $r+p^t \\equivr \\pmod{p^t}$,故有\n\n$$(r+p^t)^{\\phi(2p^t)} \\equiv1 \\pmod{p^t}.$$\n\n第9章\n\n从而$(r+p^t)^{\\phi(2p^t)} \\equiv1 \\pmod{2p^t}$,且由于没有比$r+p^t$的更小幂次模$2p^t$同余于1,因此$r+p^t$是模$2p^t$的一个原根. ■\n\n例9.16在这一节前面的部分已经证明对所有的正整数$t$,3是模$7^t$的一个原根. 故由于3是奇数,定理9.14表明,对所有的正整数$t$,3也是模$2 \\cdot 7^t$的一个原根. 例如,3是14的一个原根.\n\n类似地,已知对所有的正整数$t$,2是模$5^t$的一个原根. 因为$2+5^t$是奇数,定理9.14表明,对所有的正整数$t$,$2+5^t$也是模$2 \\cdot 5^t$的一个原根. 例如,27是50的一个原根. ◄\n\n一般情况由前面的推论9.8.1和定理9.10、9.13、9.14,可以得知什么样的正整数才有原根. 即有下面的定理.\n\n定理9.15正整数$n$,$n>1$存在原根当且仅当\n\n$$n = 2, 4, p^t, \\text{或者 } 2p^t,$$\n\n其中$p$为奇素数且$t$是正整数."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

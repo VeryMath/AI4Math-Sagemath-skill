@@ -1,0 +1,321 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch12__12.3无限连分数__12.3节习题__l992",
+  "section_flags": [
+    "dropped_non_item_definition_text_between_9_and_10",
+    "dropped_page_header_text",
+    "dropped_non_item_definition_text_between_14_and_15"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求出下列各个实数的简单连分数.a) $\\sqrt{2}$b) $\\sqrt{3}$c) $\\sqrt{5}$d) $(1+\\sqrt{5})/2$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 993,
+      "source_line_end": 993,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求出下列各个实数的简单连分数的前五个部分商.a) $\\sqrt[3]{2}$b) $2\\pi$c) $(e-1)/(e+1)$d) $(e^2-1)/(e^2+1)$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 993,
+      "source_line_end": 993,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "求出对于 $\\pi$ 的分母不大于100000最佳有理逼近.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 993,
+      "source_line_end": 993,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "e的无限简单连分数展开为\n\n$$e = [2; 1, 2, 1, 1, 4, 1, 1, 6, 1, 1, 8, \\cdots].$$\n\na) 求出e的连分数的前8个收敛子.b) 求对于e的分母不大于536的最佳有理逼近.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 993,
+      "source_line_end": 997,
+      "validation_flags": [
+        "missing_solution_text",
+        "star_marker_in_source"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "令 $\\alpha$ 是一个具有简单连分数 $\\alpha = [a_0; a_1, a_2, \\cdots]$ 的无理数. 证明: 若 $a_1 > 1$, 则 $-\\alpha = [-a_0 - 1; 1, a_1 - 1, a_2, a_3, \\cdots]$; 若 $a_1 = 1$, 则 $-\\alpha = [-a_0 - 1; a_2 + 1, a_3, \\cdots]$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 997,
+      "source_line_end": 997,
+      "validation_flags": [
+        "missing_solution_text",
+        "star_marker_in_source"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "证明: 如果 $p_k/q_k$ 和 $p_{k+1}/q_{k+1}$ 是无理数 $\\alpha$ 的简单连分数的相邻的收敛子, 那么\n\n$$|\\alpha - p_k/q_k| < 1/(2q_k^2)$$\n\n或者\n\n$$|\\alpha - p_{k+1}/q_{k+1}| < 1/(2q_{k+1}^2).$$\n\n(提示: 首先证明 $|\\alpha - p_k/q_k| + |\\alpha - p_{k+1}/q_{k+1}| = |p_{k+1}/q_{k+1} - p_k/q_k| = 1/(q_kq_{k+1})$.)",
+      "solution_md": "",
+      "solution_kind": "hint",
+      "source_line_start": 997,
+      "source_line_end": 1005,
+      "validation_flags": [
+        "missing_solution_text",
+        "star_marker_in_source"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "设 $\\alpha$ 为一无理数, 且 $\\alpha > 1$. 证明: $1/\\alpha$ 的简单连分数的第 $k$ 个收敛子为 $\\alpha$ 的简单连分数的第 $k-1$ 个收敛子的倒数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1005,
+      "source_line_end": 1005,
+      "validation_flags": [
+        "missing_solution_text",
+        "star_marker_in_source"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "设 $\\alpha$ 为一无理数, $p_j/q_j$ 表示 $\\alpha$ 的简单连分数展开式的第 $j$ 个收敛子. 证明: 三个相邻的收敛子至少有一个满足不等式\n\n$$|\\alpha - p_j/q_j| < 1/(\\sqrt{5}q_j^2).$$\n\n进而推出存在无穷个有理数 $p/q$, 其中 $p$ 和 $q$ 是正整数, 并且 $q \\neq0$, 使得\n\n$$|\\alpha - p/q| < 1/(\\sqrt{5}q^2).$$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1005,
+      "source_line_end": 1013,
+      "validation_flags": [
+        "missing_solution_text",
+        "star_marker_in_source"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "证明: 如果 $\\alpha = (1+\\sqrt{5})/2$, 并且 $c > \\sqrt{5}$, 那么就仅存在有限个有理数 $p/q$, 其中 $p$ 和 $q$ 是整数, 并且 $q \\neq0$, 使得\n\n$$|\\alpha - p/q| < 1/(cq^2).$$\n\n(提示: 考虑 $\\sqrt{5}$ 的简单连分数的收敛子.)",
+      "solution_md": "",
+      "solution_kind": "hint",
+      "source_line_start": 1013,
+      "source_line_end": 1017,
+      "validation_flags": [
+        "missing_solution_text",
+        "star_marker_in_source",
+        "trimmed_trailing_non_item_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "证明一个实数 $\\alpha$ 和其自身等价.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1017,
+      "source_line_end": 1017,
+      "validation_flags": [
+        "missing_solution_text",
+        "depends_on_dropped_definition"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "证明: 如果 $\\alpha$ 和 $\\beta$ 为实数, 并且 $\\beta$ 等价于 $\\alpha$, 那么 $\\alpha$ 等价于 $\\beta$. 因此, 我们可以说 $\\alpha$ 和 $\\beta$ 是等价的.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1017,
+      "source_line_end": 1017,
+      "validation_flags": [
+        "missing_solution_text",
+        "depends_on_dropped_definition"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "证明: 如果 $\\alpha, \\beta$ 和 $\\lambda$ 为实数, 并使得 $\\alpha$ 和 $\\beta$ 等价, $\\beta$ 和 $\\lambda$ 等价, 那么 $\\alpha$ 和 $\\lambda$ 等价.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1017,
+      "source_line_end": 1017,
+      "validation_flags": [
+        "missing_solution_text",
+        "depends_on_dropped_definition"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "证明: 任意两个有理数是等价的.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1017,
+      "source_line_end": 1017,
+      "validation_flags": [
+        "missing_solution_text",
+        "star_marker_in_source",
+        "depends_on_dropped_definition"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "证明: 两个无理数 $\\alpha$ 和 $\\beta$ 是等价的, 当且仅当它们的简单连分数的尾部是一致的, 即有如果 $\\alpha = [a_0; a_1, a_2, \\cdots, a_j, c_1, c_2, c_3, \\cdots]$ 和 $\\beta = [b_0; b_1, b_2, \\cdots, b_k, c_1, c_2, c_3, \\cdots]$, 其中 $a_i, i = 0, 1, 2, \\cdotsj$;\n\n$b_i, i=0, 1, 2, \\cdotsk$; 和 $c_i, i=0, 1, 2, 3 \\cdots$ 是整数,且除 $a_0$ 和 $b_0$ 外,都是正数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1017,
+      "source_line_end": 1025,
+      "validation_flags": [
+        "missing_solution_text",
+        "star_marker_in_source",
+        "trimmed_embedded_header",
+        "trimmed_trailing_non_item_text",
+        "depends_on_dropped_definition"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "证明:每一个伪收敛子都是既约分数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1025,
+      "source_line_end": 1025,
+      "validation_flags": [
+        "missing_solution_text",
+        "star_marker_in_source",
+        "depends_on_dropped_definition"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "证明:有理数序列 $p_{k,2}/q_{k,2}, \\cdots, p_{k,a_{k-1}}/q_{k,a_{k-1}}, p_k/q_k$ 在 $k$ 为偶数时是单调增加的,在 $k$ 为奇数时是单调递减的.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1025,
+      "source_line_end": 1025,
+      "validation_flags": [
+        "missing_solution_text",
+        "star_marker_in_source",
+        "depends_on_dropped_definition"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "证明:如果 $r$ 和 $s$ 为整数,满足 $s > 0$ 并且\n\n$$|\\alpha - r/s| \\leqslant |\\alpha - p_{k,t}/q_{k,t}|,$$\n\n其中,$k$ 为一个正整数并且 $0 < t < a_k$,那么 $s > q_{k,t}$ 或者 $r/s = p_{k-1}/q_{k-1}$. 这说明:对一个实数的最近有理逼近 (closestrationalapproximation) 是其简单连分数的收敛子和伪收敛子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1025,
+      "source_line_end": 1029,
+      "validation_flags": [
+        "missing_solution_text",
+        "depends_on_dropped_definition"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "当 $k=2$ 时,求出 $\\pi$ 的简单连分数的伪收敛子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1029,
+      "source_line_end": 1029,
+      "validation_flags": [
+        "missing_solution_text",
+        "depends_on_dropped_definition"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "找一个有理数 $r/s$,使得它比 $22/7$ 更接近 $\\pi$,并且其分母 $s$ 小于106.(提示:利用习题17.)",
+      "solution_md": "",
+      "solution_kind": "hint",
+      "source_line_start": 1029,
+      "source_line_end": 1029,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "stem_md": "找一个有理数 $r/s$,使得它为分母小于100的数中最接近e的.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1029,
+      "source_line_end": 1029,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "stem_md": "证明定理12.19对于有理数也是正确的. 即证明:如果 $a, b, c$ 和 $d$ 为整数,并且 $b$ 和 $d$ 非零,$(a, b) = (c, d) = 1$,同时\n\n$$\\left| \\frac{a}{b} - \\frac{c}{d} \\right| < \\frac{1}{2d^2},$$\n\n那么 $c/d$ 就是 $a/b$ 的连分数展开式的收敛子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1029,
+      "source_line_end": 1033,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "stem_md": "证明:计算一个分母为 $n$ 的有理数的全部收敛子,可以通过 $O((\\log n)^3)$ 次位运算完成.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1033,
+      "source_line_end": 1034,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:21:55+00:00"
+}

@@ -1,0 +1,65 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch06__本章导言__计算和研究__l118",
+  "section_flags": [
+    "dropped_container_instruction_text",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "一个素数 $p$ 称为威尔逊素数,如果有 $(p-1) \\equiv -1 \\pmod{p^2}$. 求出小于10000的所有威尔逊素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "validation_flags": [
+        "missing_solution_text",
+        "reconstructed_from_split_candidate"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "找出满足 $2^{p-1} \\equiv1 \\pmod{p^2}$ 的小于10000的所有素数 $p$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "选几个不同的奇整数,利用波拉德 $p-1$ 法,找出每个数的一个因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "验证猜想:若 $n$ 是合数,则 $1^{n-1} + 2^{n-1} + 3^{n-1} + \\cdots + (n-1)^{n-1} \\not\\equiv -1 \\pmodn$. 请选取尽可能多的 $n$ 进行验证.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 119,
+      "source_line_end": 120,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:05:31+00:00"
+}

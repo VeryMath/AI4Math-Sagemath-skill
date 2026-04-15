@@ -1,0 +1,64 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 5,
+  "chapter_title": "同余的应用",
+  "section_title": "5.2万年历",
+  "container_title": "5.3节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第05章-同余的应用.md",
+  "source_line_start": 204,
+  "source_line_end": 206,
+  "raw_markdown": "1. 为下面的小组安排循环比赛的赛程.a) 7个队;b) 8个队;c) 9个队;d) 10个队.2. 在安排循环赛程时, 我们希望能够对每个队确定出主队与客队, 以使当 $n$ 是奇数时, $n$ 个队中的每一个队主场与客场比赛的次数是一样的. 规定当 $i+j$ 是奇数时, $i$ 和 $j$ 中较小的一个队为主队, 当 $i+j$ 是偶数时, $i$ 和 $j$ 中较大的一个队为主队. 证明每个队主场与客场比赛的次数是相同的.3. 在安排循环赛程时, 利用习题2为含有下列队数的每场比赛确定其主队.a) 5个队;b) 7个队;c) 9个队.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "candidate_stem_md": "为下面的小组安排循环比赛的赛程.a) 7个队;b) 8个队;c) 9个队;d) 10个队.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 为下面的小组安排循环比赛的赛程.a) 7个队;b) 8个队;c) 9个队;d) 10个队."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 205,
+      "source_line_end": 205,
+      "candidate_stem_md": "在安排循环赛程时, 我们希望能够对每个队确定出主队与客队, 以使当 $n$ 是奇数时, $n$ 个队中的每一个队主场与客场比赛的次数是一样的. 规定当 $i+j$ 是奇数时, $i$ 和 $j$ 中较小的一个队为主队, 当 $i+j$ 是偶数时, $i$ 和 $j$ 中较大的一个队为主队. 证明每个队主场与客场比赛的次数是相同的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 在安排循环赛程时, 我们希望能够对每个队确定出主队与客队, 以使当 $n$ 是奇数时, $n$ 个队中的每一个队主场与客场比赛的次数是一样的. 规定当 $i+j$ 是奇数时, $i$ 和 $j$ 中较小的一个队为主队, 当 $i+j$ 是偶数时, $i$ 和 $j$ 中较大的一个队为主队. 证明每个队主场与客场比赛的次数是相同的."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 205,
+      "source_line_end": 206,
+      "candidate_stem_md": "在安排循环赛程时, 利用习题2为含有下列队数的每场比赛确定其主队.a) 5个队;b) 7个队;c) 9个队.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 在安排循环赛程时, 利用习题2为含有下列队数的每场比赛确定其主队.a) 5个队;b) 7个队;c) 9个队."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

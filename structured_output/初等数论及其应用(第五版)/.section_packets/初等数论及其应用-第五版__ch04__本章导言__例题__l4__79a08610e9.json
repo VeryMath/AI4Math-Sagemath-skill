@@ -1,0 +1,132 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 4,
+  "chapter_title": "同余",
+  "section_title": "本章导言",
+  "container_title": "例题",
+  "container_kind": "example",
+  "default_item_type": "example",
+  "source_file": "output/初等数论及其应用(第五版)/第04章-同余.md",
+  "source_line_start": 4,
+  "source_line_end": 154,
+  "raw_markdown": "德国大数学家高斯发明了同余式语言. 这使得我们差不多能像处理等式一样来处理整除关系. 在本章中, 我们将给出同余的基本性质, 描述如何进行同余式的算术运算, 还将研究含有未知数的同余方程, 例如线性同余方程. 引出线性同余方程的一个例子是这样的一个问题, 求使得 $7x$ 被11除所得余数为3的所有整数 $x$. 我们还将研究线性同余方程组, 它们来源于古代中国难题: 求一个数, 它被3, 5和7除所得余数分别为2, 3和2. 我们将学习如何运用著名的中国剩余定理来解像上一难题那样的线性同余方程组. 我们还将学习怎样解多项式同余方程. 最后, 我们用同余的语言来介绍一种(整数)分解方法, 即波拉德 $\\rho$ 方法.4.1同余引言\n\n本章所介绍的同余这一特殊语言在数论中极为有用, 它是由历史上最著名的数学家之一卡尔·弗里德里希·高斯(KarlFriedrichGauss)于19世纪初提出的.\n\n同余的语言使得人们能用类似处理等式的方式来处理整除关系. 在引入同余之前, 人们研究整除关系所用的记号笨拙而且难用. 而引入方便的记号对加速数论的发展起了帮助作用.\n\n定义设 $m$ 是正整数. 若 $a$ 和 $b$ 是整数, 且 $m \\mid (a-b)$, 则称 $a$ 和 $b$ 模 $m$ 同余.\n\n若 $a$ 和 $b$ 模 $m$ 同余, 则记 $a \\equivb \\pmodm$. 若 $m \\nmid (a-b)$, 则记 $a \\not\\equivb \\pmodm$, 并称 $a$ 模 $m$ 不同余于 $b$. 整数 $m$ 称为同余的模.\n\n例4.1因为 $9 \\mid (22-4)=18$, 所以 $22 \\equiv4 \\pmod9$. 类似地, $3 \\equiv -6 \\pmod9$, $200 \\equiv2 \\pmod9$. 另外, 因为 $9 \\nmid (13-5)=8$, 所以 $13 \\not\\equiv5 \\pmod9$.\n\n同余在日常生活中经常可见. 例如, 钟表对于小时是模12或24的, 对于分钟和秒是模60的; 日历对于星期是模7的, 对于月份是模12的. 电水表通常是模1000的, 里程表通常是模100000的.\n\n> 卡尔·弗里德里希·高斯(1777—1855)是一个泥瓦匠的儿子. 他的天才很早就显现出来. 事实上, 在3岁时他就更正了他父亲工资表中的一个错误. 在他的第一次算术课上, 老师为使学生们有事干, 就布置了一项作业, 即求前100个正整数的和. 那时8岁的高斯得出此和等于 $50 \\cdot 101 = 5050$, 因为这些项可以分组求和 $1+100=101$, $2+99=101$, $\\dots$, $49+52=101$, $50+51=101$. 1796年, 高斯在几何的一个领域内做出了重大发现, 而此领域自古代以来一直没有什么进展. 特别地, 他证明了仅用直尺和圆规可以画出正十七边形. 1799年, 他提交了代数基本定理的第一个严格证明, 此定理断言实系数 $n$ 次多项式恰有 $n$ 个根. 高斯对天文学做出了很多重要贡献, 包括计算谷神星的轨道. 因为这一计算结果, 高斯被任命为哥廷根天文台的台长. 高斯于1801年写成《DisquisitionesArithmeticae》一书, 为现代数论打下了基础. 在他所处的时代, 高斯被誉为“数学王子”. 尽管高斯因其在几何、代数、分析、天文学和数学物理中的众多发现而闻名, 但是他对数论情有独钟. 这可从他的名言看出:“数学是科学的女王, 而数论是数学的女王.”高斯在早年获得了他的多数重要发现, 晚年则致力于完善这些理论. 高斯也有一些重要的成果并未公开, 获得同样发现的数学家, 往往吃惊地发现高斯好多年前早已在其未发表的手稿中描述过这些结果.\n\n同余\n\n我们有时需要将同余式转换为等式. 下面的定理能帮助我们做到这一点.定理4.1若 $a$ 和 $b$ 是整数, 则 $a \\equivb \\pmodm$ 当且仅当存在整数 $k$, 使得 $a = b + km$.证明若 $a \\equivb \\pmodm$, 则 $m \\mid (a - b)$. 这说明存在整数 $k$, 使得 $km = a - b$, 所以 $a = b + km$.反过来, 若存在整数 $k$ 使得 $a = b + km$, 则 $km = a - b$. 于是, $m \\mid (a - b)$, $a \\equivb \\pmodm$. $\\blacksquare$例4.2我们有 $19 \\equiv -2 \\pmod7$ 和 $19 = -2 + 3 \\cdot 7$. $\\blacktriangleleft$下面的命题给出了同余的一些重要性质.定理4.2设 $m$ 是正整数. 模 $m$ 的同余满足下面的性质:(i) 自反性. 若 $a$ 是整数, 则 $a \\equiva \\pmodm$.(ii) 对称性. 若 $a$ 和 $b$ 是整数, 且 $a \\equivb \\pmodm$, 则 $b \\equiva \\pmodm$.(iii) 传递性. 若 $a, b$ 和 $c$ 是整数, 且 $a \\equivb \\pmodm$ 和 $b \\equivc \\pmodm$, 则 $a \\equivc \\pmodm$.证明(i) 因为 $m \\mid (a - a) = 0$, 所以 $a \\equiva \\pmodm$.(ii) 若 $a \\equivb \\pmodm$, 则 $m \\mid (a - b)$. 从而存在整数 $k$, 使得 $km = a - b$. 这说明 $(-k)m = b - a$, 即 $m \\mid (b - a)$. 因此, $b \\equiva \\pmodm$.(iii) 若 $a \\equivb \\pmodm$, 且 $b \\equivc \\pmodm$, 则有 $m \\mid (a - b)$ 和 $m \\mid (b - c)$. 从而存在整数 $k$ 和 $l$, 使得 $km = a - b$, $lm = b - c$. 于是, $a - c = (a - b) + (b - c) = km + lm = (k + l)m$. 因此, $m \\mid (a - c)$, $a \\equivc \\pmodm$. $\\blacksquare$由定理4.2可见, 整数的集合被分成 $m$ 个不同的集合, 这些集合称为模 $m$ 剩余类 (同余类), 每个同余类中的任意两个整数都是模 $m$ 同余的.例4.3模4的四个同余类是\n\n$$\\begin{aligned}\\cdots \\equiv -8 \\equiv -4 \\equiv0 \\equiv4 \\equiv8 \\equiv \\cdots \\pmod4 \\\\\\cdots \\equiv -7 \\equiv -3 \\equiv1 \\equiv5 \\equiv9 \\equiv \\cdots \\pmod4 \\\\\\cdots \\equiv -6 \\equiv -2 \\equiv2 \\equiv6 \\equiv10 \\equiv \\cdots \\pmod4 \\\\\\cdots \\equiv -5 \\equiv -1 \\equiv3 \\equiv7 \\equiv11 \\equiv \\cdots \\pmod4.\\end{aligned}$$\n\n\\blacktriangleleft$设 $m$ 是正整数. 给定整数 $a$, 由带余除法有 $a = bm + r$, 其中 $0 \\leqslant r \\leqslant m - 1$. 称 $r$ 为 $a$ 的模 $m$ 最小非负剩余, 是 $a$ 模 $m$ 的结果. 类似地, 当 $m$ 不整除 $a$ 时, 称 $r$ 为 $a$ 的模 $m$ 最小正剩余.另一个 (尤其是在计算机科学应用中) 常用的记号是 $a \\bmodm = r$, 它表示 $r$ 是 $a$ 被 $m$ 除所得的余数. 例如, $17 \\bmod5 = 2$, $-8 \\bmod7 = 6$. 尽管我们在本书中不使用这一符号, 但它在其他环境中是广泛使用的.注意, 由方程 $a = bm + r$ 有 $a \\equivr \\pmodm$. 因此, 每个整数都和 $0, 1, \\cdots, m - 1$ (也就是 $a$ 被 $m$ 除所得的剩余) 中的一个模 $m$ 同余. 因为 $0, 1, \\cdots, m - 1$ 中的任何两个都不是模 $m$ 同余的, 所以我们有 $m$ 个整数使得每个整数都恰同这 $m$ 个整数中的一个同余.定义一个模 $m$ 完全剩余系是一个整数的集合, 使得每个整数恰和此集合中的一个元素模 $m$ 同余.\n\n第4章\n\n例4.4由带余除法可知,整数 $0, 1, \\cdots, m-1$ 的集合是模 $m$ 完全剩余系,称为模 $m$ 最小非负剩余的集合.\n\n例4.5设 $m$ 是一个正奇数. 整数\n\n$$-\\frac{m-1}{2}, -\\frac{m-3}{2}, \\cdots, -1, 0, 1, \\cdots, \\frac{m-3}{2}, \\frac{m-1}{2}$$\n\n的集合称为是模 $m$ 绝对最小剩余的集合,它也是一个完全剩余系.\n\n我们将经常作同余的算术运算,这种算术称为模算术. 同余式与等式有很多相同的性质. 首先,我们证明在一个同余式两边同时做加法、减法或乘法,仍保持同余.\n\n定理4.3若 $a, b, c$ 和 $m$ 是整数,$m > 0$,$a \\equivb \\pmodm$,则(i) $a + c \\equivb + c \\pmodm$,(ii) $a - c \\equivb - c \\pmodm$,(iii) $ac \\equivbc \\pmodm$.\n\n证明因为 $a \\equivb \\pmodm$,所以 $m \\mid (a - b)$. 由等式 $(a + c) - (b + c) = a - b$ 可见,$m \\mid ((a + c) - (b + c))$. 因此,(i)得证. 类似地,从 $(a - c) - (b - c) = a - b$ 可以推出(ii). 为证(iii),注意到 $ac - bc = c(a - b)$. 因为 $m \\mid (a - b)$,所以 $m \\mid c(a - b)$,从而 $ac \\equivbc \\pmodm$.\n\n例4.6因为 $19 \\equiv3 \\pmod8$,所以根据定理4.3,得 $26 = 19 + 7 \\equiv3 + 7 = 10 \\pmod8$,$15 = 19 - 4 \\equiv3 - 4 = -1 \\pmod8$,$38 = 19 \\cdot 2 \\equiv3 \\cdot 2 = 6 \\pmod8$.\n\n一个同余式两边同时除以一个整数会发生什么呢?考虑下面的例子.\n\n例4.7我们有 $14 = 7 \\cdot 2 \\equiv4 \\cdot 2 = 8 \\pmod6$,但是我们不能消去因子2,因为 $7 \\not\\equiv4 \\pmod6$.\n\n此例说明在同余式两边同时除以一个整数,并不一定保持同余. 然而,下面的定理给出了在同余式两边同时除以一个整数仍会保持的一个同余关系.\n\n定理4.4若 $a, b, c$ 和 $m$ 是整数,$m > 0$,$d = (c, m)$,且有 $ac \\equivbc \\pmodm$,则 $a \\equivb \\pmod {m/d}$.\n\n证明若 $ac \\equivbc \\pmodm$,则 $m \\mid (ac - bc) = c(a - b)$. 所以,存在整数 $k$,使得 $c(a - b) = km$. 两边同时除以 $d$,得到 $(c/d)(a - b) = k(m/d)$. 因为 $(m/d, c/d) = 1$,所以根据引理3.14,有 $m/d \\mid (a - b)$. 因此,$a \\equivb \\pmod {m/d}$.\n\n例4.8因为 $50 \\equiv20 \\pmod{15}$,且 $(10, 15) = 5$,所以可见 $50/10 \\equiv20/10 \\pmod{15/5}$,即 $5 \\equiv2 \\pmod3$.\n\n下面的推论是定理4.4的特殊情形,经常用到;它使得我们能够在模 $m$ 同余式中消去与 $m$ 互素的数.\n\n推论4.4.1若 $a, b, c$ 和 $m$ 是整数,$m > 0$,$(c, m) = 1$,且有 $ac \\equivbc \\pmodm$,则 $a \\equivb \\pmodm$.\n\n例4.9因为 $42 \\equiv7 \\pmod5$ 且 $(5, 7) = 1$,所以有 $42/7 \\equiv7/7 \\pmod5$,即 $6 \\equiv1 \\pmod5$.\n\n下面的定理比定理4.3更一般,也很有用,其证明与定理4.3的证明类似.\n\n同余\n\n定理4.5若 $a, b, c, d$ 和 $m$ 是整数, $m > 0$, $a \\equivb (\\text{mod } m)$, 且 $c \\equivd (\\text{mod } m)$, 则( i ) $a + c \\equivb + d (\\text{mod } m)$,( ii ) $a - c \\equivb - d (\\text{mod } m)$,( iii ) $ac \\equivbd (\\text{mod } m)$.\n\n证明因为 $a \\equivb (\\text{mod } m)$ 且 $c \\equivd (\\text{mod } m)$, 我们有 $m \\mid (a - b)$ 与 $m \\mid (c - d)$. 因此, 存在整数 $k$ 与 $l$ 使得 $km = a - b$, $lm = c - d$.为证 ( i ), 注意到 $(a + c) - (b + d) = (a - b) + (c - d) = km + lm = (k + l)m$. 因此, $m \\mid [(a + c) - (b + d)]$, 即 $a + c \\equivb + d (\\text{mod } m)$.为证 ( ii ), 注意到 $(a - c) - (b - d) = (a - b) - (c - d) = km - lm = (k - 1)m$. 因此, $m \\mid [(a - c) - (b - d)]$, 即 $a - c \\equivb - d (\\text{mod } m)$.为证 ( iii ), 注意到 $ac - bd = ac - bd + bc - bd = c(a - b) + b(c - d) = ckm + blm = m(ck + bl)$. 因此, $m \\mid (ac - bd)$, 即 $ac \\equivbd (\\text{mod } m)$.■\n\n例4.10因为 $13 \\equiv3 (\\text{mod } 5)$, 且 $7 \\equiv2 (\\text{mod } 5)$, 所以由定理4.5得, $20 = 13 + 7 \\equiv3 + 2 = 5 (\\text{mod } 5)$, $6 = 13 - 7 \\equiv3 - 2 = 1 (\\text{mod } 5)$, $91 = 13 \\cdot 7 \\equiv3 \\cdot 2 = 6 (\\text{mod } 5)$.◄\n\n下面的引理帮助我们判定一个 $m$ 元集合是否为模 $m$ 的完全剩余系.引理4.1 $m$ 个模 $m$ 不同余的整数的集合构成一个模 $m$ 的完全剩余系.\n\n证明假设 $m$ 个模 $m$ 不同余的整数集合不是模 $m$ 完全剩余系. 这说明, 至少有一个整数 $a$ 不同余于此集合中的任一整数. 所以, 此集合中的整数都不同余于 $a$ 被 $m$ 除所得的余数. 从而, 整数被 $m$ 除所得的不同剩余至多有 $m - 1$ 个. 由鸽笼原理(若有多于 $n$ 个物体分配到 $n$ 个盒子中, 则至少有两个物体在同一盒子中), 此集合中至少有两个整数有相同的模 $m$ 剩余. 这不可能, 因为这些整数均模 $m$ 不同余. 因此, $m$ 个模 $m$ 不同余的整数的集合构成一个模 $m$ 的完全剩余系.■\n\n定理4.6若 $r_1, r_2, \\cdots, r_m$ 是一个模 $m$ 的完全剩余系, 且正整数 $a$ 使得 $(a, m) = 1$, 则对任何整数 $b$,\n\n$$ar_1 + b, ar_2 + b, \\cdots, ar_m + b$$\n\n都是模 $m$ 的完全剩余系.\n\n证明首先来证\n\n$$ar_1 + b, ar_2 + b, \\cdots, ar_m + b$$\n\n中的任何两个都模 $m$ 不同余. 为此, 注意到若\n\n$$ar_j + b \\equivar_k + b (\\text{mod } m),$$\n\n则由定理4.3知\n\n$$ar_j \\equivar_k (\\text{mod } m).$$\n\n因为 $(a, m) = 1$, 推论4.4.1表明\n\n$$r_j \\equivr_k (\\text{mod } m).$$\n\n第4章\n\n因为若 $j \\neqk$ 则 $r_j \\equivr_k \\pmodm$,我们得到 $j=k$.由引理4.1,因为所考虑的集合中由 $m$ 个模 $m$ 不同余的整数组成,所以这些整数构成一个模 $m$ 的完全剩余系.■下面的定理表明两边同时取相同的正整数幂仍保持同余.定理4.7若 $a, b, k$ 和 $m$ 是整数,$k>0, m>0$,且 $a \\equivb \\pmodm$,则 $a^k \\equivb^k \\pmodm$.证明因为 $a \\equivb \\pmodm$,所以 $m \\mid (a-b)$. 因为\n\n$$a^k - b^k = (a-b)(a^{k-1} + a^{k-2}b + \\dots + ab^{k-2} + b^{k-1}),$$\n\n所以 $(a-b) \\mid (a^k - b^k)$. 因此,由定理1.8知 $m \\mid (a^k - b^k)$,即 $a^k \\equivb^k \\pmodm$.■例4.11由于 $7 \\equiv2 \\pmod5$,定理4.7告诉我们,$343 = 7^3 \\equiv2^3 = 8 \\pmod5$.◄下面的结果说明如何将两个数关于不同模的同余式结合起来.定理4.8若 $a \\equivb \\pmod {m_1}, a \\equivb \\pmod {m_2}, \\dots, a \\equivb \\pmod {m_k}$,其中 $a, b, m_1, m_2, \\dots, m_k$ 是整数,且 $m_1, m_2, \\dots, m_k$ 是正的,则\n\n$$a \\equivb \\pmod {[m_1, m_2, \\dots, m_k]},$$\n\n其中 $[m_1, m_2, \\dots, m_k]$ 是 $m_1, m_2, \\dots, m_k$ 的最小公倍数.证明因为 $a \\equivb \\pmod {m_1}, a \\equivb \\pmod {m_2}, \\dots, a \\equivb \\pmod {m_k}$,所以 $m_1 \\mid (a-b), m_2 \\mid (a-b), \\dots, m_k \\mid (a-b)$. 由3.5节的习题39,\n\n$$[m_1, m_2, \\dots, m_k] \\mid (a-b).$$\n\n因此,\n\n$$a \\equivb \\pmod {[m_1, m_2, \\dots, m_k]}.$$\n\n■接下来的结论是此定理的一个直接而有用的推论.推论4.8.1若 $a \\equivb \\pmod {m_1}, a \\equivb \\pmod {m_2}, \\dots, a \\equivb \\pmod {m_k}$,其中 $a, b$ 是整数,$m_1, m_2, \\dots, m_k$ 是两两互素的正整数,则\n\n$$a \\equivb \\pmod {m_1m_2 \\cdotsm_k}.$$\n\n证明因为 $m_1, m_2, \\dots, m_k$ 是两两互素的正整数,所以由3.5节习题68有\n\n$$[m_1, m_2, \\dots, m_k] = m_1m_2 \\cdotsm_k.$$\n\n因此,由定理4.8可知\n\n$$a \\equivb \\pmod {m_1m_2 \\cdotsm_k}.$$\n\n■模指数运算\n\n在接下来的学习中,我们将处理含有整数的高次幂的同余. 例如,我们要找 $2^{644}$ 的模645最小正剩余. 若找此最小正剩余时我们先计算 $2^{644}$,则得到一个194位的十进制数,这是最不想要的. 相反,为求出 $2^{644}$ 模645,我们先将指数644表示成二进制形式\n\n$$(644)_{10} = (1010000100)_2.$$\n\n然后,用逐个平方及模645约化来计算 $2, 2^2, 2^4, 2^8, \\dots, 2^{512}$ 的最小正剩余. 我们有下列同余式:\n\n同余\n\n$$\\begin{aligned}2 & \\equiv2 \\pmod{645}, \\\\2^2 & \\equiv4 \\pmod{645}, \\\\2^4 & \\equiv16 \\pmod{645}, \\\\2^8 & \\equiv256 \\pmod{645}, \\\\2^{16} & \\equiv391 \\pmod{645}, \\\\2^{32} & \\equiv16 \\pmod{645}, \\\\2^{64} & \\equiv256 \\pmod{645}, \\\\2^{128} & \\equiv391 \\pmod{645}, \\\\2^{256} & \\equiv16 \\pmod{645}, \\\\2^{512} & \\equiv256 \\pmod{645}.\\end{aligned}$$\n\n现在用2的合适的方幂的最小正剩余的乘积来计算 $2^{644}$ 模645,有\n\n$$2^{644} = 2^{512+128+4} = 2^{512}2^{128}2^4 \\equiv256 \\cdot 391 \\cdot 16 = 1\\,601\\,536 \\equiv1 \\pmod{645}.$$\n\n我们刚才演示了模指数运算,即计算 $b^N$ 模 $m$ 的一般过程,其中 $b, m$ 和 $N$ 是正整数. 首先,将 $N$ 用二进制记号表示成 $N = (a_ka_{k-1} \\cdotsa_1a_0)_2$. 然后,用逐个平方及模 $m$ 约化求出 $b, b^2, b^4, \\cdots, b^{2^k}$ 模 $m$ 的最小正剩余. 最后,取 $a_j = 1$ 的 $j$ 所对应的 $b^{2^j}$ 模 $m$ 的最小正剩余的乘积,再模 $m$ 约化即可.\n\n在后面的讨论中,我们需要对模乘幂所需位运算的次数估计. 下面的命题给出了这一估计.\n\n定理4.9设 $b, m$ 和 $N$ 是正整数,且 $b < m$. 则计算 $b^N$ 模 $m$ 的最小正剩余要用 $O((\\log_2m)^2 \\log_2N)$ 次位运算.\n\n证明我们可以用上面所描述的算法来求 $b^N$ 模 $m$ 的最小正剩余. 首先,用逐个平方及模 $m$ 约化求出 $b, b^2, b^4, \\cdots, b^{2^k}$ 模 $m$ 的最小正剩余,其中 $2^k \\leqslant N < 2^{k+1}$. 这总共需要 $O((\\log_2m)^2 \\log_2N)$ 比特的运算,因为要做 $\\lceil \\log_2N \\rceil$ 次模 $m$ 平方,每次平方需要 $O((\\log_2m)^2)$ 次位运算. 然后,取 $N$ 的二进制表示中为1的数字对应的 $b^{2^j}$ 的最小正剩余的乘积,在每次乘法之后模 $m$ 约化. 这也需要 $O((\\log_2m)^2 \\log_2N)$ 次位运算,因为至多有 $\\lceil \\log_2N \\rceil$ 次乘法,而每次乘法需要 $O((\\log_2m)^2)$ 次位运算. 因此,总共需要 $O((\\log_2m)^2 \\log_2N)$ 次位运算. ■",
+  "candidate_item_starts": [
+    {
+      "item_label": "例4.1",
+      "ordinal_in_container": 1,
+      "item_type": "example",
+      "source_line_start": 15,
+      "source_line_end": 23,
+      "candidate_stem_md": "因为 $9 \\mid (22-4)=18$, 所以 $22 \\equiv4 \\pmod9$. 类似地, $3 \\equiv -6 \\pmod9$, $200 \\equiv2 \\pmod9$. 另外, 因为 $9 \\nmid (13-5)=8$, 所以 $13 \\not\\equiv5 \\pmod9$.",
+      "candidate_solution_md": "同余在日常生活中经常可见. 例如, 钟表对于小时是模12或24的, 对于分钟和秒是模60的; 日历对于星期是模7的, 对于月份是模12的. 电水表通常是模1000的, 里程表通常是模100000的.\n> 卡尔·弗里德里希·高斯(1777—1855)是一个泥瓦匠的儿子. 他的天才很早就显现出来. 事实上, 在3岁时他就更正了他父亲工资表中的一个错误. 在他的第一次算术课上, 老师为使学生们有事干, 就布置了一项作业, 即求前100个正整数的和. 那时8岁的高斯得出此和等于 $50 \\cdot 101 = 5050$, 因为这些项可以分组求和 $1+100=101$, $2+99=101$, $\\dots$, $49+52=101$, $50+51=101$. 1796年, 高斯在几何的一个领域内做出了重大发现, 而此领域自古代以来一直没有什么进展. 特别地, 他证明了仅用直尺和圆规可以画出正十七边形. 1799年, 他提交了代数基本定理的第一个严格证明, 此定理断言实系数 $n$ 次多项式恰有 $n$ 个根. 高斯对天文学做出了很多重要贡献, 包括计算谷神星的轨道. 因为这一计算结果, 高斯被任命为哥廷根天文台的台长. 高斯于1801年写成《DisquisitionesArithmeticae》一书, 为现代数论打下了基础. 在他所处的时代, 高斯被誉为“数学王子”. 尽管高斯因其在几何、代数、分析、天文学和数学物理中的众多发现而闻名, 但是他对数论情有独钟. 这可从他的名言看出:“数学是科学的女王, 而数论是数学的女王.”高斯在早年获得了他的多数重要发现, 晚年则致力于完善这些理论. 高斯也有一些重要的成果并未公开, 获得同样发现的数学家, 往往吃惊地发现高斯好多年前早已在其未发表的手稿中描述过这些结果.\n同余\n我们有时需要将同余式转换为等式. 下面的定理能帮助我们做到这一点.定理4.1若 $a$ 和 $b$ 是整数, 则 $a \\equivb \\pmodm$ 当且仅当存在整数 $k$, 使得 $a = b + km$.证明若 $a \\equivb \\pmodm$, 则 $m \\mid (a - b)$. 这说明存在整数 $k$, 使得 $km = a - b$, 所以 $a = b + km$.反过来, 若存在整数 $k$ 使得 $a = b + km$, 则 $km = a - b$. 于是, $m \\mid (a - b)$, $a \\equivb \\pmodm$. $\\blacksquare$例4.2我们有 $19 \\equiv -2 \\pmod7$ 和 $19 = -2 + 3 \\cdot 7$. $\\blacktriangleleft$下面的命题给出了同余的一些重要性质.定理4.2设 $m$ 是正整数. 模 $m$ 的同余满足下面的性质:(i) 自反性. 若 $a$ 是整数, 则 $a \\equiva \\pmodm$.(ii) 对称性. 若 $a$ 和 $b$ 是整数, 且 $a \\equivb \\pmodm$, 则 $b \\equiva \\pmodm$.(iii) 传递性. 若 $a, b$ 和 $c$ 是整数, 且 $a \\equivb \\pmodm$ 和 $b \\equivc \\pmodm$, 则 $a \\equivc \\pmodm$.证明(i) 因为 $m \\mid (a - a) = 0$, 所以 $a \\equiva \\pmodm$.(ii) 若 $a \\equivb \\pmodm$, 则 $m \\mid (a - b)$. 从而存在整数 $k$, 使得 $km = a - b$. 这说明 $(-k)m = b - a$, 即 $m \\mid (b - a)$. 因此, $b \\equiva \\pmodm$.(iii) 若 $a \\equivb \\pmodm$, 且 $b \\equivc \\pmodm$, 则有 $m \\mid (a - b)$ 和 $m \\mid (b - c)$. 从而存在整数 $k$ 和 $l$, 使得 $km = a - b$, $lm = b - c$. 于是, $a - c = (a - b) + (b - c) = km + lm = (k + l)m$. 因此, $m \\mid (a - c)$, $a \\equivc \\pmodm$. $\\blacksquare$由定理4.2可见, 整数的集合被分成 $m$ 个不同的集合, 这些集合称为模 $m$ 剩余类 (同余类), 每个同余类中的任意两个整数都是模 $m$ 同余的.",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例4.1因为 $9 \\mid (22-4)=18$, 所以 $22 \\equiv4 \\pmod9$. 类似地, $3 \\equiv -6 \\pmod9$, $200 \\equiv2 \\pmod9$. 另外, 因为 $9 \\nmid (13-5)=8$, 所以 $13 \\not\\equiv5 \\pmod9$.\n\n同余在日常生活中经常可见. 例如, 钟表对于小时是模12或24的, 对于分钟和秒是模60的; 日历对于星期是模7的, 对于月份是模12的. 电水表通常是模1000的, 里程表通常是模100000的.\n\n> 卡尔·弗里德里希·高斯(1777—1855)是一个泥瓦匠的儿子. 他的天才很早就显现出来. 事实上, 在3岁时他就更正了他父亲工资表中的一个错误. 在他的第一次算术课上, 老师为使学生们有事干, 就布置了一项作业, 即求前100个正整数的和. 那时8岁的高斯得出此和等于 $50 \\cdot 101 = 5050$, 因为这些项可以分组求和 $1+100=101$, $2+99=101$, $\\dots$, $49+52=101$, $50+51=101$. 1796年, 高斯在几何的一个领域内做出了重大发现, 而此领域自古代以来一直没有什么进展. 特别地, 他证明了仅用直尺和圆规可以画出正十七边形. 1799年, 他提交了代数基本定理的第一个严格证明, 此定理断言实系数 $n$ 次多项式恰有 $n$ 个根. 高斯对天文学做出了很多重要贡献, 包括计算谷神星的轨道. 因为这一计算结果, 高斯被任命为哥廷根天文台的台长. 高斯于1801年写成《DisquisitionesArithmeticae》一书, 为现代数论打下了基础. 在他所处的时代, 高斯被誉为“数学王子”. 尽管高斯因其在几何、代数、分析、天文学和数学物理中的众多发现而闻名, 但是他对数论情有独钟. 这可从他的名言看出:“数学是科学的女王, 而数论是数学的女王.”高斯在早年获得了他的多数重要发现, 晚年则致力于完善这些理论. 高斯也有一些重要的成果并未公开, 获得同样发现的数学家, 往往吃惊地发现高斯好多年前早已在其未发表的手稿中描述过这些结果.\n\n同余\n\n我们有时需要将同余式转换为等式. 下面的定理能帮助我们做到这一点.定理4.1若 $a$ 和 $b$ 是整数, 则 $a \\equivb \\pmodm$ 当且仅当存在整数 $k$, 使得 $a = b + km$.证明若 $a \\equivb \\pmodm$, 则 $m \\mid (a - b)$. 这说明存在整数 $k$, 使得 $km = a - b$, 所以 $a = b + km$.反过来, 若存在整数 $k$ 使得 $a = b + km$, 则 $km = a - b$. 于是, $m \\mid (a - b)$, $a \\equivb \\pmodm$. $\\blacksquare$例4.2我们有 $19 \\equiv -2 \\pmod7$ 和 $19 = -2 + 3 \\cdot 7$. $\\blacktriangleleft$下面的命题给出了同余的一些重要性质.定理4.2设 $m$ 是正整数. 模 $m$ 的同余满足下面的性质:(i) 自反性. 若 $a$ 是整数, 则 $a \\equiva \\pmodm$.(ii) 对称性. 若 $a$ 和 $b$ 是整数, 且 $a \\equivb \\pmodm$, 则 $b \\equiva \\pmodm$.(iii) 传递性. 若 $a, b$ 和 $c$ 是整数, 且 $a \\equivb \\pmodm$ 和 $b \\equivc \\pmodm$, 则 $a \\equivc \\pmodm$.证明(i) 因为 $m \\mid (a - a) = 0$, 所以 $a \\equiva \\pmodm$.(ii) 若 $a \\equivb \\pmodm$, 则 $m \\mid (a - b)$. 从而存在整数 $k$, 使得 $km = a - b$. 这说明 $(-k)m = b - a$, 即 $m \\mid (b - a)$. 因此, $b \\equiva \\pmodm$.(iii) 若 $a \\equivb \\pmodm$, 且 $b \\equivc \\pmodm$, 则有 $m \\mid (a - b)$ 和 $m \\mid (b - c)$. 从而存在整数 $k$ 和 $l$, 使得 $km = a - b$, $lm = b - c$. 于是, $a - c = (a - b) + (b - c) = km + lm = (k + l)m$. 因此, $m \\mid (a - c)$, $a \\equivc \\pmodm$. $\\blacksquare$由定理4.2可见, 整数的集合被分成 $m$ 个不同的集合, 这些集合称为模 $m$ 剩余类 (同余类), 每个同余类中的任意两个整数都是模 $m$ 同余的."
+    },
+    {
+      "item_label": "例4.3",
+      "ordinal_in_container": 2,
+      "item_type": "example",
+      "source_line_start": 23,
+      "source_line_end": 30,
+      "candidate_stem_md": "模4的四个同余类是",
+      "candidate_solution_md": "$$\\begin{aligned}\\cdots \\equiv -8 \\equiv -4 \\equiv0 \\equiv4 \\equiv8 \\equiv \\cdots \\pmod4 \\\\\\cdots \\equiv -7 \\equiv -3 \\equiv1 \\equiv5 \\equiv9 \\equiv \\cdots \\pmod4 \\\\\\cdots \\equiv -6 \\equiv -2 \\equiv2 \\equiv6 \\equiv10 \\equiv \\cdots \\pmod4 \\\\\\cdots \\equiv -5 \\equiv -1 \\equiv3 \\equiv7 \\equiv11 \\equiv \\cdots \\pmod4.\\end{aligned}$$\n\\blacktriangleleft$设 $m$ 是正整数. 给定整数 $a$, 由带余除法有 $a = bm + r$, 其中 $0 \\leqslant r \\leqslant m - 1$. 称 $r$ 为 $a$ 的模 $m$ 最小非负剩余, 是 $a$ 模 $m$ 的结果. 类似地, 当 $m$ 不整除 $a$ 时, 称 $r$ 为 $a$ 的模 $m$ 最小正剩余.另一个 (尤其是在计算机科学应用中) 常用的记号是 $a \\bmodm = r$, 它表示 $r$ 是 $a$ 被 $m$ 除所得的余数. 例如, $17 \\bmod5 = 2$, $-8 \\bmod7 = 6$. 尽管我们在本书中不使用这一符号, 但它在其他环境中是广泛使用的.注意, 由方程 $a = bm + r$ 有 $a \\equivr \\pmodm$. 因此, 每个整数都和 $0, 1, \\cdots, m - 1$ (也就是 $a$ 被 $m$ 除所得的剩余) 中的一个模 $m$ 同余. 因为 $0, 1, \\cdots, m - 1$ 中的任何两个都不是模 $m$ 同余的, 所以我们有 $m$ 个整数使得每个整数都恰同这 $m$ 个整数中的一个同余.定义一个模 $m$ 完全剩余系是一个整数的集合, 使得每个整数恰和此集合中的一个元素模 $m$ 同余.\n第4章",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例4.3模4的四个同余类是\n\n$$\\begin{aligned}\\cdots \\equiv -8 \\equiv -4 \\equiv0 \\equiv4 \\equiv8 \\equiv \\cdots \\pmod4 \\\\\\cdots \\equiv -7 \\equiv -3 \\equiv1 \\equiv5 \\equiv9 \\equiv \\cdots \\pmod4 \\\\\\cdots \\equiv -6 \\equiv -2 \\equiv2 \\equiv6 \\equiv10 \\equiv \\cdots \\pmod4 \\\\\\cdots \\equiv -5 \\equiv -1 \\equiv3 \\equiv7 \\equiv11 \\equiv \\cdots \\pmod4.\\end{aligned}$$\n\n\\blacktriangleleft$设 $m$ 是正整数. 给定整数 $a$, 由带余除法有 $a = bm + r$, 其中 $0 \\leqslant r \\leqslant m - 1$. 称 $r$ 为 $a$ 的模 $m$ 最小非负剩余, 是 $a$ 模 $m$ 的结果. 类似地, 当 $m$ 不整除 $a$ 时, 称 $r$ 为 $a$ 的模 $m$ 最小正剩余.另一个 (尤其是在计算机科学应用中) 常用的记号是 $a \\bmodm = r$, 它表示 $r$ 是 $a$ 被 $m$ 除所得的余数. 例如, $17 \\bmod5 = 2$, $-8 \\bmod7 = 6$. 尽管我们在本书中不使用这一符号, 但它在其他环境中是广泛使用的.注意, 由方程 $a = bm + r$ 有 $a \\equivr \\pmodm$. 因此, 每个整数都和 $0, 1, \\cdots, m - 1$ (也就是 $a$ 被 $m$ 除所得的剩余) 中的一个模 $m$ 同余. 因为 $0, 1, \\cdots, m - 1$ 中的任何两个都不是模 $m$ 同余的, 所以我们有 $m$ 个整数使得每个整数都恰同这 $m$ 个整数中的一个同余.定义一个模 $m$ 完全剩余系是一个整数的集合, 使得每个整数恰和此集合中的一个元素模 $m$ 同余.\n\n第4章"
+    },
+    {
+      "item_label": "例4.4",
+      "ordinal_in_container": 3,
+      "item_type": "example",
+      "source_line_start": 31,
+      "source_line_end": 32,
+      "candidate_stem_md": "由带余除法可知,整数 $0, 1, \\cdots, m-1$ 的集合是模 $m$ 完全剩余系,称为模 $m$ 最小非负剩余的集合.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例4.4由带余除法可知,整数 $0, 1, \\cdots, m-1$ 的集合是模 $m$ 完全剩余系,称为模 $m$ 最小非负剩余的集合."
+    },
+    {
+      "item_label": "例4.5",
+      "ordinal_in_container": 4,
+      "item_type": "example",
+      "source_line_start": 33,
+      "source_line_end": 40,
+      "candidate_stem_md": "设 $m$ 是一个正奇数. 整数",
+      "candidate_solution_md": "$$-\\frac{m-1}{2}, -\\frac{m-3}{2}, \\cdots, -1, 0, 1, \\cdots, \\frac{m-3}{2}, \\frac{m-1}{2}$$\n的集合称为是模 $m$ 绝对最小剩余的集合,它也是一个完全剩余系.\n我们将经常作同余的算术运算,这种算术称为模算术. 同余式与等式有很多相同的性质. 首先,我们证明在一个同余式两边同时做加法、减法或乘法,仍保持同余.",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例4.5设 $m$ 是一个正奇数. 整数\n\n$$-\\frac{m-1}{2}, -\\frac{m-3}{2}, \\cdots, -1, 0, 1, \\cdots, \\frac{m-3}{2}, \\frac{m-1}{2}$$\n\n的集合称为是模 $m$ 绝对最小剩余的集合,它也是一个完全剩余系.\n\n我们将经常作同余的算术运算,这种算术称为模算术. 同余式与等式有很多相同的性质. 首先,我们证明在一个同余式两边同时做加法、减法或乘法,仍保持同余."
+    },
+    {
+      "item_label": "例4.6",
+      "ordinal_in_container": 5,
+      "item_type": "example",
+      "source_line_start": 45,
+      "source_line_end": 48,
+      "candidate_stem_md": "因为 $19 \\equiv3 \\pmod8$,所以根据定理4.3,得 $26 = 19 + 7 \\equiv3 + 7 = 10 \\pmod8$,$15 = 19 - 4 \\equiv3 - 4 = -1 \\pmod8$,$38 = 19 \\cdot 2 \\equiv3 \\cdot 2 = 6 \\pmod8$.",
+      "candidate_solution_md": "一个同余式两边同时除以一个整数会发生什么呢?考虑下面的例子.",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例4.6因为 $19 \\equiv3 \\pmod8$,所以根据定理4.3,得 $26 = 19 + 7 \\equiv3 + 7 = 10 \\pmod8$,$15 = 19 - 4 \\equiv3 - 4 = -1 \\pmod8$,$38 = 19 \\cdot 2 \\equiv3 \\cdot 2 = 6 \\pmod8$.\n\n一个同余式两边同时除以一个整数会发生什么呢?考虑下面的例子."
+    },
+    {
+      "item_label": "例4.7",
+      "ordinal_in_container": 6,
+      "item_type": "example",
+      "source_line_start": 49,
+      "source_line_end": 52,
+      "candidate_stem_md": "我们有 $14 = 7 \\cdot 2 \\equiv4 \\cdot 2 = 8 \\pmod6$,但是我们不能消去因子2,因为 $7 \\not\\equiv4 \\pmod6$.",
+      "candidate_solution_md": "此例说明在同余式两边同时除以一个整数,并不一定保持同余. 然而,下面的定理给出了在同余式两边同时除以一个整数仍会保持的一个同余关系.",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例4.7我们有 $14 = 7 \\cdot 2 \\equiv4 \\cdot 2 = 8 \\pmod6$,但是我们不能消去因子2,因为 $7 \\not\\equiv4 \\pmod6$.\n\n此例说明在同余式两边同时除以一个整数,并不一定保持同余. 然而,下面的定理给出了在同余式两边同时除以一个整数仍会保持的一个同余关系."
+    },
+    {
+      "item_label": "例4.8",
+      "ordinal_in_container": 7,
+      "item_type": "example",
+      "source_line_start": 57,
+      "source_line_end": 62,
+      "candidate_stem_md": "因为 $50 \\equiv20 \\pmod{15}$,且 $(10, 15) = 5$,所以可见 $50/10 \\equiv20/10 \\pmod{15/5}$,即 $5 \\equiv2 \\pmod3$.",
+      "candidate_solution_md": "下面的推论是定理4.4的特殊情形,经常用到;它使得我们能够在模 $m$ 同余式中消去与 $m$ 互素的数.\n推论4.4.1若 $a, b, c$ 和 $m$ 是整数,$m > 0$,$(c, m) = 1$,且有 $ac \\equivbc \\pmodm$,则 $a \\equivb \\pmodm$.",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例4.8因为 $50 \\equiv20 \\pmod{15}$,且 $(10, 15) = 5$,所以可见 $50/10 \\equiv20/10 \\pmod{15/5}$,即 $5 \\equiv2 \\pmod3$.\n\n下面的推论是定理4.4的特殊情形,经常用到;它使得我们能够在模 $m$ 同余式中消去与 $m$ 互素的数.\n\n推论4.4.1若 $a, b, c$ 和 $m$ 是整数,$m > 0$,$(c, m) = 1$,且有 $ac \\equivbc \\pmodm$,则 $a \\equivb \\pmodm$."
+    },
+    {
+      "item_label": "例4.9",
+      "ordinal_in_container": 8,
+      "item_type": "example",
+      "source_line_start": 63,
+      "source_line_end": 68,
+      "candidate_stem_md": "因为 $42 \\equiv7 \\pmod5$ 且 $(5, 7) = 1$,所以有 $42/7 \\equiv7/7 \\pmod5$,即 $6 \\equiv1 \\pmod5$.",
+      "candidate_solution_md": "下面的定理比定理4.3更一般,也很有用,其证明与定理4.3的证明类似.\n同余",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例4.9因为 $42 \\equiv7 \\pmod5$ 且 $(5, 7) = 1$,所以有 $42/7 \\equiv7/7 \\pmod5$,即 $6 \\equiv1 \\pmod5$.\n\n下面的定理比定理4.3更一般,也很有用,其证明与定理4.3的证明类似.\n\n同余"
+    },
+    {
+      "item_label": "例4.10",
+      "ordinal_in_container": 9,
+      "item_type": "example",
+      "source_line_start": 73,
+      "source_line_end": 78,
+      "candidate_stem_md": "因为 $13 \\equiv3 (\\text{mod } 5)$, 且 $7 \\equiv2 (\\text{mod } 5)$, 所以由定理4.5得, $20 = 13 + 7 \\equiv3 + 2 = 5 (\\text{mod } 5)$, $6 = 13 - 7 \\equiv3 - 2 = 1 (\\text{mod } 5)$, $91 = 13 \\cdot 7 \\equiv3 \\cdot 2 = 6 (\\text{mod } 5)$.◄",
+      "candidate_solution_md": "下面的引理帮助我们判定一个 $m$ 元集合是否为模 $m$ 的完全剩余系.引理4.1 $m$ 个模 $m$ 不同余的整数的集合构成一个模 $m$ 的完全剩余系.\n证明假设 $m$ 个模 $m$ 不同余的整数集合不是模 $m$ 完全剩余系. 这说明, 至少有一个整数 $a$ 不同余于此集合中的任一整数. 所以, 此集合中的整数都不同余于 $a$ 被 $m$ 除所得的余数. 从而, 整数被 $m$ 除所得的不同剩余至多有 $m - 1$ 个. 由鸽笼原理(若有多于 $n$ 个物体分配到 $n$ 个盒子中, 则至少有两个物体在同一盒子中), 此集合中至少有两个整数有相同的模 $m$ 剩余. 这不可能, 因为这些整数均模 $m$ 不同余. 因此, $m$ 个模 $m$ 不同余的整数的集合构成一个模 $m$ 的完全剩余系.■",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例4.10因为 $13 \\equiv3 (\\text{mod } 5)$, 且 $7 \\equiv2 (\\text{mod } 5)$, 所以由定理4.5得, $20 = 13 + 7 \\equiv3 + 2 = 5 (\\text{mod } 5)$, $6 = 13 - 7 \\equiv3 - 2 = 1 (\\text{mod } 5)$, $91 = 13 \\cdot 7 \\equiv3 \\cdot 2 = 6 (\\text{mod } 5)$.◄\n\n下面的引理帮助我们判定一个 $m$ 元集合是否为模 $m$ 的完全剩余系.引理4.1 $m$ 个模 $m$ 不同余的整数的集合构成一个模 $m$ 的完全剩余系.\n\n证明假设 $m$ 个模 $m$ 不同余的整数集合不是模 $m$ 完全剩余系. 这说明, 至少有一个整数 $a$ 不同余于此集合中的任一整数. 所以, 此集合中的整数都不同余于 $a$ 被 $m$ 除所得的余数. 从而, 整数被 $m$ 除所得的不同剩余至多有 $m - 1$ 个. 由鸽笼原理(若有多于 $n$ 个物体分配到 $n$ 个盒子中, 则至少有两个物体在同一盒子中), 此集合中至少有两个整数有相同的模 $m$ 剩余. 这不可能, 因为这些整数均模 $m$ 不同余. 因此, $m$ 个模 $m$ 不同余的整数的集合构成一个模 $m$ 的完全剩余系.■"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch12__12.3无限连分数__程序设计__l1042",
+  "section_flags": [
+    "dropped_container_level_instruction"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "给定一个实数 $x$,求出 $x$ 的简单连分数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1043,
+      "source_line_end": 1043,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "给定一个无理数 $x$ 和一个正整数 $n$,求 $x$ 的分母不超过 $n$ 的最佳有理逼近.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1043,
+      "source_line_end": 1044,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:21:23+00:00"
+}

@@ -1,0 +1,64 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 10,
+  "chapter_title": "原根与整数的阶的应用",
+  "section_title": "10.2埃尔伽莫密码系统",
+  "container_title": "10.2节计算和程序设计练习",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第10章-原根与整数的阶的应用.md",
+  "source_line_start": 341,
+  "source_line_end": 343,
+  "raw_markdown": "计算和研究用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.1. 为你班上每一个成员构造埃尔伽莫密码系统的公、私钥对,并将所有公钥放在一个目录中.2. 对你班上每一个成员,利用目录中公布的公钥,采用埃尔伽莫密码系统加密一个消息.3. 对于你班上的其他成员发送给你的埃尔伽莫加密消息,利用你自己的私钥进行解密.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 342,
+      "source_line_end": 342,
+      "candidate_stem_md": "为你班上每一个成员构造埃尔伽莫密码系统的公、私钥对,并将所有公钥放在一个目录中.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 为你班上每一个成员构造埃尔伽莫密码系统的公、私钥对,并将所有公钥放在一个目录中."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 342,
+      "source_line_end": 342,
+      "candidate_stem_md": "对你班上每一个成员,利用目录中公布的公钥,采用埃尔伽莫密码系统加密一个消息.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 对你班上每一个成员,利用目录中公布的公钥,采用埃尔伽莫密码系统加密一个消息."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 342,
+      "source_line_end": 343,
+      "candidate_stem_md": "对于你班上的其他成员发送给你的埃尔伽莫加密消息,利用你自己的私钥进行解密.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 对于你班上的其他成员发送给你的埃尔伽莫加密消息,利用你自己的私钥进行解密."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

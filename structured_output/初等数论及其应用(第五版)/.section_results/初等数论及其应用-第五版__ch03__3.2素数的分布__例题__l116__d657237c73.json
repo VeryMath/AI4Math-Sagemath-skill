@@ -1,0 +1,40 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch03__3.2素数的分布__例题__l116",
+  "section_flags": [
+    "discarded_non_item_text",
+    "discarded_theorems_notes_and_general_exposition",
+    "discarded_page_headers_or_footers"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例3.4",
+      "ordinal_in_container": 1,
+      "stem_md": "从 $8!+2 = 40\\,322$ 开始的连续7个整数都是合数.(然而这比最小的连续的7个合数90, 91, 92, 93, 94, 95和96要大得多.) $\\blacktriangleleft$",
+      "solution_md": "关于素数的猜想\n数学家和数学爱好者觉得素数非常奇妙. 所以这就不奇怪他们给出了一大堆关于素数的猜想. 有一些猜想已经得到了解决,但是还有许多的猜想没有得到证明. 我们将在这里给出一些非常有名的猜想.\n在19世纪的前半个世纪里,数学家们通过观察素数表给出了一些猜想,是关于素数分布\n素数和最大公因子\n能否满足的一些基本性质. 例如如下猜想.伯特兰猜想1845年, 法国数学家伯特兰猜想对于任意给定的正整数 $n$, $n>1$, 存在一个素数 $p$, 使得 $n约瑟夫·路易斯·弗朗索瓦·伯特兰(JosephLouisFrançoisBertrand, 1822—1900) 生于巴黎. 1839—1841年在综合工科学院学习, 1841—1844年在矿业学院学习. 他决心成为一个数学家而不是矿业工程师. 伯特兰1856年的时候获得了综合工科学院的一个职位. 1862年他同时成为法兰西学院的教授. 1845年根据素数表大量的数字证据, 伯特兰猜想对每个大于1的整数 $n$, $n$ 和 $2n$ 之间必有一个素数. 这一结果由切比雪夫于1852年证明. 除了数论, 他的研究领域还包括概率论和微分几何. 他写过几卷关于概率和通过观察分析数据的小册子. 他1888年完成的著作《CalculdesProbabilités》包含了一个关于连续概率的悖论, 该悖论现在被称之为伯特兰悖论. 伯特兰为人友善, 极为聪明, 精神饱满.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 199,
+      "source_line_end": 199,
+      "validation_flags": [
+        "no_explicit_solution_segment",
+        "source_line_end_inferred_from_example_boundary"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例3.5",
+      "ordinal_in_container": 2,
+      "stem_md": "整数10, 24和100都能够写成两个素数的和:",
+      "solution_md": "$$\\begin{aligned}10 &= 3 + 7 = 5 + 5, \\\\24 &= 5 + 19 = 7 + 17 = 11 + 13, \\\\100 &= 3 + 97 = 11 + 89 = 17 + 83 \\\\&= 29 + 71 = 41 + 59 = 47 + 53.\\end{aligned}$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 219,
+      "source_line_end": 221,
+      "validation_flags": [
+        "source_line_end_inferred_from_example_boundary"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T06:55:55+00:00"
+}

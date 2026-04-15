@@ -1,0 +1,50 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 12,
+  "chapter_title": "十进制分数与连分数",
+  "section_title": "12.5用连分数进行因子分解",
+  "container_title": "程序设计",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第12章-十进制分数与连分数.md",
+  "source_line_start": 1552,
+  "source_line_end": 1555,
+  "raw_markdown": "用Maple、Mathematica或选择一种语言编程完成以下问题:\n\n* 1. 使用连分数算法分解正整数.2. 使用因子基和连分数展开式分解正整数(参见习题6).",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 1555,
+      "source_line_end": 1555,
+      "candidate_stem_md": "使用连分数算法分解正整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 使用连分数算法分解正整数."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 1555,
+      "source_line_end": 1555,
+      "candidate_stem_md": "使用因子基和连分数展开式分解正整数(参见习题6).",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 使用因子基和连分数展开式分解正整数(参见习题6)."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

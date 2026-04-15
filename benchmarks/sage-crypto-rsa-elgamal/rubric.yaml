@@ -1,0 +1,9 @@
+case_count: 4
+success_requires:
+- RSA mode returns exact numeric block arithmetic.
+- ElGamal mode returns stable cipherpairs and exact plaintext recovery.
+reject_requires:
+- Malformed numeric crypto payloads are rejected.
+notes:
+- This batch family intentionally excludes text encoding and proof-based security
+  questions.

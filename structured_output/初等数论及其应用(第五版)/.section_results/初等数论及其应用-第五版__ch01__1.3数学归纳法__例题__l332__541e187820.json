@@ -1,0 +1,97 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch01__1.3数学归纳法__例题__l332",
+  "section_flags": [
+    "discarded_non_item_text",
+    "discarded_theorems_definitions_and_general_exposition",
+    "discarded_exercises_and_next_section_content",
+    "discarded_running_headers_or_page_markers"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例1.22",
+      "ordinal_in_container": 1,
+      "stem_md": "我们将使用数学归纳法来证明\n\n$$ \\sum_{j=1}^{n} (2j-1) = 1 + 3 + \\cdots + (2n-1) = n^2 $$\n\n对所有正整数 $n$ 成立. (顺便指出, 如果我们关于上述和式的值的猜想是错误的, 数学归纳法将不能给出证明!)",
+      "solution_md": "我们从基础步骤开始, 由于\n\n$$ \\sum_{j=1}^{1} (2j-1) = 2 \\cdot 1 - 1 = 1 = 1^2. $$\n\n所以这一步成立.\n\n对于归纳步骤, 我们的归纳假设为公式对于 $n$ 成立, 即假定 $\\sum_{j=1}^{n} (2j-1) = n^2$. 使用归纳假设, 我们有\n\n$$ \\begin{aligned} \\sum_{j=1}^{n+1} (2j-1) &= \\sum_{j=1}^{n} (2j-1) + (2(n+1)-1) \\quad (\\text{把 } j=n+1 \\text{ 的项分出来}) \\\\ &= n^2 + 2(n+1) - 1 \\quad \\quad \\quad \\quad \\quad (\\text{使用归纳假设}) \\\\ &= n^2 + 2n + 1 \\\\ &= (n+1)^2. \\end{aligned} $$\n\n由于基础步骤和归纳步骤都完成了, 我们知道结果成立.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 359,
+      "source_line_end": 376,
+      "validation_flags": []
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.23",
+      "ordinal_in_container": 2,
+      "stem_md": "我们可以用数学归纳法证明 $n! \\leqslant n^n$ 对任意正整数 $n$ 成立. 基础步骤, 也就是当 $n=1$ 时, 由于 $1! = 1 \\leqslant 1^1 = 1$, 故命题成立. 现在假定 $n! \\leqslant n^n$; 这就是归纳假设. 为了完成证明, 我们必须证明, 在上述归纳假设成立的条件下, $(n+1)! \\leqslant (n+1)^{n+1}$. 应用归纳假设, 我们有",
+      "solution_md": "$$\\begin{aligned}(n+1)! &= (n+1) \\cdot n! \\\\&\\leqslant (n+1)n^n \\\\&< (n+1)(n+1)^n \\\\&= (n+1)^{n+1}.\\end{aligned}$$\n\n这样就结束了归纳步骤, 并且完成了整个证明.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 383,
+      "source_line_end": 389,
+      "validation_flags": []
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.24",
+      "ordinal_in_container": 3,
+      "stem_md": "我们要证明任何超过1分的邮资都可以仅仅由2分和3分的邮票构成. 对于基础步骤, 注意2分的邮资可以使用一张2分的邮票, 3分的邮资可以使用一张3分的邮票.",
+      "solution_md": "对于归纳步骤, 假定所有不超过 $n(n \\geqslant 3)$ 分的邮资都可以由2分和3分的邮票构成. 则 $n+1$ 分的邮资可以由 $n-1$ 分的邮资和一张2分的邮票构成. 这就完成了证明.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 403,
+      "source_line_end": 406,
+      "validation_flags": []
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.25",
+      "ordinal_in_container": 4,
+      "stem_md": "我们将递归定义阶乘函数$f(n) = n!$. 首先,我们给定\n\n$$f(1) = 1.$$",
+      "solution_md": "然后我们对每个正整数给出一个根据$f(n)$求$f(n+1)$的规则,即\n\n$$f(n+1) = (n+1) \\cdot f(n).$$\n\n这两个公式对正整数集合唯一定义了$n!$.\n\n根据递归定义来求$f(6)=6!$的值,连续应用第二个公式如下:\n\n$$f(6) = 6 \\cdot f(5) = 6 \\cdot 5 \\cdot f(4) = 6 \\cdot 5 \\cdot 4 \\cdot f(3) = 6 \\cdot 5 \\cdot 4 \\cdot 3 \\cdot f(2) = 6 \\cdot 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot f(1)$$\n\n然后应用定义中的第一个公式使用$f(1)$的值1来代替它,得到\n\n$$6! = 6 \\cdot 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 720.$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 423,
+      "source_line_end": 436,
+      "validation_flags": [
+        "removed_trailing_end_marker"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.26",
+      "ordinal_in_container": 5,
+      "stem_md": "我们计算前十个斐波那契数如下:",
+      "solution_md": "$$\\begin{aligned}f_3 &= f_2 + f_1 = 1 + 1 = 2 \\\\f_4 &= f_3 + f_2 = 2 + 1 = 3 \\\\f_5 &= f_4 + f_3 = 3 + 2 = 5 \\\\f_6 &= f_5 + f_4 = 5 + 3 = 8 \\\\f_7 &= f_6 + f_5 = 8 + 5 = 13 \\\\f_8 &= f_7 + f_6 = 13 + 8 = 21 \\\\f_9 &= f_8 + f_7 = 21 + 13 = 34 \\\\f_{10} &= f_9 + f_8 = 34 + 21 = 55.\\end{aligned}$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 477,
+      "source_line_end": 479,
+      "validation_flags": []
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.27",
+      "ordinal_in_container": 6,
+      "stem_md": "对于 $3 \\leqslant n \\leqslant 8$,前 $n$ 个斐波那契数的和等于1, 2, 4, 7, 12, 20, 33和54. 观察这些数,我们看到它们恰比斐波那契数 $f_{n+2}$ 小1. 故可以猜想\n\n$$\\sum_{k=1}^{n} f_k = f_{n+2} - 1.$$",
+      "solution_md": "我们是否能证明这个恒等式对所有正整数 $n$ 成立?\n\n我们将要用两个不同的方法证明这个恒等式对于所有整数 $n$ 成立. 我们提供两个不同的实例来说明:常常有多种方法来证明一个恒等式是正确的.\n\n首先,我们利用事实 $f_n = f_{n-1} + f_{n-2} \\, (n = 2, 3, \\cdots)$ 得出 $f_k = f_{k+2} - f_{k+1}$,其中 $k = 1, 2, 3, \\cdots$. 这意味着\n\n$$\\sum_{k=1}^{n} f_k = \\sum_{k=1}^{n} (f_{k+2} - f_{k+1}).$$\n\n我们很容易计算这些和,因为它们是叠进和. 利用1.2节中的叠进和的公式,我们得到\n\n$$\\sum_{k=1}^{n} f_k = f_{n+2} - f_2 = f_{n+2} - 1.$$\n\n这就证明了这个结果.\n\n我们还可以用数学归纳法证明这个恒等式. 因为 $\\sum_{k=1}^{1} f_k = 1$,且 $f_{1+2} - 1 = f_3 - 1 = 2 - 1 = 1$,基础步骤成立. 归纳假设是\n\n$$\\sum_{k=1}^{n} f_k = f_{n+2} - 1.$$\n\n我们必须在这个假设下证明\n\n$$\\sum_{k=1}^{n+1} f_k = f_{n+3} - 1.$$\n\n为了证明这个结果,注意根据归纳假设我们有\n\n$$\\begin{aligned}\\sum_{k=1}^{n+1} f_k &= \\left( \\sum_{k=1}^{n} f_k \\right) + f_{n+1} \\\\&= (f_{n+2} - 1) + f_{n+1} \\\\&= (f_{n+1} + f_{n+2}) - 1 \\\\&= f_{n+3} - 1.\\end{aligned}$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 487,
+      "source_line_end": 518,
+      "validation_flags": [
+        "removed_running_header"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例1.28",
+      "ordinal_in_container": 7,
+      "stem_md": "我们可以用第二数学归纳原理证明对 $n \\geqslant 3, f_n > \\alpha^{n-2}$,其中 $\\alpha = (1 + \\sqrt{5})/2$. 基础步骤包括对于 $n=3$ 和 $n=4$ 验证这个不等式. 我们有 $\\alpha < 2 = f_3$,所以定理对 $n=3$ 成立. 由于 $\\alpha^2 = (3 + \\sqrt{5})/2 < 3 = f_4$,故定理对 $n=4$ 成立.",
+      "solution_md": "归纳假设假定对满足 $k \\leqslant n$ 的所有整数 $k$,都有 $\\alpha^{k-2} < f_k$. 由于 $\\alpha = (1 + \\sqrt{5})/2$ 是 $x^2 - x - 1 = 0$ 的一个解,我们有 $\\alpha^2 = \\alpha + 1$. 因此\n\n$$ \\alpha^{n-1} = \\alpha^2 \\cdot \\alpha^{n-3} = (\\alpha + 1) \\cdot \\alpha^{n-3} = \\alpha^{n-2} + \\alpha^{n-3}. $$\n\n由归纳假设,我们得到不等式\n\n$$ \\alpha^{n-2} < f_n, \\quad \\alpha^{n-3} < f_{n-1}. $$\n\n把这两个不等式加起来,得到\n\n$$ \\alpha^{n-1} < f_n + f_{n-1} = f_{n+1}. $$\n\n这就完成了证明.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 525,
+      "source_line_end": 539,
+      "validation_flags": [
+        "removed_running_header"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T06:53:17+00:00"
+}

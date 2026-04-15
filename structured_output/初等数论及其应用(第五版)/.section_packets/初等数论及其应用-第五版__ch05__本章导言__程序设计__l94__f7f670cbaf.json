@@ -1,0 +1,78 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 5,
+  "chapter_title": "同余的应用",
+  "section_title": "本章导言",
+  "container_title": "程序设计",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第05章-同余的应用.md",
+  "source_line_start": 94,
+  "source_line_end": 96,
+  "raw_markdown": "用Maple、Mathematica或选择一种语言来编程计算以下问题:1. 给定正整数 $n$,求能够整除 $n$ 的2的最高幂次数和5的最高幂次数.2. 给定正整数 $n$,检验其能否被3, 7, 9, 11和13整除.3. 给定正整数 $n$,通过将 $n$ 在 $b$ 进制下展开,求该整数的因子 $b$ 在 $n$ 中的最高次数.4. 讲一个正整数 $n$ 进行 $b$ 进制展开的形式,检验 $b-1$ 和 $b+1$ 的因子是否可以整除该数.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 95,
+      "source_line_end": 95,
+      "candidate_stem_md": "给定正整数 $n$,求能够整除 $n$ 的2的最高幂次数和5的最高幂次数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 给定正整数 $n$,求能够整除 $n$ 的2的最高幂次数和5的最高幂次数."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 95,
+      "source_line_end": 95,
+      "candidate_stem_md": "给定正整数 $n$,检验其能否被3, 7, 9, 11和13整除.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 给定正整数 $n$,检验其能否被3, 7, 9, 11和13整除."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 95,
+      "source_line_end": 95,
+      "candidate_stem_md": "给定正整数 $n$,通过将 $n$ 在 $b$ 进制下展开,求该整数的因子 $b$ 在 $n$ 中的最高次数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 给定正整数 $n$,通过将 $n$ 在 $b$ 进制下展开,求该整数的因子 $b$ 在 $n$ 中的最高次数."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 95,
+      "source_line_end": 96,
+      "candidate_stem_md": "讲一个正整数 $n$ 进行 $b$ 进制展开的形式,检验 $b-1$ 和 $b+1$ 的因子是否可以整除该数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 讲一个正整数 $n$ 进行 $b$ 进制展开的形式,检验 $b-1$ 和 $b+1$ 的因子是否可以整除该数."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

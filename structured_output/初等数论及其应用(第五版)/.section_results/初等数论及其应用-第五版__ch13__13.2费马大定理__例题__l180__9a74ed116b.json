@@ -1,0 +1,42 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch13__13.2费马大定理__例题__l180",
+  "section_flags": [
+    "dropped_non_item_intro_theorem_history_and_biographical_text",
+    "dropped_page_headers",
+    "dropped_section_transition_and_general_theory",
+    "dropped_exercises_block"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例13.4",
+      "ordinal_in_container": 1,
+      "stem_md": "如果 $n=2^4 \\cdot 3^2 \\cdot 5^3 \\cdot 7^2 \\cdot 11$, 那么 $\\text{rad}(n)=2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11=2310$.",
+      "solution_md": "我们现在给出这个猜想.\nabc猜想对于任意实数 $\\varepsilon > 0$, 都存在一个常数 $K(\\varepsilon)$, 使得如果存在整数 $a, b, c$ 满足 $a+b=c$ 且 $(a, b)=1$, 那么就有\n$$\\max(|a|, |b|, |c|) < K(\\varepsilon)(\\text{rad}(abc))^{1+\\varepsilon}.$$\n一些很深刻的结果已经被证明是该猜想的推论. 如果要展开讲这个猜想的背景和动机, 那我们就会跑得太远了. 若想了解该猜想的由来和有关结果, 可以参阅[GrTu02]和[Ma00]. 在下面的例子中, 我们将展示abc猜想是如何用于证明与费马大定理相关的结论的.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 341,
+      "source_line_end": 341,
+      "validation_flags": [
+        "trimmed_example_end_marker",
+        "trimmed_trailing_non_item_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例13.5",
+      "ordinal_in_container": 2,
+      "stem_md": "应用abc猜想得到一个费马大定理的局部解. 下面讨论的依据是格兰维尔(Granville)和塔克(Tucker)[GrTu02]的结果. 假设有\n\n$$x^n + y^n = z^n,$$\n\n其中 $x, y, z$ 是两两互素的整数.",
+      "solution_md": "令 $a=x^n, b=y^n, c=z^n$. 可从下式估计 $\\text{rad}(abc) = \\text{rad}(x^ny^nz^n)$,\n\n$$\\text{rad}(x^ny^nz^n) = \\text{rad}(xyz) \\leqslant xyz < z^3.$$\n\n等式 $\\text{rad}(x^ny^nz^n) = \\text{rad}(xyz)$ 成立是因为整除 $x^ny^nz^n$ 的素数和整除 $xyz$ 的素数是一样的. 上式中第一个不等式成立是因为 $\\text{rad}(m) \\leqslant m$ 对任意正整数 $m$ 成立,后一个不等式成立是因为 $x$ 和 $y$ 都是正数,并且 $x < z, y < z$.\n\n现在应用 $abc$ 猜想并注意到 $\\max(|a|, |b|, |c|) = z^n$,于是对于任意实数 $\\varepsilon > 0$,都存在一个常数 $K(\\varepsilon) > 0$,使得\n\n$$z^n \\leqslant K(\\varepsilon)(z^3)^{1+\\varepsilon}.$$\n\n如果令 $\\varepsilon = 1/6, n \\geqslant 4$,很容易得到 $n - 3(1+\\varepsilon) \\geqslant n/8$. 进而可推出\n\n$$z^n \\leqslant K(1/6)^8,$$\n\n其中 $K(1/6)$ 是对应 $\\varepsilon = 1/6$ 的常数 $K(\\varepsilon)$. 所以 $z \\leqslant K(1/6)^{8/n}$. 因此,当 $n \\geqslant 4$ 时,$x^n + y^n = z^n$ 的解 $x, y, z$ 都小于一个固定的上界. 进而,该方程只存在有限个解.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 351,
+      "source_line_end": 364,
+      "validation_flags": [
+        "trimmed_page_header",
+        "trimmed_trailing_exercises_and_non_item_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:23:29+00:00"
+}

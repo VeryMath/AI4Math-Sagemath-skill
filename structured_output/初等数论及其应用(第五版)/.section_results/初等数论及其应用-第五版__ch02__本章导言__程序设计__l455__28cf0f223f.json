@@ -1,0 +1,39 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch02__本章导言__程序设计__l455",
+  "section_flags": [
+    "dropped_general_container_instruction",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "用等式(2.2)乘两个任意大的整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 456,
+      "source_line_end": 456,
+      "validation_flags": [
+        "reconstructed_from_broken_ocr_segmentation",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "用习题21~23中讨论的算法计算两个 $n \\times n$ 矩阵的乘积.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 456,
+      "source_line_end": 456,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T06:55:26+00:00"
+}

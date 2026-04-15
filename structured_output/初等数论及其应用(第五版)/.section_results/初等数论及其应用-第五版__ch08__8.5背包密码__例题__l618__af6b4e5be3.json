@@ -1,0 +1,64 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch08__8.5背包密码__例题__l618",
+  "section_flags": [
+    "dropped_general_text_outside_items",
+    "dropped_page_headers",
+    "dropped_exercise_section_mixed_into_container"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例8.17",
+      "ordinal_in_container": 1,
+      "stem_md": "令 $(a_1, a_2, a_3, a_4, a_5) = (2, 7, 8, 11, 12)$ 并且 $S = 21$. 通过观察,知这五个数中有两个子集合的和为21,即 $21 = 2 + 8 + 11 = 2 + 7 + 12$. 等价的,方程 $2x_1 + 7x_2 + 8x_3 + 11x_4 + 12x_5 = 21$ 恰好有两组解,其中对 $i = 1, 2, 3, 4, 5$,$x_i = 0$ 或1. 这些解是 $x_1 = x_3 = x_4 = 1$,$x_2 = x_5 = 0$ 和 $x_1 = x_2 = x_5 = 1$,$x_3 = x_4 = 0$. ◀",
+      "solution_md": "为了核实 (8.3) 成立,其中 $x_i = 0$ 或1,需要进行至多 $n$ 次加法. 另一方面,平凡的试错法搜索 (8.3) 的解可能需要检验 $(x_1, x_2, \\cdots, x_n)$ 的所有 $2^n$ 种可能组合. 目前所知的最好的求解背包问题的方法需要进行阶 $O(2^{n/2})$ 的位运算,当 $n = 100$ 时,计算机求解一般背包问题是几乎不可能的.\n求解特殊整数 $a_1, a_2, \\cdots, a_n$ 的背包问题要比一般情况简单很多. 例如,当 $a_i = 2^{i-1}$ 时,求解 $S = a_1x_1 + a_2x_2 + \\cdots + a_nx_n$,其中对 $i = 1, 2, \\cdots, n$,$x_i = 0$ 或1,只需要找到 $S$ 的二进制展开即可. 也可以通过选择整数 $a_1, a_2, \\cdots, a_n$ 使得前 $j-1$ 个整数的和总是小于第 $j$ 个整数,从而生成简单的背包问题,即\n$$\\sum_{i=1}^{j-1} a_i < a_j, j = 2, 3, \\cdots, n.$$\n如果一列整数 $a_1, a_2, \\cdots, a_n$ 满足上述不等式,就称这一序列是超递增的.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 625,
+      "source_line_end": 625,
+      "validation_flags": [
+        "solution_embedded_in_stem"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例8.18",
+      "ordinal_in_container": 2,
+      "stem_md": "序列2, 3, 7, 14, 27是超递增的,这是由于 $3 > 2, 7 > 3 + 2, 14 > 7 + 3 + 2$ 和 $27 > 14 + 7 + 3 + 2$. ◀",
+      "solution_md": "为了明白超递增序列的背包问题是容易解决的,我们来考虑下面的例子.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 635,
+      "source_line_end": 635,
+      "validation_flags": [
+        "solution_embedded_in_stem"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例8.19",
+      "ordinal_in_container": 3,
+      "stem_md": "从数集2, 3, 7, 14, 27找到和为37的整数.",
+      "solution_md": "首先,注意到 $2 + 3 + 7 + 14 < 27$,\n\n一个整数子集只有含27则其和才能比27大. 因此, 如果 $2x_1 + 3x_2 + 7x_3 + 17x_4 + 27x_5 = 37$, 其中每一 $x_i = 0$ 或 $1$, 一定有 $x_5 = 1$ 和 $2x_1 + 3x_2 + 7x_3 + 14x_4 = 10$. 由于 $14 > 10$, 所以 $x_4$ 一定为 $0$ 并且有 $2x_1 + 3x_2 + 7x_3 = 10$. 因为 $2 + 3 < 7$, 所以一定有 $x_3 = 1$ 并且 $2x_1 + 3x_2 = 3$. 显然有 $x_2 = 1$ 和 $x_1 = 0$.$\\blacktriangleleft$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 639,
+      "source_line_end": 644,
+      "validation_flags": [
+        "page_header_removed_from_solution",
+        "possible_ocr_error_retained_verbatim"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例8.20",
+      "ordinal_in_container": 4,
+      "stem_md": "通过对 $i=1, 2, 3, 4, 5$, 取 $b_i \\equiv67a_i (\\text{mod } 89)$, 超递增序列 $(a_1, a_2, a_3, a_4, a_5) = (3, 5, 9, 20, 44)$ 可以被转换为 $(b_1, b_2, b_3, b_4, b_5) = (23, 68, 69, 5, 11)$.",
+      "solution_md": "要解决背包问题 $23x_1 + 68x_2 + 69x_3 + 5x_4 + 11x_5 = 84$, 对等式两边都乘以4, 它是67模89的逆, 然后同时模89, 得到同余式 $3x_1 + 5x_2 + 9x_3 + 20x_4 + 44x_5 \\equiv336 \\equiv69 (\\text{mod } 89)$. 由于 $89 > 3+5+9+20+44$, 可知 $3x_1 + 5x_2 + 9x_3 + 20x_4 + 44x_5 = 69$. 故这一简单背包问题的解是 $x_5 = x_4 = x_2 = 1$ 和 $x_3 = x_1 = 0$. 因此, 原背包问题的解是 $68 + 5 + 11 = 84$. $\\blacktriangleleft$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 675,
+      "source_line_end": 675,
+      "validation_flags": []
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:12:03+00:00"
+}

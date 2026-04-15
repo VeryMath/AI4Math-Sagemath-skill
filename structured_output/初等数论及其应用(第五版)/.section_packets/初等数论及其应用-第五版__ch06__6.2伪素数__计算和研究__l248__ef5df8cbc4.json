@@ -1,0 +1,78 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 6,
+  "chapter_title": "特殊的同余式",
+  "section_title": "6.2伪素数",
+  "container_title": "计算和研究",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第06章-特殊的同余式.md",
+  "source_line_start": 248,
+  "source_line_end": 250,
+  "raw_markdown": "用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.1. 求正整数 $n, n \\leqslant 100$,使得整数 $n \\cdot 2^n - 1$ 是素数.2. 找出尽可能多的具有形式 $(6m+1)(12m+1)(18m+1)$ 的卡迈克尔数,其中 $6m+1, 12m+1, 18m+1$ 均是素数.3. 找出尽可能多以2为基的偶的伪素数,且该数是三个素数的乘积. 你认为这样的数会有无穷多个吗?4. 具有形式 $n \\cdot 2^n + 1$ 的整数叫库仑数 (Cullennumber),其中 $n$ 是大于1的正整数. 你可以找到一个素的库仑数吗?",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 249,
+      "source_line_end": 249,
+      "candidate_stem_md": "求正整数 $n, n \\leqslant 100$,使得整数 $n \\cdot 2^n - 1$ 是素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求正整数 $n, n \\leqslant 100$,使得整数 $n \\cdot 2^n - 1$ 是素数."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 249,
+      "source_line_end": 249,
+      "candidate_stem_md": "找出尽可能多的具有形式 $(6m+1)(12m+1)(18m+1)$ 的卡迈克尔数,其中 $6m+1, 12m+1, 18m+1$ 均是素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 找出尽可能多的具有形式 $(6m+1)(12m+1)(18m+1)$ 的卡迈克尔数,其中 $6m+1, 12m+1, 18m+1$ 均是素数."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 249,
+      "source_line_end": 249,
+      "candidate_stem_md": "找出尽可能多以2为基的偶的伪素数,且该数是三个素数的乘积. 你认为这样的数会有无穷多个吗?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 找出尽可能多以2为基的偶的伪素数,且该数是三个素数的乘积. 你认为这样的数会有无穷多个吗?"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 249,
+      "source_line_end": 250,
+      "candidate_stem_md": "具有形式 $n \\cdot 2^n + 1$ 的整数叫库仑数 (Cullennumber),其中 $n$ 是大于1的正整数. 你可以找到一个素的库仑数吗?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 具有形式 $n \\cdot 2^n + 1$ 的整数叫库仑数 (Cullennumber),其中 $n$ 是大于1的正整数. 你可以找到一个素的库仑数吗?"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

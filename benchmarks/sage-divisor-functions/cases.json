@@ -1,0 +1,41 @@
+{
+  "coverage": [
+    "highly_composite_example",
+    "perfect_number_example",
+    "invalid_positive_integer"
+  ],
+  "cases": [
+    {
+      "case_id": "divisor_functions_360",
+      "input": {
+        "n": 360
+      },
+      "expect": {
+        "status": "ok",
+        "tau": 24,
+        "sigma": 1170
+      }
+    },
+    {
+      "case_id": "divisor_functions_28",
+      "input": {
+        "n": 28
+      },
+      "expect": {
+        "status": "ok",
+        "tau": 6,
+        "sigma": 56
+      }
+    },
+    {
+      "case_id": "invalid_negative",
+      "input": {
+        "n": -1
+      },
+      "expect": {
+        "status": "reject",
+        "reason": "invalid_positive_integer"
+      }
+    }
+  ]
+}

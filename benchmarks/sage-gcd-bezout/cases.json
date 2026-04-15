@@ -1,0 +1,52 @@
+{
+  "coverage": [
+    "basic_gcd",
+    "bezout_certificate",
+    "all_zero_reject"
+  ],
+  "cases": [
+    {
+      "case_id": "gcd_45_75",
+      "input": {
+        "a": 45,
+        "b": 75
+      },
+      "expect": {
+        "status": "ok",
+        "gcd": 15,
+        "coefficients": [
+          2,
+          -1
+        ],
+        "identity_lhs": 15
+      }
+    },
+    {
+      "case_id": "gcd_102_222",
+      "input": {
+        "a": 102,
+        "b": 222
+      },
+      "expect": {
+        "status": "ok",
+        "gcd": 6,
+        "coefficients": [
+          -13,
+          6
+        ],
+        "identity_lhs": 6
+      }
+    },
+    {
+      "case_id": "all_zero",
+      "input": {
+        "a": 0,
+        "b": 0
+      },
+      "expect": {
+        "status": "reject",
+        "reason": "all_zero"
+      }
+    }
+  ]
+}

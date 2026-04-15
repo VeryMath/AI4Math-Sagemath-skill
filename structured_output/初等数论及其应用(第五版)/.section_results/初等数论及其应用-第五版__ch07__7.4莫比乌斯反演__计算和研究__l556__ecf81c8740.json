@@ -1,0 +1,50 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch07__7.4莫比乌斯反演__计算和研究__l556",
+  "section_flags": [
+    "discarded_general_instruction_text"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求出 $\\mu(n)$ 在下列 $n$ 处的值.a) 421602180943 b) 186728732190 c) 737842183177",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 557,
+      "source_line_end": 557,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "计算Mertens函数 $M(n)$ 在下列各整数处的值. (见习题7前面 $M(n)$ 的定义.)a) 1000 b) 10000 c) 100000",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 557,
+      "source_line_end": 557,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "1897年, F. Mertens提出了一个著名猜想: 对所有正整数 $n$, Mertens函数 $M(n)$ 满足 $|M(n)| < \\sqrt{n}$. 这被称为Mertens猜想, 但被A. Odlyzko和H. teRiele (见 [Odte85]) 于1985年否证了. 找出尽可能大的整数 $n$ 使得这个猜想成立. 不要想着找反例, 因为这个猜想不成立处的最小正整数也是相当的大. 已知在小于 $3.21 \\cdot 10^{64}$ 的正整数中存在反例. 在证明该猜想不成立之前, 人们已经用计算机检验出直到整数 $10^{10}$ 都是成立的. 这说明有时大量的证据反而是个误导, 因为该猜想的最小反例处的整数太大了.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 557,
+      "source_line_end": 558,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:08:49+00:00"
+}

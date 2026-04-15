@@ -1,0 +1,1628 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 3,
+  "chapter_title": "素数和最大公因子",
+  "section_title": "3.2素数的分布",
+  "container_title": "3.5节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第03章-素数和最大公因子.md",
+  "source_line_start": 784,
+  "source_line_end": 1028,
+  "raw_markdown": "1. 求下面每个整数的素因子分解.a) 36b) 39c) 100d) 289e) 222f) 256 g) 515h) 989i) 5040j) 8000k) 9555l) 9999 2. 求111111的素因子分解.3. 求4849845的素因子分解.4. 求下面每个整数的所有素因子.a) 100000b) 10500000c) 10! d) $\\binom{30}{10}$\n\n第3章\n\n5. 求下面每个整数的所有素因子.a) 196608 b) 7290000 c) 20!d) $\\binom{50}{25}$\n\n6. 证明一个整数 $n$ 的素因子分解中所有的幂次都是偶数当且仅当 $n$ 是一个完全平方数.7. 哪些正整数恰有三个正因子?哪些恰有四个正因子?8. 证明每个正整数都可以写成一个平方数和一个无平方因子数的乘积. 无平方因子数(square-freeinteger)是不能被任何不同于1的完全平方数整除的数.9. 整数 $n$ 被称为重幂的(powerful), 如果当素数 $p$ 能整除 $n$ 时, $p^2$ 也能整除 $n$. 证明每个重幂数都可以写成完全平方数和三次方数的乘积.10. 证明: 如果 $a$ 和 $b$ 是正整数且 $a^3 \\mid b^2$, 则 $a \\mid b$.设 $p$ 为素数, $n$ 为正整数. 如果 $p^a \\mid n$ 但是 $p^{a+1} \\nmidn$, 我们称 $p^a$ 恰整除(exactlydivides)$n$, 记为 $p^a \\paralleln$.11. 证明: 如果 $p^a \\parallelm$, $p^b \\paralleln$, 则 $p^{a+b} \\parallelmn$.12. 证明: 如果 $p^a \\parallelm$, 则 $p^{ka} \\parallelm^k$.13. 证明: 如果 $p^a \\parallelm$, $p^b \\paralleln$, 且 $a \\neqb$, 则 $p^{\\min(a,b)} \\parallel (m+n)$.14. 设 $n$ 为正整数. 证明出现在 $n!$ 的素因子分解中的素数 $p$ 的幂为$[n/p] + [n/p^2] + [n/p^3] + \\cdots$.15. 用习题14来求 $20!$ 的素因子分解.16. 在十进制表示中 $1000!$ 的后面有多少个零?在八进制的表示中呢?17. 求在十进制表示所有使得 $n!$ 的末尾恰有74个零的所有正整数 $n$.18. 证明: 如果 $n$ 为正整数, 那么 $n!$ 的十进制表示不可能恰以153, 154或155个零结尾.设 $\\alpha = a + b\\sqrt{-5}$, 其中 $a$ 和 $b$ 整数. 定义 $\\alpha$ 的范数(norm), 用 $N(\\alpha)$ 表示为 $N(\\alpha) = a^2 + 5b^2$.19. 证明: 如果 $\\alpha = a + b\\sqrt{-5}$, $\\beta = c + d\\sqrt{-5}$, 其中 $a, b, c$ 和 $d$ 为整数, 则 $N(\\alpha\\beta) = N(\\alpha)N(\\beta)$.20. 一个形为 $a + b\\sqrt{-5}$ 的数为素的, 如果它不能够被写成数 $\\alpha$ 和 $\\beta$ 的乘积, 这里 $\\alpha$ 和 $\\beta$ 都不等于 $\\pm1$. 证明数2是一个形如 $a + b\\sqrt{-5}$ 的素数. (提示: 由 $N(2) = N(\\alpha)N(\\beta)$ 开始, 并应用习题19.)21. 用类似于在习题20中的推理来证明3是形如 $a + b\\sqrt{-5}$ 的素数.22. 用类似于在习题20中的推理来证明 $1 \\pm \\sqrt{-5}$ 是形如 $a + b\\sqrt{-5}$ 的素数.23. 求两种不同的方法把数21分解为形如 $a + b\\sqrt{-5}$ 的素数, 其中 $a$ 和 $b$ 为整数.* 24. 证明所有形如 $a + b\\sqrt{-6}$ 的数集, 其中 $a$ 和 $b$ 为整数, 不具有唯一分解性质.下面四个习题给出唯一因子分解不成立的另一个系统. 设 $H$ 是所有形如 $4k + 1$ 的正整数集合, 其中 $k$ 为非负整数.25. 证明 $H$ 中两个元素的积仍然在 $H$ 中.\n\n大卫·希尔伯特(DavidHilbert, 1862—1943)生于哥尼斯堡(Königsberg), 这个城市因它的七桥问题而在数学界闻名, 他的父亲是位法官. 1892~1930年间, 希尔伯特在哥廷根大学任教, 期间对数学的很多领域都做出了奠基性的贡献. 他总是在数学的一个领域研究一段时间, 做出一些重要的贡献后, 就转入另外一个新的领域. 希尔伯特研究的领域有变分法、几何、代数、数论、逻辑和数学物理. 除了很多原创性的贡献外, 希尔伯特还提出了著名的23个问题. 他在1900年国际数学家大会上提出了这些问题, 以此挑战20世纪出生的数学家们. 从那个时候开始, 他们对此进行了大量的各种形式的研究. 尽管其中很多问题已经解决了, 但是还有一些悬而未决, 如希尔伯特的第8问题黎曼猜想. 希尔伯特还编写了一些关于数论和几何的重要教科书.\n\n素数和最大公因子\n\n26. $H$ 中的元素 $h \\neq1$ 被称为希尔伯特素数 (Hilbertprime) (是根据德国著名数学家大卫·希尔伯特的名字命名的), 如果它能被写成 $H$ 中两个整数的乘积的唯一方法是 $h = h \\cdot 1 = 1 \\cdot h$. 求20个最小的希尔伯特素数.27. 证明 $H$ 中的每个元素都可以被分解成希尔伯特素数.28. 通过求693的两种不同的分解为希尔伯特素数的方式证明, 把 $H$ 中的元素分解为希尔伯特素数的方式不是唯一的.29. 哪些正整数 $n$ 可以被所有不超过 $\\sqrt{n}$ 的整数整除?30. 求下面每对整数的最小公倍数.a) 8, 12 b) 14, 15 c) 28, 35 d) 111, 300 e) 256, 5040 f) 343, 999 31. 求下面每对整数的最小公倍数.a) 7, 11 b) 12, 18 c) 25, 30 d) 101, 333 e) 1331, 5005 f) 5040, 7700 32. 求下面每对整数的最大公因子和最小公倍数.a) $2 \\cdot 3^25^3$, $2^23^37^2$b) $2 \\cdot 3 \\cdot 5 \\cdot 7$, $7 \\cdot 11 \\cdot 13$c) $2^83^65^411^{13}$, $2 \\cdot 3 \\cdot 5 \\cdot 11 \\cdot 13$d) $41^{101} 47^{43} 103^{1001}$, $41^{11} 43^{47} 83^{111}$33. 求下面每对整数的最大公因子和最小公倍数.a) $2^23^35^37^7$, $2^73^55^37^2$b) $2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13$, $17 \\cdot 19 \\cdot 23 \\cdot 29$c) $2^95^711^{13}$, $2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13$d) $41^{11} 79^{111} 101^{1001}$, $41^{11} 83^{111} 101^{1000}$34. 证明正整数 $a$ 和 $b$ 的每个公倍数都可以被 $a$ 和 $b$ 的最小公倍数整除.35. 周期蝉是一种有着非常长时间的幼虫阶段和很短的成虫生命的昆虫. 对每种幼虫周期为17年的周期蝉, 存在一种相似的幼虫周期为13年的周期蝉. 如果1900年在某一特别的地区出现了17年和13年的两种蝉, 那么它们下次都出现在这个地区将是什么时候?36. 哪对整数 $a$ 和 $b$ 有最大公因子18和最小公倍数540?37. 证明: 如果 $a, b$ 为正整数, 则 $(a, b) \\mid [a, b]$. 什么时候 $(a, b) = [a, b]$?38. 证明: 如果 $a, b$ 为正整数, 则存在 $a$ 的因子 $c$ 和 $b$ 的因子 $d$, 使得 $(c, d) = 1$ 且 $cd = [a, b]$.39. 证明: 如果 $a, b$ 和 $c$ 为整数, 则 $[a, b] \\mid c$ 当且仅当 $a \\mid c$ 且 $b \\mid c$.40. 用引理3.4证明: 如果 $p$ 为素数, $a$ 为整数且 $p \\mid a^2$, 则 $p \\mid a$.41. 证明: 如果 $p$ 为素数, $a$ 为整数, 且 $n$ 为正整数使得 $p \\mid a^n$, 则 $p \\mid a$.42. 证明: 如果 $a, b$ 和 $c$ 为整数, 且 $c \\mid ab$, 则 $c \\mid (a, c)(b, c)$.43. a) 证明: 如果 $a$ 和 $b$ 为正整数, $(a, b) = 1$, 则对所有正整数 $n$, 均有 $(a^n, b^n) = 1$.b) 用 (a) 中结果证明: 如果 $a$ 和 $b$ 为满足 $a^n \\mid b^n$ 的整数, 其中 $n$ 为正整数, 则 $a \\mid b$.44. 证明 $\\sqrt[3]{5}$ 为无理数:a) 用类似于例3.20的方法证明;b) 用定理3.18.45. 证明 $\\sqrt{2} + \\sqrt{3}$ 为无理数.46. 证明 $\\log_23$ 为无理数.47. 证明 $\\log_pb$ 为无理数, 其中 $p$ 为素数, $b$ 为正整数, 且不是 $p$ 的二阶或更高阶幂.* 48. 设 $n$ 为大于1的正整数. 证明 $1 + \\frac{1}{2} + \\frac{1}{3} + \\cdots + \\frac{1}{n}$ 不是整数.49. 证明: 如果 $a$ 和 $b$ 为正整数, 则 $(a, b) = (a + b, [a, b])$.50. 求两个整数, 其和为798, 最小公倍数为10780. (提示: 利用习题49.)\n\n第3章\n\n51. 证明:如果 $a, b$ 和 $c$ 为正整数,则 $([a, b], c) = [(a, c), (b, c)], [(a, b), c] = ([a, c], [b, c])$.不全为零的整数 $a_1, a_2, \\cdots, a_n$ 的最小公倍数,是能够被所有整数 $a_1, a_2, \\cdots, a_n$ 整除的最小正整数;记为 $[a_1, a_2, \\cdots, a_n]$.52. 求 $[6, 10, 15]$ 和 $[7, 11, 13]$.53. 证明 $[a_1, a_2, \\cdots, a_{n-1}, a_n] = [[a_1, a_2, \\cdots, a_{n-1}], a_n]$.54. 设 $n$ 为正整数,问有多少对正整数满足 $[a, b] = n$?(提示:考虑 $n$ 的素因子分解.)55. a) 证明:如果 $a, b$ 和 $c$ 为正整数,则\n\n$$\\max(a, b, c) = a + b + c - \\min(a, b) - \\min(a, c) - \\min(b, c) + \\min(a, b, c).$$\n\nb) 用 (a) 的结果证明\n\n$$[a, b, c] = \\frac{abc(a, b, c)}{(a, b)(a, c)(b, c)}.$$\n\n56. 推广习题55的结果,求一个关于 $(a_1, a_2, \\cdots, a_n)$ 和 $[a_1, a_2, \\cdots, a_n]$ 的公式,其中 $a_1, a_2, \\cdots, a_n$ 为正整数.57. 证明:如果 $a, b$ 和 $c$ 为正整数,则 $(a, b, c)[ab, ac, bc] = abc$.58. 证明:如果 $a, b$ 和 $c$ 为正整数,则 $[a, b, c](ab, ac, bc) = abc$.59. 证明:如果 $a, b$ 和 $c$ 为正整数,则 $([a, b], [a, c][b, c]) = [(a, b), (a, c), (b, c)]$.60. 证明存在无穷多形如 $6k+5$ 的素数,其中 $k$ 为正整数.* 61. 证明:如果 $a$ 和 $b$ 为正整数,则等差数列 $a, a+b, a+2b, \\cdots$ 包含任意数目的相继的合数项.62. 求下列整数的素因子分解.a) $10^6 - 1$b) $10^8 - 1$c) $2^{15} - 1$d) $2^{24} - 1$e) $2^{30} - 1$f) $2^{36} - 1$63. 一个折扣店卖一款照相机,价格低于其正常的零售价99美元,但高于1美元. 如果他们卖出了价值8137美元的照相机,并且打折的照相机价格是个整数,那么他们一共卖出多少部照相机?64. 一个出版公司卖出了价值375961美元的某种书. 如果这种书的价格为大于1美元的整数,那么他们一共卖出了多少本这种书?65. 如果一个商店以促销价卖出价值139499美元的一批电子管理器,管理器的价格是介于300美元和1美元之间的一个整数,那么他们一共卖出了多少电子管理器?66. 证明:如果 $a$ 和 $b$ 为正整数,则 $a^2 \\mid b^2$ 意味着 $a \\mid b$.67. 证明:如果 $a, b$ 和 $c$ 为正整数,且 $(a, b) = 1, ab = c^n$,则存在正整数 $d$ 和 $e$,使得 $a = d^n, b = e^n$.68. 证明:如果 $a_1, a_2, \\cdots, a_n$ 为两两互素的整数,则 $[a_1, a_2, \\cdots, a_n] = a_1a_2 \\cdotsa_n$.69. 证明在由 $n+1$ 个不超过 $2n$ 的正整数构成的任意集合中,必存在一个整数能够整除这个集合中的另一个整数.70. 证明只要 $m$ 和 $n$ 为正整数,则 $(m+n)!/m!n!$ 为整数.* 71. 求方程 $m^n = n^m$ 的所有解,其中 $m$ 和 $n$ 为整数.72. 设 $p_1, p_2, \\cdots, p_n$ 为前 $n$ 个素数,设 $m$ 为满足 $1 < m < n$ 的一个整数,$Q$ 为这列数中 $m$ 个素数的乘积,$R$ 为剩下的素数的乘积. 证明 $Q+R$ 不能被这列数中任何一个素数整除,且必存在素因子不在这列数中. 这样我们就可以推出有无穷多个素数.73. 本习题给出存在无穷多个素数的另一个证明. 假定恰有 $r$ 个素数 $p_1, p_2, \\cdots, p_r$. 设 $Q_k = \\left( \\prod_{j=1}^rp_j \\right) / p_k$, $k=1, 2, \\cdots, r$. 设 $S = \\sum_{j=1}^rQ_j$. 证明 $S$ 必存在一个素因子不在这 $r$ 个素数中. 这样就得到素数有无穷多的结论. (这个证明是由G. Métrod在1917年发表的.)\n\n素数和最大公因子\n\n74. 证明:如果 $p$ 为素数且 $1 \\leqslant k < p$,则二项式系数 $\\binom{p}{k}$ 能够被 $p$ 整除.\n\n75. 证明在 $n!$ 的素因子分解中,存在至少一个素因子的方幂为1. 其中 $n$ 为整数,$n > 1$. (提示:利用伯特兰公设.)\n\n习题76和77给出了存在无穷多个素数的另外两个证明.\n\n76. 假定 $p_1, \\cdots, p_j$ 为按照升序列出的前 $j$ 个素数. 记 $N(x)$ 为不超过整数 $x$ 且不能被大于 $p_j$ 的素数整除的整数 $n$ 的个数.a) 证明不能被大于 $p_j$ 的素数整除的每个整数都可以写成 $n = r^2s$ 的形式,其中 $s$ 为无平方因子整数.b) 观察由 $p_k^{e_k}$ 的乘积构成的整数 $n$ 的素因子分解,证明只存在 $2^j$ 个如 (a) 中所述的 $s$ 的可能值,其中 $0 \\leqslant k \\leqslant j$, $e_k$ 为0或1.c) 证明:如果 $n \\leqslant x$,则 $r \\leqslant \\sqrt{n} \\leqslant \\sqrt{x}$,其中 $r$ 是 (a) 中的数. 这样得到存在不超过 $\\sqrt{x}$ 个可能的 $r$ 的值. 因此 $N(x) \\leqslant 2^j \\sqrt{x}$.d) 证明:如果素数的数目有限,$p_j$ 为最大的素数,则对所有整数 $x$,都有 $N(x) = x$.e) 根据 (c) 和 (d) 证明 $x \\leqslant 2^j \\sqrt{x}$,因此对所有 $x$, $x \\leqslant 2^{2j}$,导致矛盾. 这样我们得到一定存在无穷多个素数.\n\n* 77. 本习题基于A. Auric在1915年发表的由算术基本定理发展出的一个存在无穷多个素数的证明. 假定恰存在 $r$ 个素数,$p_1 < p_2 < \\cdots < p_r$. 假设 $n$ 为正整数,设 $Q = p_r^n$.a) 证明满足 $1 \\leqslant m \\leqslant Q$ 的整数 $m$ 可以被唯一地写成 $m = p_1^{e_1} p_2^{e_2} \\cdotsp_r^{e_r}$,其中 $e_i \\geqslant 0$, $i = 1, 2, \\cdots, r$. 进一步,证明对于这样分解的整数 $m$, $p_1^{e_1} \\leqslant m \\leqslant Q = p_r^n$.b) 设 $C = (\\log p_r) / (\\log p_1)$. 证明对于 $i = 1, 2, \\cdots, r$,有 $e_i \\leqslant nC$,并且 $Q$ 不超过整数 $m$ 的素幂分解中的次数构成的 $r$ 元组 $(e_1, e_2, \\cdots, e_r)$ 的个数,其中 $1 \\leqslant m \\leqslant Q$.c) 从 (b) 中得到 $Q = p_r^n \\leqslant (Cn + 1)^r \\leqslant n^r (C + 1)^r$.d) 证明 (c) 中的不等式对 $n$ 的充分大的值不成立. 这样就得到一定存在无穷多个素数.\n\n假定 $n$ 为正整数. 我们定义Smarandache函数 $S(n)$ 为使得 $n$ 能够整除 $S(n)!$ 的最小正整数. 例如,$S(8) = 4$,这是由于8不能整除 $1! = 1$, $2! = 2$ 和 $3! = 6$,但是它能够整除 $4! = 24$.\n\n78. 对所有不超过12的正整数,求 $S(n)$.\n\n79. 对 $n = 40, 41$ 和43,求 $S(n)$.\n\n80. 证明只要 $p$ 为素数,则 $S(p) = p$.\n\n设 $a(n)$ 为Smarandache函数的最小逆,即使得 $S(m) = n$ 的最小正整数 $m$. 换句话说,$a(n)$ 是序列 $S(1), S(2), \\cdots, S(k), \\cdots$ 中整数 $n$ 第一次出现的位置.\n\n81. 对所有不超过11的正整数 $n$,求 $a(n)$.\n\n* 82. 求 $a(12)$.\n\n83. 证明只要 $p$ 为素数,则 $a(p) = p$.\n\n设 $\\text{rad}(n)$ 是 $n$ 的素幂分解中所出现素数的乘积. 例如,$\\text{rad}(360) = \\text{rad}(2^3 \\cdot 3^2 \\cdot 5) = 2 \\cdot 3 \\cdot 5 = 60$.\n\n84. 对 $n$ 的下列值求 $\\text{rad}(n)$.a) 300 b) 44 c) 44004 d) 128128\n\n85. 证明当 $n$ 为正整数时,$\\text{rad}(n) = n$ 当且仅当 $n$ 是无平方因子的.\n\n86. 当 $n$ 为正整数时,$\\text{rad}(n!)$ 的值是什么?\n\n87. 对所有的正整数 $m$ 和 $n$,证明 $\\text{rad}(mn) \\leqslant \\text{rad}(n) \\text{rad}(m)$. 对哪些正整数 $m$ 和 $n$ 等式成立?\n\n下面六个习题建立了关于 $\\pi(x)$ 的大小的一些估计,$\\pi(x)$ 为小于或等于 $x$ 的素数个数. 这些结果最早由切比雪夫在19世纪给出证明.\n\n第3章\n\n88. 设 $p$ 为素数,$n$ 为正整数. 证明 $\\binom{2n}{n}$ 恰好被 $p$ 整除 $(\\lfloor2n/p \\rfloor - 2\\lfloorn/p \\rfloor) + (\\lfloor2n/p^2 \\rfloor - 2\\lfloorn/p^2 \\rfloor) + \\cdots + (\\lfloor2n/p^t \\rfloor - 2\\lfloorn/p^t \\rfloor)$ 次,其中 $t = \\lfloor \\log_p2n \\rfloor$. 因此如果 $p'$ 整除 $\\binom{2n}{n}$,则 $p' \\leqslant 2n$.\n\n89. 利用习题88证明\n\n$$\\binom{2n}{n} \\leqslant (2n)^{\\pi(2n)}.$$\n\n90. 证明在 $n$ 和 $2n$ 之间的所有素数的乘积介于 $\\binom{2n}{n}$ 和 $n^{\\pi(2n) - \\pi(n)}$ 之间.(提示:使用如下事实,即 $n$ 和 $2n$ 之间的每个素数都能够整除 $(2n)!$,而不能整除 $(n!)^2$.)\n\n91. 利用习题89和90来证明\n\n$$\\pi(2n) - \\pi(n) < n \\log 4 / \\log n.$$\n\n* 92. 利用习题91来证明\n\n$$\\begin{aligned} \\pi(2n) &= (\\pi(2n) - \\pi(n)) + (\\pi(n) - \\pi(n/2)) + (\\pi(n/2) - \\pi(n/4)) \\\\ &+ \\cdots \\leqslant n \\log 64 / \\log n. \\end{aligned}$$\n\n* 93. 利用习题89和92来证明存在正常数 $c_1$ 和 $c_2$,使得\n\n$$c_1x / \\log x < \\pi(x) < c_2x / \\log x$$\n\n对所有 $x \\geqslant 2$ 成立. (将此结果与3.2节定理3.4所叙述的素数定理给出的更强的结论进行比较.)3.5节计算和程序设计练习计算和研究\n\n用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.1. 求8616460799; 1234567890; 111111111111和43854532213873的素因子分解.2. 当 $n$ 取值在某一范围内,比较形如 $4n+1$ 的素数和形如 $4n+3$ 的素数的个数. 你能给出关于这两数之间关系的一个猜想吗?3. 当整数 $a$ 和 $b$ 的值在一定范围内,给定 $a$ 和 $b$ 的值,求形如 $an+b$ 的最小素数. 你能给出关于这种数的一个猜想吗?程序设计\n\n用Maple、Mathematica或选择一种语言编程完成以下问题:1. 根据一个正整数的素因子分解求出它所有的正因子.2. 根据两个正整数的素因子分解求出它们的所有最大公因子.3. 根据两个正整数的素因子分解求出它们的所有最小公倍数.4. 求 $n!$ 的十进制展开的末尾的零的个数,其中 $n$ 为正整数.5. 求 $n!$ 的素因子分解,其中 $n$ 为正整数.3.6因子分解法和费马数\n\n由算术基本定理,我们知道每一个正整数可以被唯一地写成一些素数的积. 在这一节我们将讨论如何确定这个因子分解,并且介绍几种因子分解的方法. 整数的因子分解在数学研究领域是非常活跃的,特别是因为它在密码学方面十分重要,这一点会在第8章中看到. 在那一章中我们\n\n素数和最大公因子\n\n将会知道RSA公钥密码系统的安全性是基于整数的因子分解比寻找大素数要难得多的这一事实.在我们讨论现今的因子分解算法之前,首先考虑一种最直接的分解整数的方法,叫做试除法. 我们将会解释为什么它不是十分有效. 回忆定理3.2,$n$ 是一个素数或者存在一个不超过 $\\sqrt{n}$ 的素数因子. 因此,当我们依次用不超过 $\\sqrt{n}$ 的素数2, 3, 5... 去除 $n$ 的时候,得到 $p_1$ 是 $n$ 的素数因子或者 $n$ 是素数. 如果我们找到了 $n$ 的素数因子 $p_1$,那么下面找 $n_1 = n/p_1$ 的素数因子,从素数 $p_1$ 开始搜索,因为 $n_1$ 没有比 $p_1$ 小的素数因子且任何一个 $n_1$ 的因子也是 $n$ 的因子. 如有必要继续用不超过 $\\sqrt{n_1}$ 的素数来试除 $n_1$,继续这种算法,一步步进行,最终求得 $n$ 的因子分解中的所有素因子.\n\n例3.22设 $n = 42\\,833$. 我们注意 $n$ 不能被2, 3和5整除,但是 $7 \\mid n$. 得到\n\n$$42\\,833 = 7 \\cdot 6119.$$\n\n试除法表明6119不能被7, 11, 13, 17, 19, 23整除. 然而我们得到\n\n$$6119 = 29 \\cdot 211.$$\n\n因为 $29 \\geqslant \\sqrt{211}$,于是知道211是素数. 我们得到了42833的因子分解:$42\\,833 = 7 \\cdot 29 \\cdot 211$.$\\blacktriangleleft$\n\n但遗憾的是这个求整数的素因子分解的方法效率很低. 用它分解一个整数 $N$,可能需要做 $\\pi(\\sqrt{N})$ 次除法(假设我们已经知道不超过 $\\sqrt{N}$ 的所有素数),那么需要 $\\sqrt{N}\\log N$ 的相同数量的位运算,因为由素数定理,$\\pi(\\sqrt{N})$ 近似的等于 $\\sqrt{N}/\\log \\sqrt{N} = 2\\sqrt{N}/\\log N$,并且由定理2.7,这些除法共需要 $O(\\log^2N)$ 次的位运算.\n\n现代的因子分解法\n\n数学家们已经致力于整数的因子分解这个问题很长时间了. 在17世纪,费马(PierredeFermat)给出了一种因子分解的方法,这个方法是基于将一个合数表示成两个平方数的差的形式. 这个方法在理论和某些实际应用中是相当重要的,但是它本身并不是一个十分有效的方法. 本节后面将会讨论费马的这一因子分解方法.\n\n> 皮埃尔·德·费马(Pierredefermat, 1601—1665)是位专职的律师. 他是法国Toulouse省立议会的著名法律专家. 费马大概是历史上最有名的业余数学家. 他几乎没发表一篇有关他的数学发现的文章,但是他跟同时期的许多数学家都有过通信. 从他的通信中,尤其是跟法国修道士梅森(将在第6章讨论),我们了解了很多他对数学的贡献. 费马是解析几何的创建人之一. 而且,他还奠定了微积分的基础. 费马和帕斯卡一道奠定了概率学的数学基础. 我们从费马在丢番图的书的空白处所做的批注可以了解他的一些发现. 他的儿子找到了这本写有批注的书,并且将其出版发行,由此其他的数学家才得以了解费马的工作.\n\n自从1970年以来,很多新的因子分解方法被提出来,并在现代强大的计算机上实现了算法,一些之前的难以处理的数现在可以被分解了. 我们将会介绍这些新方法中简单的几种. 然\n\n第3章\n\n而最强大的因子分解方法是非常复杂的. 它们已经超出了这本书的范围, 但是我们会讨论它们所能分解的整数的大小.\n\n在近期的因子分解的方法中(在近25年里提出来的)有几种是由波拉德(J. M. Pollard)给出的, 包括波拉德$\\rho$方法(在4.6节中讨论)和波拉德$p-1$方法(在6.1节中讨论). 一般而言, 这两种方法对于复杂的因子分解问题速度太慢了, 除非是被分解的数有特定的性质. 在12.5节中, 我们将会介绍另外一种用连分数来因子分解的方法. 由Morrison和Brillhart提出来的这种方法的一个变种, 是20世纪70年代用于分解大整数的主要方法. 这是第一个在次指数时间(subexponentialtime)内运行的因子分解算法, 这意味着分解一个整数$n$的所需要的位运算次数可以写成$n^{\\alpha(n)}$, 其中当$n$增大时, $\\alpha(n)$减小. 对于在一个次指数时间内运行的因子分解算法的位运算数, 我们给出一个有用的符号$L(a, b)$来描述它, 这意味着用这个算法来进行因子分解需要的位运算数是$O(\\exp(b(\\log n)^a (\\log \\log n)^{1-a}))$. ($L(a, b)$的精确定义实际上更复杂.) 这种由Morrison和Brillhart提出的连分数算法的变种使用了$L(1/2, \\sqrt{3/2})$次的位运算. 它最大的成功是在1970年分解了一个63位的整数.\n\n由CarlPomerance在1981年提出的二次筛法, 第一次使分解100位以上的一般整数成为可能. 这种方法在被提出来以后又进行了不少的改进, 它需要用$L(1/2, 1)$次的位运算. 它很大的一个成功是分解了一个被称为是RSA-129的129位的整数. 这个整数的因子分解被RSA密码系统的发明者称为是一个挑战, 而RSA密码系统将会在第8章中讨论. 目前, 最好的对大于115位的一般整数进行分解的算法是数域筛法(numberfieldsieve), 开始是由波拉德提出来的, 后来被Buhler、Lenstra和Pomerance改进, 它需要的位运算次数是$L(1/3, (64/9)^{1/3})$. 它的最大成功是在2003年初分解了一个被称为是RSA-160的160位的整数. 对于分解位数小于115位的整数, 二次筛法似乎依然比数域筛法要来得快.\n\n二次筛法和数域筛法(还有其他的方法)的一个重要特征是这些算法可以在很多计算机(或处理器)上并行运算. 这就使得很多成员可以同时分解同一个整数. (RSA-129和其他RSA的挑战数字的因式分解历史纪录见这一小节的最后.)\n\n将来我们可以分解多大的整数呢? 这个问题的答案要依赖于是否有更有效的算法(或者更多的是依赖于有多快)出现, 以及计算能力发展的速度. 一个有用的并常常被用来估计分解一个确定位数的整数所需的计算量是每秒百万条指令/年或者MIPS-年(一个MIPS-年表示在一年内经典的DECVAX11/780的计算能力. 尽管这个计算机已经过时, 但它仍被用来作为一个参考点. 奔腾PC的运算能力为数百个MIPS.)表3.2(来自[Od95]中的信息)表示使用数域筛法分解给定大小的整数所需的计算量(以MIPS-年为单位, 舍入到最接近的十的幂次). 团队成员可以一起工作, 投入数千甚至数百万的MIPS-年来分解特定的数. 因此尽管没有新算法的进展, 在下一个十年间, 还是有可能并不意外地看到200位, 或者250位的一般整数的因子分解.\n\n素数和最大公因子\n\n表3.2使用数域筛法分解整数所需的计算量| 数的十进制位数 | 所需大致MIPS-年 || :--- | :--- || 150 | $10^4$ || 225 | $10^8$ || 300 | $10^{11}$ || 450 | $10^{16}$ || 600 | $10^{20}$ |\n\n对于分解算法进一步的信息,我们推荐读者参考 [Br89], [Bi00], [Di84], [Gu75], [Od95], [Po84], [Po90], [Ri94], [Ru83], [WaSm87] 和 [Wi84].\n\n费马因子分解我们现在给出一个有趣但不总是有效的因子分解法. 这个方法是费马发现的,被称为费马因子分解法,它基于下面的引理.\n\n引理3.9如果 $n$ 是一个正的奇数,那么 $n$ 分解为两个正整数的积和表示成两个平方数的差是一一对应的.\n\n证明令 $n$ 是正奇数,$n = ab$ 为分解成两个正整数的积,那么 $n$ 可以写成两个平方数的差,因为\n\n$$n = ab = s^2 - t^2,$$\n\n其中 $s = (a+b)/2, t = (a-b)/2$ 都是整数,因为 $a, b$ 都是奇数.反之,如果 $n$ 可以写成两个平方数的差,记为 $n = s^2 - t^2$,那么我们可以将 $n$ 分解为 $n = (s-t)(s+t)$.\n\n我们将一一对应关系的证明留给读者. $\\blacksquare$\n\n为了实现费马因子分解法,我们通过寻找形如 $x^2 - n$ 的完全平方数来求方程 $n = x^2 - y^2$ 的根. 因此,为了求 $n$ 的分解,我们在整数序列\n\n$$t^2 - n, (t+1)^2 - n, (t+2)^2 - n, \\cdots$$\n\n中寻找完全平方数,其中 $t$ 是大于 $\\sqrt{n}$ 的最小整数. 这个过程是有限终止的,这是因为平凡因子分解 $n = n \\cdot 1$ 可导出方程\n\n$$n = \\left(\\frac{n+1}{2}\\right)^2 - \\left(\\frac{n-1}{2}\\right)^2.$$\n\n> RSA分解挑战>> RSA分解挑战是一场挑战数学家们分解某些大数的竞赛. 第一个RSA挑战,来自于1977年MartinGardner在科学美国人这本杂志上的专栏文章,要求分解一个被称为是RSA-129的129位的整数. 当时悬赏100美元解密一条信息. 当这个129位的整数被分解时,这条信息就能很容易地被解密出来. 反之则不能. 17年过去了直到1994年这一挑战才得到回应. 使用二次筛法,600多人耗费了8个月完成了RSA-129的分解. 其计算量大约为5000百万指令每秒·年. RSA数据安全公司 (即第8章讨论的RSA密码系统专利拥有者) 的一个部门RSA实验室赞助了这一挑战. 如能分解挑战名单上的整数,则能获得现金奖励. 目前为止他们共为一些成功的因子分解发放了超过4万美元的奖金. 因子分解名单上的整数产生了一些世界纪录. 例如,1996年ArjenLenstra领导的一个小组用数域筛法分解了RSA-130. 花费的计算量大约是750百万指令每秒·年. 在1999年人们用数域筛法分解了RSA-140和RSA-155,计算量分别为2000百万指令每秒·年和8000百万指令每秒·年. 目前非特殊整数的分解纪录是2003年4月完成的RSA-160的因子分解.\n\n第3章\n\n例3.23我们使用费马因子分解法分解6077. 由于 $77 < \\sqrt{6077} < 78$, 我们在序列\n\n$$78^2 - 6077 = 7$$\n\n79^2 - 6077 = 164\n\n$$80^2 - 6077 = 323$$\n\n81^2 - 6077 = 484 = 22^2$$中寻找完全平方数. 由于 $6077 = 81^2 - 22^2$, 我们得到 $6077 = (81 - 22)(81 + 22) = 59 \\cdot 103$. $\\blacktriangleleft$\n\n不幸的是, 费马因子分解的效率是非常低的. 使用这种方法去分解 $n$, 可能需要检查 $(n+1)/2 - \\lfloor\\sqrt{n}\\rfloor$ 个整数来确定它们是否为完全平方数. 费马因子分解在用来分解一个具有两个相似大小的因子的整数时最有效. 尽管费马因子分解很少被用来分解大整数, 但是它的基本思想是计算机计算中广泛使用的很多更有效因子分解算法的基础.\n\n费马数\n\n整数 $F_n = 2^{2^n} + 1$ 被称为费马数. 费马猜想这些整数都是素数. 事实上, 前面的几个都是素数, 例如 $F_0 = 3$, $F_1 = 5$, $F_2 = 17$, $F_3 = 257$, $F_4 = 65\\,537$. 很不幸, $F_5 = 2^{2^5} + 1$ 是合数, 我们现在证明这一点.\n\n例3.24费马数 $F_5 = 2^{2^5} + 1$ 能够被641整除. 我们可以通过使用一些不是很明显的观察结果而不是实际地做除法来证明 $641 \\mid F_5$. 注意\n\n$$641 = 5 \\cdot 2^7 + 1 = 2^4 + 5^4.$$\n\n因此,\n\n$$\\begin{aligned}2^{2^5} + 1 &= 2^{32} + 1 = 2^4 \\cdot 2^{28} + 1 = (641 - 5^4)2^{28} + 1 \\\\&= 641 \\cdot 2^{28} - (5 \\cdot 2^7)^4 + 1 = 641 \\cdot 2^{28} - (641 - 1)^4 + 1 \\\\&= 641(2^{28} - 641^3 + 4 \\cdot 641^2 - 6 \\cdot 641 + 4).\\end{aligned}$$\n\n从而, 我们得到 $641 \\mid F_5$. $\\blacktriangleleft$\n\n下面的结果在费马数因子分解中起着重要的辅助作用.\n\n定理3.20费马数 $F_n = 2^{2^n} + 1$ 的每个素因子都形如 $2^{n+2}k + 1$.\n\n定理3.20的证明在第11章中作为一个习题出现. 这里, 我们指出定理3.20在确定费马数的因子分解中是多么的有用.\n\n例3.25从定理3.20, 我们知道 $F_3 = 2^{2^3} + 1 = 257$ 的每个素因子一定形如 $2^5k + 1 = 32 \\cdot k + 1$. 因为不存在小于或等于 $\\sqrt{257}$ 的这种形式的素数, 我们得到结论 $F_3 = 257$ 为素数. $\\blacktriangleleft$\n\n例3.26在分解 $F_6 = 2^{2^6} + 1$ 时, 我们应用定理3.20看到它的所有素因子的形式都是 $2^8k + 1 = 256 \\cdot k + 1$. 因此我们只需要用不超过 $\\sqrt{F_6}$ 的形如 $256 \\cdot k + 1$ 的素数去做 $F_6$ 的除法检验即可. 在大量的计算后, 我们发现当 $k = 1071$ 时, 得到一个素因子, 即 $274\\,177 = (256 \\cdot 1071 + 1) \\mid F_6$. $\\blacktriangleleft$\n\n费马数分解在费马数的因子分解方面, 人们付出了巨大的努力. 然而直到现在, 还没有发现新的费马素数(大于 $F_4$ 的). 一些数学家相信不存在其他的费马素数. 我们将要在第11章\n\n素数和最大公因子\n\n给出关于费马数的一个素性检验法,它被用来证明许多费马数为合数.(当使用这样的测试时,没有必要使用试除法来检验一个数能否被不超过它的平方根的素数整除.)\n\n在本书完成时(2004),已知一共有214个费马数为合数. 但是其中只有七个费马数的完全因子分解是清楚的:$F_5, F_6, F_7, F_8, F_9, F_{10}$ 和 $F_{11}$. 费马数 $F_9$ 是155位的十进制数,1990年由MarkManasse和ArjenLenstra使用数域筛法进行了分解,数域筛法可以把一个整数的分解问题转化为许多个较小的分解问题,并可以并行计算. 尽管Manasse和Lenstra将分解 $F_9$ 的大量计算分给了数百名数学家和计算机科学家,但是仍然花费了大概两个月的时间来完成计算.(关于 $F_9$ 的因子分解细节,请参看 [Ci90].)\n\n$F_{11}$ 的素因子分解于1989年由RichardBrent给出,使用的分解算法被称为椭圆曲线算法(详细描述见 [Br89]). 在 $F_{11}$ 中共有617位十进制数字,且 $F_{11} = 319\\,489 \\cdot 974\\,849 \\cdot P_{21} \\cdot P_{22} \\cdot P_{564}$,其中 $P_{21}, P_{22}$ 和 $P_{564}$ 分别是21, 22和564位的素数. 直到1995年Brent才完成了 $F_{10}$ 的分解. 他应用椭圆曲线分解发现 $F_{10} = 45\\,592\\,577 \\cdot 6\\,487\\,031\\,809 \\cdot P_{40} \\cdot P_{252}$,其中 $P_{40}$ 和 $P_{252}$ 分别40和252位的素数.\n\n我们知道很多费马数是合数,这是因为使用一些像定理3.20的结果,至少发现了这些数的一个素因子. 我们也知道当 $n=14, 20, 22$ 和24时,$F_n$ 是合数,但是这些数的因子还没有被发现. 已知的使得 $F_n$ 为合数的最大的 $n$ 为 $n=2\\,478\\,782$. ($F_{382\\,447}$ 是被证明超过100000位的第一个为合数的费马数,这是在1999年7月被证明的.) $F_{33}$ 是现在还没有被证明是合数的最小费马数,如果它确实是合数. 由于计算机软件和硬件的稳步发展,我们可以期待关于费马数的本质的新结果以及它们的因子分解将以良好的速度被发现.\n\n费马数的因子分解是由美国数学会资助的Cunningham项目的一部分. 这个项目以A. J. Cunningham的名字命名,致力于建立一个形如 $b^n \\pm1$ 的整数的所有已知的因子表,其中 $b=2, 3, 5, 6, 7, 10, 11$ 和12. A. J. Cunningham是英国军队的陆军上校,他于20世纪早期编辑了一个这类整数的因子表. 1988年的因子表包含在 [Br88] 中;该项目现在的情况可以在互联网上查到. 人们对形如 $b^n \\pm1$ 的数有特殊的兴趣,这是因为他们在生成伪随机数中的重要性(见第10章),在抽象代数及在数论中的重要性.\n\n与Cunningham项目相关,一个需要被分解的“十大悬赏”数的列表由普渡大学的SamuelWagstaff保存着. 例如,直到1990年 $F_9$ 被分解之前,它一直在这个表中. 随着分解技术和计算能力的发展,越来越大的数进入了这个列表中. 在20世纪80年代早期,最大的整数介于50至70位之间,在20世纪90年代早期,介于90至130位之间,而今天最大整数已经是介于190至200位之间了.\n\n利用费马数证明素数的无穷性利用费马数证明存在无穷多的素数是有可能的. 我们从证明两个不同的费马数是互素的开始. 这将会用到下面的引理.\n\n引理3.10设 $F_k = 2^{2^k} + 1$ 表示第 $k$ 个费马数,这里 $k$ 为非负整数. 那么对于所有正整数 $n$,我们有\n\n$$F_0F_1F_2 \\cdotsF_{n-1} = F_n - 2.$$\n\n证明我们将使用数学归纳法证明这一引理. 对于 $n=1$,等式为\n\n第3章\n\n$F_0 = F_1 - 2$.这显然是正确的,因为 $F_0=3, F_1=5$. 此时,让我们假设等式对正整数 $n$ 成立,即\n\n$$F_0F_1F_2 \\cdotsF_{n-1} = F_n - 2.$$\n\n由这个假设,我们很容易证明等式对整数 $n+1$ 成立,因为\n\n$$\\begin{aligned}F_0F_1F_2 \\cdotsF_{n-1} F_n &= (F_0F_1F_2 \\cdotsF_{n-1}) F_n \\\\&= (F_n - 2) F_n = (2^{2^n} - 1)(2^{2^n} + 1) \\\\&= (2^{2^n})^2 - 1 = 2^{2^{n+1}} - 1 = F_{n+1} - 2.\\end{aligned}$$\n\n这样就推出了下面的定理.定理3.21设 $m$ 和 $n$ 为互异的非负整数. 则费马数 $F_m$ 和 $F_n$ 是互素的.证明假设 $m < n$. 由引理3.10,我们知道\n\n$$F_0F_1F_2 \\cdotsF_m \\cdotsF_{n-1} = F_n - 2.$$\n\n假定 $d$ 是 $F_m$ 与 $F_n$ 的公因子. 则定理1.8告诉我们\n\n$$d \\mid (F_n - F_0F_1F_2 \\cdotsF_m \\cdotsF_{n-1}) = 2.$$\n\n因此,$d=1$ 或者 $d=2$. 然而,由于 $F_m$ 和 $F_n$ 为奇数,$d$ 不可能等于2. 因此,$d=1, (F_m, F_n) = 1$.\n\n应用费马数,现在我们给出存在无穷多个素数的另一证明. 首先,注意到根据3.1节中的引理3.1,每个费马数 $F_n$ 有一个素因子 $p_n$. 因为 $(F_m, F_n) = 1$,我们知道只要 $m \\neqn$,有 $p_m \\neqp_n$. 从而,可以推知存在无穷多个素数.费马素数与几何费马素数在几何学中很重要. 高斯对下面著名定理的证明可以在 [Or88] 中找到.定理3.22一个正规 $n$ 边形可用尺规来画出当且仅当 $n$ 是一个2的非负幂次与非负个不同费马素数的乘积.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 785,
+      "source_line_end": 785,
+      "candidate_stem_md": "求下面每个整数的素因子分解.a) 36b) 39c) 100d) 289e) 222f) 256 g) 515h) 989i) 5040j) 8000k) 9555l) 9999",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求下面每个整数的素因子分解.a) 36b) 39c) 100d) 289e) 222f) 256 g) 515h) 989i) 5040j) 8000k) 9555l) 9999"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 785,
+      "source_line_end": 785,
+      "candidate_stem_md": "求111111的素因子分解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 求111111的素因子分解."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 785,
+      "source_line_end": 785,
+      "candidate_stem_md": "求4849845的素因子分解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 求4849845的素因子分解."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 785,
+      "source_line_end": 788,
+      "candidate_stem_md": "求下面每个整数的所有素因子.a) 100000b) 10500000c) 10! d) $\\binom{30}{10}$\n\n第3章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 求下面每个整数的所有素因子.a) 100000b) 10500000c) 10! d) $\\binom{30}{10}$\n\n第3章"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 789,
+      "source_line_end": 790,
+      "candidate_stem_md": "求下面每个整数的所有素因子.a) 196608 b) 7290000 c) 20!d) $\\binom{50}{25}$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 求下面每个整数的所有素因子.a) 196608 b) 7290000 c) 20!d) $\\binom{50}{25}$"
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "证明一个整数 $n$ 的素因子分解中所有的幂次都是偶数当且仅当 $n$ 是一个完全平方数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 证明一个整数 $n$ 的素因子分解中所有的幂次都是偶数当且仅当 $n$ 是一个完全平方数."
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "哪些正整数恰有三个正因子?哪些恰有四个正因子?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 哪些正整数恰有三个正因子?哪些恰有四个正因子?"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "证明每个正整数都可以写成一个平方数和一个无平方因子数的乘积. 无平方因子数(square-freeinteger)是不能被任何不同于1的完全平方数整除的数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 证明每个正整数都可以写成一个平方数和一个无平方因子数的乘积. 无平方因子数(square-freeinteger)是不能被任何不同于1的完全平方数整除的数."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "整数 $n$ 被称为重幂的(powerful), 如果当素数 $p$ 能整除 $n$ 时, $p^2$ 也能整除 $n$. 证明每个重幂数都可以写成完全平方数和三次方数的乘积.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 整数 $n$ 被称为重幂的(powerful), 如果当素数 $p$ 能整除 $n$ 时, $p^2$ 也能整除 $n$. 证明每个重幂数都可以写成完全平方数和三次方数的乘积."
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "证明: 如果 $a$ 和 $b$ 是正整数且 $a^3 \\mid b^2$, 则 $a \\mid b$.设 $p$ 为素数, $n$ 为正整数. 如果 $p^a \\mid n$ 但是 $p^{a+1} \\nmidn$, 我们称 $p^a$ 恰整除(exactlydivides)$n$, 记为 $p^a \\paralleln$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 证明: 如果 $a$ 和 $b$ 是正整数且 $a^3 \\mid b^2$, 则 $a \\mid b$.设 $p$ 为素数, $n$ 为正整数. 如果 $p^a \\mid n$ 但是 $p^{a+1} \\nmidn$, 我们称 $p^a$ 恰整除(exactlydivides)$n$, 记为 $p^a \\paralleln$."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "证明: 如果 $p^a \\parallelm$, $p^b \\paralleln$, 则 $p^{a+b} \\parallelmn$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 证明: 如果 $p^a \\parallelm$, $p^b \\paralleln$, 则 $p^{a+b} \\parallelmn$."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "证明: 如果 $p^a \\parallelm$, 则 $p^{ka} \\parallelm^k$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 证明: 如果 $p^a \\parallelm$, 则 $p^{ka} \\parallelm^k$."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "证明: 如果 $p^a \\parallelm$, $p^b \\paralleln$, 且 $a \\neqb$, 则 $p^{\\min(a,b)} \\parallel (m+n)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 证明: 如果 $p^a \\parallelm$, $p^b \\paralleln$, 且 $a \\neqb$, 则 $p^{\\min(a,b)} \\parallel (m+n)$."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "设 $n$ 为正整数. 证明出现在 $n!$ 的素因子分解中的素数 $p$ 的幂为$[n/p] + [n/p^2] + [n/p^3] + \\cdots$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 设 $n$ 为正整数. 证明出现在 $n!$ 的素因子分解中的素数 $p$ 的幂为$[n/p] + [n/p^2] + [n/p^3] + \\cdots$."
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "用习题14来求 $20!$ 的素因子分解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 用习题14来求 $20!$ 的素因子分解."
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "在十进制表示中 $1000!$ 的后面有多少个零?在八进制的表示中呢?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 在十进制表示中 $1000!$ 的后面有多少个零?在八进制的表示中呢?"
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "求在十进制表示所有使得 $n!$ 的末尾恰有74个零的所有正整数 $n$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. 求在十进制表示所有使得 $n!$ 的末尾恰有74个零的所有正整数 $n$."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "证明: 如果 $n$ 为正整数, 那么 $n!$ 的十进制表示不可能恰以153, 154或155个零结尾.设 $\\alpha = a + b\\sqrt{-5}$, 其中 $a$ 和 $b$ 整数. 定义 $\\alpha$ 的范数(norm), 用 $N(\\alpha)$ 表示为 $N(\\alpha) = a^2 + 5b^2$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 证明: 如果 $n$ 为正整数, 那么 $n!$ 的十进制表示不可能恰以153, 154或155个零结尾.设 $\\alpha = a + b\\sqrt{-5}$, 其中 $a$ 和 $b$ 整数. 定义 $\\alpha$ 的范数(norm), 用 $N(\\alpha)$ 表示为 $N(\\alpha) = a^2 + 5b^2$."
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "证明: 如果 $\\alpha = a + b\\sqrt{-5}$, $\\beta = c + d\\sqrt{-5}$, 其中 $a, b, c$ 和 $d$ 为整数, 则 $N(\\alpha\\beta) = N(\\alpha)N(\\beta)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. 证明: 如果 $\\alpha = a + b\\sqrt{-5}$, $\\beta = c + d\\sqrt{-5}$, 其中 $a, b, c$ 和 $d$ 为整数, 则 $N(\\alpha\\beta) = N(\\alpha)N(\\beta)$."
+    },
+    {
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "一个形为 $a + b\\sqrt{-5}$ 的数为素的, 如果它不能够被写成数 $\\alpha$ 和 $\\beta$ 的乘积, 这里 $\\alpha$ 和 $\\beta$ 都不等于 $\\pm1$. 证明数2是一个形如 $a + b\\sqrt{-5}$ 的素数. (提示: 由 $N(2) = N(\\alpha)N(\\beta)$ 开始, 并应用习题19.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "20. 一个形为 $a + b\\sqrt{-5}$ 的数为素的, 如果它不能够被写成数 $\\alpha$ 和 $\\beta$ 的乘积, 这里 $\\alpha$ 和 $\\beta$ 都不等于 $\\pm1$. 证明数2是一个形如 $a + b\\sqrt{-5}$ 的素数. (提示: 由 $N(2) = N(\\alpha)N(\\beta)$ 开始, 并应用习题19.)"
+    },
+    {
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "用类似于在习题20中的推理来证明3是形如 $a + b\\sqrt{-5}$ 的素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "21. 用类似于在习题20中的推理来证明3是形如 $a + b\\sqrt{-5}$ 的素数."
+    },
+    {
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "用类似于在习题20中的推理来证明 $1 \\pm \\sqrt{-5}$ 是形如 $a + b\\sqrt{-5}$ 的素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "22. 用类似于在习题20中的推理来证明 $1 \\pm \\sqrt{-5}$ 是形如 $a + b\\sqrt{-5}$ 的素数."
+    },
+    {
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "求两种不同的方法把数21分解为形如 $a + b\\sqrt{-5}$ 的素数, 其中 $a$ 和 $b$ 为整数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "23. 求两种不同的方法把数21分解为形如 $a + b\\sqrt{-5}$ 的素数, 其中 $a$ 和 $b$ 为整数.*"
+    },
+    {
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 791,
+      "candidate_stem_md": "证明所有形如 $a + b\\sqrt{-6}$ 的数集, 其中 $a$ 和 $b$ 为整数, 不具有唯一分解性质.下面四个习题给出唯一因子分解不成立的另一个系统. 设 $H$ 是所有形如 $4k + 1$ 的正整数集合, 其中 $k$ 为非负整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "24. 证明所有形如 $a + b\\sqrt{-6}$ 的数集, 其中 $a$ 和 $b$ 为整数, 不具有唯一分解性质.下面四个习题给出唯一因子分解不成立的另一个系统. 设 $H$ 是所有形如 $4k + 1$ 的正整数集合, 其中 $k$ 为非负整数."
+    },
+    {
+      "item_label": "25",
+      "ordinal_in_container": 25,
+      "item_type": "exercise",
+      "source_line_start": 791,
+      "source_line_end": 796,
+      "candidate_stem_md": "证明 $H$ 中两个元素的积仍然在 $H$ 中.\n\n大卫·希尔伯特(DavidHilbert, 1862—1943)生于哥尼斯堡(Königsberg), 这个城市因它的七桥问题而在数学界闻名, 他的父亲是位法官. 1892~1930年间, 希尔伯特在哥廷根大学任教, 期间对数学的很多领域都做出了奠基性的贡献. 他总是在数学的一个领域研究一段时间, 做出一些重要的贡献后, 就转入另外一个新的领域. 希尔伯特研究的领域有变分法、几何、代数、数论、逻辑和数学物理. 除了很多原创性的贡献外, 希尔伯特还提出了著名的23个问题. 他在1900年国际数学家大会上提出了这些问题, 以此挑战20世纪出生的数学家们. 从那个时候开始, 他们对此进行了大量的各种形式的研究. 尽管其中很多问题已经解决了, 但是还有一些悬而未决, 如希尔伯特的第8问题黎曼猜想. 希尔伯特还编写了一些关于数论和几何的重要教科书.\n\n素数和最大公因子",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "25. 证明 $H$ 中两个元素的积仍然在 $H$ 中.\n\n大卫·希尔伯特(DavidHilbert, 1862—1943)生于哥尼斯堡(Königsberg), 这个城市因它的七桥问题而在数学界闻名, 他的父亲是位法官. 1892~1930年间, 希尔伯特在哥廷根大学任教, 期间对数学的很多领域都做出了奠基性的贡献. 他总是在数学的一个领域研究一段时间, 做出一些重要的贡献后, 就转入另外一个新的领域. 希尔伯特研究的领域有变分法、几何、代数、数论、逻辑和数学物理. 除了很多原创性的贡献外, 希尔伯特还提出了著名的23个问题. 他在1900年国际数学家大会上提出了这些问题, 以此挑战20世纪出生的数学家们. 从那个时候开始, 他们对此进行了大量的各种形式的研究. 尽管其中很多问题已经解决了, 但是还有一些悬而未决, 如希尔伯特的第8问题黎曼猜想. 希尔伯特还编写了一些关于数论和几何的重要教科书.\n\n素数和最大公因子"
+    },
+    {
+      "item_label": "26",
+      "ordinal_in_container": 26,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "$H$ 中的元素 $h \\neq1$ 被称为希尔伯特素数 (Hilbertprime) (是根据德国著名数学家大卫·希尔伯特的名字命名的), 如果它能被写成 $H$ 中两个整数的乘积的唯一方法是 $h = h \\cdot 1 = 1 \\cdot h$. 求20个最小的希尔伯特素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "26. $H$ 中的元素 $h \\neq1$ 被称为希尔伯特素数 (Hilbertprime) (是根据德国著名数学家大卫·希尔伯特的名字命名的), 如果它能被写成 $H$ 中两个整数的乘积的唯一方法是 $h = h \\cdot 1 = 1 \\cdot h$. 求20个最小的希尔伯特素数."
+    },
+    {
+      "item_label": "27",
+      "ordinal_in_container": 27,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明 $H$ 中的每个元素都可以被分解成希尔伯特素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "27. 证明 $H$ 中的每个元素都可以被分解成希尔伯特素数."
+    },
+    {
+      "item_label": "28",
+      "ordinal_in_container": 28,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "通过求693的两种不同的分解为希尔伯特素数的方式证明, 把 $H$ 中的元素分解为希尔伯特素数的方式不是唯一的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "28. 通过求693的两种不同的分解为希尔伯特素数的方式证明, 把 $H$ 中的元素分解为希尔伯特素数的方式不是唯一的."
+    },
+    {
+      "item_label": "29",
+      "ordinal_in_container": 29,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "哪些正整数 $n$ 可以被所有不超过 $\\sqrt{n}$ 的整数整除?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "29. 哪些正整数 $n$ 可以被所有不超过 $\\sqrt{n}$ 的整数整除?"
+    },
+    {
+      "item_label": "30",
+      "ordinal_in_container": 30,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "求下面每对整数的最小公倍数.a) 8, 12 b) 14, 15 c) 28, 35 d) 111, 300 e) 256, 5040 f) 343, 999",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "30. 求下面每对整数的最小公倍数.a) 8, 12 b) 14, 15 c) 28, 35 d) 111, 300 e) 256, 5040 f) 343, 999"
+    },
+    {
+      "item_label": "31",
+      "ordinal_in_container": 31,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "求下面每对整数的最小公倍数.a) 7, 11 b) 12, 18 c) 25, 30 d) 101, 333 e) 1331, 5005 f) 5040, 7700",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "31. 求下面每对整数的最小公倍数.a) 7, 11 b) 12, 18 c) 25, 30 d) 101, 333 e) 1331, 5005 f) 5040, 7700"
+    },
+    {
+      "item_label": "32",
+      "ordinal_in_container": 32,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "求下面每对整数的最大公因子和最小公倍数.a) $2 \\cdot 3^25^3$, $2^23^37^2$b) $2 \\cdot 3 \\cdot 5 \\cdot 7$, $7 \\cdot 11 \\cdot 13$c) $2^83^65^411^{13}$, $2 \\cdot 3 \\cdot 5 \\cdot 11 \\cdot 13$d) $41^{101} 47^{43} 103^{1001}$, $41^{11} 43^{47} 83^{111}$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "32. 求下面每对整数的最大公因子和最小公倍数.a) $2 \\cdot 3^25^3$, $2^23^37^2$b) $2 \\cdot 3 \\cdot 5 \\cdot 7$, $7 \\cdot 11 \\cdot 13$c) $2^83^65^411^{13}$, $2 \\cdot 3 \\cdot 5 \\cdot 11 \\cdot 13$d) $41^{101} 47^{43} 103^{1001}$, $41^{11} 43^{47} 83^{111}$"
+    },
+    {
+      "item_label": "33",
+      "ordinal_in_container": 33,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "求下面每对整数的最大公因子和最小公倍数.a) $2^23^35^37^7$, $2^73^55^37^2$b) $2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13$, $17 \\cdot 19 \\cdot 23 \\cdot 29$c) $2^95^711^{13}$, $2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13$d) $41^{11} 79^{111} 101^{1001}$, $41^{11} 83^{111} 101^{1000}$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "33. 求下面每对整数的最大公因子和最小公倍数.a) $2^23^35^37^7$, $2^73^55^37^2$b) $2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13$, $17 \\cdot 19 \\cdot 23 \\cdot 29$c) $2^95^711^{13}$, $2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13$d) $41^{11} 79^{111} 101^{1001}$, $41^{11} 83^{111} 101^{1000}$"
+    },
+    {
+      "item_label": "34",
+      "ordinal_in_container": 34,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明正整数 $a$ 和 $b$ 的每个公倍数都可以被 $a$ 和 $b$ 的最小公倍数整除.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "34. 证明正整数 $a$ 和 $b$ 的每个公倍数都可以被 $a$ 和 $b$ 的最小公倍数整除."
+    },
+    {
+      "item_label": "35",
+      "ordinal_in_container": 35,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "周期蝉是一种有着非常长时间的幼虫阶段和很短的成虫生命的昆虫. 对每种幼虫周期为17年的周期蝉, 存在一种相似的幼虫周期为13年的周期蝉. 如果1900年在某一特别的地区出现了17年和13年的两种蝉, 那么它们下次都出现在这个地区将是什么时候?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "35. 周期蝉是一种有着非常长时间的幼虫阶段和很短的成虫生命的昆虫. 对每种幼虫周期为17年的周期蝉, 存在一种相似的幼虫周期为13年的周期蝉. 如果1900年在某一特别的地区出现了17年和13年的两种蝉, 那么它们下次都出现在这个地区将是什么时候?"
+    },
+    {
+      "item_label": "36",
+      "ordinal_in_container": 36,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "哪对整数 $a$ 和 $b$ 有最大公因子18和最小公倍数540?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "36. 哪对整数 $a$ 和 $b$ 有最大公因子18和最小公倍数540?"
+    },
+    {
+      "item_label": "37",
+      "ordinal_in_container": 37,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明: 如果 $a, b$ 为正整数, 则 $(a, b) \\mid [a, b]$. 什么时候 $(a, b) = [a, b]$?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "37. 证明: 如果 $a, b$ 为正整数, 则 $(a, b) \\mid [a, b]$. 什么时候 $(a, b) = [a, b]$?"
+    },
+    {
+      "item_label": "38",
+      "ordinal_in_container": 38,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明: 如果 $a, b$ 为正整数, 则存在 $a$ 的因子 $c$ 和 $b$ 的因子 $d$, 使得 $(c, d) = 1$ 且 $cd = [a, b]$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "38. 证明: 如果 $a, b$ 为正整数, 则存在 $a$ 的因子 $c$ 和 $b$ 的因子 $d$, 使得 $(c, d) = 1$ 且 $cd = [a, b]$."
+    },
+    {
+      "item_label": "39",
+      "ordinal_in_container": 39,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明: 如果 $a, b$ 和 $c$ 为整数, 则 $[a, b] \\mid c$ 当且仅当 $a \\mid c$ 且 $b \\mid c$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "39. 证明: 如果 $a, b$ 和 $c$ 为整数, 则 $[a, b] \\mid c$ 当且仅当 $a \\mid c$ 且 $b \\mid c$."
+    },
+    {
+      "item_label": "40",
+      "ordinal_in_container": 40,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "用引理3.4证明: 如果 $p$ 为素数, $a$ 为整数且 $p \\mid a^2$, 则 $p \\mid a$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "40. 用引理3.4证明: 如果 $p$ 为素数, $a$ 为整数且 $p \\mid a^2$, 则 $p \\mid a$."
+    },
+    {
+      "item_label": "41",
+      "ordinal_in_container": 41,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明: 如果 $p$ 为素数, $a$ 为整数, 且 $n$ 为正整数使得 $p \\mid a^n$, 则 $p \\mid a$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "41. 证明: 如果 $p$ 为素数, $a$ 为整数, 且 $n$ 为正整数使得 $p \\mid a^n$, 则 $p \\mid a$."
+    },
+    {
+      "item_label": "42",
+      "ordinal_in_container": 42,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明: 如果 $a, b$ 和 $c$ 为整数, 且 $c \\mid ab$, 则 $c \\mid (a, c)(b, c)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "42. 证明: 如果 $a, b$ 和 $c$ 为整数, 且 $c \\mid ab$, 则 $c \\mid (a, c)(b, c)$."
+    },
+    {
+      "item_label": "43",
+      "ordinal_in_container": 43,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "a) 证明: 如果 $a$ 和 $b$ 为正整数, $(a, b) = 1$, 则对所有正整数 $n$, 均有 $(a^n, b^n) = 1$.b) 用 (a) 中结果证明: 如果 $a$ 和 $b$ 为满足 $a^n \\mid b^n$ 的整数, 其中 $n$ 为正整数, 则 $a \\mid b$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "43. a) 证明: 如果 $a$ 和 $b$ 为正整数, $(a, b) = 1$, 则对所有正整数 $n$, 均有 $(a^n, b^n) = 1$.b) 用 (a) 中结果证明: 如果 $a$ 和 $b$ 为满足 $a^n \\mid b^n$ 的整数, 其中 $n$ 为正整数, 则 $a \\mid b$."
+    },
+    {
+      "item_label": "44",
+      "ordinal_in_container": 44,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明 $\\sqrt[3]{5}$ 为无理数:a) 用类似于例3.20的方法证明;b) 用定理3.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "44. 证明 $\\sqrt[3]{5}$ 为无理数:a) 用类似于例3.20的方法证明;b) 用定理3."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 45,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18."
+    },
+    {
+      "item_label": "45",
+      "ordinal_in_container": 46,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明 $\\sqrt{2} + \\sqrt{3}$ 为无理数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "45. 证明 $\\sqrt{2} + \\sqrt{3}$ 为无理数."
+    },
+    {
+      "item_label": "46",
+      "ordinal_in_container": 47,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明 $\\log_23$ 为无理数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "46. 证明 $\\log_23$ 为无理数."
+    },
+    {
+      "item_label": "47",
+      "ordinal_in_container": 48,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明 $\\log_pb$ 为无理数, 其中 $p$ 为素数, $b$ 为正整数, 且不是 $p$ 的二阶或更高阶幂.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "47. 证明 $\\log_pb$ 为无理数, 其中 $p$ 为素数, $b$ 为正整数, 且不是 $p$ 的二阶或更高阶幂.*"
+    },
+    {
+      "item_label": "48",
+      "ordinal_in_container": 49,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "设 $n$ 为大于1的正整数. 证明 $1 + \\frac{1}{2} + \\frac{1}{3} + \\cdots + \\frac{1}{n}$ 不是整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "48. 设 $n$ 为大于1的正整数. 证明 $1 + \\frac{1}{2} + \\frac{1}{3} + \\cdots + \\frac{1}{n}$ 不是整数."
+    },
+    {
+      "item_label": "49",
+      "ordinal_in_container": 50,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "证明: 如果 $a$ 和 $b$ 为正整数, 则 $(a, b) = (a + b, [a, b])$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "49. 证明: 如果 $a$ 和 $b$ 为正整数, 则 $(a, b) = (a + b, [a, b])$."
+    },
+    {
+      "item_label": "50",
+      "ordinal_in_container": 51,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 797,
+      "candidate_stem_md": "求两个整数, 其和为798, 最小公倍数为",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "50. 求两个整数, 其和为798, 最小公倍数为"
+    },
+    {
+      "item_label": "10780",
+      "ordinal_in_container": 52,
+      "item_type": "exercise",
+      "source_line_start": 797,
+      "source_line_end": 800,
+      "candidate_stem_md": "(提示: 利用习题49.)\n\n第3章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10780. (提示: 利用习题49.)\n\n第3章"
+    },
+    {
+      "item_label": "51",
+      "ordinal_in_container": 53,
+      "item_type": "exercise",
+      "source_line_start": 801,
+      "source_line_end": 801,
+      "candidate_stem_md": "证明:如果 $a, b$ 和 $c$ 为正整数,则 $([a, b], c) = [(a, c), (b, c)], [(a, b), c] = ([a, c], [b, c])$.不全为零的整数 $a_1, a_2, \\cdots, a_n$ 的最小公倍数,是能够被所有整数 $a_1, a_2, \\cdots, a_n$ 整除的最小正整数;记为 $[a_1, a_2, \\cdots, a_n]$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "51. 证明:如果 $a, b$ 和 $c$ 为正整数,则 $([a, b], c) = [(a, c), (b, c)], [(a, b), c] = ([a, c], [b, c])$.不全为零的整数 $a_1, a_2, \\cdots, a_n$ 的最小公倍数,是能够被所有整数 $a_1, a_2, \\cdots, a_n$ 整除的最小正整数;记为 $[a_1, a_2, \\cdots, a_n]$."
+    },
+    {
+      "item_label": "52",
+      "ordinal_in_container": 54,
+      "item_type": "exercise",
+      "source_line_start": 801,
+      "source_line_end": 801,
+      "candidate_stem_md": "求 $[6, 10, 15]$ 和 $[7, 11, 13]$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "52. 求 $[6, 10, 15]$ 和 $[7, 11, 13]$."
+    },
+    {
+      "item_label": "53",
+      "ordinal_in_container": 55,
+      "item_type": "exercise",
+      "source_line_start": 801,
+      "source_line_end": 801,
+      "candidate_stem_md": "证明 $[a_1, a_2, \\cdots, a_{n-1}, a_n] = [[a_1, a_2, \\cdots, a_{n-1}], a_n]$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "53. 证明 $[a_1, a_2, \\cdots, a_{n-1}, a_n] = [[a_1, a_2, \\cdots, a_{n-1}], a_n]$."
+    },
+    {
+      "item_label": "54",
+      "ordinal_in_container": 56,
+      "item_type": "exercise",
+      "source_line_start": 801,
+      "source_line_end": 801,
+      "candidate_stem_md": "设 $n$ 为正整数,问有多少对正整数满足 $[a, b] = n$?(提示:考虑 $n$ 的素因子分解.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "54. 设 $n$ 为正整数,问有多少对正整数满足 $[a, b] = n$?(提示:考虑 $n$ 的素因子分解.)"
+    },
+    {
+      "item_label": "55",
+      "ordinal_in_container": 57,
+      "item_type": "exercise",
+      "source_line_start": 801,
+      "source_line_end": 808,
+      "candidate_stem_md": "a) 证明:如果 $a, b$ 和 $c$ 为正整数,则\n\n$$\\max(a, b, c) = a + b + c - \\min(a, b) - \\min(a, c) - \\min(b, c) + \\min(a, b, c).$$\n\nb) 用 (a) 的结果证明\n\n$$[a, b, c] = \\frac{abc(a, b, c)}{(a, b)(a, c)(b, c)}.$$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "55. a) 证明:如果 $a, b$ 和 $c$ 为正整数,则\n\n$$\\max(a, b, c) = a + b + c - \\min(a, b) - \\min(a, c) - \\min(b, c) + \\min(a, b, c).$$\n\nb) 用 (a) 的结果证明\n\n$$[a, b, c] = \\frac{abc(a, b, c)}{(a, b)(a, c)(b, c)}.$$"
+    },
+    {
+      "item_label": "56",
+      "ordinal_in_container": 58,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "推广习题55的结果,求一个关于 $(a_1, a_2, \\cdots, a_n)$ 和 $[a_1, a_2, \\cdots, a_n]$ 的公式,其中 $a_1, a_2, \\cdots, a_n$ 为正整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "56. 推广习题55的结果,求一个关于 $(a_1, a_2, \\cdots, a_n)$ 和 $[a_1, a_2, \\cdots, a_n]$ 的公式,其中 $a_1, a_2, \\cdots, a_n$ 为正整数."
+    },
+    {
+      "item_label": "57",
+      "ordinal_in_container": 59,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "证明:如果 $a, b$ 和 $c$ 为正整数,则 $(a, b, c)[ab, ac, bc] = abc$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "57. 证明:如果 $a, b$ 和 $c$ 为正整数,则 $(a, b, c)[ab, ac, bc] = abc$."
+    },
+    {
+      "item_label": "58",
+      "ordinal_in_container": 60,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "证明:如果 $a, b$ 和 $c$ 为正整数,则 $[a, b, c](ab, ac, bc) = abc$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "58. 证明:如果 $a, b$ 和 $c$ 为正整数,则 $[a, b, c](ab, ac, bc) = abc$."
+    },
+    {
+      "item_label": "59",
+      "ordinal_in_container": 61,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "证明:如果 $a, b$ 和 $c$ 为正整数,则 $([a, b], [a, c][b, c]) = [(a, b), (a, c), (b, c)]$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "59. 证明:如果 $a, b$ 和 $c$ 为正整数,则 $([a, b], [a, c][b, c]) = [(a, b), (a, c), (b, c)]$."
+    },
+    {
+      "item_label": "60",
+      "ordinal_in_container": 62,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "证明存在无穷多形如 $6k+5$ 的素数,其中 $k$ 为正整数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "60. 证明存在无穷多形如 $6k+5$ 的素数,其中 $k$ 为正整数.*"
+    },
+    {
+      "item_label": "61",
+      "ordinal_in_container": 63,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "证明:如果 $a$ 和 $b$ 为正整数,则等差数列 $a, a+b, a+2b, \\cdots$ 包含任意数目的相继的合数项.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "61. 证明:如果 $a$ 和 $b$ 为正整数,则等差数列 $a, a+b, a+2b, \\cdots$ 包含任意数目的相继的合数项."
+    },
+    {
+      "item_label": "62",
+      "ordinal_in_container": 64,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "求下列整数的素因子分解.a) $10^6 - 1$b) $10^8 - 1$c) $2^{15} - 1$d) $2^{24} - 1$e) $2^{30} - 1$f) $2^{36} - 1$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "62. 求下列整数的素因子分解.a) $10^6 - 1$b) $10^8 - 1$c) $2^{15} - 1$d) $2^{24} - 1$e) $2^{30} - 1$f) $2^{36} - 1$"
+    },
+    {
+      "item_label": "63",
+      "ordinal_in_container": 65,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "一个折扣店卖一款照相机,价格低于其正常的零售价99美元,但高于1美元. 如果他们卖出了价值8137美元的照相机,并且打折的照相机价格是个整数,那么他们一共卖出多少部照相机?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "63. 一个折扣店卖一款照相机,价格低于其正常的零售价99美元,但高于1美元. 如果他们卖出了价值8137美元的照相机,并且打折的照相机价格是个整数,那么他们一共卖出多少部照相机?"
+    },
+    {
+      "item_label": "64",
+      "ordinal_in_container": 66,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "一个出版公司卖出了价值375961美元的某种书. 如果这种书的价格为大于1美元的整数,那么他们一共卖出了多少本这种书?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "64. 一个出版公司卖出了价值375961美元的某种书. 如果这种书的价格为大于1美元的整数,那么他们一共卖出了多少本这种书?"
+    },
+    {
+      "item_label": "65",
+      "ordinal_in_container": 67,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "如果一个商店以促销价卖出价值139499美元的一批电子管理器,管理器的价格是介于300美元和1美元之间的一个整数,那么他们一共卖出了多少电子管理器?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "65. 如果一个商店以促销价卖出价值139499美元的一批电子管理器,管理器的价格是介于300美元和1美元之间的一个整数,那么他们一共卖出了多少电子管理器?"
+    },
+    {
+      "item_label": "66",
+      "ordinal_in_container": 68,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "证明:如果 $a$ 和 $b$ 为正整数,则 $a^2 \\mid b^2$ 意味着 $a \\mid b$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "66. 证明:如果 $a$ 和 $b$ 为正整数,则 $a^2 \\mid b^2$ 意味着 $a \\mid b$."
+    },
+    {
+      "item_label": "67",
+      "ordinal_in_container": 69,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "证明:如果 $a, b$ 和 $c$ 为正整数,且 $(a, b) = 1, ab = c^n$,则存在正整数 $d$ 和 $e$,使得 $a = d^n, b = e^n$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "67. 证明:如果 $a, b$ 和 $c$ 为正整数,且 $(a, b) = 1, ab = c^n$,则存在正整数 $d$ 和 $e$,使得 $a = d^n, b = e^n$."
+    },
+    {
+      "item_label": "68",
+      "ordinal_in_container": 70,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "证明:如果 $a_1, a_2, \\cdots, a_n$ 为两两互素的整数,则 $[a_1, a_2, \\cdots, a_n] = a_1a_2 \\cdotsa_n$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "68. 证明:如果 $a_1, a_2, \\cdots, a_n$ 为两两互素的整数,则 $[a_1, a_2, \\cdots, a_n] = a_1a_2 \\cdotsa_n$."
+    },
+    {
+      "item_label": "69",
+      "ordinal_in_container": 71,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "证明在由 $n+1$ 个不超过 $2n$ 的正整数构成的任意集合中,必存在一个整数能够整除这个集合中的另一个整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "69. 证明在由 $n+1$ 个不超过 $2n$ 的正整数构成的任意集合中,必存在一个整数能够整除这个集合中的另一个整数."
+    },
+    {
+      "item_label": "70",
+      "ordinal_in_container": 72,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "证明只要 $m$ 和 $n$ 为正整数,则 $(m+n)!/m!n!$ 为整数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "70. 证明只要 $m$ 和 $n$ 为正整数,则 $(m+n)!/m!n!$ 为整数.*"
+    },
+    {
+      "item_label": "71",
+      "ordinal_in_container": 73,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "求方程 $m^n = n^m$ 的所有解,其中 $m$ 和 $n$ 为整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "71. 求方程 $m^n = n^m$ 的所有解,其中 $m$ 和 $n$ 为整数."
+    },
+    {
+      "item_label": "72",
+      "ordinal_in_container": 74,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 809,
+      "candidate_stem_md": "设 $p_1, p_2, \\cdots, p_n$ 为前 $n$ 个素数,设 $m$ 为满足 $1 < m < n$ 的一个整数,$Q$ 为这列数中 $m$ 个素数的乘积,$R$ 为剩下的素数的乘积. 证明 $Q+R$ 不能被这列数中任何一个素数整除,且必存在素因子不在这列数中. 这样我们就可以推出有无穷多个素数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "72. 设 $p_1, p_2, \\cdots, p_n$ 为前 $n$ 个素数,设 $m$ 为满足 $1 < m < n$ 的一个整数,$Q$ 为这列数中 $m$ 个素数的乘积,$R$ 为剩下的素数的乘积. 证明 $Q+R$ 不能被这列数中任何一个素数整除,且必存在素因子不在这列数中. 这样我们就可以推出有无穷多个素数."
+    },
+    {
+      "item_label": "73",
+      "ordinal_in_container": 75,
+      "item_type": "exercise",
+      "source_line_start": 809,
+      "source_line_end": 812,
+      "candidate_stem_md": "本习题给出存在无穷多个素数的另一个证明. 假定恰有 $r$ 个素数 $p_1, p_2, \\cdots, p_r$. 设 $Q_k = \\left( \\prod_{j=1}^rp_j \\right) / p_k$, $k=1, 2, \\cdots, r$. 设 $S = \\sum_{j=1}^rQ_j$. 证明 $S$ 必存在一个素因子不在这 $r$ 个素数中. 这样就得到素数有无穷多的结论. (这个证明是由G. Métrod在1917年发表的.)\n\n素数和最大公因子",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "73. 本习题给出存在无穷多个素数的另一个证明. 假定恰有 $r$ 个素数 $p_1, p_2, \\cdots, p_r$. 设 $Q_k = \\left( \\prod_{j=1}^rp_j \\right) / p_k$, $k=1, 2, \\cdots, r$. 设 $S = \\sum_{j=1}^rQ_j$. 证明 $S$ 必存在一个素因子不在这 $r$ 个素数中. 这样就得到素数有无穷多的结论. (这个证明是由G. Métrod在1917年发表的.)\n\n素数和最大公因子"
+    },
+    {
+      "item_label": "74",
+      "ordinal_in_container": 76,
+      "item_type": "exercise",
+      "source_line_start": 813,
+      "source_line_end": 814,
+      "candidate_stem_md": "证明:如果 $p$ 为素数且 $1 \\leqslant k < p$,则二项式系数 $\\binom{p}{k}$ 能够被 $p$ 整除.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "74. 证明:如果 $p$ 为素数且 $1 \\leqslant k < p$,则二项式系数 $\\binom{p}{k}$ 能够被 $p$ 整除."
+    },
+    {
+      "item_label": "75",
+      "ordinal_in_container": 77,
+      "item_type": "exercise",
+      "source_line_start": 815,
+      "source_line_end": 815,
+      "candidate_stem_md": "证明在 $n!$ 的素因子分解中,存在至少一个素因子的方幂为",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "75. 证明在 $n!$ 的素因子分解中,存在至少一个素因子的方幂为"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 78,
+      "item_type": "exercise",
+      "source_line_start": 815,
+      "source_line_end": 818,
+      "candidate_stem_md": "其中 $n$ 为整数,$n > 1$. (提示:利用伯特兰公设.)\n\n习题76和77给出了存在无穷多个素数的另外两个证明.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 其中 $n$ 为整数,$n > 1$. (提示:利用伯特兰公设.)\n\n习题76和77给出了存在无穷多个素数的另外两个证明."
+    },
+    {
+      "item_label": "76",
+      "ordinal_in_container": 79,
+      "item_type": "exercise",
+      "source_line_start": 819,
+      "source_line_end": 821,
+      "candidate_stem_md": "假定 $p_1, \\cdots, p_j$ 为按照升序列出的前 $j$ 个素数. 记 $N(x)$ 为不超过整数 $x$ 且不能被大于 $p_j$ 的素数整除的整数 $n$ 的个数.a) 证明不能被大于 $p_j$ 的素数整除的每个整数都可以写成 $n = r^2s$ 的形式,其中 $s$ 为无平方因子整数.b) 观察由 $p_k^{e_k}$ 的乘积构成的整数 $n$ 的素因子分解,证明只存在 $2^j$ 个如 (a) 中所述的 $s$ 的可能值,其中 $0 \\leqslant k \\leqslant j$, $e_k$ 为0或1.c) 证明:如果 $n \\leqslant x$,则 $r \\leqslant \\sqrt{n} \\leqslant \\sqrt{x}$,其中 $r$ 是 (a) 中的数. 这样得到存在不超过 $\\sqrt{x}$ 个可能的 $r$ 的值. 因此 $N(x) \\leqslant 2^j \\sqrt{x}$.d) 证明:如果素数的数目有限,$p_j$ 为最大的素数,则对所有整数 $x$,都有 $N(x) = x$.e) 根据 (c) 和 (d) 证明 $x \\leqslant 2^j \\sqrt{x}$,因此对所有 $x$, $x \\leqslant 2^{2j}$,导致矛盾. 这样我们得到一定存在无穷多个素数.\n\n*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "76. 假定 $p_1, \\cdots, p_j$ 为按照升序列出的前 $j$ 个素数. 记 $N(x)$ 为不超过整数 $x$ 且不能被大于 $p_j$ 的素数整除的整数 $n$ 的个数.a) 证明不能被大于 $p_j$ 的素数整除的每个整数都可以写成 $n = r^2s$ 的形式,其中 $s$ 为无平方因子整数.b) 观察由 $p_k^{e_k}$ 的乘积构成的整数 $n$ 的素因子分解,证明只存在 $2^j$ 个如 (a) 中所述的 $s$ 的可能值,其中 $0 \\leqslant k \\leqslant j$, $e_k$ 为0或1.c) 证明:如果 $n \\leqslant x$,则 $r \\leqslant \\sqrt{n} \\leqslant \\sqrt{x}$,其中 $r$ 是 (a) 中的数. 这样得到存在不超过 $\\sqrt{x}$ 个可能的 $r$ 的值. 因此 $N(x) \\leqslant 2^j \\sqrt{x}$.d) 证明:如果素数的数目有限,$p_j$ 为最大的素数,则对所有整数 $x$,都有 $N(x) = x$.e) 根据 (c) 和 (d) 证明 $x \\leqslant 2^j \\sqrt{x}$,因此对所有 $x$, $x \\leqslant 2^{2j}$,导致矛盾. 这样我们得到一定存在无穷多个素数.\n\n*"
+    },
+    {
+      "item_label": "77",
+      "ordinal_in_container": 80,
+      "item_type": "exercise",
+      "source_line_start": 821,
+      "source_line_end": 824,
+      "candidate_stem_md": "本习题基于A. Auric在1915年发表的由算术基本定理发展出的一个存在无穷多个素数的证明. 假定恰存在 $r$ 个素数,$p_1 < p_2 < \\cdots < p_r$. 假设 $n$ 为正整数,设 $Q = p_r^n$.a) 证明满足 $1 \\leqslant m \\leqslant Q$ 的整数 $m$ 可以被唯一地写成 $m = p_1^{e_1} p_2^{e_2} \\cdotsp_r^{e_r}$,其中 $e_i \\geqslant 0$, $i = 1, 2, \\cdots, r$. 进一步,证明对于这样分解的整数 $m$, $p_1^{e_1} \\leqslant m \\leqslant Q = p_r^n$.b) 设 $C = (\\log p_r) / (\\log p_1)$. 证明对于 $i = 1, 2, \\cdots, r$,有 $e_i \\leqslant nC$,并且 $Q$ 不超过整数 $m$ 的素幂分解中的次数构成的 $r$ 元组 $(e_1, e_2, \\cdots, e_r)$ 的个数,其中 $1 \\leqslant m \\leqslant Q$.c) 从 (b) 中得到 $Q = p_r^n \\leqslant (Cn + 1)^r \\leqslant n^r (C + 1)^r$.d) 证明 (c) 中的不等式对 $n$ 的充分大的值不成立. 这样就得到一定存在无穷多个素数.\n\n假定 $n$ 为正整数. 我们定义Smarandache函数 $S(n)$ 为使得 $n$ 能够整除 $S(n)!$ 的最小正整数. 例如,$S(8) = 4$,这是由于8不能整除 $1! = 1$, $2! = 2$ 和 $3! = 6$,但是它能够整除 $4! = 24$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "77. 本习题基于A. Auric在1915年发表的由算术基本定理发展出的一个存在无穷多个素数的证明. 假定恰存在 $r$ 个素数,$p_1 < p_2 < \\cdots < p_r$. 假设 $n$ 为正整数,设 $Q = p_r^n$.a) 证明满足 $1 \\leqslant m \\leqslant Q$ 的整数 $m$ 可以被唯一地写成 $m = p_1^{e_1} p_2^{e_2} \\cdotsp_r^{e_r}$,其中 $e_i \\geqslant 0$, $i = 1, 2, \\cdots, r$. 进一步,证明对于这样分解的整数 $m$, $p_1^{e_1} \\leqslant m \\leqslant Q = p_r^n$.b) 设 $C = (\\log p_r) / (\\log p_1)$. 证明对于 $i = 1, 2, \\cdots, r$,有 $e_i \\leqslant nC$,并且 $Q$ 不超过整数 $m$ 的素幂分解中的次数构成的 $r$ 元组 $(e_1, e_2, \\cdots, e_r)$ 的个数,其中 $1 \\leqslant m \\leqslant Q$.c) 从 (b) 中得到 $Q = p_r^n \\leqslant (Cn + 1)^r \\leqslant n^r (C + 1)^r$.d) 证明 (c) 中的不等式对 $n$ 的充分大的值不成立. 这样就得到一定存在无穷多个素数.\n\n假定 $n$ 为正整数. 我们定义Smarandache函数 $S(n)$ 为使得 $n$ 能够整除 $S(n)!$ 的最小正整数. 例如,$S(8) = 4$,这是由于8不能整除 $1! = 1$, $2! = 2$ 和 $3! = 6$,但是它能够整除 $4! = 24$."
+    },
+    {
+      "item_label": "78",
+      "ordinal_in_container": 81,
+      "item_type": "exercise",
+      "source_line_start": 825,
+      "source_line_end": 826,
+      "candidate_stem_md": "对所有不超过12的正整数,求 $S(n)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "78. 对所有不超过12的正整数,求 $S(n)$."
+    },
+    {
+      "item_label": "79",
+      "ordinal_in_container": 82,
+      "item_type": "exercise",
+      "source_line_start": 827,
+      "source_line_end": 828,
+      "candidate_stem_md": "对 $n = 40, 41$ 和43,求 $S(n)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "79. 对 $n = 40, 41$ 和43,求 $S(n)$."
+    },
+    {
+      "item_label": "80",
+      "ordinal_in_container": 83,
+      "item_type": "exercise",
+      "source_line_start": 829,
+      "source_line_end": 832,
+      "candidate_stem_md": "证明只要 $p$ 为素数,则 $S(p) = p$.\n\n设 $a(n)$ 为Smarandache函数的最小逆,即使得 $S(m) = n$ 的最小正整数 $m$. 换句话说,$a(n)$ 是序列 $S(1), S(2), \\cdots, S(k), \\cdots$ 中整数 $n$ 第一次出现的位置.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "80. 证明只要 $p$ 为素数,则 $S(p) = p$.\n\n设 $a(n)$ 为Smarandache函数的最小逆,即使得 $S(m) = n$ 的最小正整数 $m$. 换句话说,$a(n)$ 是序列 $S(1), S(2), \\cdots, S(k), \\cdots$ 中整数 $n$ 第一次出现的位置."
+    },
+    {
+      "item_label": "81",
+      "ordinal_in_container": 84,
+      "item_type": "exercise",
+      "source_line_start": 833,
+      "source_line_end": 835,
+      "candidate_stem_md": "对所有不超过11的正整数 $n$,求 $a(n)$.\n\n*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "81. 对所有不超过11的正整数 $n$,求 $a(n)$.\n\n*"
+    },
+    {
+      "item_label": "82",
+      "ordinal_in_container": 85,
+      "item_type": "exercise",
+      "source_line_start": 835,
+      "source_line_end": 836,
+      "candidate_stem_md": "求 $a(12)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "82. 求 $a(12)$."
+    },
+    {
+      "item_label": "83",
+      "ordinal_in_container": 86,
+      "item_type": "exercise",
+      "source_line_start": 837,
+      "source_line_end": 839,
+      "candidate_stem_md": "证明只要 $p$ 为素数,则 $a(p) = p$.\n\n设 $\\text{rad}(n)$ 是 $n$ 的素幂分解中所出现素数的乘积. 例如,$\\text{rad}(360) = \\text{rad}(2^3 \\cdot 3^2 \\cdot",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "83. 证明只要 $p$ 为素数,则 $a(p) = p$.\n\n设 $\\text{rad}(n)$ 是 $n$ 的素幂分解中所出现素数的乘积. 例如,$\\text{rad}(360) = \\text{rad}(2^3 \\cdot 3^2 \\cdot"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 87,
+      "item_type": "exercise",
+      "source_line_start": 839,
+      "source_line_end": 840,
+      "candidate_stem_md": "= 2 \\cdot 3 \\cdot 5 = 60$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5) = 2 \\cdot 3 \\cdot 5 = 60$."
+    },
+    {
+      "item_label": "84",
+      "ordinal_in_container": 88,
+      "item_type": "exercise",
+      "source_line_start": 841,
+      "source_line_end": 842,
+      "candidate_stem_md": "对 $n$ 的下列值求 $\\text{rad}(n)$.a) 300 b) 44 c) 44004 d) 128128",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "84. 对 $n$ 的下列值求 $\\text{rad}(n)$.a) 300 b) 44 c) 44004 d) 128128"
+    },
+    {
+      "item_label": "85",
+      "ordinal_in_container": 89,
+      "item_type": "exercise",
+      "source_line_start": 843,
+      "source_line_end": 844,
+      "candidate_stem_md": "证明当 $n$ 为正整数时,$\\text{rad}(n) = n$ 当且仅当 $n$ 是无平方因子的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "85. 证明当 $n$ 为正整数时,$\\text{rad}(n) = n$ 当且仅当 $n$ 是无平方因子的."
+    },
+    {
+      "item_label": "86",
+      "ordinal_in_container": 90,
+      "item_type": "exercise",
+      "source_line_start": 845,
+      "source_line_end": 846,
+      "candidate_stem_md": "当 $n$ 为正整数时,$\\text{rad}(n!)$ 的值是什么?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "86. 当 $n$ 为正整数时,$\\text{rad}(n!)$ 的值是什么?"
+    },
+    {
+      "item_label": "87",
+      "ordinal_in_container": 91,
+      "item_type": "exercise",
+      "source_line_start": 847,
+      "source_line_end": 852,
+      "candidate_stem_md": "对所有的正整数 $m$ 和 $n$,证明 $\\text{rad}(mn) \\leqslant \\text{rad}(n) \\text{rad}(m)$. 对哪些正整数 $m$ 和 $n$ 等式成立?\n\n下面六个习题建立了关于 $\\pi(x)$ 的大小的一些估计,$\\pi(x)$ 为小于或等于 $x$ 的素数个数. 这些结果最早由切比雪夫在19世纪给出证明.\n\n第3章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "87. 对所有的正整数 $m$ 和 $n$,证明 $\\text{rad}(mn) \\leqslant \\text{rad}(n) \\text{rad}(m)$. 对哪些正整数 $m$ 和 $n$ 等式成立?\n\n下面六个习题建立了关于 $\\pi(x)$ 的大小的一些估计,$\\pi(x)$ 为小于或等于 $x$ 的素数个数. 这些结果最早由切比雪夫在19世纪给出证明.\n\n第3章"
+    },
+    {
+      "item_label": "88",
+      "ordinal_in_container": 92,
+      "item_type": "exercise",
+      "source_line_start": 853,
+      "source_line_end": 854,
+      "candidate_stem_md": "设 $p$ 为素数,$n$ 为正整数. 证明 $\\binom{2n}{n}$ 恰好被 $p$ 整除 $(\\lfloor2n/p \\rfloor - 2\\lfloorn/p \\rfloor) + (\\lfloor2n/p^2 \\rfloor - 2\\lfloorn/p^2 \\rfloor) + \\cdots + (\\lfloor2n/p^t \\rfloor - 2\\lfloorn/p^t \\rfloor)$ 次,其中 $t = \\lfloor \\log_p2n \\rfloor$. 因此如果 $p'$ 整除 $\\binom{2n}{n}$,则 $p' \\leqslant 2n$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "88. 设 $p$ 为素数,$n$ 为正整数. 证明 $\\binom{2n}{n}$ 恰好被 $p$ 整除 $(\\lfloor2n/p \\rfloor - 2\\lfloorn/p \\rfloor) + (\\lfloor2n/p^2 \\rfloor - 2\\lfloorn/p^2 \\rfloor) + \\cdots + (\\lfloor2n/p^t \\rfloor - 2\\lfloorn/p^t \\rfloor)$ 次,其中 $t = \\lfloor \\log_p2n \\rfloor$. 因此如果 $p'$ 整除 $\\binom{2n}{n}$,则 $p' \\leqslant 2n$."
+    },
+    {
+      "item_label": "89",
+      "ordinal_in_container": 93,
+      "item_type": "exercise",
+      "source_line_start": 855,
+      "source_line_end": 858,
+      "candidate_stem_md": "利用习题88证明\n\n$$\\binom{2n}{n} \\leqslant (2n)^{\\pi(2n)}.$$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "89. 利用习题88证明\n\n$$\\binom{2n}{n} \\leqslant (2n)^{\\pi(2n)}.$$"
+    },
+    {
+      "item_label": "90",
+      "ordinal_in_container": 94,
+      "item_type": "exercise",
+      "source_line_start": 859,
+      "source_line_end": 860,
+      "candidate_stem_md": "证明在 $n$ 和 $2n$ 之间的所有素数的乘积介于 $\\binom{2n}{n}$ 和 $n^{\\pi(2n) - \\pi(n)}$ 之间.(提示:使用如下事实,即 $n$ 和 $2n$ 之间的每个素数都能够整除 $(2n)!$,而不能整除 $(n!)^2$.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "90. 证明在 $n$ 和 $2n$ 之间的所有素数的乘积介于 $\\binom{2n}{n}$ 和 $n^{\\pi(2n) - \\pi(n)}$ 之间.(提示:使用如下事实,即 $n$ 和 $2n$ 之间的每个素数都能够整除 $(2n)!$,而不能整除 $(n!)^2$.)"
+    },
+    {
+      "item_label": "91",
+      "ordinal_in_container": 95,
+      "item_type": "exercise",
+      "source_line_start": 861,
+      "source_line_end": 865,
+      "candidate_stem_md": "利用习题89和90来证明\n\n$$\\pi(2n) - \\pi(n) < n \\log 4 / \\log n.$$\n\n*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "91. 利用习题89和90来证明\n\n$$\\pi(2n) - \\pi(n) < n \\log 4 / \\log n.$$\n\n*"
+    },
+    {
+      "item_label": "92",
+      "ordinal_in_container": 96,
+      "item_type": "exercise",
+      "source_line_start": 865,
+      "source_line_end": 867,
+      "candidate_stem_md": "利用习题91来证明\n\n$$\\begin{aligned} \\pi(2n) &= (\\pi(2n) - \\pi(n)) + (\\pi(n) - \\pi(n/2)) + (\\pi(n/",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "92. 利用习题91来证明\n\n$$\\begin{aligned} \\pi(2n) &= (\\pi(2n) - \\pi(n)) + (\\pi(n) - \\pi(n/2)) + (\\pi(n/"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 97,
+      "item_type": "exercise",
+      "source_line_start": 867,
+      "source_line_end": 869,
+      "candidate_stem_md": "- \\pi(n/4)) \\\\ &+ \\cdots \\leqslant n \\log 64 / \\log n. \\end{aligned}$$\n\n*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2) - \\pi(n/4)) \\\\ &+ \\cdots \\leqslant n \\log 64 / \\log n. \\end{aligned}$$\n\n*"
+    },
+    {
+      "item_label": "93",
+      "ordinal_in_container": 98,
+      "item_type": "exercise",
+      "source_line_start": 869,
+      "source_line_end": 875,
+      "candidate_stem_md": "利用习题89和92来证明存在正常数 $c_1$ 和 $c_2$,使得\n\n$$c_1x / \\log x < \\pi(x) < c_2x / \\log x$$\n\n对所有 $x \\geqslant 2$ 成立. (将此结果与3.2节定理3.4所叙述的素数定理给出的更强的结论进行比较.)3.5节计算和程序设计练习计算和研究\n\n用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "93. 利用习题89和92来证明存在正常数 $c_1$ 和 $c_2$,使得\n\n$$c_1x / \\log x < \\pi(x) < c_2x / \\log x$$\n\n对所有 $x \\geqslant 2$ 成立. (将此结果与3.2节定理3.4所叙述的素数定理给出的更强的结论进行比较.)3.5节计算和程序设计练习计算和研究\n\n用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究."
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 99,
+      "item_type": "exercise",
+      "source_line_start": 875,
+      "source_line_end": 875,
+      "candidate_stem_md": "求8616460799; 1234567890; 111111111111和43854532213873的素因子分解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求8616460799; 1234567890; 111111111111和43854532213873的素因子分解."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 100,
+      "item_type": "exercise",
+      "source_line_start": 875,
+      "source_line_end": 875,
+      "candidate_stem_md": "当 $n$ 取值在某一范围内,比较形如 $4n+1$ 的素数和形如 $4n+3$ 的素数的个数. 你能给出关于这两数之间关系的一个猜想吗?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 当 $n$ 取值在某一范围内,比较形如 $4n+1$ 的素数和形如 $4n+3$ 的素数的个数. 你能给出关于这两数之间关系的一个猜想吗?"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 101,
+      "item_type": "exercise",
+      "source_line_start": 875,
+      "source_line_end": 877,
+      "candidate_stem_md": "当整数 $a$ 和 $b$ 的值在一定范围内,给定 $a$ 和 $b$ 的值,求形如 $an+b$ 的最小素数. 你能给出关于这种数的一个猜想吗?程序设计\n\n用Maple、Mathematica或选择一种语言编程完成以下问题:",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 当整数 $a$ 和 $b$ 的值在一定范围内,给定 $a$ 和 $b$ 的值,求形如 $an+b$ 的最小素数. 你能给出关于这种数的一个猜想吗?程序设计\n\n用Maple、Mathematica或选择一种语言编程完成以下问题:"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 102,
+      "item_type": "exercise",
+      "source_line_start": 877,
+      "source_line_end": 877,
+      "candidate_stem_md": "根据一个正整数的素因子分解求出它所有的正因子.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 根据一个正整数的素因子分解求出它所有的正因子."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 103,
+      "item_type": "exercise",
+      "source_line_start": 877,
+      "source_line_end": 877,
+      "candidate_stem_md": "根据两个正整数的素因子分解求出它们的所有最大公因子.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 根据两个正整数的素因子分解求出它们的所有最大公因子."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 104,
+      "item_type": "exercise",
+      "source_line_start": 877,
+      "source_line_end": 877,
+      "candidate_stem_md": "根据两个正整数的素因子分解求出它们的所有最小公倍数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 根据两个正整数的素因子分解求出它们的所有最小公倍数."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 105,
+      "item_type": "exercise",
+      "source_line_start": 877,
+      "source_line_end": 877,
+      "candidate_stem_md": "求 $n!$ 的十进制展开的末尾的零的个数,其中 $n$ 为正整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 求 $n!$ 的十进制展开的末尾的零的个数,其中 $n$ 为正整数."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 106,
+      "item_type": "exercise",
+      "source_line_start": 877,
+      "source_line_end": 877,
+      "candidate_stem_md": "求 $n!$ 的素因子分解,其中 $n$ 为正整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 求 $n!$ 的素因子分解,其中 $n$ 为正整数."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 107,
+      "item_type": "exercise",
+      "source_line_start": 877,
+      "source_line_end": 943,
+      "candidate_stem_md": "6因子分解法和费马数\n\n由算术基本定理,我们知道每一个正整数可以被唯一地写成一些素数的积. 在这一节我们将讨论如何确定这个因子分解,并且介绍几种因子分解的方法. 整数的因子分解在数学研究领域是非常活跃的,特别是因为它在密码学方面十分重要,这一点会在第8章中看到. 在那一章中我们\n\n素数和最大公因子\n\n将会知道RSA公钥密码系统的安全性是基于整数的因子分解比寻找大素数要难得多的这一事实.在我们讨论现今的因子分解算法之前,首先考虑一种最直接的分解整数的方法,叫做试除法. 我们将会解释为什么它不是十分有效. 回忆定理3.2,$n$ 是一个素数或者存在一个不超过 $\\sqrt{n}$ 的素数因子. 因此,当我们依次用不超过 $\\sqrt{n}$ 的素数2, 3, 5... 去除 $n$ 的时候,得到 $p_1$ 是 $n$ 的素数因子或者 $n$ 是素数. 如果我们找到了 $n$ 的素数因子 $p_1$,那么下面找 $n_1 = n/p_1$ 的素数因子,从素数 $p_1$ 开始搜索,因为 $n_1$ 没有比 $p_1$ 小的素数因子且任何一个 $n_1$ 的因子也是 $n$ 的因子. 如有必要继续用不超过 $\\sqrt{n_1}$ 的素数来试除 $n_1$,继续这种算法,一步步进行,最终求得 $n$ 的因子分解中的所有素因子.\n\n例3.22设 $n = 42\\,833$. 我们注意 $n$ 不能被2, 3和5整除,但是 $7 \\mid n$. 得到\n\n$$42\\,833 = 7 \\cdot 6119.$$\n\n试除法表明6119不能被7, 11, 13, 17, 19, 23整除. 然而我们得到\n\n$$6119 = 29 \\cdot 211.$$\n\n因为 $29 \\geqslant \\sqrt{211}$,于是知道211是素数. 我们得到了42833的因子分解:$42\\,833 = 7 \\cdot 29 \\cdot 211$.$\\blacktriangleleft$\n\n但遗憾的是这个求整数的素因子分解的方法效率很低. 用它分解一个整数 $N$,可能需要做 $\\pi(\\sqrt{N})$ 次除法(假设我们已经知道不超过 $\\sqrt{N}$ 的所有素数),那么需要 $\\sqrt{N}\\log N$ 的相同数量的位运算,因为由素数定理,$\\pi(\\sqrt{N})$ 近似的等于 $\\sqrt{N}/\\log \\sqrt{N} = 2\\sqrt{N}/\\log N$,并且由定理2.7,这些除法共需要 $O(\\log^2N)$ 次的位运算.\n\n现代的因子分解法\n\n数学家们已经致力于整数的因子分解这个问题很长时间了. 在17世纪,费马(PierredeFermat)给出了一种因子分解的方法,这个方法是基于将一个合数表示成两个平方数的差的形式. 这个方法在理论和某些实际应用中是相当重要的,但是它本身并不是一个十分有效的方法. 本节后面将会讨论费马的这一因子分解方法.\n\n> 皮埃尔·德·费马(Pierredefermat, 1601—1665)是位专职的律师. 他是法国Toulouse省立议会的著名法律专家. 费马大概是历史上最有名的业余数学家. 他几乎没发表一篇有关他的数学发现的文章,但是他跟同时期的许多数学家都有过通信. 从他的通信中,尤其是跟法国修道士梅森(将在第6章讨论),我们了解了很多他对数学的贡献. 费马是解析几何的创建人之一. 而且,他还奠定了微积分的基础. 费马和帕斯卡一道奠定了概率学的数学基础. 我们从费马在丢番图的书的空白处所做的批注可以了解他的一些发现. 他的儿子找到了这本写有批注的书,并且将其出版发行,由此其他的数学家才得以了解费马的工作.\n\n自从1970年以来,很多新的因子分解方法被提出来,并在现代强大的计算机上实现了算法,一些之前的难以处理的数现在可以被分解了. 我们将会介绍这些新方法中简单的几种. 然\n\n第3章\n\n而最强大的因子分解方法是非常复杂的. 它们已经超出了这本书的范围, 但是我们会讨论它们所能分解的整数的大小.\n\n在近期的因子分解的方法中(在近25年里提出来的)有几种是由波拉德(J. M. Pollard)给出的, 包括波拉德$\\rho$方法(在4.6节中讨论)和波拉德$p-1$方法(在6.1节中讨论). 一般而言, 这两种方法对于复杂的因子分解问题速度太慢了, 除非是被分解的数有特定的性质. 在12.5节中, 我们将会介绍另外一种用连分数来因子分解的方法. 由Morrison和Brillhart提出来的这种方法的一个变种, 是20世纪70年代用于分解大整数的主要方法. 这是第一个在次指数时间(subexponentialtime)内运行的因子分解算法, 这意味着分解一个整数$n$的所需要的位运算次数可以写成$n^{\\alpha(n)}$, 其中当$n$增大时, $\\alpha(n)$减小. 对于在一个次指数时间内运行的因子分解算法的位运算数, 我们给出一个有用的符号$L(a, b)$来描述它, 这意味着用这个算法来进行因子分解需要的位运算数是$O(\\exp(b(\\log n)^a (\\log \\log n)^{1-a}))$. ($L(a, b)$的精确定义实际上更复杂.) 这种由Morrison和Brillhart提出的连分数算法的变种使用了$L(1/2, \\sqrt{3/2})$次的位运算. 它最大的成功是在1970年分解了一个63位的整数.\n\n由CarlPomerance在1981年提出的二次筛法, 第一次使分解100位以上的一般整数成为可能. 这种方法在被提出来以后又进行了不少的改进, 它需要用$L(1/2, 1)$次的位运算. 它很大的一个成功是分解了一个被称为是RSA-129的129位的整数. 这个整数的因子分解被RSA密码系统的发明者称为是一个挑战, 而RSA密码系统将会在第8章中讨论. 目前, 最好的对大于115位的一般整数进行分解的算法是数域筛法(numberfieldsieve), 开始是由波拉德提出来的, 后来被Buhler、Lenstra和Pomerance改进, 它需要的位运算次数是$L(1/3, (64/9)^{1/3})$. 它的最大成功是在2003年初分解了一个被称为是RSA-160的160位的整数. 对于分解位数小于115位的整数, 二次筛法似乎依然比数域筛法要来得快.\n\n二次筛法和数域筛法(还有其他的方法)的一个重要特征是这些算法可以在很多计算机(或处理器)上并行运算. 这就使得很多成员可以同时分解同一个整数. (RSA-129和其他RSA的挑战数字的因式分解历史纪录见这一小节的最后.)\n\n将来我们可以分解多大的整数呢? 这个问题的答案要依赖于是否有更有效的算法(或者更多的是依赖于有多快)出现, 以及计算能力发展的速度. 一个有用的并常常被用来估计分解一个确定位数的整数所需的计算量是每秒百万条指令/年或者MIPS-年(一个MIPS-年表示在一年内经典的DECVAX11/780的计算能力. 尽管这个计算机已经过时, 但它仍被用来作为一个参考点. 奔腾PC的运算能力为数百个MIPS.)表3.2(来自[Od95]中的信息)表示使用数域筛法分解给定大小的整数所需的计算量(以MIPS-年为单位, 舍入到最接近的十的幂次). 团队成员可以一起工作, 投入数千甚至数百万的MIPS-年来分解特定的数. 因此尽管没有新算法的进展, 在下一个十年间, 还是有可能并不意外地看到200位, 或者250位的一般整数的因子分解.\n\n素数和最大公因子\n\n表3.2使用数域筛法分解整数所需的计算量| 数的十进制位数 | 所需大致MIPS-年 || :--- | :--- || 150 | $10^4$ || 225 | $10^8$ || 300 | $10^{11}$ || 450 | $10^{16}$ || 600 | $10^{20}$ |\n\n对于分解算法进一步的信息,我们推荐读者参考 [Br89], [Bi00], [Di84], [Gu75], [Od95], [Po84], [Po90], [Ri94], [Ru83], [WaSm87] 和 [Wi84].\n\n费马因子分解我们现在给出一个有趣但不总是有效的因子分解法. 这个方法是费马发现的,被称为费马因子分解法,它基于下面的引理.\n\n引理3.9如果 $n$ 是一个正的奇数,那么 $n$ 分解为两个正整数的积和表示成两个平方数的差是一一对应的.",
+      "candidate_solution_md": "证明令 $n$ 是正奇数,$n = ab$ 为分解成两个正整数的积,那么 $n$ 可以写成两个平方数的差,因为\n\n$$n = ab = s^2 - t^2,$$\n\n其中 $s = (a+b)/2, t = (a-b)/2$ 都是整数,因为 $a, b$ 都是奇数.反之,如果 $n$ 可以写成两个平方数的差,记为 $n = s^2 - t^2$,那么我们可以将 $n$ 分解为 $n = (s-t)(s+t)$.\n\n我们将一一对应关系的证明留给读者. $\\blacksquare$\n\n为了实现费马因子分解法,我们通过寻找形如 $x^2 - n$ 的完全平方数来求方程 $n = x^2 - y^2$ 的根. 因此,为了求 $n$ 的分解,我们在整数序列\n\n$$t^2 - n, (t+1)^2 - n, (t+2)^2 - n, \\cdots$$\n\n中寻找完全平方数,其中 $t$ 是大于 $\\sqrt{n}$ 的最小整数. 这个过程是有限终止的,这是因为平凡因子分解 $n = n \\cdot 1$ 可导出方程\n\n$$n = \\left(\\frac{n+1}{2}\\right)^2 - \\left(\\frac{n-1}{2}\\right)^2.$$\n\n> RSA分解挑战>> RSA分解挑战是一场挑战数学家们分解某些大数的竞赛. 第一个RSA挑战,来自于1977年MartinGardner在科学美国人这本杂志上的专栏文章,要求分解一个被称为是RSA-129的129位的整数. 当时悬赏100美元解密一条信息. 当这个129位的整数被分解时,这条信息就能很容易地被解密出来. 反之则不能. 17年过去了直到1994年这一挑战才得到回应. 使用二次筛法,600多人耗费了8个月完成了RSA-129的分解. 其计算量大约为5000百万指令每秒·年. RSA数据安全公司 (即第8章讨论的RSA密码系统专利拥有者) 的一个部门RSA实验室赞助了这一挑战. 如能分解挑战名单上的整数,则能获得现金奖励. 目前为止他们共为一些成功的因子分解发放了超过4万美元的奖金. 因子分解名单上的整数产生了一些世界纪录. 例如,1996年ArjenLenstra领导的一个小组用数域筛法分解了RSA-",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [],
+      "raw_md": "3.6因子分解法和费马数\n\n由算术基本定理,我们知道每一个正整数可以被唯一地写成一些素数的积. 在这一节我们将讨论如何确定这个因子分解,并且介绍几种因子分解的方法. 整数的因子分解在数学研究领域是非常活跃的,特别是因为它在密码学方面十分重要,这一点会在第8章中看到. 在那一章中我们\n\n素数和最大公因子\n\n将会知道RSA公钥密码系统的安全性是基于整数的因子分解比寻找大素数要难得多的这一事实.在我们讨论现今的因子分解算法之前,首先考虑一种最直接的分解整数的方法,叫做试除法. 我们将会解释为什么它不是十分有效. 回忆定理3.2,$n$ 是一个素数或者存在一个不超过 $\\sqrt{n}$ 的素数因子. 因此,当我们依次用不超过 $\\sqrt{n}$ 的素数2, 3, 5... 去除 $n$ 的时候,得到 $p_1$ 是 $n$ 的素数因子或者 $n$ 是素数. 如果我们找到了 $n$ 的素数因子 $p_1$,那么下面找 $n_1 = n/p_1$ 的素数因子,从素数 $p_1$ 开始搜索,因为 $n_1$ 没有比 $p_1$ 小的素数因子且任何一个 $n_1$ 的因子也是 $n$ 的因子. 如有必要继续用不超过 $\\sqrt{n_1}$ 的素数来试除 $n_1$,继续这种算法,一步步进行,最终求得 $n$ 的因子分解中的所有素因子.\n\n例3.22设 $n = 42\\,833$. 我们注意 $n$ 不能被2, 3和5整除,但是 $7 \\mid n$. 得到\n\n$$42\\,833 = 7 \\cdot 6119.$$\n\n试除法表明6119不能被7, 11, 13, 17, 19, 23整除. 然而我们得到\n\n$$6119 = 29 \\cdot 211.$$\n\n因为 $29 \\geqslant \\sqrt{211}$,于是知道211是素数. 我们得到了42833的因子分解:$42\\,833 = 7 \\cdot 29 \\cdot 211$.$\\blacktriangleleft$\n\n但遗憾的是这个求整数的素因子分解的方法效率很低. 用它分解一个整数 $N$,可能需要做 $\\pi(\\sqrt{N})$ 次除法(假设我们已经知道不超过 $\\sqrt{N}$ 的所有素数),那么需要 $\\sqrt{N}\\log N$ 的相同数量的位运算,因为由素数定理,$\\pi(\\sqrt{N})$ 近似的等于 $\\sqrt{N}/\\log \\sqrt{N} = 2\\sqrt{N}/\\log N$,并且由定理2.7,这些除法共需要 $O(\\log^2N)$ 次的位运算.\n\n现代的因子分解法\n\n数学家们已经致力于整数的因子分解这个问题很长时间了. 在17世纪,费马(PierredeFermat)给出了一种因子分解的方法,这个方法是基于将一个合数表示成两个平方数的差的形式. 这个方法在理论和某些实际应用中是相当重要的,但是它本身并不是一个十分有效的方法. 本节后面将会讨论费马的这一因子分解方法.\n\n> 皮埃尔·德·费马(Pierredefermat, 1601—1665)是位专职的律师. 他是法国Toulouse省立议会的著名法律专家. 费马大概是历史上最有名的业余数学家. 他几乎没发表一篇有关他的数学发现的文章,但是他跟同时期的许多数学家都有过通信. 从他的通信中,尤其是跟法国修道士梅森(将在第6章讨论),我们了解了很多他对数学的贡献. 费马是解析几何的创建人之一. 而且,他还奠定了微积分的基础. 费马和帕斯卡一道奠定了概率学的数学基础. 我们从费马在丢番图的书的空白处所做的批注可以了解他的一些发现. 他的儿子找到了这本写有批注的书,并且将其出版发行,由此其他的数学家才得以了解费马的工作.\n\n自从1970年以来,很多新的因子分解方法被提出来,并在现代强大的计算机上实现了算法,一些之前的难以处理的数现在可以被分解了. 我们将会介绍这些新方法中简单的几种. 然\n\n第3章\n\n而最强大的因子分解方法是非常复杂的. 它们已经超出了这本书的范围, 但是我们会讨论它们所能分解的整数的大小.\n\n在近期的因子分解的方法中(在近25年里提出来的)有几种是由波拉德(J. M. Pollard)给出的, 包括波拉德$\\rho$方法(在4.6节中讨论)和波拉德$p-1$方法(在6.1节中讨论). 一般而言, 这两种方法对于复杂的因子分解问题速度太慢了, 除非是被分解的数有特定的性质. 在12.5节中, 我们将会介绍另外一种用连分数来因子分解的方法. 由Morrison和Brillhart提出来的这种方法的一个变种, 是20世纪70年代用于分解大整数的主要方法. 这是第一个在次指数时间(subexponentialtime)内运行的因子分解算法, 这意味着分解一个整数$n$的所需要的位运算次数可以写成$n^{\\alpha(n)}$, 其中当$n$增大时, $\\alpha(n)$减小. 对于在一个次指数时间内运行的因子分解算法的位运算数, 我们给出一个有用的符号$L(a, b)$来描述它, 这意味着用这个算法来进行因子分解需要的位运算数是$O(\\exp(b(\\log n)^a (\\log \\log n)^{1-a}))$. ($L(a, b)$的精确定义实际上更复杂.) 这种由Morrison和Brillhart提出的连分数算法的变种使用了$L(1/2, \\sqrt{3/2})$次的位运算. 它最大的成功是在1970年分解了一个63位的整数.\n\n由CarlPomerance在1981年提出的二次筛法, 第一次使分解100位以上的一般整数成为可能. 这种方法在被提出来以后又进行了不少的改进, 它需要用$L(1/2, 1)$次的位运算. 它很大的一个成功是分解了一个被称为是RSA-129的129位的整数. 这个整数的因子分解被RSA密码系统的发明者称为是一个挑战, 而RSA密码系统将会在第8章中讨论. 目前, 最好的对大于115位的一般整数进行分解的算法是数域筛法(numberfieldsieve), 开始是由波拉德提出来的, 后来被Buhler、Lenstra和Pomerance改进, 它需要的位运算次数是$L(1/3, (64/9)^{1/3})$. 它的最大成功是在2003年初分解了一个被称为是RSA-160的160位的整数. 对于分解位数小于115位的整数, 二次筛法似乎依然比数域筛法要来得快.\n\n二次筛法和数域筛法(还有其他的方法)的一个重要特征是这些算法可以在很多计算机(或处理器)上并行运算. 这就使得很多成员可以同时分解同一个整数. (RSA-129和其他RSA的挑战数字的因式分解历史纪录见这一小节的最后.)\n\n将来我们可以分解多大的整数呢? 这个问题的答案要依赖于是否有更有效的算法(或者更多的是依赖于有多快)出现, 以及计算能力发展的速度. 一个有用的并常常被用来估计分解一个确定位数的整数所需的计算量是每秒百万条指令/年或者MIPS-年(一个MIPS-年表示在一年内经典的DECVAX11/780的计算能力. 尽管这个计算机已经过时, 但它仍被用来作为一个参考点. 奔腾PC的运算能力为数百个MIPS.)表3.2(来自[Od95]中的信息)表示使用数域筛法分解给定大小的整数所需的计算量(以MIPS-年为单位, 舍入到最接近的十的幂次). 团队成员可以一起工作, 投入数千甚至数百万的MIPS-年来分解特定的数. 因此尽管没有新算法的进展, 在下一个十年间, 还是有可能并不意外地看到200位, 或者250位的一般整数的因子分解.\n\n素数和最大公因子\n\n表3.2使用数域筛法分解整数所需的计算量| 数的十进制位数 | 所需大致MIPS-年 || :--- | :--- || 150 | $10^4$ || 225 | $10^8$ || 300 | $10^{11}$ || 450 | $10^{16}$ || 600 | $10^{20}$ |\n\n对于分解算法进一步的信息,我们推荐读者参考 [Br89], [Bi00], [Di84], [Gu75], [Od95], [Po84], [Po90], [Ri94], [Ru83], [WaSm87] 和 [Wi84].\n\n费马因子分解我们现在给出一个有趣但不总是有效的因子分解法. 这个方法是费马发现的,被称为费马因子分解法,它基于下面的引理.\n\n引理3.9如果 $n$ 是一个正的奇数,那么 $n$ 分解为两个正整数的积和表示成两个平方数的差是一一对应的.\n\n证明令 $n$ 是正奇数,$n = ab$ 为分解成两个正整数的积,那么 $n$ 可以写成两个平方数的差,因为\n\n$$n = ab = s^2 - t^2,$$\n\n其中 $s = (a+b)/2, t = (a-b)/2$ 都是整数,因为 $a, b$ 都是奇数.反之,如果 $n$ 可以写成两个平方数的差,记为 $n = s^2 - t^2$,那么我们可以将 $n$ 分解为 $n = (s-t)(s+t)$.\n\n我们将一一对应关系的证明留给读者. $\\blacksquare$\n\n为了实现费马因子分解法,我们通过寻找形如 $x^2 - n$ 的完全平方数来求方程 $n = x^2 - y^2$ 的根. 因此,为了求 $n$ 的分解,我们在整数序列\n\n$$t^2 - n, (t+1)^2 - n, (t+2)^2 - n, \\cdots$$\n\n中寻找完全平方数,其中 $t$ 是大于 $\\sqrt{n}$ 的最小整数. 这个过程是有限终止的,这是因为平凡因子分解 $n = n \\cdot 1$ 可导出方程\n\n$$n = \\left(\\frac{n+1}{2}\\right)^2 - \\left(\\frac{n-1}{2}\\right)^2.$$\n\n> RSA分解挑战>> RSA分解挑战是一场挑战数学家们分解某些大数的竞赛. 第一个RSA挑战,来自于1977年MartinGardner在科学美国人这本杂志上的专栏文章,要求分解一个被称为是RSA-129的129位的整数. 当时悬赏100美元解密一条信息. 当这个129位的整数被分解时,这条信息就能很容易地被解密出来. 反之则不能. 17年过去了直到1994年这一挑战才得到回应. 使用二次筛法,600多人耗费了8个月完成了RSA-129的分解. 其计算量大约为5000百万指令每秒·年. RSA数据安全公司 (即第8章讨论的RSA密码系统专利拥有者) 的一个部门RSA实验室赞助了这一挑战. 如能分解挑战名单上的整数,则能获得现金奖励. 目前为止他们共为一些成功的因子分解发放了超过4万美元的奖金. 因子分解名单上的整数产生了一些世界纪录. 例如,1996年ArjenLenstra领导的一个小组用数域筛法分解了RSA-"
+    },
+    {
+      "item_label": "130",
+      "ordinal_in_container": 108,
+      "item_type": "exercise",
+      "source_line_start": 943,
+      "source_line_end": 947,
+      "candidate_stem_md": "花费的计算量大约是750百万指令每秒·年. 在1999年人们用数域筛法分解了RSA-140和RSA-155,计算量分别为2000百万指令每秒·年和8000百万指令每秒·年. 目前非特殊整数的分解纪录是2003年4月完成的RSA-160的因子分解.\n\n第3章\n\n例3.23我们使用费马因子分解法分解",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "130. 花费的计算量大约是750百万指令每秒·年. 在1999年人们用数域筛法分解了RSA-140和RSA-155,计算量分别为2000百万指令每秒·年和8000百万指令每秒·年. 目前非特殊整数的分解纪录是2003年4月完成的RSA-160的因子分解.\n\n第3章\n\n例3.23我们使用费马因子分解法分解"
+    },
+    {
+      "item_label": "6077",
+      "ordinal_in_container": 109,
+      "item_type": "exercise",
+      "source_line_start": 947,
+      "source_line_end": 955,
+      "candidate_stem_md": "由于 $77 < \\sqrt{6077} < 78$, 我们在序列\n\n$$78^2 - 6077 = 7$$\n\n79^2 - 6077 = 164\n\n$$80^2 - 6077 = 323$$\n\n81^2 - 6077 = 484 = 22^2$$中寻找完全平方数. 由于 $6077 = 81^2 - 22^2$, 我们得到 $6077 = (81 - 22)(81 +",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6077. 由于 $77 < \\sqrt{6077} < 78$, 我们在序列\n\n$$78^2 - 6077 = 7$$\n\n79^2 - 6077 = 164\n\n$$80^2 - 6077 = 323$$\n\n81^2 - 6077 = 484 = 22^2$$中寻找完全平方数. 由于 $6077 = 81^2 - 22^2$, 我们得到 $6077 = (81 - 22)(81 +"
+    },
+    {
+      "item_label": "22",
+      "ordinal_in_container": 110,
+      "item_type": "exercise",
+      "source_line_start": 955,
+      "source_line_end": 981,
+      "candidate_stem_md": "= 59 \\cdot 103$. $\\blacktriangleleft$\n\n不幸的是, 费马因子分解的效率是非常低的. 使用这种方法去分解 $n$, 可能需要检查 $(n+1)/2 - \\lfloor\\sqrt{n}\\rfloor$ 个整数来确定它们是否为完全平方数. 费马因子分解在用来分解一个具有两个相似大小的因子的整数时最有效. 尽管费马因子分解很少被用来分解大整数, 但是它的基本思想是计算机计算中广泛使用的很多更有效因子分解算法的基础.\n\n费马数\n\n整数 $F_n = 2^{2^n} + 1$ 被称为费马数. 费马猜想这些整数都是素数. 事实上, 前面的几个都是素数, 例如 $F_0 = 3$, $F_1 = 5$, $F_2 = 17$, $F_3 = 257$, $F_4 = 65\\,537$. 很不幸, $F_5 = 2^{2^5} + 1$ 是合数, 我们现在证明这一点.\n\n例3.24费马数 $F_5 = 2^{2^5} + 1$ 能够被641整除. 我们可以通过使用一些不是很明显的观察结果而不是实际地做除法来证明 $641 \\mid F_5$. 注意\n\n$$641 = 5 \\cdot 2^7 + 1 = 2^4 + 5^4.$$\n\n因此,\n\n$$\\begin{aligned}2^{2^5} + 1 &= 2^{32} + 1 = 2^4 \\cdot 2^{28} + 1 = (641 - 5^4)2^{28} + 1 \\\\&= 641 \\cdot 2^{28} - (5 \\cdot 2^7)^4 + 1 = 641 \\cdot 2^{28} - (641 - 1)^4 + 1 \\\\&= 641(2^{28} - 641^3 + 4 \\cdot 641^2 - 6 \\cdot 641 + 4).\\end{aligned}$$\n\n从而, 我们得到 $641 \\mid F_5$. $\\blacktriangleleft$\n\n下面的结果在费马数因子分解中起着重要的辅助作用.\n\n定理3.20费马数 $F_n = 2^{2^n} + 1$ 的每个素因子都形如 $2^{n+2}k + 1$.\n\n定理3.20的证明在第11章中作为一个习题出现. 这里, 我们指出定理3.20在确定费马数的因子分解中是多么的有用.\n\n例3.25从定理3.20, 我们知道 $F_3 = 2^{2^3} + 1 = 257$ 的每个素因子一定形如 $2^5k + 1 = 32 \\cdot k + 1$. 因为不存在小于或等于 $\\sqrt{257}$ 的这种形式的素数, 我们得到结论 $F_3 = 257$ 为素数. $\\blacktriangleleft$\n\n例3.26在分解 $F_6 = 2^{2^6} + 1$ 时, 我们应用定理3.20看到它的所有素因子的形式都是 $2^8k + 1 = 256 \\cdot k + 1$. 因此我们只需要用不超过 $\\sqrt{F_6}$ 的形如 $256 \\cdot k + 1$ 的素数去做 $F_6$ 的除法检验即可. 在大量的计算后, 我们发现当 $k = 1071$ 时, 得到一个素因子, 即 $274\\,177 = (256 \\cdot 1071 +",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "22) = 59 \\cdot 103$. $\\blacktriangleleft$\n\n不幸的是, 费马因子分解的效率是非常低的. 使用这种方法去分解 $n$, 可能需要检查 $(n+1)/2 - \\lfloor\\sqrt{n}\\rfloor$ 个整数来确定它们是否为完全平方数. 费马因子分解在用来分解一个具有两个相似大小的因子的整数时最有效. 尽管费马因子分解很少被用来分解大整数, 但是它的基本思想是计算机计算中广泛使用的很多更有效因子分解算法的基础.\n\n费马数\n\n整数 $F_n = 2^{2^n} + 1$ 被称为费马数. 费马猜想这些整数都是素数. 事实上, 前面的几个都是素数, 例如 $F_0 = 3$, $F_1 = 5$, $F_2 = 17$, $F_3 = 257$, $F_4 = 65\\,537$. 很不幸, $F_5 = 2^{2^5} + 1$ 是合数, 我们现在证明这一点.\n\n例3.24费马数 $F_5 = 2^{2^5} + 1$ 能够被641整除. 我们可以通过使用一些不是很明显的观察结果而不是实际地做除法来证明 $641 \\mid F_5$. 注意\n\n$$641 = 5 \\cdot 2^7 + 1 = 2^4 + 5^4.$$\n\n因此,\n\n$$\\begin{aligned}2^{2^5} + 1 &= 2^{32} + 1 = 2^4 \\cdot 2^{28} + 1 = (641 - 5^4)2^{28} + 1 \\\\&= 641 \\cdot 2^{28} - (5 \\cdot 2^7)^4 + 1 = 641 \\cdot 2^{28} - (641 - 1)^4 + 1 \\\\&= 641(2^{28} - 641^3 + 4 \\cdot 641^2 - 6 \\cdot 641 + 4).\\end{aligned}$$\n\n从而, 我们得到 $641 \\mid F_5$. $\\blacktriangleleft$\n\n下面的结果在费马数因子分解中起着重要的辅助作用.\n\n定理3.20费马数 $F_n = 2^{2^n} + 1$ 的每个素因子都形如 $2^{n+2}k + 1$.\n\n定理3.20的证明在第11章中作为一个习题出现. 这里, 我们指出定理3.20在确定费马数的因子分解中是多么的有用.\n\n例3.25从定理3.20, 我们知道 $F_3 = 2^{2^3} + 1 = 257$ 的每个素因子一定形如 $2^5k + 1 = 32 \\cdot k + 1$. 因为不存在小于或等于 $\\sqrt{257}$ 的这种形式的素数, 我们得到结论 $F_3 = 257$ 为素数. $\\blacktriangleleft$\n\n例3.26在分解 $F_6 = 2^{2^6} + 1$ 时, 我们应用定理3.20看到它的所有素因子的形式都是 $2^8k + 1 = 256 \\cdot k + 1$. 因此我们只需要用不超过 $\\sqrt{F_6}$ 的形如 $256 \\cdot k + 1$ 的素数去做 $F_6$ 的除法检验即可. 在大量的计算后, 我们发现当 $k = 1071$ 时, 得到一个素因子, 即 $274\\,177 = (256 \\cdot 1071 +"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 111,
+      "item_type": "exercise",
+      "source_line_start": 981,
+      "source_line_end": 995,
+      "candidate_stem_md": "\\mid F_6$. $\\blacktriangleleft$\n\n费马数分解在费马数的因子分解方面, 人们付出了巨大的努力. 然而直到现在, 还没有发现新的费马素数(大于 $F_4$ 的). 一些数学家相信不存在其他的费马素数. 我们将要在第11章\n\n素数和最大公因子\n\n给出关于费马数的一个素性检验法,它被用来证明许多费马数为合数.(当使用这样的测试时,没有必要使用试除法来检验一个数能否被不超过它的平方根的素数整除.)\n\n在本书完成时(2004),已知一共有214个费马数为合数. 但是其中只有七个费马数的完全因子分解是清楚的:$F_5, F_6, F_7, F_8, F_9, F_{10}$ 和 $F_{11}$. 费马数 $F_9$ 是155位的十进制数,1990年由MarkManasse和ArjenLenstra使用数域筛法进行了分解,数域筛法可以把一个整数的分解问题转化为许多个较小的分解问题,并可以并行计算. 尽管Manasse和Lenstra将分解 $F_9$ 的大量计算分给了数百名数学家和计算机科学家,但是仍然花费了大概两个月的时间来完成计算.(关于 $F_9$ 的因子分解细节,请参看 [Ci90].)\n\n$F_{11}$ 的素因子分解于1989年由RichardBrent给出,使用的分解算法被称为椭圆曲线算法(详细描述见 [Br89]). 在 $F_{11}$ 中共有617位十进制数字,且 $F_{11} = 319\\,489 \\cdot 974\\,849 \\cdot P_{21} \\cdot P_{22} \\cdot P_{564}$,其中 $P_{21}, P_{22}$ 和 $P_{564}$ 分别是21, 22和564位的素数. 直到1995年Brent才完成了 $F_{10}$ 的分解. 他应用椭圆曲线分解发现 $F_{10} = 45\\,592\\,577 \\cdot 6\\,487\\,031\\,809 \\cdot P_{40} \\cdot P_{252}$,其中 $P_{40}$ 和 $P_{252}$ 分别40和252位的素数.\n\n我们知道很多费马数是合数,这是因为使用一些像定理3.20的结果,至少发现了这些数的一个素因子. 我们也知道当 $n=14, 20, 22$ 和24时,$F_n$ 是合数,但是这些数的因子还没有被发现. 已知的使得 $F_n$ 为合数的最大的 $n$ 为 $n=2\\,478\\,782$. ($F_{382\\,447}$ 是被证明超过100000位的第一个为合数的费马数,这是在1999年7月被证明的.) $F_{33}$ 是现在还没有被证明是合数的最小费马数,如果它确实是合数. 由于计算机软件和硬件的稳步发展,我们可以期待关于费马数的本质的新结果以及它们的因子分解将以良好的速度被发现.\n\n费马数的因子分解是由美国数学会资助的Cunningham项目的一部分. 这个项目以A. J. Cunningham的名字命名,致力于建立一个形如 $b^n \\pm1$ 的整数的所有已知的因子表,其中 $b=2, 3, 5, 6, 7, 10, 11$ 和",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) \\mid F_6$. $\\blacktriangleleft$\n\n费马数分解在费马数的因子分解方面, 人们付出了巨大的努力. 然而直到现在, 还没有发现新的费马素数(大于 $F_4$ 的). 一些数学家相信不存在其他的费马素数. 我们将要在第11章\n\n素数和最大公因子\n\n给出关于费马数的一个素性检验法,它被用来证明许多费马数为合数.(当使用这样的测试时,没有必要使用试除法来检验一个数能否被不超过它的平方根的素数整除.)\n\n在本书完成时(2004),已知一共有214个费马数为合数. 但是其中只有七个费马数的完全因子分解是清楚的:$F_5, F_6, F_7, F_8, F_9, F_{10}$ 和 $F_{11}$. 费马数 $F_9$ 是155位的十进制数,1990年由MarkManasse和ArjenLenstra使用数域筛法进行了分解,数域筛法可以把一个整数的分解问题转化为许多个较小的分解问题,并可以并行计算. 尽管Manasse和Lenstra将分解 $F_9$ 的大量计算分给了数百名数学家和计算机科学家,但是仍然花费了大概两个月的时间来完成计算.(关于 $F_9$ 的因子分解细节,请参看 [Ci90].)\n\n$F_{11}$ 的素因子分解于1989年由RichardBrent给出,使用的分解算法被称为椭圆曲线算法(详细描述见 [Br89]). 在 $F_{11}$ 中共有617位十进制数字,且 $F_{11} = 319\\,489 \\cdot 974\\,849 \\cdot P_{21} \\cdot P_{22} \\cdot P_{564}$,其中 $P_{21}, P_{22}$ 和 $P_{564}$ 分别是21, 22和564位的素数. 直到1995年Brent才完成了 $F_{10}$ 的分解. 他应用椭圆曲线分解发现 $F_{10} = 45\\,592\\,577 \\cdot 6\\,487\\,031\\,809 \\cdot P_{40} \\cdot P_{252}$,其中 $P_{40}$ 和 $P_{252}$ 分别40和252位的素数.\n\n我们知道很多费马数是合数,这是因为使用一些像定理3.20的结果,至少发现了这些数的一个素因子. 我们也知道当 $n=14, 20, 22$ 和24时,$F_n$ 是合数,但是这些数的因子还没有被发现. 已知的使得 $F_n$ 为合数的最大的 $n$ 为 $n=2\\,478\\,782$. ($F_{382\\,447}$ 是被证明超过100000位的第一个为合数的费马数,这是在1999年7月被证明的.) $F_{33}$ 是现在还没有被证明是合数的最小费马数,如果它确实是合数. 由于计算机软件和硬件的稳步发展,我们可以期待关于费马数的本质的新结果以及它们的因子分解将以良好的速度被发现.\n\n费马数的因子分解是由美国数学会资助的Cunningham项目的一部分. 这个项目以A. J. Cunningham的名字命名,致力于建立一个形如 $b^n \\pm1$ 的整数的所有已知的因子表,其中 $b=2, 3, 5, 6, 7, 10, 11$ 和"
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 112,
+      "item_type": "exercise",
+      "source_line_start": 995,
+      "source_line_end": 1015,
+      "candidate_stem_md": "A. J. Cunningham是英国军队的陆军上校,他于20世纪早期编辑了一个这类整数的因子表. 1988年的因子表包含在 [Br88] 中;该项目现在的情况可以在互联网上查到. 人们对形如 $b^n \\pm1$ 的数有特殊的兴趣,这是因为他们在生成伪随机数中的重要性(见第10章),在抽象代数及在数论中的重要性.\n\n与Cunningham项目相关,一个需要被分解的“十大悬赏”数的列表由普渡大学的SamuelWagstaff保存着. 例如,直到1990年 $F_9$ 被分解之前,它一直在这个表中. 随着分解技术和计算能力的发展,越来越大的数进入了这个列表中. 在20世纪80年代早期,最大的整数介于50至70位之间,在20世纪90年代早期,介于90至130位之间,而今天最大整数已经是介于190至200位之间了.\n\n利用费马数证明素数的无穷性利用费马数证明存在无穷多的素数是有可能的. 我们从证明两个不同的费马数是互素的开始. 这将会用到下面的引理.\n\n引理3.10设 $F_k = 2^{2^k} + 1$ 表示第 $k$ 个费马数,这里 $k$ 为非负整数. 那么对于所有正整数 $n$,我们有\n\n$$F_0F_1F_2 \\cdotsF_{n-1} = F_n - 2.$$",
+      "candidate_solution_md": "证明我们将使用数学归纳法证明这一引理. 对于 $n=1$,等式为\n\n第3章\n\n$F_0 = F_1 - 2$.这显然是正确的,因为 $F_0=3, F_1=5$. 此时,让我们假设等式对正整数 $n$ 成立,即\n\n$$F_0F_1F_2 \\cdotsF_{n-1} = F_n - 2.$$\n\n由这个假设,我们很容易证明等式对整数 $n+1$ 成立,因为\n\n$$\\begin{aligned}F_0F_1F_2 \\cdotsF_{n-1} F_n &= (F_0F_1F_2 \\cdotsF_{n-1}) F_n \\\\&= (F_n -",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [],
+      "raw_md": "12. A. J. Cunningham是英国军队的陆军上校,他于20世纪早期编辑了一个这类整数的因子表. 1988年的因子表包含在 [Br88] 中;该项目现在的情况可以在互联网上查到. 人们对形如 $b^n \\pm1$ 的数有特殊的兴趣,这是因为他们在生成伪随机数中的重要性(见第10章),在抽象代数及在数论中的重要性.\n\n与Cunningham项目相关,一个需要被分解的“十大悬赏”数的列表由普渡大学的SamuelWagstaff保存着. 例如,直到1990年 $F_9$ 被分解之前,它一直在这个表中. 随着分解技术和计算能力的发展,越来越大的数进入了这个列表中. 在20世纪80年代早期,最大的整数介于50至70位之间,在20世纪90年代早期,介于90至130位之间,而今天最大整数已经是介于190至200位之间了.\n\n利用费马数证明素数的无穷性利用费马数证明存在无穷多的素数是有可能的. 我们从证明两个不同的费马数是互素的开始. 这将会用到下面的引理.\n\n引理3.10设 $F_k = 2^{2^k} + 1$ 表示第 $k$ 个费马数,这里 $k$ 为非负整数. 那么对于所有正整数 $n$,我们有\n\n$$F_0F_1F_2 \\cdotsF_{n-1} = F_n - 2.$$\n\n证明我们将使用数学归纳法证明这一引理. 对于 $n=1$,等式为\n\n第3章\n\n$F_0 = F_1 - 2$.这显然是正确的,因为 $F_0=3, F_1=5$. 此时,让我们假设等式对正整数 $n$ 成立,即\n\n$$F_0F_1F_2 \\cdotsF_{n-1} = F_n - 2.$$\n\n由这个假设,我们很容易证明等式对整数 $n+1$ 成立,因为\n\n$$\\begin{aligned}F_0F_1F_2 \\cdotsF_{n-1} F_n &= (F_0F_1F_2 \\cdotsF_{n-1}) F_n \\\\&= (F_n -"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 113,
+      "item_type": "exercise",
+      "source_line_start": 1015,
+      "source_line_end": 1015,
+      "candidate_stem_md": "F_n = (2^{2^n} - 1)(2^{2^n} +",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2) F_n = (2^{2^n} - 1)(2^{2^n} +"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 114,
+      "item_type": "exercise",
+      "source_line_start": 1015,
+      "source_line_end": 1025,
+      "candidate_stem_md": "\\\\&= (2^{2^n})^2 - 1 = 2^{2^{n+1}} - 1 = F_{n+1} - 2.\\end{aligned}$$\n\n这样就推出了下面的定理.定理3.21设 $m$ 和 $n$ 为互异的非负整数. 则费马数 $F_m$ 和 $F_n$ 是互素的.证明假设 $m < n$. 由引理3.10,我们知道\n\n$$F_0F_1F_2 \\cdotsF_m \\cdotsF_{n-1} = F_n - 2.$$\n\n假定 $d$ 是 $F_m$ 与 $F_n$ 的公因子. 则定理1.8告诉我们\n\n$$d \\mid (F_n - F_0F_1F_2 \\cdotsF_m \\cdotsF_{n-1}) = 2.$$\n\n因此,$d=1$ 或者 $d=2$. 然而,由于 $F_m$ 和 $F_n$ 为奇数,$d$ 不可能等于",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) \\\\&= (2^{2^n})^2 - 1 = 2^{2^{n+1}} - 1 = F_{n+1} - 2.\\end{aligned}$$\n\n这样就推出了下面的定理.定理3.21设 $m$ 和 $n$ 为互异的非负整数. 则费马数 $F_m$ 和 $F_n$ 是互素的.证明假设 $m < n$. 由引理3.10,我们知道\n\n$$F_0F_1F_2 \\cdotsF_m \\cdotsF_{n-1} = F_n - 2.$$\n\n假定 $d$ 是 $F_m$ 与 $F_n$ 的公因子. 则定理1.8告诉我们\n\n$$d \\mid (F_n - F_0F_1F_2 \\cdotsF_m \\cdotsF_{n-1}) = 2.$$\n\n因此,$d=1$ 或者 $d=2$. 然而,由于 $F_m$ 和 $F_n$ 为奇数,$d$ 不可能等于"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 115,
+      "item_type": "exercise",
+      "source_line_start": 1025,
+      "source_line_end": 1028,
+      "candidate_stem_md": "因此,$d=1, (F_m, F_n) = 1$.\n\n应用费马数,现在我们给出存在无穷多个素数的另一证明. 首先,注意到根据3.1节中的引理3.1,每个费马数 $F_n$ 有一个素因子 $p_n$. 因为 $(F_m, F_n) = 1$,我们知道只要 $m \\neqn$,有 $p_m \\neqp_n$. 从而,可以推知存在无穷多个素数.费马素数与几何费马素数在几何学中很重要. 高斯对下面著名定理的证明可以在 [Or88] 中找到.定理3.22一个正规 $n$ 边形可用尺规来画出当且仅当 $n$ 是一个2的非负幂次与非负个不同费马素数的乘积.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 因此,$d=1, (F_m, F_n) = 1$.\n\n应用费马数,现在我们给出存在无穷多个素数的另一证明. 首先,注意到根据3.1节中的引理3.1,每个费马数 $F_n$ 有一个素因子 $p_n$. 因为 $(F_m, F_n) = 1$,我们知道只要 $m \\neqn$,有 $p_m \\neqp_n$. 从而,可以推知存在无穷多个素数.费马素数与几何费马素数在几何学中很重要. 高斯对下面著名定理的证明可以在 [Or88] 中找到.定理3.22一个正规 $n$ 边形可用尺规来画出当且仅当 $n$ 是一个2的非负幂次与非负个不同费马素数的乘积."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

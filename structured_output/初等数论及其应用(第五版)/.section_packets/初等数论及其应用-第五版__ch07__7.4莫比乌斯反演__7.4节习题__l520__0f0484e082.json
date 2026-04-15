@@ -1,0 +1,470 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 7,
+  "chapter_title": "乘性函数",
+  "section_title": "7.4莫比乌斯反演",
+  "container_title": "7.4节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第07章-乘性函数.md",
+  "source_line_start": 520,
+  "source_line_end": 552,
+  "raw_markdown": "1. 计算下面莫比乌斯函数的值.a) $\\mu(12)$b) $\\mu(15)$c) $\\mu(30)$d) $\\mu(50)$e) $\\mu(1001)$f) $\\mu(2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13)$g) $\\mu(10!)$2. 计算下面莫比乌斯函数的值.a) $\\mu(33)$b) $\\mu(105)$c) $\\mu(110)$d) $\\mu(740)$e) $\\mu(999)$f) $\\mu(3 \\cdot 7 \\cdot 13 \\cdot 19 \\cdot 23)$g) $\\mu(10!/(5!)^2)$3. 计算 $\\mu(n)$ 在 $100 \\leqslant n \\leqslant 110$ 处的值.4. 计算 $\\mu(n)$ 在 $1000 \\leqslant n \\leqslant 1010$ 处的值.5. 求出 $1 \\leqslant n \\leqslant 100$ 中所有满足 $\\mu(n) = 1$ 的整数 $n$.6. 求出 $100 \\leqslant n \\leqslant 200$ 中所有满足 $\\mu(n) = -1$ 的合数 $n$ 的值.Mertens函数 $M(n)$ 定义为 $M(n) = \\sum_{i=1}^n \\mu(i)$.\n\n乘性函数\n\n7. 计算在所有不超过10的正整数处的 $M(n)$ 的值.8. 计算 $M(100)$.9. 证明 $M(n)$ 是所有不超过 $n$ 且不含平方因子数中具有偶数个素因子的正整数的个数与具有奇数个素因子的正整数的个数之差.10. 证明:如果 $n$ 是一个正整数,那么 $\\mu(n)\\mu(n+1)\\mu(n+2)\\mu(n+3)=0$.11. 是否存在无穷个正整数 $n$ 使得 $\\mu(n)+\\mu(n+1)=0$,并给出证明.12. 是否存在无穷个正整数 $n$ 使得 $\\mu(n-1)+\\mu(n)+\\mu(n+1)=0$,并给出证明.13. 存在多少个连续整数使得对应的莫比乌斯函数 $\\mu(n)$ 非零?14. 存在多少个连续整数使得对应的莫比乌斯函数 $\\mu(n)$ 为零?15. 证明:如果 $n$ 是一个正整数,那么 $\\phi(n) = n \\sum_{d|n} \\mu(n)/d$.(提示:利用莫比乌斯反演公式.)16. 利用莫比乌斯反演公式和7.1节所述的等式 $n = \\sum_{d|n} \\phi(n/d)$,证明下面的结论.a) 对任意素数 $p$ 和正整数 $t$,$\\phi(p^t) = p^t - p^{t-1}$.b) $\\phi(n)$ 是乘性的.17. 假设 $f$ 是乘性函数且满足 $f(1)=1$,证明\n\n$$\\sum_{d|n} \\mu(d)f(d) = (1-f(p_1))(1-f(p_2))\\cdots(1-f(p_k)),$$\n\n其中 $n$ 的素数幂分解为 $n = p_1^{a_1}p_2^{a_2}\\cdotsp_k^{a_k}$.18. 利用习题17求出对所有正整数 $n$,$\\sum_{d|n} d\\mu(d)$ 的简单公式.19. 利用习题17求出对所有正整数 $n$,$\\sum_{d|n} \\mu(d)/d$ 的简单公式.20. 利用习题17求出对所有正整数 $n$,$\\sum_{d|n} \\mu(d)\\tau(d)$ 的简单公式.21. 利用习题17求出对所有正整数 $n$,$\\sum_{d|n} \\mu(d)\\sigma(d)$ 的简单公式.22. 设 $n$ 为正整数,证明\n\n$$\\prod_{d|n} \\mu(d) = \\begin{cases} -1, & \\text{如果 } n \\text{ 是素数}; \\\\ 0, & \\text{如果 } n \\text{ 含平方因子}; \\\\ 1, & \\text{如果 } n \\text{ 不含平方因子且是合数}. \\end{cases}$$\n\n23. 证明\n\n$$\\sum_{d|n} \\mu^2(d) = 2^{\\omega(n)},$$\n\n其中 $\\omega(n)$ 是 $n$ 中不同素因子的个数.24. 用习题23和莫比乌斯反演公式证明\n\n$$\\mu^2(n) = \\sum_{d|n} \\mu(d)2^{\\omega(n/d)}.$$\n\n25. 证明对任意正整数 $n$,$\\sum_{d|n} \\mu(d)\\lambda(d) = 2^{\\omega(n)}$,其中 $\\omega(n)$ 是 $n$ 中不同素因子的个数.(参看7.1节习题43前面导言中 $\\lambda(n)$ 的定义.)26. 证明对任意正整数 $n$,$\\sum_{d|n} \\lambda(n/d)2^{\\omega(d)} = 1$.习题27~29利用7.1节习题里定义的狄利克雷积和狄利克雷逆函数的概念,给出了莫比乌斯反演公式和定理7.17的一个证明.27. 证明莫比乌斯函数 $\\mu(n)$ 是 $\\nu(n)=1$ 的狄利克雷逆函数.\n\n第7章\n\n28. 用7.1节习题38和习题27证明莫比乌斯反演公式.29. 利用如果 $F=f * \\nu$, 其中对所有正整数 $n$, $\\nu=1$, 那么 $f=F * \\mu$, 证明定理7.17.Mangoldt函数 $\\Lambda$ 在正整数 $n$ 上定义为\n\n$$\\Lambda(n) = \\begin{cases} \\log p, & \\text{如果 } n=p^k, \\text{其中 } p \\text{ 是素数}, k \\text{ 是正整数}; \\\\ 0, & \\text{其他情形}. \\end{cases}$$\n\n30. 证明对任意正整数 $n$, $\\sum_{d|n} \\Lambda(d) = \\log n$.31. 用莫比乌斯反演公式和习题30证明\n\n$$\\Lambda(n) = - \\sum_{d|n} \\mu(d) \\log d.$$",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 521,
+      "source_line_end": 521,
+      "candidate_stem_md": "计算下面莫比乌斯函数的值.a) $\\mu(12)$b) $\\mu(15)$c) $\\mu(30)$d) $\\mu(50)$e) $\\mu(1001)$f) $\\mu(2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13)$g) $\\mu(10!)$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 计算下面莫比乌斯函数的值.a) $\\mu(12)$b) $\\mu(15)$c) $\\mu(30)$d) $\\mu(50)$e) $\\mu(1001)$f) $\\mu(2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13)$g) $\\mu(10!)$"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 521,
+      "source_line_end": 521,
+      "candidate_stem_md": "计算下面莫比乌斯函数的值.a) $\\mu(33)$b) $\\mu(105)$c) $\\mu(110)$d) $\\mu(740)$e) $\\mu(999)$f) $\\mu(3 \\cdot 7 \\cdot 13 \\cdot 19 \\cdot 23)$g) $\\mu(10!/(5!)^2)$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 计算下面莫比乌斯函数的值.a) $\\mu(33)$b) $\\mu(105)$c) $\\mu(110)$d) $\\mu(740)$e) $\\mu(999)$f) $\\mu(3 \\cdot 7 \\cdot 13 \\cdot 19 \\cdot 23)$g) $\\mu(10!/(5!)^2)$"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 521,
+      "source_line_end": 521,
+      "candidate_stem_md": "计算 $\\mu(n)$ 在 $100 \\leqslant n \\leqslant 110$ 处的值.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 计算 $\\mu(n)$ 在 $100 \\leqslant n \\leqslant 110$ 处的值."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 521,
+      "source_line_end": 521,
+      "candidate_stem_md": "计算 $\\mu(n)$ 在 $1000 \\leqslant n \\leqslant 1010$ 处的值.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 计算 $\\mu(n)$ 在 $1000 \\leqslant n \\leqslant 1010$ 处的值."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 521,
+      "source_line_end": 521,
+      "candidate_stem_md": "求出 $1 \\leqslant n \\leqslant 100$ 中所有满足 $\\mu(n) = 1$ 的整数 $n$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 求出 $1 \\leqslant n \\leqslant 100$ 中所有满足 $\\mu(n) = 1$ 的整数 $n$."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 521,
+      "source_line_end": 524,
+      "candidate_stem_md": "求出 $100 \\leqslant n \\leqslant 200$ 中所有满足 $\\mu(n) = -1$ 的合数 $n$ 的值.Mertens函数 $M(n)$ 定义为 $M(n) = \\sum_{i=1}^n \\mu(i)$.\n\n乘性函数",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 求出 $100 \\leqslant n \\leqslant 200$ 中所有满足 $\\mu(n) = -1$ 的合数 $n$ 的值.Mertens函数 $M(n)$ 定义为 $M(n) = \\sum_{i=1}^n \\mu(i)$.\n\n乘性函数"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 525,
+      "source_line_end": 525,
+      "candidate_stem_md": "计算在所有不超过10的正整数处的 $M(n)$ 的值.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 计算在所有不超过10的正整数处的 $M(n)$ 的值."
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 525,
+      "source_line_end": 525,
+      "candidate_stem_md": "计算 $M(100)$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 计算 $M(100)$."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 525,
+      "source_line_end": 525,
+      "candidate_stem_md": "证明 $M(n)$ 是所有不超过 $n$ 且不含平方因子数中具有偶数个素因子的正整数的个数与具有奇数个素因子的正整数的个数之差.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 证明 $M(n)$ 是所有不超过 $n$ 且不含平方因子数中具有偶数个素因子的正整数的个数与具有奇数个素因子的正整数的个数之差."
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 525,
+      "source_line_end": 525,
+      "candidate_stem_md": "证明:如果 $n$ 是一个正整数,那么 $\\mu(n)\\mu(n+1)\\mu(n+2)\\mu(n+3)=0$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 证明:如果 $n$ 是一个正整数,那么 $\\mu(n)\\mu(n+1)\\mu(n+2)\\mu(n+3)=0$."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 525,
+      "source_line_end": 525,
+      "candidate_stem_md": "是否存在无穷个正整数 $n$ 使得 $\\mu(n)+\\mu(n+1)=0$,并给出证明.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 是否存在无穷个正整数 $n$ 使得 $\\mu(n)+\\mu(n+1)=0$,并给出证明."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 525,
+      "source_line_end": 525,
+      "candidate_stem_md": "是否存在无穷个正整数 $n$ 使得 $\\mu(n-1)+\\mu(n)+\\mu(n+1)=0$,并给出证明.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 是否存在无穷个正整数 $n$ 使得 $\\mu(n-1)+\\mu(n)+\\mu(n+1)=0$,并给出证明."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 525,
+      "source_line_end": 525,
+      "candidate_stem_md": "存在多少个连续整数使得对应的莫比乌斯函数 $\\mu(n)$ 非零?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 存在多少个连续整数使得对应的莫比乌斯函数 $\\mu(n)$ 非零?"
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 525,
+      "source_line_end": 525,
+      "candidate_stem_md": "存在多少个连续整数使得对应的莫比乌斯函数 $\\mu(n)$ 为零?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 存在多少个连续整数使得对应的莫比乌斯函数 $\\mu(n)$ 为零?"
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 525,
+      "source_line_end": 525,
+      "candidate_stem_md": "证明:如果 $n$ 是一个正整数,那么 $\\phi(n) = n \\sum_{d|n} \\mu(n)/d$.(提示:利用莫比乌斯反演公式.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 证明:如果 $n$ 是一个正整数,那么 $\\phi(n) = n \\sum_{d|n} \\mu(n)/d$.(提示:利用莫比乌斯反演公式.)"
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 525,
+      "source_line_end": 525,
+      "candidate_stem_md": "利用莫比乌斯反演公式和7.1节所述的等式 $n = \\sum_{d|n} \\phi(n/d)$,证明下面的结论.a) 对任意素数 $p$ 和正整数 $t$,$\\phi(p^t) = p^t - p^{t-1}$.b) $\\phi(n)$ 是乘性的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 利用莫比乌斯反演公式和7.1节所述的等式 $n = \\sum_{d|n} \\phi(n/d)$,证明下面的结论.a) 对任意素数 $p$ 和正整数 $t$,$\\phi(p^t) = p^t - p^{t-1}$.b) $\\phi(n)$ 是乘性的."
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 525,
+      "source_line_end": 529,
+      "candidate_stem_md": "假设 $f$ 是乘性函数且满足 $f(1)=1$,证明\n\n$$\\sum_{d|n} \\mu(d)f(d) = (1-f(p_1))(1-f(p_2))\\cdots(1-f(p_k)),$$\n\n其中 $n$ 的素数幂分解为 $n = p_1^{a_1}p_2^{a_2}\\cdotsp_k^{a_k}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. 假设 $f$ 是乘性函数且满足 $f(1)=1$,证明\n\n$$\\sum_{d|n} \\mu(d)f(d) = (1-f(p_1))(1-f(p_2))\\cdots(1-f(p_k)),$$\n\n其中 $n$ 的素数幂分解为 $n = p_1^{a_1}p_2^{a_2}\\cdotsp_k^{a_k}$."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "利用习题17求出对所有正整数 $n$,$\\sum_{d|n} d\\mu(d)$ 的简单公式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 利用习题17求出对所有正整数 $n$,$\\sum_{d|n} d\\mu(d)$ 的简单公式."
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "利用习题17求出对所有正整数 $n$,$\\sum_{d|n} \\mu(d)/d$ 的简单公式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. 利用习题17求出对所有正整数 $n$,$\\sum_{d|n} \\mu(d)/d$ 的简单公式."
+    },
+    {
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "利用习题17求出对所有正整数 $n$,$\\sum_{d|n} \\mu(d)\\tau(d)$ 的简单公式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "20. 利用习题17求出对所有正整数 $n$,$\\sum_{d|n} \\mu(d)\\tau(d)$ 的简单公式."
+    },
+    {
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "利用习题17求出对所有正整数 $n$,$\\sum_{d|n} \\mu(d)\\sigma(d)$ 的简单公式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "21. 利用习题17求出对所有正整数 $n$,$\\sum_{d|n} \\mu(d)\\sigma(d)$ 的简单公式."
+    },
+    {
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 532,
+      "candidate_stem_md": "设 $n$ 为正整数,证明\n\n$$\\prod_{d|n} \\mu(d) = \\begin{cases} -1, & \\text{如果 } n \\text{ 是素数}; \\\\ 0, & \\text{如果 } n \\text{ 含平方因子}; \\\\ 1, & \\text{如果 } n \\text{ 不含平方因子且是合数}. \\end{cases}$$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "22. 设 $n$ 为正整数,证明\n\n$$\\prod_{d|n} \\mu(d) = \\begin{cases} -1, & \\text{如果 } n \\text{ 是素数}; \\\\ 0, & \\text{如果 } n \\text{ 含平方因子}; \\\\ 1, & \\text{如果 } n \\text{ 不含平方因子且是合数}. \\end{cases}$$"
+    },
+    {
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "item_type": "exercise",
+      "source_line_start": 533,
+      "source_line_end": 537,
+      "candidate_stem_md": "证明\n\n$$\\sum_{d|n} \\mu^2(d) = 2^{\\omega(n)},$$\n\n其中 $\\omega(n)$ 是 $n$ 中不同素因子的个数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "23. 证明\n\n$$\\sum_{d|n} \\mu^2(d) = 2^{\\omega(n)},$$\n\n其中 $\\omega(n)$ 是 $n$ 中不同素因子的个数."
+    },
+    {
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "item_type": "exercise",
+      "source_line_start": 537,
+      "source_line_end": 540,
+      "candidate_stem_md": "用习题23和莫比乌斯反演公式证明\n\n$$\\mu^2(n) = \\sum_{d|n} \\mu(d)2^{\\omega(n/d)}.$$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "24. 用习题23和莫比乌斯反演公式证明\n\n$$\\mu^2(n) = \\sum_{d|n} \\mu(d)2^{\\omega(n/d)}.$$"
+    },
+    {
+      "item_label": "25",
+      "ordinal_in_container": 25,
+      "item_type": "exercise",
+      "source_line_start": 541,
+      "source_line_end": 541,
+      "candidate_stem_md": "证明对任意正整数 $n$,$\\sum_{d|n} \\mu(d)\\lambda(d) = 2^{\\omega(n)}$,其中 $\\omega(n)$ 是 $n$ 中不同素因子的个数.(参看7.1节习题43前面导言中 $\\lambda(n)$ 的定义.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "25. 证明对任意正整数 $n$,$\\sum_{d|n} \\mu(d)\\lambda(d) = 2^{\\omega(n)}$,其中 $\\omega(n)$ 是 $n$ 中不同素因子的个数.(参看7.1节习题43前面导言中 $\\lambda(n)$ 的定义.)"
+    },
+    {
+      "item_label": "26",
+      "ordinal_in_container": 26,
+      "item_type": "exercise",
+      "source_line_start": 541,
+      "source_line_end": 541,
+      "candidate_stem_md": "证明对任意正整数 $n$,$\\sum_{d|n} \\lambda(n/d)2^{\\omega(d)} = 1$.习题27~29利用7.1节习题里定义的狄利克雷积和狄利克雷逆函数的概念,给出了莫比乌斯反演公式和定理7.17的一个证明.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "26. 证明对任意正整数 $n$,$\\sum_{d|n} \\lambda(n/d)2^{\\omega(d)} = 1$.习题27~29利用7.1节习题里定义的狄利克雷积和狄利克雷逆函数的概念,给出了莫比乌斯反演公式和定理7.17的一个证明."
+    },
+    {
+      "item_label": "27",
+      "ordinal_in_container": 27,
+      "item_type": "exercise",
+      "source_line_start": 541,
+      "source_line_end": 544,
+      "candidate_stem_md": "证明莫比乌斯函数 $\\mu(n)$ 是 $\\nu(n)=1$ 的狄利克雷逆函数.\n\n第7章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "27. 证明莫比乌斯函数 $\\mu(n)$ 是 $\\nu(n)=1$ 的狄利克雷逆函数.\n\n第7章"
+    },
+    {
+      "item_label": "28",
+      "ordinal_in_container": 28,
+      "item_type": "exercise",
+      "source_line_start": 545,
+      "source_line_end": 545,
+      "candidate_stem_md": "用7.1节习题38和习题27证明莫比乌斯反演公式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "28. 用7.1节习题38和习题27证明莫比乌斯反演公式."
+    },
+    {
+      "item_label": "29",
+      "ordinal_in_container": 29,
+      "item_type": "exercise",
+      "source_line_start": 545,
+      "source_line_end": 545,
+      "candidate_stem_md": "利用如果 $F=f * \\nu$, 其中对所有正整数 $n$, $\\nu=1$, 那么 $f=F * \\mu$, 证明定理7.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "29. 利用如果 $F=f * \\nu$, 其中对所有正整数 $n$, $\\nu=1$, 那么 $f=F * \\mu$, 证明定理7."
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 30,
+      "item_type": "exercise",
+      "source_line_start": 545,
+      "source_line_end": 548,
+      "candidate_stem_md": "Mangoldt函数 $\\Lambda$ 在正整数 $n$ 上定义为\n\n$$\\Lambda(n) = \\begin{cases} \\log p, & \\text{如果 } n=p^k, \\text{其中 } p \\text{ 是素数}, k \\text{ 是正整数}; \\\\ 0, & \\text{其他情形}. \\end{cases}$$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17.Mangoldt函数 $\\Lambda$ 在正整数 $n$ 上定义为\n\n$$\\Lambda(n) = \\begin{cases} \\log p, & \\text{如果 } n=p^k, \\text{其中 } p \\text{ 是素数}, k \\text{ 是正整数}; \\\\ 0, & \\text{其他情形}. \\end{cases}$$"
+    },
+    {
+      "item_label": "30",
+      "ordinal_in_container": 31,
+      "item_type": "exercise",
+      "source_line_start": 549,
+      "source_line_end": 549,
+      "candidate_stem_md": "证明对任意正整数 $n$, $\\sum_{d|n} \\Lambda(d) = \\log n$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "30. 证明对任意正整数 $n$, $\\sum_{d|n} \\Lambda(d) = \\log n$."
+    },
+    {
+      "item_label": "31",
+      "ordinal_in_container": 32,
+      "item_type": "exercise",
+      "source_line_start": 549,
+      "source_line_end": 552,
+      "candidate_stem_md": "用莫比乌斯反演公式和习题30证明\n\n$$\\Lambda(n) = - \\sum_{d|n} \\mu(d) \\log d.$$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "31. 用莫比乌斯反演公式和习题30证明\n\n$$\\Lambda(n) = - \\sum_{d|n} \\mu(d) \\log d.$$"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

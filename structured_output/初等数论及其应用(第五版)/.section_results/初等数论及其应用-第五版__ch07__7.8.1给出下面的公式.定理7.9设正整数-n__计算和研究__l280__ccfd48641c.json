@@ -1,0 +1,80 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch07__7.8.1给出下面的公式.定理7.9设正整数-n__计算和研究__l280",
+  "section_flags": [
+    "dropped_general_intro_text",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求出下列整数的 $\\tau(n)$,$\\sigma(n)$ 和 $\\sigma_2(n)$(参看习题20前面导言的定义).a) 121110987654 b) 11111111111 c) 98989898989",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 281,
+      "source_line_end": 281,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求出尽可能多的两个、三个和四个连续整数串,使得每串数中的数都有相同的正因子个数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 281,
+      "source_line_end": 281,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "对所有不超过1000的正整数 $n$,确定序列 $n_1 = \\tau(n)$,$n_2 = \\tau(n_1)$,$\\cdots$,$n_{k+1} = \\tau(n_k)$,$\\cdots$ 经过多少次迭代可达到整数2. 根据你计算得到的结果给出公式化猜想.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 281,
+      "source_line_end": 281,
+      "validation_flags": [
+        "missing_solution_text",
+        "merged_erroneous_candidate_split"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "求出所有不超过10000的高度合数(参看习题15前面导言的定义).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 281,
+      "source_line_end": 281,
+      "validation_flags": [
+        "missing_solution_text",
+        "removed_ambiguous_trailing_asterisk"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "*5",
+      "ordinal_in_container": 5,
+      "stem_md": "证明29331862500是高度合数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 281,
+      "source_line_end": 282,
+      "validation_flags": [
+        "missing_solution_text",
+        "leading_asterisk_in_label"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:08:09+00:00"
+}

@@ -1,0 +1,72 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch04__4.2线性同余方程__例题__l250",
+  "section_flags": [
+    "non_item_text_dropped",
+    "intro_theorem_and_corollary_dropped",
+    "inter_example_general_text_dropped",
+    "page_header_detected",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例4.12",
+      "ordinal_in_container": 1,
+      "stem_md": "为找出 $9x \\equiv12(\\bmod15)$ 的所有解,首先注意到因为 $(9, 15) = 3$ 且 $3 \\mid 12$,所以恰有三个不同余的解. 我们可以通过先找到一个特解,再加上 $15/3 = 5$ 的适当倍数来求得所有的解.",
+      "solution_md": "为求特解,我们考虑线性丢番图方程 $9x - 15y = 12$. 由欧几里得算法得\n\n$$15 = 9 \\cdot 1 + 6$$\n\n9 = 6 \\cdot 1 + 3\n\n$$6 = 3 \\cdot 2,$$\n\n所以 $3 = 9 - 6 \\cdot 1 = 9 - (15 - 9 \\cdot 1) = 9 \\cdot 2 - 15$. 因此,$9 \\cdot 8 - 15 \\cdot 4 = 12$,$9x - 15y = 12$ 的一个特解是 $x_0=8$ 和 $y_0=4$.由定理4.10的证明,三个不同余的解由 $x=x_0 \\equiv8 \\pmod{15}$,$x=x_0+5 \\equiv13 \\pmod{15}$ 和 $x=x_0+5 \\cdot 2 \\equiv18 \\equiv3 \\pmod{15}$ 给出.$\\blacktriangleleft$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 293,
+      "source_line_end": 307,
+      "validation_flags": [
+        "page_header_removed",
+        "end_boundary_inferred_from_inline_following_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例4.13",
+      "ordinal_in_container": 2,
+      "stem_md": "因为 $7x \\equiv1 \\pmod{31}$ 的解满足 $x \\equiv9 \\pmod{31}$,所以9和所有与9模31同余的整数都是7模31的逆. 类似地,因为 $9 \\cdot 7 \\equiv1 \\pmod{31}$,所以7是9模31的逆.$\\blacktriangleleft$",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 307,
+      "source_line_end": 307,
+      "validation_flags": [
+        "stem_solution_not_separable",
+        "boundary_uncertain_due_to_inline_general_text",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例4.14",
+      "ordinal_in_container": 3,
+      "stem_md": "为求出 $7x \\equiv22 \\pmod{31}$ 的所有解,我们在此方程两边同时乘以9,这是7模31的一个逆,得 $9 \\cdot 7x \\equiv9 \\cdot 22 \\pmod{31}$. 因此,$x \\equiv198 \\equiv12 \\pmod{31}$.$\\blacktriangleleft$",
+      "solution_md": "$$\\begin{aligned}12 &= 7 \\cdot 1 + 5 \\\\7 &= 5 \\cdot 1 + 2 \\\\5 &= 2 \\cdot 2 + 1 \\\\2 &= 1 \\cdot 2.\\end{aligned}$$\n因此,$1 = 5 - 2 \\cdot 2 = 5 - (7 - 5 \\cdot 1) \\cdot 2 = 5 \\cdot 3 - 2 \\cdot 7 = (12 - 7 \\cdot 1) \\cdot 3 - 2 \\cdot 7 = 12 \\cdot 3 - 5 \\cdot 7$. 所以,线性丢番图方程的一个特解为 $x_0 = -20$ 和 $y_0 = 12$. 从而,线性同余方程的所有解由 $x \\equiv -20 \\equiv4 \\pmod{12}$ 给出.$\\blacktriangleleft$稍后,我们需要知道哪些整数是其自身模 $p$ 的逆,其中 $p$ 是素数. 下面的定理告诉我们哪些整数具备这样的性质.定理4.11设 $p$ 是素数. 正整数 $a$ 是其自身模 $p$ 的逆,当且仅当 $a \\equiv1 \\pmodp$ 或 $a \\equiv -1 \\pmodp$.证明若 $a \\equiv1 \\pmodp$ 或 $a \\equiv -1 \\pmodp$,则 $a^2 \\equiv1 \\pmodp$,所以 $a$ 其自身模 $p$ 的逆.反过来,若 $a$ 是其自身模 $p$ 的逆,则 $a^2 = a \\cdot a \\equiv1 \\pmodp$. 因此,$p \\mid (a^2 - 1)$. 又因为 $a^2 - 1 = (a-1)(a+1)$,所以 $p \\mid (a-1)$ 或 $p \\mid (a+1)$. 因此,或者 $a \\equiv1 \\pmodp$,或者 $a \\equiv -1 \\pmodp$.$\\blacksquare$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 307,
+      "source_line_end": 307,
+      "validation_flags": [
+        "stem_solution_not_separable",
+        "boundary_uncertain_due_to_inline_adjacent_example"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例4.15",
+      "ordinal_in_container": 4,
+      "stem_md": "求出 $7x \\equiv4 \\pmod{12}$ 的所有解. 注意到 $(7, 12)=1$,所以方程有模12的唯一解. 为求此解,只须求得线性丢番图方程 $7x - 12y = 4$ 的一个解. 由欧几里得算法,有",
+      "solution_md": "$$\\begin{aligned}12 &= 7 \\cdot 1 + 5 \\\\7 &= 5 \\cdot 1 + 2 \\\\5 &= 2 \\cdot 2 + 1 \\\\2 &= 1 \\cdot 2.\\end{aligned}$$\n\n因此,$1 = 5 - 2 \\cdot 2 = 5 - (7 - 5 \\cdot 1) \\cdot 2 = 5 \\cdot 3 - 2 \\cdot 7 = (12 - 7 \\cdot 1) \\cdot 3 - 2 \\cdot 7 = 12 \\cdot 3 - 5 \\cdot 7$. 所以,线性丢番图方程的一个特解为 $x_0 = -20$ 和 $y_0 = 12$. 从而,线性同余方程的所有解由 $x \\equiv -20 \\equiv4 \\pmod{12}$ 给出.$\\blacktriangleleft$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 307,
+      "source_line_end": 312,
+      "validation_flags": [
+        "start_boundary_inferred_from_inline_previous_example",
+        "end_boundary_inferred_before_following_theorem"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T06:59:42+00:00"
+}

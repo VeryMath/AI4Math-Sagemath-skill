@@ -1,0 +1,621 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch01__1.5整除性一个整数可以被另一个整数整除的概念在__1.5节习题__l624",
+  "section_flags": [
+    "dropped_non_item_text",
+    "dropped_running_header_or_footer",
+    "dropped_group_instruction_text",
+    "dropped_collatz_intro_text",
+    "some_item_boundaries_ambiguous_due_to_multiple_items_on_same_source_line"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "证明 $3 \\mid 99, 5 \\mid 145, 7 \\mid 343, 888 \\mid 0$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 625,
+      "source_line_end": 625,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "证明1001可以被7, 11和13整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 625,
+      "source_line_end": 625,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "确定下面整数中哪个可被7整除.a) 0 b) 707 c) 1717 d) 123321 e) -285714 f) -430597",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 629,
+      "source_line_end": 630,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "确定下面整数中哪个可被22整除.a) 0 b) 444 c) 1716 d) 192544 e) -32516 f) -195518",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 631,
+      "source_line_end": 632,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "求带余除法中的商和余数,其中除数为17,被除数为a) 100 b) 289 c) -44 d) -100",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 633,
+      "source_line_end": 634,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "如果 $a$ 和 $b$ 是非零整数,且 $a \\mid b, b \\mid a$,你能得到什么结论?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 635,
+      "source_line_end": 636,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "证明:如果 $a, b, c$ 和 $d$ 是整数,$a$ 和 $c$ 非零,且满足 $a \\mid b, c \\mid d$,则 $ac \\mid bd$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 637,
+      "source_line_end": 638,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "是否有整数 $a, b$ 和 $c$,使得 $a \\mid bc$,但是 $a \\nmidb$,且 $a \\nmidc$?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 639,
+      "source_line_end": 640,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "证明:如果 $a, b$ 和 $c \\neq0$ 都是整数,则 $a \\mid b$ 当且仅当 $ac \\mid bc$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 641,
+      "source_line_end": 642,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "证明:如果 $a$ 和 $b$ 是正整数且 $a \\mid b$,则 $a \\leqslant b$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 643,
+      "source_line_end": 644,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "证明:如果 $a$ 和 $b$ 满足 $a \\mid b$,则对任意正整数 $k, a^k \\mid b^k$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 645,
+      "source_line_end": 646,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "证明两个偶数或两个奇数的和是偶数,而一个奇数和一个偶数的和是奇数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 647,
+      "source_line_end": 648,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "证明两个奇数的积是奇数,而如果两个整数中有一个为偶数,则这两个整数的积是偶数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 649,
+      "source_line_end": 650,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "证明:如果 $a$ 和 $b$ 是正奇数且 $b \\nmida$,则存在整数 $s$ 和 $t$ 使得 $a = bs + t$,其中 $t$ 是奇数,满足 $|t| < b$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 651,
+      "source_line_end": 652,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "当整数 $a$ 被整数 $b$ 除时,其中 $b > 0$,带余除法给出一个商 $q$ 和一个余数 $r$. 证明:如果 $b \\nmida$,当 $-a$ 被 $b$ 除时,带余除法给出商为 $-(q+1)$,余数为 $b-r$,而如果 $b \\mid a$,则商为 $-q$,余数为0.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 653,
+      "source_line_end": 654,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "证明:如果 $a, b$ 和 $c$ 为整数,$b > 0, c > 0$,使得当 $a$ 被 $b$ 除时商为 $q$,余数为 $r$,且 $q$ 被 $c$ 除的商为 $t$,余数为 $s$,则当 $a$ 被 $bc$ 除时,商为 $t$,余数为 $bs + r$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 655,
+      "source_line_end": 656,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "a) 通过允许除数为负来扩展带余除法. 特别地,证明当 $a$ 和 $b \\neq0$ 为整数时,存在唯一的整数 $q$ 和 $r$ 使得$a = bq + r$,其中 $0 \\leqslant r < |b|$.b) 当17被 -7除时,求余数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 657,
+      "source_line_end": 658,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "证明:如果 $a$ 和 $b$ 为正整数,则存在唯一整数 $q$ 和 $r$ 使得 $a = bq + r$,其中 $-b/2 \\leqslant r \\leqslant b/2$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 659,
+      "source_line_end": 660,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "证明:如果 $m$ 和 $n > 0$ 为整数,则\n\n$$\\left\\lfloor \\frac{m+1}{n} \\right\\rfloor =\\begin{cases}\\left\\lfloor \\frac{m}{n} \\right\\rfloor & \\text{如果对任意整数 } k, m \\neqkn - 1; \\\\\\left\\lfloor \\frac{m}{n} \\right\\rfloor + 1 & \\text{如果对某整数 } k, m = kn - 1.\\end{cases}$$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 661,
+      "source_line_end": 664,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "stem_md": "证明整数 $n$ 为偶数当且仅当 $n - 2\\lfloorn/2 \\rfloor = 0$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 665,
+      "source_line_end": 666,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "stem_md": "证明小于等于 $x$ 且能够被正整数 $d$ 整除的正整数个数等于 $\\lfloorx/d \\rfloor$,其中 $x$ 为正实数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 667,
+      "source_line_end": 668,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "stem_md": "求不超过1000且能够被5, 25, 125和625整除的正整数个数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 669,
+      "source_line_end": 670,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "stem_md": "在100和1000之间有多少整数能够被7整除?被49整除?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 671,
+      "source_line_end": 672,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "stem_md": "求不超过1000且不能被3或5整除的正整数个数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 673,
+      "source_line_end": 674,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "25",
+      "ordinal_in_container": 25,
+      "stem_md": "求不超过1000且不能被3, 5或7整除的正整数个数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 675,
+      "source_line_end": 676,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "26",
+      "ordinal_in_container": 26,
+      "stem_md": "求不超过1000且能够被3整除但不能被4整除的正整数个数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 677,
+      "source_line_end": 678,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "27",
+      "ordinal_in_container": 27,
+      "stem_md": "在1999年,在美国邮寄一封一类信件,一盎司以内需要花费33分,而每增加一盎司(或少于一盎司),需要多花费22分. 求一个用最大整数函数来表示的1999年邮资的公式. 在1999年的美国是否有可能花费1.45美元或者2.31美元来邮寄一封一类信件?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 679,
+      "source_line_end": 680,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "28",
+      "ordinal_in_container": 28,
+      "stem_md": "证明:如果 $a$ 为整数,则3整除 $a^3 - a$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 681,
+      "source_line_end": 682,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "29",
+      "ordinal_in_container": 29,
+      "stem_md": "证明两个形如 $4k+1$ 的整数之积仍然是这种形式,而两个形如 $4k+3$ 的整数的积的形式为 $4k+1$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 683,
+      "source_line_end": 683,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "30",
+      "ordinal_in_container": 30,
+      "stem_md": "证明每个奇数的平方都形如 $8k+1$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "31",
+      "ordinal_in_container": 31,
+      "stem_md": "证明每个奇数的四次方都形如 $16k+1$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "32",
+      "ordinal_in_container": 32,
+      "stem_md": "证明两个形如 $6k+5$ 的整数的积形如 $6k+1$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "33",
+      "ordinal_in_container": 33,
+      "stem_md": "证明任意三个连续的整数的积都能被6整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "34",
+      "ordinal_in_container": 34,
+      "stem_md": "用数学归纳法证明对任意正整数 $n$, $n^5-n$ 可以被5整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "35",
+      "ordinal_in_container": 35,
+      "stem_md": "用数学归纳法证明三个连续的整数的立方和能够被9整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "36",
+      "ordinal_in_container": 36,
+      "stem_md": "证明 $f_n$ 为偶数当且仅当 $n$ 可被3整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "37",
+      "ordinal_in_container": 37,
+      "stem_md": "证明 $f_n$ 能被3整除当且仅当 $n$ 可被4整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "38",
+      "ordinal_in_container": 38,
+      "stem_md": "证明 $f_n$ 能被4整除当且仅当 $n$ 可被6整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "39",
+      "ordinal_in_container": 39,
+      "stem_md": "证明当 $n$ 为满足 $n>5$ 的正整数时, $f_n=5f_{n-4}+3f_{n-5}$. 应用这个结果证明当 $n$ 能被5整除时, $f_n$ 能被5整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous",
+        "asterisk_marker_placement_uncertain"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "40",
+      "ordinal_in_container": 40,
+      "stem_md": "证明当 $m$ 和 $n$ 为正整数, 且 $m>1$ 时, $f_{n+m}=f_mf_{n+1}+f_{m-1} f_n$. 应用这个结果证明当 $m$ 和 $n$ 为正整数且满足 $n \\mid m$ 时 $f_n \\mid f_m$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous",
+        "asterisk_marker_placement_uncertain"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "41",
+      "ordinal_in_container": 41,
+      "stem_md": "求从 $n=39$ 开始通过迭代 $T$ 所得到的序列.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 691,
+      "source_line_end": 691,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "42",
+      "ordinal_in_container": 42,
+      "stem_md": "证明从 $n=(2^{2k}-1)/3$ 开始通过迭代 $T$ 所得到的序列总是会达到整数1, 其中 $k$ 为大于1的正整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 691,
+      "source_line_end": 691,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "43",
+      "ordinal_in_container": 43,
+      "stem_md": "请证明: 如果可以证明对于任意整数 $n$, $n \\geqslant 2$, 在通过迭代 $T$ 得到的序列中总存在一项小于 $n$, 那么Collatz猜想为真.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 691,
+      "source_line_end": 691,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "44",
+      "ordinal_in_container": 44,
+      "stem_md": "验证对于所有满足 $2 \\leqslant n \\leqslant 100$ 的正整数 $n$, 由正整数 $n$ 开始, 通过迭代 $T$ 得到的序列中存在一项小于 $n$.(提示: 从容易证明这个结论正确的正整数集合开始考虑.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 691,
+      "source_line_end": 691,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous",
+        "asterisk_marker_placement_uncertain"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "45",
+      "ordinal_in_container": 45,
+      "stem_md": "证明当 $n$ 为非负整数时, $\\lfloor (2+\\sqrt{3})^n \\rfloor$ 为奇数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 691,
+      "source_line_end": 692,
+      "validation_flags": [
+        "missing_solution_text",
+        "line_boundary_ambiguous",
+        "asterisk_marker_placement_uncertain"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T06:54:47+00:00"
+}

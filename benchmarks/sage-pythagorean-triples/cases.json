@@ -1,0 +1,114 @@
+{
+  "coverage": [
+    "primitive_triples_up_to_40",
+    "all_triples_up_to_20",
+    "seven_part_of_triple"
+  ],
+  "cases": [
+    {
+      "case_id": "primitive_triples_up_to_40",
+      "input": {
+        "mode": "triples_up_to",
+        "bound": 40,
+        "primitive_only": true
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "triples_up_to",
+        "bound": 40,
+        "primitive_only": true,
+        "triples": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            5,
+            12,
+            13
+          ],
+          [
+            8,
+            15,
+            17
+          ],
+          [
+            7,
+            24,
+            25
+          ],
+          [
+            20,
+            21,
+            29
+          ],
+          [
+            12,
+            35,
+            37
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "all_triples_up_to_20",
+      "input": {
+        "mode": "triples_up_to",
+        "bound": 20,
+        "primitive_only": false
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "triples_up_to",
+        "bound": 20,
+        "primitive_only": false,
+        "triples": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            6,
+            8,
+            10
+          ],
+          [
+            5,
+            12,
+            13
+          ],
+          [
+            9,
+            12,
+            15
+          ],
+          [
+            8,
+            15,
+            17
+          ],
+          [
+            12,
+            16,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "seven_part_of_triple",
+      "input": {
+        "mode": "part_of_triple",
+        "n": 7
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "part_of_triple",
+        "n": 7,
+        "is_part": true
+      }
+    }
+  ]
+}

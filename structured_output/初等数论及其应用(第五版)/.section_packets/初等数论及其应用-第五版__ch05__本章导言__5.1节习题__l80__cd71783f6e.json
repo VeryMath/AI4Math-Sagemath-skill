@@ -1,0 +1,386 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 5,
+  "chapter_title": "同余的应用",
+  "section_title": "本章导言",
+  "container_title": "5.1节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第05章-同余的应用.md",
+  "source_line_start": 80,
+  "source_line_end": 86,
+  "raw_markdown": "1. 求能够整除下列每个整数的2的幂的最大值.a) 201984 b) 1423408 c) 89375744 d) 41578912246 2. 求能够整除下列每个整数的5的幂的最大值.a) 112250 b) 4860625 c) 235555790 d) 48126953125 3. 下列哪个整数可以被3整除? 在那些被3整除的数中, 哪个可以被9整除?a) 18381 b) 65412351 c) 987654321 d) 78918239735 4. 下列哪个整数可以被11整除?a) 10763732 b) 1086320015 c) 674310976375 d) 8924310064537 5. 求能够整除下列整数的2的幂的最大值.a) $(101111110)_2$b) $(1010000011)_2$c) $(111000000)_2$d) $(1011011101)_2$6. 在习题5中确定可以被3整除的整数.7. 下列哪些整数可以被11整除?a) $(1210122)_3$b) $(211102101)_3$c) $(1112201112)_3$d) $(10122222011101)_3$8. 在习题7中哪些整数可以被4整除?9. 下列哪些整数可以被3整除? 哪些可以被5整除?a) $(3\\text{EA}235)_{16}$b) $(\\text{ABCDEF})_{16}$c) $(\\text{F}117921173)_{16}$d) $(10\\text{AB}987301\\text{F})_{16}$10. 在习题9中哪些整数可以被17整除?一个幺循环整数 (repunit) 是在十进制展开下所有位都是1的整数.11. 求解什么样的幺循环整数可以被3整除? 哪些幺循环整数可以被9整除?12. 求哪些幺循环整数可以被11整除?13. 求哪些幺循环整数可以被1001整除? 哪些可以被7整除? 哪些可以被13整除?14. 求位数不超过10位的且是素数的幺循环整数.$b$ 进制幺循环数是在 $b$ 进制展开下所有位都是1的整数.15. 求可以被 $(b-1)$ 的因子整除的 $b$ 进制幺循环数.16. 求可以被 $(b+1)$ 的因子整除的 $b$ 进制幺循环数.$b$ 进制回文数是在 $b$ 进制表示下正读和反读都相同的整数.17. 求证任何一个偶数位的十进制回文数都可以被11整除.18. 求证任何一个偶数位的七进制回文数都可以被8整除.19. 基于 $10^3 \\equiv1 (\\text{mod } 37)$ 推导一个可以检验是否被37整除的检验, 并利用该检验验证443692和11092785是否被37整除.20. 设计一个检验求一个 $b$ 进制表示的整数是否可以被 $n$ 整除, 其中 $n$ 是 $b^2+1$ 的因子 (提示: 把该整数在 $b$ 进制表示下从右边开始每两位分为一组).21. 用在习题20中设计的检验判断下列命题:a) $(101110110)_2$ 可以被5整除.b) $(12100122)_3$ 可以被2整除, 又是否可以被5整除?c) $(364701244)_8$ 可以被5整除, 又是否可以被13整除?\n\n第5章\n\nd) $(5837041320219)_{10}$ 可以被101整除.22. 有一张字迹模糊的旧收据,上面写着88只鸡的价格是 $x4.2y$ 美元,其中 $x, y$ 代表已经读不出来的位上的数字,那么每只鸡的价格是多少呢?23. 利用模9的同余来找出丢失的数字,该等式是 $89\\,878 \\cdot 58\\,965 = 5299?56\\,270$,其中用问号来表示该位上的数字已丢失.我们可以通过判断同余式 $c \\equivab \\pmodm$ 是否成立来判断乘法式 $c=ab$ 是否正确,其中 $m$ 是任意一个模数。如果可以断定 $c$ 模 $m$ 与 $ab$ 不同余,那么我们可以得到 $c=ab$ 是错误的。当我们取 $m=9$ 且利用事实:十进制的整数模9同余于其各位数字之和,这样可得到一个检验称作“弃九法”.24. 利用弃九法检验下列乘法式.a) $875\\,961 \\cdot 2753 = 2\\,410\\,520\\,633$b) $14\\,789 \\cdot 23\\,567 = 348\\,532\\,367$c) $24\\,789 \\cdot 43\\,717 = 1\\,092\\,700\\,713$25. 利用弃九法检验一个乘法式是否足够可靠?26. 将一个整数按照十进制展开,怎样将它的各位数字组合使得得到的新数模99同余于该整数自身?利用你所得到的答案,推导出一个基于弃九十九法的乘法式检验。并利用该检验法检验习题24的各个乘法式.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "求能够整除下列每个整数的2的幂的最大值.a) 201984 b) 1423408 c) 89375744 d) 41578912246",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求能够整除下列每个整数的2的幂的最大值.a) 201984 b) 1423408 c) 89375744 d) 41578912246"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "求能够整除下列每个整数的5的幂的最大值.a) 112250 b) 4860625 c) 235555790 d) 48126953125",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 求能够整除下列每个整数的5的幂的最大值.a) 112250 b) 4860625 c) 235555790 d) 48126953125"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "下列哪个整数可以被3整除? 在那些被3整除的数中, 哪个可以被9整除?a) 18381 b) 65412351 c) 987654321 d) 78918239735",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 下列哪个整数可以被3整除? 在那些被3整除的数中, 哪个可以被9整除?a) 18381 b) 65412351 c) 987654321 d) 78918239735"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "下列哪个整数可以被11整除?a) 10763732 b) 1086320015 c) 674310976375 d) 8924310064537",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 下列哪个整数可以被11整除?a) 10763732 b) 1086320015 c) 674310976375 d) 8924310064537"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "求能够整除下列整数的2的幂的最大值.a) $(101111110)_2$b) $(1010000011)_2$c) $(111000000)_2$d) $(1011011101)_2$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 求能够整除下列整数的2的幂的最大值.a) $(101111110)_2$b) $(1010000011)_2$c) $(111000000)_2$d) $(1011011101)_2$"
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "在习题5中确定可以被3整除的整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 在习题5中确定可以被3整除的整数."
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "下列哪些整数可以被11整除?a) $(1210122)_3$b) $(211102101)_3$c) $(1112201112)_3$d) $(10122222011101)_3$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 下列哪些整数可以被11整除?a) $(1210122)_3$b) $(211102101)_3$c) $(1112201112)_3$d) $(10122222011101)_3$"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "在习题7中哪些整数可以被4整除?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 在习题7中哪些整数可以被4整除?"
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "下列哪些整数可以被3整除? 哪些可以被5整除?a) $(3\\text{EA}235)_{16}$b) $(\\text{ABCDEF})_{16}$c) $(\\text{F}117921173)_{16}$d) $(10\\text{AB}987301\\text{F})_{16}$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 下列哪些整数可以被3整除? 哪些可以被5整除?a) $(3\\text{EA}235)_{16}$b) $(\\text{ABCDEF})_{16}$c) $(\\text{F}117921173)_{16}$d) $(10\\text{AB}987301\\text{F})_{16}$"
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "在习题9中哪些整数可以被17整除?一个幺循环整数 (repunit) 是在十进制展开下所有位都是1的整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 在习题9中哪些整数可以被17整除?一个幺循环整数 (repunit) 是在十进制展开下所有位都是1的整数."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "求解什么样的幺循环整数可以被3整除? 哪些幺循环整数可以被9整除?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 求解什么样的幺循环整数可以被3整除? 哪些幺循环整数可以被9整除?"
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "求哪些幺循环整数可以被11整除?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 求哪些幺循环整数可以被11整除?"
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "求哪些幺循环整数可以被1001整除? 哪些可以被7整除? 哪些可以被13整除?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 求哪些幺循环整数可以被1001整除? 哪些可以被7整除? 哪些可以被13整除?"
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "求位数不超过10位的且是素数的幺循环整数.$b$ 进制幺循环数是在 $b$ 进制展开下所有位都是1的整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 求位数不超过10位的且是素数的幺循环整数.$b$ 进制幺循环数是在 $b$ 进制展开下所有位都是1的整数."
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "求可以被 $(b-1)$ 的因子整除的 $b$ 进制幺循环数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 求可以被 $(b-1)$ 的因子整除的 $b$ 进制幺循环数."
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "求可以被 $(b+1)$ 的因子整除的 $b$ 进制幺循环数.$b$ 进制回文数是在 $b$ 进制表示下正读和反读都相同的整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 求可以被 $(b+1)$ 的因子整除的 $b$ 进制幺循环数.$b$ 进制回文数是在 $b$ 进制表示下正读和反读都相同的整数."
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "求证任何一个偶数位的十进制回文数都可以被11整除.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. 求证任何一个偶数位的十进制回文数都可以被11整除."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "求证任何一个偶数位的七进制回文数都可以被8整除.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 求证任何一个偶数位的七进制回文数都可以被8整除."
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "基于 $10^3 \\equiv1 (\\text{mod } 37)$ 推导一个可以检验是否被37整除的检验, 并利用该检验验证443692和11092785是否被37整除.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. 基于 $10^3 \\equiv1 (\\text{mod } 37)$ 推导一个可以检验是否被37整除的检验, 并利用该检验验证443692和11092785是否被37整除."
+    },
+    {
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "candidate_stem_md": "设计一个检验求一个 $b$ 进制表示的整数是否可以被 $n$ 整除, 其中 $n$ 是 $b^2+1$ 的因子 (提示: 把该整数在 $b$ 进制表示下从右边开始每两位分为一组).",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "20. 设计一个检验求一个 $b$ 进制表示的整数是否可以被 $n$ 整除, 其中 $n$ 是 $b^2+1$ 的因子 (提示: 把该整数在 $b$ 进制表示下从右边开始每两位分为一组)."
+    },
+    {
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "item_type": "exercise",
+      "source_line_start": 81,
+      "source_line_end": 85,
+      "candidate_stem_md": "用在习题20中设计的检验判断下列命题:a) $(101110110)_2$ 可以被5整除.b) $(12100122)_3$ 可以被2整除, 又是否可以被5整除?c) $(364701244)_8$ 可以被5整除, 又是否可以被13整除?\n\n第5章\n\nd) $(5837041320219)_{10}$ 可以被101整除.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "21. 用在习题20中设计的检验判断下列命题:a) $(101110110)_2$ 可以被5整除.b) $(12100122)_3$ 可以被2整除, 又是否可以被5整除?c) $(364701244)_8$ 可以被5整除, 又是否可以被13整除?\n\n第5章\n\nd) $(5837041320219)_{10}$ 可以被101整除."
+    },
+    {
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "item_type": "exercise",
+      "source_line_start": 85,
+      "source_line_end": 85,
+      "candidate_stem_md": "有一张字迹模糊的旧收据,上面写着88只鸡的价格是 $x4.2y$ 美元,其中 $x, y$ 代表已经读不出来的位上的数字,那么每只鸡的价格是多少呢?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "22. 有一张字迹模糊的旧收据,上面写着88只鸡的价格是 $x4.2y$ 美元,其中 $x, y$ 代表已经读不出来的位上的数字,那么每只鸡的价格是多少呢?"
+    },
+    {
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "item_type": "exercise",
+      "source_line_start": 85,
+      "source_line_end": 85,
+      "candidate_stem_md": "利用模9的同余来找出丢失的数字,该等式是 $89\\,878 \\cdot 58\\,965 = 5299?56\\,270$,其中用问号来表示该位上的数字已丢失.我们可以通过判断同余式 $c \\equivab \\pmodm$ 是否成立来判断乘法式 $c=ab$ 是否正确,其中 $m$ 是任意一个模数。如果可以断定 $c$ 模 $m$ 与 $ab$ 不同余,那么我们可以得到 $c=ab$ 是错误的。当我们取 $m=9$ 且利用事实:十进制的整数模9同余于其各位数字之和,这样可得到一个检验称作“弃九法”.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "23. 利用模9的同余来找出丢失的数字,该等式是 $89\\,878 \\cdot 58\\,965 = 5299?56\\,270$,其中用问号来表示该位上的数字已丢失.我们可以通过判断同余式 $c \\equivab \\pmodm$ 是否成立来判断乘法式 $c=ab$ 是否正确,其中 $m$ 是任意一个模数。如果可以断定 $c$ 模 $m$ 与 $ab$ 不同余,那么我们可以得到 $c=ab$ 是错误的。当我们取 $m=9$ 且利用事实:十进制的整数模9同余于其各位数字之和,这样可得到一个检验称作“弃九法”."
+    },
+    {
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "item_type": "exercise",
+      "source_line_start": 85,
+      "source_line_end": 85,
+      "candidate_stem_md": "利用弃九法检验下列乘法式.a) $875\\,961 \\cdot 2753 = 2\\,410\\,520\\,633$b) $14\\,789 \\cdot 23\\,567 = 348\\,532\\,367$c) $24\\,789 \\cdot 43\\,717 = 1\\,092\\,700\\,713$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "24. 利用弃九法检验下列乘法式.a) $875\\,961 \\cdot 2753 = 2\\,410\\,520\\,633$b) $14\\,789 \\cdot 23\\,567 = 348\\,532\\,367$c) $24\\,789 \\cdot 43\\,717 = 1\\,092\\,700\\,713$"
+    },
+    {
+      "item_label": "25",
+      "ordinal_in_container": 25,
+      "item_type": "exercise",
+      "source_line_start": 85,
+      "source_line_end": 85,
+      "candidate_stem_md": "利用弃九法检验一个乘法式是否足够可靠?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "25. 利用弃九法检验一个乘法式是否足够可靠?"
+    },
+    {
+      "item_label": "26",
+      "ordinal_in_container": 26,
+      "item_type": "exercise",
+      "source_line_start": 85,
+      "source_line_end": 86,
+      "candidate_stem_md": "将一个整数按照十进制展开,怎样将它的各位数字组合使得得到的新数模99同余于该整数自身?利用你所得到的答案,推导出一个基于弃九十九法的乘法式检验。并利用该检验法检验习题24的各个乘法式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "26. 将一个整数按照十进制展开,怎样将它的各位数字组合使得得到的新数模99同余于该整数自身?利用你所得到的答案,推导出一个基于弃九十九法的乘法式检验。并利用该检验法检验习题24的各个乘法式."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

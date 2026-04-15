@@ -1,0 +1,26 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch13__本章导言__计算和研究__l172",
+  "section_flags": [
+    "dropped_container_instruction_text",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "1. 找到尽可能多的毕达哥拉斯三元组 $x, y, z$,其中 $x, y, z$ 中的每一个都是某个平方数减1. 你认为会有无限多个这样的三元组吗?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 173,
+      "source_line_end": 174,
+      "validation_flags": [
+        "merged_candidate_fragments",
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:22:57+00:00"
+}

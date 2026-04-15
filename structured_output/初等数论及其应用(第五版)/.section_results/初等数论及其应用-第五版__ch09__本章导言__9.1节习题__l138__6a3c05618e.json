@@ -1,0 +1,329 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch09__本章导言__9.1节习题__l138",
+  "section_flags": [
+    "dropped_page_header",
+    "dropped_general_text_between_items",
+    "ocr_linebreaks_collapsed"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "确定下列阶.a) $\\text{ord}_52$b) $\\text{ord}_{10} 3$c) $\\text{ord}_{13} 10$d) $\\text{ord}_{10} 7$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "确定下列阶.a) $\\text{ord}_{11} 3$b) $\\text{ord}_{17} 2$c) $\\text{ord}_{21} 10$d) $\\text{ord}_{25} 9$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "a) 证明5是模6的一个原根.b) 证明2是模11的一个原根.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "找出模为下列整数时的一个原根.a) 4 b) 5 c) 10 d) 13 e) 14 f) 18",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "证明整数12没有原根.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "证明整数20没有原根.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "14有多少个互不同余的原根? 找到模14的所有不同余的原根.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "13有多少个互不同余的原根? 找到模13的所有不同余的原根.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "证明: 如果 $\\bar{a}$ 是 $a$ 在模 $n$ 下的一个逆,那么有 $\\text{ord}_na = \\text{ord}_n \\bar{a}$ 成立.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "证明: 如果 $n$ 是一个正整数,$a$ 和 $b$ 是分别与 $n$ 互素的整数且满足 $(\\text{ord}_na, \\text{ord}_nb) = 1$,那么 $\\text{ord}_n (ab) = \\text{ord}_na \\cdot \\text{ord}_nb$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "如果 $a$ 和 $b$ 是分别与 $n$ 互素的整数,但是 $\\text{ord}_na$ 和 $\\text{ord}_nb$ 不一定互素,那么对 $\\text{ord}_n (ab)$ 会有什么样的结论?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "判断下述命题是否正确. 如果 $n$ 是一个正整数且 $d$ 是 $\\phi(n)$ 的一个因子,则存在一个整数 $a$ 满足 $\\text{ord}_na = d$. 并解释你的结论.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "证明: 如果 $a$ 是一个与正整数 $m$ 互素的整数且满足 $\\text{ord}_ma = st$,那么 $\\text{ord}_ma^t = s$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "证明: 如果 $m$ 是一个正整数且 $a$ 是一个与 $m$ 互素的整数,并满足 $\\text{ord}_ma = m - 1$,那么 $n$ 是一个素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "证明: $r$ 是模为奇素数 $p$ 的一个原根当且仅当 $r$ 是满足 $(r, p) = 1$ 的整数且$r^{(p-1)/q} \\not\\equiv1 \\pmodp$对 $p-1$ 所有的素因子 $q$ 都成立.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "证明: 如果 $r$ 是模为正整数 $m$ 的一个原根,那么 $\\bar{r}$ 也是模 $m$ 的一个原根,其中 $\\bar{r}$ 是 $r$ 对模 $m$ 的一个逆.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "证明 $\\text{ord}_{F_n} 2 \\leqslant 2^{n+1}$,其中 $F_n = 2^{2^n} + 1$ 是第 $n$ 个费马数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text",
+        "trimmed_boundary_marker"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "令 $p$ 是费马数 $F_n = 2^{2^n} + 1$ 的一个素因子.a) 证明 $\\text{ord}_p2 = 2^{n+1}$.b) 从 (a) 推出 $2^{n+1} \\mid p - 1$,从而 $p$ 一定形如 $2^{n+1} k + 1$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "令 $m = a^n - 1$,其中 $a$ 和 $n$ 是正整数. 证明 $\\text{ord}_ma = n$,并推出 $n \\mid \\phi(m)$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 139,
+      "source_line_end": 139,
+      "validation_flags": [
+        "missing_solution_text",
+        "removed_non_item_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "*20",
+      "ordinal_in_container": 20,
+      "stem_md": "a) 证明:如果 $p$ 和 $q$ 是不同的奇素数,那么 $pq$ 是基为2的伪素数当且仅当 $\\text{ord}_q2 = (p-1)$ 和 $\\text{ord}_p2 = (q-1)$.b) 利用 (a) 题的结论来确定下面的哪些整数是基为2的伪素数:$13 \\cdot 67$, $19 \\cdot 73$, $23 \\cdot 89$, $29 \\cdot 97$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 143,
+      "source_line_end": 143,
+      "validation_flags": [
+        "missing_solution_text",
+        "trimmed_boundary_marker"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "*21",
+      "ordinal_in_container": 21,
+      "stem_md": "证明:如果 $p$ 和 $q$ 是不同的奇素数,那么 $pq$ 是基为2的伪素数当且仅当 $M_pM_q = (2^p - 1)(2^q - 1)$ 是基为2的伪素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 143,
+      "source_line_end": 143,
+      "validation_flags": [
+        "missing_solution_text",
+        "removed_non_item_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "stem_md": "证明 $C_j \\equivC^{e^j} \\pmodn$,$0 < C_j < n$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 145,
+      "source_line_end": 145,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "stem_md": "证明:存在一个下标 $j$ 使得 $C_j = C$ 且 $C_{j-1} = P$,其中 $P$ 是原始的明文信息. 证明这个下标 $j$ 是 $\\text{ord}_{\\phi(n)} e$ 的一个因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 145,
+      "source_line_end": 145,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "stem_md": "令 $n = 47 \\cdot 59$ 且 $e = 17$. 利用迭代,找到与密文1504相对应的明文.(注意:这种攻击RSA密码的迭代方法在合理的时间内是很少成功的. 甚至经过选择的 $p$ 和 $q$ 对这种方法来说是毫无意义的. 参看9.2节习题19.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 145,
+      "source_line_end": 146,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:13:27+00:00"
+}

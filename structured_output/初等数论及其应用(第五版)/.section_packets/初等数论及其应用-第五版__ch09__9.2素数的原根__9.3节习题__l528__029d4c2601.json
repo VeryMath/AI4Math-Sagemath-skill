@@ -1,0 +1,260 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 9,
+  "chapter_title": "原根",
+  "section_title": "9.2素数的原根",
+  "container_title": "9.3节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第09章-原根.md",
+  "source_line_start": 528,
+  "source_line_end": 532,
+  "raw_markdown": "1. 整数4, 10, 16, 22和28哪个有原根?2. 整数8, 9, 12, 26, 27, 31和33哪个有原根?3. 找出模为下面数时的一个原根.a) $3^2$b) $5^2$c) $23^2$d) $29^2$4. 找出模为下面数时的一个原根.a) $11^2$b) $13^2$c) $17^2$d) $19^2$5. 对所有的正整数$k$,找出模为下面数时的原根.a) $3^k$b) $11^k$c) $13^k$d) $17^k$6. 对所有的正整数$k$,找出模为下面数时的一个原根.a) $23^k$b) $29^k$c) $31^k$d) $37^k$7. 找出模为下面数时的一个原根.a) 10 b) 34 c) 38 d) 50 8. 找出模为下面数时的一个原根.a) 6 b) 18 c) 26 d) 338 9. 找出模22的所有原根.10. 找出模25的所有原根.11. 找出模38的所有原根.12. 若$p$是一个奇素数并且$t$是一个正整数. 证明:模$2p^t$的原根的个数与模$p^t$的原根的个数是相等的.13. 证明:整数$m$存在原根当且仅当同余方程$x^2 \\equiv1 \\pmodm$的解为$x \\equiv \\pm1 \\pmodm$.* 14. 假设$n$是一个有原根的正整数. 用这个原根,证明所有比$n$小且与$n$互素的正整数的乘积模$n$同余于$-1$. (当$n$是素数时,这个结论就是威尔逊定理(定理6.1).)* 15. 证明:虽然当整数$k \\geqslant 3$时,模$2^k$不存在原根,但是每一个奇数却是模$2^k$同余于$(-1)^\\alpha5^\\beta$的,其中$\\alpha=0$或$1$,$\\beta$是一个满足$0 \\leqslant \\beta \\leqslant 2^{k-2}-1$的整数.16. 若$p$是奇素数且有一个原根$r$,找出最小的$p$使得$r$不是模$p^2$的原根.\n\n原根 \\hfill261",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "整数4, 10, 16, 22和28哪个有原根?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 整数4, 10, 16, 22和28哪个有原根?"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "整数8, 9, 12, 26, 27, 31和33哪个有原根?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 整数8, 9, 12, 26, 27, 31和33哪个有原根?"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "找出模为下面数时的一个原根.a) $3^2$b) $5^2$c) $23^2$d) $29^2$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 找出模为下面数时的一个原根.a) $3^2$b) $5^2$c) $23^2$d) $29^2$"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "找出模为下面数时的一个原根.a) $11^2$b) $13^2$c) $17^2$d) $19^2$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 找出模为下面数时的一个原根.a) $11^2$b) $13^2$c) $17^2$d) $19^2$"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "对所有的正整数$k$,找出模为下面数时的原根.a) $3^k$b) $11^k$c) $13^k$d) $17^k$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 对所有的正整数$k$,找出模为下面数时的原根.a) $3^k$b) $11^k$c) $13^k$d) $17^k$"
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "对所有的正整数$k$,找出模为下面数时的一个原根.a) $23^k$b) $29^k$c) $31^k$d) $37^k$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 对所有的正整数$k$,找出模为下面数时的一个原根.a) $23^k$b) $29^k$c) $31^k$d) $37^k$"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "找出模为下面数时的一个原根.a) 10 b) 34 c) 38 d) 50",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 找出模为下面数时的一个原根.a) 10 b) 34 c) 38 d) 50"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "找出模为下面数时的一个原根.a) 6 b) 18 c) 26 d) 338",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 找出模为下面数时的一个原根.a) 6 b) 18 c) 26 d) 338"
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "找出模22的所有原根.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 找出模22的所有原根."
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "找出模25的所有原根.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 找出模25的所有原根."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "找出模38的所有原根.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 找出模38的所有原根."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "若$p$是一个奇素数并且$t$是一个正整数. 证明:模$2p^t$的原根的个数与模$p^t$的原根的个数是相等的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 若$p$是一个奇素数并且$t$是一个正整数. 证明:模$2p^t$的原根的个数与模$p^t$的原根的个数是相等的."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "证明:整数$m$存在原根当且仅当同余方程$x^2 \\equiv1 \\pmodm$的解为$x \\equiv \\pm1 \\pmodm$.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 证明:整数$m$存在原根当且仅当同余方程$x^2 \\equiv1 \\pmodm$的解为$x \\equiv \\pm1 \\pmodm$.*"
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "假设$n$是一个有原根的正整数. 用这个原根,证明所有比$n$小且与$n$互素的正整数的乘积模$n$同余于$-1$. (当$n$是素数时,这个结论就是威尔逊定理(定理6.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 假设$n$是一个有原根的正整数. 用这个原根,证明所有比$n$小且与$n$互素的正整数的乘积模$n$同余于$-1$. (当$n$是素数时,这个结论就是威尔逊定理(定理6."
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": ".)*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1).)*"
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 529,
+      "candidate_stem_md": "证明:虽然当整数$k \\geqslant 3$时,模$2^k$不存在原根,但是每一个奇数却是模$2^k$同余于$(-1)^\\alpha5^\\beta$的,其中$\\alpha=0$或$1$,$\\beta$是一个满足$0 \\leqslant \\beta \\leqslant 2^{k-2}-1$的整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 证明:虽然当整数$k \\geqslant 3$时,模$2^k$不存在原根,但是每一个奇数却是模$2^k$同余于$(-1)^\\alpha5^\\beta$的,其中$\\alpha=0$或$1$,$\\beta$是一个满足$0 \\leqslant \\beta \\leqslant 2^{k-2}-1$的整数."
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 529,
+      "source_line_end": 532,
+      "candidate_stem_md": "若$p$是奇素数且有一个原根$r$,找出最小的$p$使得$r$不是模$p^2$的原根.\n\n原根 \\hfill261",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 若$p$是奇素数且有一个原根$r$,找出最小的$p$使得$r$不是模$p^2$的原根.\n\n原根 \\hfill261"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

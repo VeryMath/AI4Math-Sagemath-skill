@@ -1,0 +1,27 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch07__7.8.1给出下面的公式.定理7.9设正整数-n__例题__l230",
+  "section_flags": [
+    "dropped_preceding_theorem_formula_and_proof",
+    "dropped_following_exercises_and_general_text",
+    "dropped_page_headers_or_section_headers"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例7.9",
+      "ordinal_in_container": 1,
+      "stem_md": "由定理7.9,得到",
+      "solution_md": "$$\\sigma(200) = \\sigma(2^35^2) = \\frac{2^4-1}{2-1} \\cdot \\frac{5^3-1}{5-1} = 15 \\cdot 31 = 465,$$\n\n\\tau(200) = \\tau(2^35^2) = (3+1)(2+1) = 12.\n\n$$同样地,得到$$\n\n\\sigma(720) = \\sigma(2^4 \\cdot 3^2 \\cdot 5) = \\frac{2^5-1}{2-1} \\cdot \\frac{3^3-1}{3-1} \\cdot \\frac{5^2-1}{5-1} = 31 \\cdot 13 \\cdot 6 = 2418,\n\n$$\\tau(2^4 \\cdot 3^2 \\cdot 5) = (4+1)(2+1)(1+1) = 30.$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 239,
+      "source_line_end": 247,
+      "validation_flags": [
+        "boundary_trimmed_to_exclude_preceding_theorem_and_following_exercises",
+        "source_line_end_inferred_from_raw_markdown_segment"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:07:49+00:00"
+}

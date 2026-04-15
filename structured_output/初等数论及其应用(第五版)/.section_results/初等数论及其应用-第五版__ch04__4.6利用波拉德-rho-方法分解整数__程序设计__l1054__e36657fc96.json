@@ -1,0 +1,24 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch04__4.6利用波拉德-rho-方法分解整数__程序设计__l1054",
+  "section_flags": [
+    "dropped_general_container_instruction"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "对给定的正整数 $n$,用波拉德 $\\rho$ 方法找到它的一个素因子.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 1055,
+      "source_line_end": 1055,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:02:47+00:00"
+}

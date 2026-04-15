@@ -1,0 +1,50 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch11__11.3雅可比符号在本节中-我们将定义雅可比符号__程序设计__l878",
+  "section_flags": [
+    "dropped_container_instruction_text"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "利用定理11.12计算雅可比符号.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 881,
+      "source_line_end": 881,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "利用习题8和11计算雅可比符号.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 881,
+      "source_line_end": 881,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "计算克罗内克符号(其定义见习题13的导言).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 881,
+      "source_line_end": 882,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:18:46+00:00"
+}

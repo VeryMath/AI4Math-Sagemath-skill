@@ -1,0 +1,146 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 12,
+  "chapter_title": "十进制分数与连分数",
+  "section_title": "12.5用连分数进行因子分解",
+  "container_title": "12.5节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第12章-十进制分数与连分数.md",
+  "source_line_start": 1528,
+  "source_line_end": 1542,
+  "raw_markdown": "1. 用同余方程 $19^2 \\equiv2^2 \\pmod{119}$ 求出119的因子.2. 用连分数算法分解1537.3. 用连分数算法分解13290059. (提示: 用计算机程序产生 $\\sqrt{13\\ 290\\ 059}$ 的连分数的 $Q_k$. 需要计算超过50项.)4. 若 $n$ 为一正整数, $p_1, p_2, \\cdots, p_m$ 为素数. 设存在整数 $x_1, x_2, \\cdots, x_r$ 使得\n\n$$\\begin{aligned}x_1^2 &\\equiv (-1)^{e_{01}} p_1^{e_{11}} \\cdotsp_m^{e_{m1}} \\pmodn, \\\\x_2^2 &\\equiv (-1)^{e_{02}} p_1^{e_{12}} \\cdotsp_m^{e_{m2}} \\pmodn, \\\\&\\vdots \\\\x_r^2 &\\equiv (-1)^{e_{0r}} p_1^{e_{1r}} \\cdotsp_m^{e_{mr}} \\pmodn,\\end{aligned}$$\n\n其中\n\n$$\\begin{aligned}e_{01} + e_{02} + \\cdots + e_{0r} &= 2e_0 \\\\e_{11} + e_{12} + \\cdots + e_{1r} &= 2e_1 \\\\&\\vdots \\\\e_{m1} + e_{m2} + \\cdots + e_{mr} &= 2e_m.\\end{aligned}$$\n\n证明: $x^2 \\equivy^2 \\pmodn$, 其中 $x = x_1x_2 \\cdotsx_r$ 和 $y = (-1)^{e_0} p_1^{e_1} \\cdotsp_r^{e_r}$. 解释如何使用这些信息分解 $n$. 这里, 素数 $p_1, p_2, \\cdotsp_r$ 连同 $-1$ 被称为因子基.5. 证明: 通过令 $x_1 = 17, x_2 = 19$ 且以 $\\{3, 5\\}$ 为因子基可以分解143.6. 设 $n$ 为一正整数, $p_1, p_2, \\cdots, p_r$ 为素数. 设 $Q_{k_i} = \\prod_{j=1}^rp_j^{k_{ij}}, i = 1, \\cdots, t$, 其中整数 $Q_i$ 的定义如同其在 $\\sqrt{n}$ 的连分数中的定义. 解释 $\\sum_{i=1}^tk_i$ 和 $\\sum_{i=1}^tk_{ij} \\ (j = 1, 2, \\cdots, r)$ 为偶数时, 如何分解 $n$.7. 证明: 使用 $\\sqrt{12\\ 007\\ 001}$ 的连分数展开式, 并以 $-1, 2, 31, 71, 97$ 为因子基, 可以对12007001进行分解. (提示: 使用 $Q_1 = 2^3 \\cdot 97, Q_{12} = 2^4 \\cdot 71, Q_{28} = 2^{11}, Q_{34} = 31 \\cdot 97$ 及 $Q_{41} = 31 \\cdot 71$, 并证明 $p_0p_{11} p_{27} p_{33} p_{40} = 9\\ 815\\ 310$.)\n\n第12章\n\n8. 使用 $\\sqrt{197209}$ 的连分数展开式,并以2, 3, 5为因子基,分解197209.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 1529,
+      "source_line_end": 1529,
+      "candidate_stem_md": "用同余方程 $19^2 \\equiv2^2 \\pmod{119}$ 求出119的因子.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 用同余方程 $19^2 \\equiv2^2 \\pmod{119}$ 求出119的因子."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 1529,
+      "source_line_end": 1529,
+      "candidate_stem_md": "用连分数算法分解1537.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 用连分数算法分解1537."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 1529,
+      "source_line_end": 1529,
+      "candidate_stem_md": "用连分数算法分解",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 用连分数算法分解"
+    },
+    {
+      "item_label": "13290059",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 1529,
+      "source_line_end": 1529,
+      "candidate_stem_md": "(提示: 用计算机程序产生 $\\sqrt{13\\ 290\\ 059}$ 的连分数的 $Q_k$. 需要计算超过50项.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13290059. (提示: 用计算机程序产生 $\\sqrt{13\\ 290\\ 059}$ 的连分数的 $Q_k$. 需要计算超过50项.)"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 1529,
+      "source_line_end": 1537,
+      "candidate_stem_md": "若 $n$ 为一正整数, $p_1, p_2, \\cdots, p_m$ 为素数. 设存在整数 $x_1, x_2, \\cdots, x_r$ 使得\n\n$$\\begin{aligned}x_1^2 &\\equiv (-1)^{e_{01}} p_1^{e_{11}} \\cdotsp_m^{e_{m1}} \\pmodn, \\\\x_2^2 &\\equiv (-1)^{e_{02}} p_1^{e_{12}} \\cdotsp_m^{e_{m2}} \\pmodn, \\\\&\\vdots \\\\x_r^2 &\\equiv (-1)^{e_{0r}} p_1^{e_{1r}} \\cdotsp_m^{e_{mr}} \\pmodn,\\end{aligned}$$\n\n其中\n\n$$\\begin{aligned}e_{01} + e_{02} + \\cdots + e_{0r} &= 2e_0 \\\\e_{11} + e_{12} + \\cdots + e_{1r} &= 2e_1 \\\\&\\vdots \\\\e_{m1} + e_{m2} + \\cdots + e_{mr} &= 2e_m.\\end{aligned}$$",
+      "candidate_solution_md": "证明: $x^2 \\equivy^2 \\pmodn$, 其中 $x = x_1x_2 \\cdotsx_r$ 和 $y = (-1)^{e_0} p_1^{e_1} \\cdotsp_r^{e_r}$. 解释如何使用这些信息分解 $n$. 这里, 素数 $p_1, p_2, \\cdotsp_r$ 连同 $-1$ 被称为因子基.",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [],
+      "raw_md": "4. 若 $n$ 为一正整数, $p_1, p_2, \\cdots, p_m$ 为素数. 设存在整数 $x_1, x_2, \\cdots, x_r$ 使得\n\n$$\\begin{aligned}x_1^2 &\\equiv (-1)^{e_{01}} p_1^{e_{11}} \\cdotsp_m^{e_{m1}} \\pmodn, \\\\x_2^2 &\\equiv (-1)^{e_{02}} p_1^{e_{12}} \\cdotsp_m^{e_{m2}} \\pmodn, \\\\&\\vdots \\\\x_r^2 &\\equiv (-1)^{e_{0r}} p_1^{e_{1r}} \\cdotsp_m^{e_{mr}} \\pmodn,\\end{aligned}$$\n\n其中\n\n$$\\begin{aligned}e_{01} + e_{02} + \\cdots + e_{0r} &= 2e_0 \\\\e_{11} + e_{12} + \\cdots + e_{1r} &= 2e_1 \\\\&\\vdots \\\\e_{m1} + e_{m2} + \\cdots + e_{mr} &= 2e_m.\\end{aligned}$$\n\n证明: $x^2 \\equivy^2 \\pmodn$, 其中 $x = x_1x_2 \\cdotsx_r$ 和 $y = (-1)^{e_0} p_1^{e_1} \\cdotsp_r^{e_r}$. 解释如何使用这些信息分解 $n$. 这里, 素数 $p_1, p_2, \\cdotsp_r$ 连同 $-1$ 被称为因子基."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 1537,
+      "source_line_end": 1537,
+      "candidate_stem_md": "证明: 通过令 $x_1 = 17, x_2 = 19$ 且以 $\\{3, 5\\}$ 为因子基可以分解143.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 证明: 通过令 $x_1 = 17, x_2 = 19$ 且以 $\\{3, 5\\}$ 为因子基可以分解143."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 1537,
+      "source_line_end": 1537,
+      "candidate_stem_md": "设 $n$ 为一正整数, $p_1, p_2, \\cdots, p_r$ 为素数. 设 $Q_{k_i} = \\prod_{j=1}^rp_j^{k_{ij}}, i = 1, \\cdots, t$, 其中整数 $Q_i$ 的定义如同其在 $\\sqrt{n}$ 的连分数中的定义. 解释 $\\sum_{i=1}^tk_i$ 和 $\\sum_{i=1}^tk_{ij} \\ (j = 1, 2, \\cdots, r)$ 为偶数时, 如何分解 $n$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 设 $n$ 为一正整数, $p_1, p_2, \\cdots, p_r$ 为素数. 设 $Q_{k_i} = \\prod_{j=1}^rp_j^{k_{ij}}, i = 1, \\cdots, t$, 其中整数 $Q_i$ 的定义如同其在 $\\sqrt{n}$ 的连分数中的定义. 解释 $\\sum_{i=1}^tk_i$ 和 $\\sum_{i=1}^tk_{ij} \\ (j = 1, 2, \\cdots, r)$ 为偶数时, 如何分解 $n$."
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 1537,
+      "source_line_end": 1540,
+      "candidate_stem_md": "证明: 使用 $\\sqrt{12\\ 007\\ 001}$ 的连分数展开式, 并以 $-1, 2, 31, 71, 97$ 为因子基, 可以对12007001进行分解. (提示: 使用 $Q_1 = 2^3 \\cdot 97, Q_{12} = 2^4 \\cdot 71, Q_{28} = 2^{11}, Q_{34} = 31 \\cdot 97$ 及 $Q_{41} = 31 \\cdot 71$, 并证明 $p_0p_{11} p_{27} p_{33} p_{40} = 9\\ 815\\ 310$.)\n\n第12章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 证明: 使用 $\\sqrt{12\\ 007\\ 001}$ 的连分数展开式, 并以 $-1, 2, 31, 71, 97$ 为因子基, 可以对12007001进行分解. (提示: 使用 $Q_1 = 2^3 \\cdot 97, Q_{12} = 2^4 \\cdot 71, Q_{28} = 2^{11}, Q_{34} = 31 \\cdot 97$ 及 $Q_{41} = 31 \\cdot 71$, 并证明 $p_0p_{11} p_{27} p_{33} p_{40} = 9\\ 815\\ 310$.)\n\n第12章"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 1541,
+      "source_line_end": 1542,
+      "candidate_stem_md": "使用 $\\sqrt{197209}$ 的连分数展开式,并以2, 3, 5为因子基,分解197209.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 使用 $\\sqrt{197209}$ 的连分数展开式,并以2, 3, 5为因子基,分解197209."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

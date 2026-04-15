@@ -1,0 +1,122 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch08__8.2分组密码和流密码__例题__l114",
+  "section_flags": [
+    "container_has_non_item_intro_text_dropped",
+    "page_headers_or_running_heads_dropped",
+    "candidate_item_starts_missed_inline_example_8_7",
+    "non_example_biographical_or_theoretical_text_dropped",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例8.6",
+      "ordinal_in_container": 1,
+      "stem_md": "利用密钥为YTWOK的维吉尼亚密码加密明文信息MILLENNIUM, 首先将明文和密钥转换为等价的数字. 信息中的字母和密钥中的字母分别转换为",
+      "solution_md": "$$p_1p_2p_3p_4p_5p_6p_7p_8p_9p_{10} = 12\\ 8\\ 11\\ 11\\ 4\\ 13\\ 13\\ 8\\ 20\\ 12$$\n\n和\n\n$$k_1k_2k_3k_4k_5 = 24\\ 19\\ 22\\ 14\\ 10,$$\n\n应用具有特定密钥的维吉尼亚密码, 得到加密信息中的字符:\n\n$$\\begin{aligned}c_1 &= p_1 + k_1 = 12 + 24 \\equiv10 \\pmod{26} \\\\c_2 &= p_2 + k_2 = 8 + 19 \\equiv1 \\pmod{26} \\\\c_3 &= p_3 + k_3 = 11 + 22 \\equiv17 \\pmod{26} \\\\c_4 &= p_4 + k_4 = 11 + 14 \\equiv25 \\pmod{26} \\\\c_5 &= p_5 + k_5 = 4 + 10 \\equiv14 \\pmod{26} \\\\c_6 &= p_6 + k_1 = 13 + 24 \\equiv11 \\pmod{26} \\\\c_7 &= p_7 + k_2 = 13 + 19 \\equiv6 \\pmod{26} \\\\c_8 &= p_8 + k_3 = 8 + 22 \\equiv4 \\pmod{26} \\\\c_9 &= p_9 + k_4 = 20 + 14 \\equiv8 \\pmod{26} \\\\c_{10} &= p_{10} + k_5 = 12 + 10 \\equiv22 \\pmod{26}.\\end{aligned}$$\n\n将数值转换回等价字母,得到被加密的信息为KBHZOLGEIW.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 129,
+      "source_line_end": 149,
+      "validation_flags": [
+        "example_boundary_inferred_from_inline_next_example_start"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例8.7",
+      "ordinal_in_container": 2,
+      "stem_md": "解密用密钥为ZORRO的维吉尼亚密码加密的密文信息FFFLBCVFX,首先将密文信息的字符转换为等价数值,得到 $c_1c_2c_3c_4c_5c_6c_7c_8c_9 = 5\\ 5\\ 5\\ 11\\ 1\\ 2\\ 21\\ 5\\ 23$。密钥的等价数值为 $k_1k_2k_3k_4k_5 = 25\\ 14\\ 17\\ 17\\ 14$。为了得到明文信息的等价数值,进行如下操作:",
+      "solution_md": "$$\\begin{aligned}p_1 &\\equivc_1 - k_1 = 5 - 25 \\equiv6 (\\text{mod } 26) \\\\p_2 &\\equivc_2 - k_2 = 5 - 14 \\equiv17 (\\text{mod } 26) \\\\p_3 &\\equivc_3 - k_3 = 5 - 17 \\equiv14 (\\text{mod } 26) \\\\p_4 &\\equivc_4 - k_4 = 11 - 17 \\equiv20 (\\text{mod } 26) \\\\p_5 &\\equivc_5 - k_5 = 1 - 14 \\equiv13 (\\text{mod } 26) \\\\p_6 &\\equivc_6 - k_1 = 2 - 25 \\equiv3 (\\text{mod } 26) \\\\p_7 &\\equivc_7 - k_2 = 21 - 14 \\equiv7 (\\text{mod } 26) \\\\p_8 &\\equivc_8 - k_3 = 5 - 17 \\equiv14 (\\text{mod } 26) \\\\p_9 &\\equivc_9 - k_4 = 23 - 17 \\equiv6 (\\text{mod } 26).\\end{aligned}$$\n\n将数值转换回相应的字母,则明文信息为GROUNDHOG.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 149,
+      "source_line_end": 166,
+      "validation_flags": [
+        "item_not_in_candidate_starts",
+        "example_boundary_inferred_from_inline_example_start"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例8.8",
+      "ordinal_in_container": 3,
+      "stem_md": "假设用维吉尼亚密码加密的明文生成的密文为:QWHIDDNZEMWTLMTBKTITEMWLZ WVCVEHLTBSTUDLGWNUJEWJEUL EXWQOSLNZANLHYQALWEHVOQWD VQTBWILURYSTIJWCLHWWRNSIH MNUDIYFAVDELAGBLSNZANSMIF GNZEMWALWLCXEFABYJTSSNXLH YHULKUCLOZZAJHIHWSM",
+      "solution_md": "下面我们描述对该信息的破解步骤. 首先应用卡西斯基检测,寻找密文中的重复三字母组. 如下表所示:\n\n| 三元组 | 起始位置 | 起始位置间距 |\n| :--- | :--- | :--- |\n| EMW | 9, 21, 129 | 12, 108, 120 |\n| ZEM | 8, 128 | 120 |\n| ZAN | 59, 119 | 60 |\n| NZE | 7, 127 | 120 |\n| NZA | 58, 118 | 60 |\n| LHY | 62, 149 | 87 |\n| ALW | 66, 132 | 66 |\n\n密文中长度为3的相同数据块的位置间距是12, 60, 66, 87, 108和120. 由于 $(12, 60, 66, 87, 108, 120) = 3$, 猜测密钥长度为3.\n\n假定这一猜测是正确的,将密文拆分为3个不同的部分. 第一组包含位置为 $1, 4, 7, \\cdots, 169$ 的字母;第二组包含位置为 $2, 5, 8, \\cdots, 167$ 的字母,第三组包含位置为 $3, 6, 9, \\cdots$, 168的字母. 为了确认我们的猜测是正确的, 对三部分密文的重合次数进行计算, 分别得到0.071, 0.109和0.091. (重合次数的具体计算留给读者, 见习题12.) 其中一个十分接近英文信息的重合次数0.065, 其他两个则比它大得多. 这表明3或许是正确的密钥长度. 由于密文十分短, 这些重合次数不是如预期的那样接近0.065, 这并非什么太大的问题. 注意, 如果我们的猜测是错误的, 则某个重合次数应如我们期望小于0.065, 或许更接近0.038.\n\n继续一些工作后(留给读者), 我们得到加密的密钥是USA, 并且对应的明文是WEHOLDTHESETRUTHSTOBESELF EVIDENTTHATALLMENARECREAT EDEQUALTHATTHEYAREENDOWED BYTHEIRCREATORWITHCERTAIN UNALIENABLERIGHTSTHATAMON GTHESEARELIFELIBERTYANDTH EPURSUITOFHAPPINESS\n\n这段明文出自美国的独立宣言. 原文为: “Weholdthesetruthstobeself-evident, thatallmenarecreatedequal, thattheyareendowedbytheirCreatorwithcertainunalienableRights, thatamongtheseareLife, Liberty, andthepursuitofHappiness.”",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 185,
+      "source_line_end": 204,
+      "validation_flags": [
+        "page_header_removed"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例8.9",
+      "ordinal_in_container": 4,
+      "stem_md": "为了用双字母希尔密码加密信息, 首先将信息中的字母分为两个一组(如果最后一组为一个字母, 则在信息最后添加虚字母X, 使之含有两个字母). 例如, 信息THEGOLDISBURIEDINORONO被拆分为THEGOLDISBURIEDINORONO.下一步, 将这些字母转换为等价数值(如前例), 得到1974614113818120178438 131417141314.",
+      "solution_md": "明文信息的每一组数字 $P_1P_2$ 被转换为密文数字 $C_1C_2$, 并且定义 $C_1$ 是 $P_1$ 和 $P_2$ 的一个线性组合模26的最小非负剩余,$C_2$ 为 $P_1$ 和 $P_2$ 的另一个线性组合模26的最小非负剩余. 例如,令\n\n$$C_1 \\equiv5P_1 + 17P_2 (\\text{mod } 26), \\quad 0 \\leqslant C_1 < 26$$\n\nC_2 \\equiv4P_1 + 15P_2 (\\text{mod } 26), \\quad 0 \\leqslant C_2 < 26,\n\n$$在此情况下,第一个数据块197被转换为625,这是因为$$\n\nC_1 \\equiv5 \\cdot 19 + 17 \\cdot 7 \\equiv6 (\\text{mod } 26)\n\n$$C_2 \\equiv4 \\cdot 19 + 15 \\cdot 7 \\equiv25 (\\text{mod } 26).$$\n\n对全文进行上述操作,得到下面的密文:62518223132123925234142121721118172.将其转成字母,有如下密文:GZSCXNVCDJZXEOVCRCLSRC.这一密码系统的解密过程是由定理4.15推出的. 为了找到密文数据组 $C_1C_2$ 对应的明文数据组 $P_1P_2$,利用如下关系:\n\n$$P_1 \\equiv17C_1 + 5C_2 (\\text{mod } 26)$$\n\nP_2 \\equiv18C_1 + 23C_2 (\\text{mod } 26).\n\n$$(读者应自己验证,用定理4.15可推出这一关系.)例8.9中的双字母密码系统用矩阵描述更为简便. 对此密码系统,我们有$$\n\n\\begin{bmatrix} C_1 \\\\ C_2 \\end{bmatrix} \\equiv \\begin{bmatrix} 5 & 17 \\\\ 4 & 15 \\end{bmatrix} \\begin{bmatrix} P_1 \\\\ P_2 \\end{bmatrix} (\\text{mod } 26).\n\n$$由定理4.17,可知矩阵 $\\begin{bmatrix} 17 & 5 \\\\ 18 & 23 \\end{bmatrix}$ 是矩阵 $\\begin{bmatrix} 5 & 17 \\\\ 4 & 15 \\end{bmatrix}$ 模26的逆矩阵.定理4.16表明解密可用下面的关系实现:$$\n\n\\begin{bmatrix} P_1 \\\\ P_2 \\end{bmatrix} \\equiv \\begin{bmatrix} 17 & 5 \\\\ 18 & 23 \\end{bmatrix} \\begin{bmatrix} C_1 \\\\ C_2 \\end{bmatrix} (\\text{mod } 26).\n\n$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 205,
+      "source_line_end": 248,
+      "validation_flags": [
+        "non_example_biographical_block_dropped",
+        "page_header_removed"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例8.10",
+      "ordinal_in_container": 5,
+      "stem_md": "取 $n=3$ 和如下的加密矩阵示意这一过程:",
+      "solution_md": "$$A = \\begin{bmatrix} 11 & 2 & 19 \\\\ 5 & 23 & 25 \\\\ 20 & 7 & 1 \\end{bmatrix}.$$\n\n因为 $\\detA \\equiv5(\\text{mod } 26)$,故有 $(\\detA, 26) = 1$。为了加密数据组长度为3的明文信息,利用下述关系式:\n\n$$\\begin{bmatrix} C_1 \\\\ C_2 \\\\ C_3 \\end{bmatrix} \\equivA \\begin{bmatrix} P_1 \\\\ P_2 \\\\ P_3 \\end{bmatrix} (\\text{mod } 26).$$\n\n要加密信息STOPPAYMENT,首先将信息拆分为长度为3的数据组,并添加虚字母X补充最后一组。我们有如下明文数据组:STOPPAYMENTX.将字母转换为对应的数值:1819141515024124131923.第一个密文数据组通过下述方法得到:\n\n$$\\begin{bmatrix} C_1 \\\\ C_2 \\\\ C_3 \\end{bmatrix} \\equiv \\begin{bmatrix} 11 & 2 & 19 \\\\ 5 & 23 & 25 \\\\ 20 & 7 & 1 \\end{bmatrix} \\begin{bmatrix} 18 \\\\ 19 \\\\ 14 \\end{bmatrix} \\equiv \\begin{bmatrix} 8 \\\\ 19 \\\\ 13 \\end{bmatrix} (\\text{mod } 26).$$\n\n以同样方式加密全文,得到密文如下:8191313415022220110.将此信息转为字母,有下面的密文:ITNNEPACWULA.这种多字母密码系统的解密过程需要通过如下变换从密文数据组得到相应的明文数据组:\n\n$$\\begin{bmatrix} P_1 \\\\ P_2 \\\\ P_3 \\end{bmatrix} \\equiv \\overline{A} \\begin{bmatrix} C_1 \\\\ C_2 \\\\ C_3 \\end{bmatrix} (\\text{mod } 26),$$\n\n其中\n\n$$\\overline{A} = \\begin{bmatrix} 6 & -5 & 11 \\\\ -5 & -1 & -10 \\\\ -7 & 3 & 7 \\end{bmatrix}$$\n\n是 $A$ 模26的逆矩阵,它可以通过定理4.19得到。",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 249,
+      "source_line_end": 314,
+      "validation_flags": [
+        "trailing_general_theory_dropped"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例8.11",
+      "ordinal_in_container": 6,
+      "stem_md": "利用密钥流为110001111的维尔南密码加密明文比特串011110111,得到比特串101111000,其中每一比特都是由明文和密钥流的比特相加得到. 解密只需要重复这一操作.",
+      "solution_md": "$$p_1 + k_1 = 7 + 23 \\equiv4 (\\bmod26)$$\np_2 + k_2 = 4 + 7 \\equiv11 (\\bmod26)\n$$p_3 + k_3 = 17 + 4 \\equiv21 (\\bmod26)$$\n第8章\n$$p_4 + k_4 = 12 + 17 \\equiv3 (\\text{mod } 26)$$\np_5 + k_5 = 8 + 12 \\equiv20 (\\text{mod } 26)\n$$p_6 + k_6 = 19 + 8 \\equiv1 (\\text{mod } 26).$$\n将其转换成字母,得到密文信息为ELVDUB.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 315,
+      "source_line_end": 330,
+      "validation_flags": [
+        "no_explicit_solution_separate_from_stem",
+        "trailing_general_text_dropped"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例8.12",
+      "ordinal_in_container": 7,
+      "stem_md": "利用种子字符为X(等价数值为23)的自动密钥密码加密明文信息HERMIT,首先将HERMIT转换为对应数值741712819. 密钥流由237417128组成. 密文信息中的字符的对应数值为",
+      "solution_md": "$$p_1 + k_1 = 7 + 23 \\equiv4 (\\bmod26)$$\n\np_2 + k_2 = 4 + 7 \\equiv11 (\\bmod26)\n\n$$p_3 + k_3 = 17 + 4 \\equiv21 (\\bmod26)$$\n\n$$p_4 + k_4 = 12 + 17 \\equiv3 (\\text{mod } 26)$$\n\np_5 + k_5 = 8 + 12 \\equiv20 (\\text{mod } 26)\n\n$$p_6 + k_6 = 19 + 8 \\equiv1 (\\text{mod } 26).$$\n\n将其转换成字母,得到密文信息为ELVDUB.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 331,
+      "source_line_end": 347,
+      "validation_flags": [
+        "page_header_removed"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例8.13",
+      "ordinal_in_container": 8,
+      "stem_md": "解密用种子字符F加密的自动密钥密码加密的密文信息RMNTU,首先将密文字符转为对应数值1712131920. 明文的第一个字符的等价数值可通过计算下式得到:",
+      "solution_md": "$$p_1 = c_1 - s \\equiv17 - 5 = 12 (\\text{mod } 26).$$\n\n利用如下算式得到明文后面字符的对应数值:\n\n$$p_2 = c_2 - p_1 = 12 - 12 = 0 (\\text{mod } 26)$$\n\np_3 = c_3 - p_2 = 13 - 0 \\quad = 13 (\\text{mod } 26)\n\n$$p_4 = c_4 - p_3 = 19 - 13 = 6 (\\text{mod } 26)$$\n\np_5 = c_5 - p_4 = 20 - 6 \\quad = 14 (\\text{mod } 26)$$将等价值换成字母得到明文信息是MANGO.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 347,
+      "source_line_end": 360,
+      "validation_flags": [
+        "trailing_general_text_dropped"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:10:57+00:00"
+}

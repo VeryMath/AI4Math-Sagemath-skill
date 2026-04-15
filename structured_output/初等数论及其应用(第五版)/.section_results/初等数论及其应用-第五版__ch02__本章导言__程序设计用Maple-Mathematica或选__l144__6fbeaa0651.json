@@ -1,0 +1,53 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch02__本章导言__程序设计用Maple-Mathematica或选__l144",
+  "section_flags": [
+    "dropped_non_item_section_text",
+    "dropped_page_headers_or_footers",
+    "container_crosses_into_next_section",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "6",
+      "ordinal_in_container": 1,
+      "stem_md": "从一个整数的十进制表示求其康托展开(参看习题28前面的导言).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 147,
+      "source_line_end": 147,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "7",
+      "ordinal_in_container": 2,
+      "stem_md": "设计一个在拿子游戏中的取胜策略(参看习题30前面的导言).*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 147,
+      "source_line_end": 147,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "8",
+      "ordinal_in_container": 3,
+      "stem_md": "研究序列 $a, T(a), T(T(a)), \\cdots$ (习题32前的导言中定义), 其中 $a$ 为正整数, 找出达到6174所需的最少步骤.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 147,
+      "source_line_end": 147,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T06:54:37+00:00"
+}

@@ -1,0 +1,64 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 10,
+  "chapter_title": "原根与整数的阶的应用",
+  "section_title": "10.3电话线缆绞接中的一个应用",
+  "container_title": "10.3节计算和程序设计练习",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第10章-原根与整数的阶的应用.md",
+  "source_line_start": 507,
+  "source_line_end": 508,
+  "raw_markdown": "计算和研究用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.1. 对于不超过1000的正整数,求它们的最大 $\\pm1$-指数.程序设计用Maple、Mathematica或选择一种语言编程完成以下问题:1. 给定正整数 $m$,求其最大 $\\pm1$-指数.2. 用本节所述的方法,设计一种电话线缆绞接方案.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 508,
+      "source_line_end": 508,
+      "candidate_stem_md": "对于不超过1000的正整数,求它们的最大 $\\pm1$-指数.程序设计用Maple、Mathematica或选择一种语言编程完成以下问题:",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 对于不超过1000的正整数,求它们的最大 $\\pm1$-指数.程序设计用Maple、Mathematica或选择一种语言编程完成以下问题:"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 508,
+      "source_line_end": 508,
+      "candidate_stem_md": "给定正整数 $m$,求其最大 $\\pm1$-指数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 给定正整数 $m$,求其最大 $\\pm1$-指数."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 508,
+      "source_line_end": 508,
+      "candidate_stem_md": "用本节所述的方法,设计一种电话线缆绞接方案.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 用本节所述的方法,设计一种电话线缆绞接方案."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

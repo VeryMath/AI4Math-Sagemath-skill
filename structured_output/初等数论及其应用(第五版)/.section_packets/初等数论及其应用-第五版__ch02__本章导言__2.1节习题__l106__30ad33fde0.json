@@ -1,0 +1,568 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 2,
+  "chapter_title": "整数的表示法和运算",
+  "section_title": "本章导言",
+  "container_title": "2.1节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第02章-整数的表示法和运算.md",
+  "source_line_start": 106,
+  "source_line_end": 138,
+  "raw_markdown": "1. 把(1999)$_{10}$从十进制转换为七进制的表示. 把(6105)$_7$从七进制的表示转换为十进制表示.2. 把(89156)$_{10}$从十进制转换为八进制的表示. 把(706113)$_8$从八进制的表示转换为十进制表示.\n\n整数的表示法和运算\n\n3. 把 $(10101111)_2$ 从二进制转换为十进制表示,并把 $(999)_{10}$ 从十进制表示转换为二进制表示.4. 把 $(101001000)_2$ 从二进制转换为十进制表示,并把 $(1984)_{10}$ 从十进制表示转换为二进制表示.5. 把 $(100011110101)_2$ 和 $(11101001110)_2$ 从二进制转换为十六进制.6. 把 $(\\text{ABCDEF})_{16}$,$(\\text{DEFACED})_{16}$ 和 $(9\\text{A0B})_{16}$ 从十六进制转换为二进制.7. 解释为何在实际中当我们把大的十进制整数分成三位的块并用逗号隔开时,是在使用基为1000的表示.8. 证明:如果 $b$ 是小于 $-1$ 的负整数,则每个非零整数 $n$ 可以被唯一地写成如下形式\n\n$$n = a_kb^k + a_{k-1} b^{k-1} + \\dots + a_1b + a_0,$$\n\n其中 $a_k \\neq0$ 且 $0 \\leqslant a_j < |b|$,$j=0, 1, 2, \\dots, k$. 我们把它写成为 $n = (a_ka_{k-1} \\dotsa_1a_0)_b$,就像我们在基为正数所作的那样.9. 求 $(101001)_{-2}$ 和 $(12012)_{-3}$ 的十进制表示.10. 求十进制数 $-7$,$-17$ 和 $61$ 的基于 $-2$ 的表示.11. 证明当所有的砝码都放在一个盘子中时,不超过 $2^k - 1$ 的重量可以使用重为 $1, 2, 2^2, \\dots, 2^{k-1}$ 的砝码来测量.12. 证明每个非零整数可以被唯一地表示为如下形式\n\n$$e_k3^k + e_{k-1} 3^{k-1} + \\dots + e_13 + e_0,$$\n\n其中 $e_j = -1, 0 \\text{ 或 } 1 (j=0, 1, 2, \\dots, k)$ 且 $e_k \\neq0$. 这个展开式被称为平衡三元展开式 (balancedternaryexpansion).13. 应用习题12证明当砝码可以被放在任何一个盘子中时,不超过 $(3^k - 1)/2$ 的重量可以使用重为 $1, 3, 3^2, \\dots, 3^{k-1}$ 的砝码来测量.14. 解释如何从三进制表示转换为九进制表示,以及如何从九进制表示转换为三进制.15. 解释如何从基于 $r$ 的表示转换为基于 $r^n$ 的表示,以及如何从基于 $r^n$ 的表示转换为基于 $r$ 的表示,其中 $r > 1$ 且 $n$ 为正整数.16. 证明:如果 $n = (a_ka_{k-1} \\dotsa_1a_0)_b$,则 $n$ 被 $b^j$ 除所得的商和余数分别是 $q = (a_ka_{k-1} \\dotsa_j)_b$,$r = (a_{j-1} \\dotsa_1a_0)_b$.17. 如果 $n$ 的 $b$ 进制展开为 $n = (a_ka_{k-1} \\dotsa_1a_0)_b$,那么 $b^mn$ 的 $b$ 进制展开是什么?整数的补1表示被用来简化计算机算法. 为了表示绝对值小于 $2^n$ 的正、负整数,一共要用到 $n+1$ 字节. 最左边的字节被用来表示符号. 这个位置上的0用来表示正数,而1用来表示负数.对于正整数,余下的字节和整数的二进制表示是一样的. 对于负整数,余下的字节如下确定:首先求这个整数的绝对值的二进制表示,然后对每个字节取其补. 这里1的补为0,而0的补为1.18. 求下列整数补1表示,使用长度为6的字节串.a) 22 b) 31 c) -7 d) -19 19. 下面长度为五的表示是哪个整数补1表示?a) 11001 b) 01101 c) 10001 d) 11111 20. 当使用长度为 $n$ 的字节串时,如何从 $m$ 的补1表示得到 $-m$ 的补1表示?21. 证明:如果 $m$ 补1表示为 $a_{n-1} a_{n-2} \\dotsa_1a_0$ 的整数,那么 $m = -a_{n-1}(2^{n-1} - 1) + \\sum_{i=0}^{n-2} a_i2^i$.整数的补2表示也被用来简化计算机算法 (事实上,它们比补1表示更常用). 为了表示满足 $-2^{n-1} \\leqslant x \\leqslant 2^{n-1} - 1$ 的整数 $x$,需要用到 $n$ 个字节.最左边的字节用来表示符号,0表示正数,而1表示负数.对于正整数,余下的 $n-1$ 个字节和该整数的二进制表示相同. 对于负整数,余下的字节是 $2^{n-1} - |x|$ 的二进制展开.\n\n第2章\n\n22. 用长度为六的字节串,求习题18中的整数补2表示.23. 如果习题19中的每个数都是一个整数的补2表示,那么它们分别对应哪些整数?24. 证明:如果 $m$ 补2表示为 $a_{n-1}a_{n-2}\\cdotsa_1a_0$ 的整数,那么 $m = -a_{n-1} \\cdot 2^{n-1} + \\sum_{i=0}^{n-2} a_i2^i$.25. 当使用长度为 $n$ 的字节串时,如何从 $m$ 的补2表示得到 $-m$ 的补2表示?26. 如何从一个整数的补1表示得到它的补2表示?27. 有时整数编码采用由四位的二进制展开来表示一个十进制数字的方法,这产生了整数的二进制编码的十进制 (binarycodeddecimal) 形式. 例如,791用这种方法编码为011110010001. 使用这种编码方法需要用多少个字节来表示一个 $n$ 位的十进制数?正整数 $n$ 的康托展开 (Cantorexpansion) 是一个和式\n\n$$n = a_mm! + a_{m-1}(m-1)! + \\cdots + a_22! + a_11!,$$\n\n其中每个 $a_j$ 都是一个满足 $0 \\leqslant a_, j \\leqslant j$ 的整数,且 $a_m \\neq0$.28. 求14, 56和384的康托展开.* 29. 证明每个正整数有唯一的康托展开. (提示:对每个正整数 $n$,存在正整数 $m$ 使得 $m! \\leqslant n < (m+1)!$. 对于 $a_m$,取 $n$ 除以 $m!$ 的商,然后迭代.)中国的拿子 (nim) 游戏是这样玩的. 有几堆火柴棍,在游戏的开始每一堆中都包含着任意数目的火柴棍. 每一步中一个玩家从任意一堆火柴棍中拿走一根或多根. 玩家轮流拿火柴,谁拿到最后一根火柴就赢得游戏.取胜位置是每堆火柴数目的一种置法,使得如果一个玩家可以把火柴拿走后,剩下火柴堆具有那种置法,则 (无论第二个玩家怎么做) 第一个玩家有必赢的方法. 这种位置的一个例子是有两堆火柴,每一堆包含一根火柴;这就是取胜位置,因为第二个玩家必须拿走一根火柴,而把拿走最后一根火柴的取胜机会留给第一个玩家.30. 证明在拿子游戏中,有两堆火柴中每堆都包含两根火柴的位置是取胜位置.31. 对于火柴堆中火柴数目的每种组合,把每堆的火柴数目用二进制表示,然后把这些数每行一个排起来对齐 (如果必要在首位补零). 证明一个位置是取胜位置当且仅当在每一列中1的数目是偶数. (例如:三堆分别为3, 4和7的火柴可以写为\n\n$$\\begin{matrix}0 & 1 & 1 \\\\1 & 0 & 0 \\\\1 & 1 & 1\\end{matrix}$$\n\n其中每一列恰有两个1.) (提示:证明从一个取胜位置开始的任意一步都将产生非取胜位置,并证明从任意一个非取胜位置都存在一种做法达到一个取胜位置.)设 $a$ 为一个四位的十进制整数,其中所有的数字不全相同. 设 $a'$ 是通过把 $a$ 的各位数字按照递减的顺序排列得到的十进制整数,$a''$ 为通过把 $a$ 的各位数字按照递增的顺序排列得到的十进制整数. 定义 $T(a) = a' - a''$. 例如,$T(7318) = 8731 - 1378 = 7353$.* 32. 证明唯一一个使得 $T(a) = a$ 的四位十进制整数 (其中所有的数字不全相同) 为 $a = 6174$. 整数6174被称为卡普瑞卡常数 (Kaprekar'sconstant),是以印度数学家D. R. Kaprekar的名字命名的,因为它是具有这个性质的唯一整数.33. a) 证明:如果 $a$ 是一个有着四位的十进制展开的正整数,并且所有的数字不全相同,则通过迭代 $T$ 得到的序列 $a, T(a), T(T(a)), \\cdots$,最终达到整数6174.b) 确定在 (a) 中定义的序列达到6174所需的最大步数.\n\n整数的表示法和运算\n\n卡普瑞卡(D. R. Kaprekar, 1905—1986)生于印度的Dahanu. 从小就对数字感兴趣. 他在Thana接受了中学教育, 并曾在Poona的Ferguson学院学习. 卡普瑞卡后来进入了庞拜大学并于1929年获得学士学位. 从1930年直到1962年退休, 他一直在印度的Devlali作教师. 卡普瑞卡发现了趣味数论中许多有意思的性质. 他发表过许多诸如幻方数、循环数以及其他具有特殊性质的整数的作品.\n\n设 $b$ 为正整数, $a$ 是以 $b$ 为基的四位展开整数, 并且所有的数字不全相同. 定义 $T_b(a) = a' - a''$, 其中 $a'$ 是通过把 $a$ 的基于 $b$ 进制展开的各位数字按照递减的顺序排列得到的基于 $b$ 展开的整数, $a''$ 为通过把 $a$ 的基于 $b$ 进制展开的各位数字按照递减的顺序排列得到的基于 $b$ 展开的整数.34. 设 $b=5$. 求唯一的一个5进制展开的四位整数 $a_0$ 使得 $T_5(a_0) = a_0$. 证明这个整数 $a_0$ 是一个基于5的卡普瑞卡常数; 换句话说, 只要 $a_0$ 是以5为基的四位展开整数, 并且并非所有的数字都相同, 则 $a, T(a), T(T(a)), T(T(T(a))), \\cdots$ 最终达到 $a_0$.*35. 证明不存在基为6的四位数的卡普瑞卡常数.*36. 确定是否存在基为10的三位数的卡普瑞卡常数. 证明你的答案的正确性.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 107,
+      "source_line_end": 107,
+      "candidate_stem_md": "把(1999)$_{10}$从十进制转换为七进制的表示. 把(6105)$_7$从七进制的表示转换为十进制表示.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 把(1999)$_{10}$从十进制转换为七进制的表示. 把(6105)$_7$从七进制的表示转换为十进制表示."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 107,
+      "source_line_end": 110,
+      "candidate_stem_md": "把(89156)$_{10}$从十进制转换为八进制的表示. 把(706113)$_8$从八进制的表示转换为十进制表示.\n\n整数的表示法和运算",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 把(89156)$_{10}$从十进制转换为八进制的表示. 把(706113)$_8$从八进制的表示转换为十进制表示.\n\n整数的表示法和运算"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 111,
+      "source_line_end": 111,
+      "candidate_stem_md": "把 $(10101111)_2$ 从二进制转换为十进制表示,并把 $(999)_{10}$ 从十进制表示转换为二进制表示.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 把 $(10101111)_2$ 从二进制转换为十进制表示,并把 $(999)_{10}$ 从十进制表示转换为二进制表示."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 111,
+      "source_line_end": 111,
+      "candidate_stem_md": "把 $(101001000)_2$ 从二进制转换为十进制表示,并把 $(1984)_{10}$ 从十进制表示转换为二进制表示.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 把 $(101001000)_2$ 从二进制转换为十进制表示,并把 $(1984)_{10}$ 从十进制表示转换为二进制表示."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 111,
+      "source_line_end": 111,
+      "candidate_stem_md": "把 $(100011110101)_2$ 和 $(11101001110)_2$ 从二进制转换为十六进制.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 把 $(100011110101)_2$ 和 $(11101001110)_2$ 从二进制转换为十六进制."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 111,
+      "source_line_end": 111,
+      "candidate_stem_md": "把 $(\\text{ABCDEF})_{16}$,$(\\text{DEFACED})_{16}$ 和 $(9\\text{A0B})_{16}$ 从十六进制转换为二进制.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 把 $(\\text{ABCDEF})_{16}$,$(\\text{DEFACED})_{16}$ 和 $(9\\text{A0B})_{16}$ 从十六进制转换为二进制."
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 111,
+      "source_line_end": 111,
+      "candidate_stem_md": "解释为何在实际中当我们把大的十进制整数分成三位的块并用逗号隔开时,是在使用基为1000的表示.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 解释为何在实际中当我们把大的十进制整数分成三位的块并用逗号隔开时,是在使用基为1000的表示."
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 111,
+      "source_line_end": 115,
+      "candidate_stem_md": "证明:如果 $b$ 是小于 $-1$ 的负整数,则每个非零整数 $n$ 可以被唯一地写成如下形式\n\n$$n = a_kb^k + a_{k-1} b^{k-1} + \\dots + a_1b + a_0,$$\n\n其中 $a_k \\neq0$ 且 $0 \\leqslant a_j < |b|$,$j=0, 1, 2, \\dots, k$. 我们把它写成为 $n = (a_ka_{k-1} \\dotsa_1a_0)_b$,就像我们在基为正数所作的那样.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 证明:如果 $b$ 是小于 $-1$ 的负整数,则每个非零整数 $n$ 可以被唯一地写成如下形式\n\n$$n = a_kb^k + a_{k-1} b^{k-1} + \\dots + a_1b + a_0,$$\n\n其中 $a_k \\neq0$ 且 $0 \\leqslant a_j < |b|$,$j=0, 1, 2, \\dots, k$. 我们把它写成为 $n = (a_ka_{k-1} \\dotsa_1a_0)_b$,就像我们在基为正数所作的那样."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 115,
+      "source_line_end": 115,
+      "candidate_stem_md": "求 $(101001)_{-2}$ 和 $(12012)_{-3}$ 的十进制表示.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 求 $(101001)_{-2}$ 和 $(12012)_{-3}$ 的十进制表示."
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 115,
+      "source_line_end": 115,
+      "candidate_stem_md": "求十进制数 $-7$,$-17$ 和 $61$ 的基于 $-2$ 的表示.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 求十进制数 $-7$,$-17$ 和 $61$ 的基于 $-2$ 的表示."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 115,
+      "source_line_end": 115,
+      "candidate_stem_md": "证明当所有的砝码都放在一个盘子中时,不超过 $2^k - 1$ 的重量可以使用重为 $1, 2, 2^2, \\dots, 2^{k-1}$ 的砝码来测量.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 证明当所有的砝码都放在一个盘子中时,不超过 $2^k - 1$ 的重量可以使用重为 $1, 2, 2^2, \\dots, 2^{k-1}$ 的砝码来测量."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 115,
+      "source_line_end": 119,
+      "candidate_stem_md": "证明每个非零整数可以被唯一地表示为如下形式\n\n$$e_k3^k + e_{k-1} 3^{k-1} + \\dots + e_13 + e_0,$$\n\n其中 $e_j = -1, 0 \\text{ 或 } 1 (j=0, 1, 2, \\dots, k)$ 且 $e_k \\neq0$. 这个展开式被称为平衡三元展开式 (balancedternaryexpansion).",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 证明每个非零整数可以被唯一地表示为如下形式\n\n$$e_k3^k + e_{k-1} 3^{k-1} + \\dots + e_13 + e_0,$$\n\n其中 $e_j = -1, 0 \\text{ 或 } 1 (j=0, 1, 2, \\dots, k)$ 且 $e_k \\neq0$. 这个展开式被称为平衡三元展开式 (balancedternaryexpansion)."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "candidate_stem_md": "应用习题12证明当砝码可以被放在任何一个盘子中时,不超过 $(3^k - 1)/2$ 的重量可以使用重为 $1, 3, 3^2, \\dots, 3^{k-1}$ 的砝码来测量.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 应用习题12证明当砝码可以被放在任何一个盘子中时,不超过 $(3^k - 1)/2$ 的重量可以使用重为 $1, 3, 3^2, \\dots, 3^{k-1}$ 的砝码来测量."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "candidate_stem_md": "解释如何从三进制表示转换为九进制表示,以及如何从九进制表示转换为三进制.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 解释如何从三进制表示转换为九进制表示,以及如何从九进制表示转换为三进制."
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "candidate_stem_md": "解释如何从基于 $r$ 的表示转换为基于 $r^n$ 的表示,以及如何从基于 $r^n$ 的表示转换为基于 $r$ 的表示,其中 $r > 1$ 且 $n$ 为正整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 解释如何从基于 $r$ 的表示转换为基于 $r^n$ 的表示,以及如何从基于 $r^n$ 的表示转换为基于 $r$ 的表示,其中 $r > 1$ 且 $n$ 为正整数."
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "candidate_stem_md": "证明:如果 $n = (a_ka_{k-1} \\dotsa_1a_0)_b$,则 $n$ 被 $b^j$ 除所得的商和余数分别是 $q = (a_ka_{k-1} \\dotsa_j)_b$,$r = (a_{j-1} \\dotsa_1a_0)_b$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 证明:如果 $n = (a_ka_{k-1} \\dotsa_1a_0)_b$,则 $n$ 被 $b^j$ 除所得的商和余数分别是 $q = (a_ka_{k-1} \\dotsa_j)_b$,$r = (a_{j-1} \\dotsa_1a_0)_b$."
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "candidate_stem_md": "如果 $n$ 的 $b$ 进制展开为 $n = (a_ka_{k-1} \\dotsa_1a_0)_b$,那么 $b^mn$ 的 $b$ 进制展开是什么?整数的补1表示被用来简化计算机算法. 为了表示绝对值小于 $2^n$ 的正、负整数,一共要用到 $n+1$ 字节. 最左边的字节被用来表示符号. 这个位置上的0用来表示正数,而1用来表示负数.对于正整数,余下的字节和整数的二进制表示是一样的. 对于负整数,余下的字节如下确定:首先求这个整数的绝对值的二进制表示,然后对每个字节取其补. 这里1的补为0,而0的补为1.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. 如果 $n$ 的 $b$ 进制展开为 $n = (a_ka_{k-1} \\dotsa_1a_0)_b$,那么 $b^mn$ 的 $b$ 进制展开是什么?整数的补1表示被用来简化计算机算法. 为了表示绝对值小于 $2^n$ 的正、负整数,一共要用到 $n+1$ 字节. 最左边的字节被用来表示符号. 这个位置上的0用来表示正数,而1用来表示负数.对于正整数,余下的字节和整数的二进制表示是一样的. 对于负整数,余下的字节如下确定:首先求这个整数的绝对值的二进制表示,然后对每个字节取其补. 这里1的补为0,而0的补为1."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "candidate_stem_md": "求下列整数补1表示,使用长度为6的字节串.a) 22 b) 31 c) -7 d) -19",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 求下列整数补1表示,使用长度为6的字节串.a) 22 b) 31 c) -7 d) -19"
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "item_type": "exercise",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "candidate_stem_md": "下面长度为五的表示是哪个整数补1表示?a) 11001 b) 01101 c) 10001 d) 11111",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. 下面长度为五的表示是哪个整数补1表示?a) 11001 b) 01101 c) 10001 d) 11111"
+    },
+    {
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "item_type": "exercise",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "candidate_stem_md": "当使用长度为 $n$ 的字节串时,如何从 $m$ 的补1表示得到 $-m$ 的补1表示?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "20. 当使用长度为 $n$ 的字节串时,如何从 $m$ 的补1表示得到 $-m$ 的补1表示?"
+    },
+    {
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "item_type": "exercise",
+      "source_line_start": 119,
+      "source_line_end": 119,
+      "candidate_stem_md": "证明:如果 $m$ 补1表示为 $a_{n-1} a_{n-2} \\dotsa_1a_0$ 的整数,那么 $m = -a_{n-1}(2^{n-1} -",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "21. 证明:如果 $m$ 补1表示为 $a_{n-1} a_{n-2} \\dotsa_1a_0$ 的整数,那么 $m = -a_{n-1}(2^{n-1} -"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 22,
+      "item_type": "exercise",
+      "source_line_start": 119,
+      "source_line_end": 122,
+      "candidate_stem_md": "+ \\sum_{i=0}^{n-2} a_i2^i$.整数的补2表示也被用来简化计算机算法 (事实上,它们比补1表示更常用). 为了表示满足 $-2^{n-1} \\leqslant x \\leqslant 2^{n-1} - 1$ 的整数 $x$,需要用到 $n$ 个字节.最左边的字节用来表示符号,0表示正数,而1表示负数.对于正整数,余下的 $n-1$ 个字节和该整数的二进制表示相同. 对于负整数,余下的字节是 $2^{n-1} - |x|$ 的二进制展开.\n\n第2章",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) + \\sum_{i=0}^{n-2} a_i2^i$.整数的补2表示也被用来简化计算机算法 (事实上,它们比补1表示更常用). 为了表示满足 $-2^{n-1} \\leqslant x \\leqslant 2^{n-1} - 1$ 的整数 $x$,需要用到 $n$ 个字节.最左边的字节用来表示符号,0表示正数,而1表示负数.对于正整数,余下的 $n-1$ 个字节和该整数的二进制表示相同. 对于负整数,余下的字节是 $2^{n-1} - |x|$ 的二进制展开.\n\n第2章"
+    },
+    {
+      "item_label": "22",
+      "ordinal_in_container": 23,
+      "item_type": "exercise",
+      "source_line_start": 123,
+      "source_line_end": 123,
+      "candidate_stem_md": "用长度为六的字节串,求习题18中的整数补2表示.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "22. 用长度为六的字节串,求习题18中的整数补2表示."
+    },
+    {
+      "item_label": "23",
+      "ordinal_in_container": 24,
+      "item_type": "exercise",
+      "source_line_start": 123,
+      "source_line_end": 123,
+      "candidate_stem_md": "如果习题19中的每个数都是一个整数的补2表示,那么它们分别对应哪些整数?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "23. 如果习题19中的每个数都是一个整数的补2表示,那么它们分别对应哪些整数?"
+    },
+    {
+      "item_label": "24",
+      "ordinal_in_container": 25,
+      "item_type": "exercise",
+      "source_line_start": 123,
+      "source_line_end": 123,
+      "candidate_stem_md": "证明:如果 $m$ 补2表示为 $a_{n-1}a_{n-2}\\cdotsa_1a_0$ 的整数,那么 $m = -a_{n-1} \\cdot 2^{n-1} + \\sum_{i=0}^{n-2} a_i2^i$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "24. 证明:如果 $m$ 补2表示为 $a_{n-1}a_{n-2}\\cdotsa_1a_0$ 的整数,那么 $m = -a_{n-1} \\cdot 2^{n-1} + \\sum_{i=0}^{n-2} a_i2^i$."
+    },
+    {
+      "item_label": "25",
+      "ordinal_in_container": 26,
+      "item_type": "exercise",
+      "source_line_start": 123,
+      "source_line_end": 123,
+      "candidate_stem_md": "当使用长度为 $n$ 的字节串时,如何从 $m$ 的补2表示得到 $-m$ 的补2表示?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "25. 当使用长度为 $n$ 的字节串时,如何从 $m$ 的补2表示得到 $-m$ 的补2表示?"
+    },
+    {
+      "item_label": "26",
+      "ordinal_in_container": 27,
+      "item_type": "exercise",
+      "source_line_start": 123,
+      "source_line_end": 123,
+      "candidate_stem_md": "如何从一个整数的补1表示得到它的补2表示?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "26. 如何从一个整数的补1表示得到它的补2表示?"
+    },
+    {
+      "item_label": "27",
+      "ordinal_in_container": 28,
+      "item_type": "exercise",
+      "source_line_start": 123,
+      "source_line_end": 123,
+      "candidate_stem_md": "有时整数编码采用由四位的二进制展开来表示一个十进制数字的方法,这产生了整数的二进制编码的十进制 (binarycodeddecimal) 形式. 例如,791用这种方法编码为",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "27. 有时整数编码采用由四位的二进制展开来表示一个十进制数字的方法,这产生了整数的二进制编码的十进制 (binarycodeddecimal) 形式. 例如,791用这种方法编码为"
+    },
+    {
+      "item_label": "011110010001",
+      "ordinal_in_container": 29,
+      "item_type": "exercise",
+      "source_line_start": 123,
+      "source_line_end": 127,
+      "candidate_stem_md": "使用这种编码方法需要用多少个字节来表示一个 $n$ 位的十进制数?正整数 $n$ 的康托展开 (Cantorexpansion) 是一个和式\n\n$$n = a_mm! + a_{m-1}(m-1)! + \\cdots + a_22! + a_11!,$$\n\n其中每个 $a_j$ 都是一个满足 $0 \\leqslant a_, j \\leqslant j$ 的整数,且 $a_m \\neq0$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "011110010001. 使用这种编码方法需要用多少个字节来表示一个 $n$ 位的十进制数?正整数 $n$ 的康托展开 (Cantorexpansion) 是一个和式\n\n$$n = a_mm! + a_{m-1}(m-1)! + \\cdots + a_22! + a_11!,$$\n\n其中每个 $a_j$ 都是一个满足 $0 \\leqslant a_, j \\leqslant j$ 的整数,且 $a_m \\neq0$."
+    },
+    {
+      "item_label": "28",
+      "ordinal_in_container": 30,
+      "item_type": "exercise",
+      "source_line_start": 127,
+      "source_line_end": 127,
+      "candidate_stem_md": "求14, 56和384的康托展开.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "28. 求14, 56和384的康托展开.*"
+    },
+    {
+      "item_label": "29",
+      "ordinal_in_container": 31,
+      "item_type": "exercise",
+      "source_line_start": 127,
+      "source_line_end": 127,
+      "candidate_stem_md": "证明每个正整数有唯一的康托展开. (提示:对每个正整数 $n$,存在正整数 $m$ 使得 $m! \\leqslant n < (m+1)!$. 对于 $a_m$,取 $n$ 除以 $m!$ 的商,然后迭代.)中国的拿子 (nim) 游戏是这样玩的. 有几堆火柴棍,在游戏的开始每一堆中都包含着任意数目的火柴棍. 每一步中一个玩家从任意一堆火柴棍中拿走一根或多根. 玩家轮流拿火柴,谁拿到最后一根火柴就赢得游戏.取胜位置是每堆火柴数目的一种置法,使得如果一个玩家可以把火柴拿走后,剩下火柴堆具有那种置法,则 (无论第二个玩家怎么做) 第一个玩家有必赢的方法. 这种位置的一个例子是有两堆火柴,每一堆包含一根火柴;这就是取胜位置,因为第二个玩家必须拿走一根火柴,而把拿走最后一根火柴的取胜机会留给第一个玩家.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "29. 证明每个正整数有唯一的康托展开. (提示:对每个正整数 $n$,存在正整数 $m$ 使得 $m! \\leqslant n < (m+1)!$. 对于 $a_m$,取 $n$ 除以 $m!$ 的商,然后迭代.)中国的拿子 (nim) 游戏是这样玩的. 有几堆火柴棍,在游戏的开始每一堆中都包含着任意数目的火柴棍. 每一步中一个玩家从任意一堆火柴棍中拿走一根或多根. 玩家轮流拿火柴,谁拿到最后一根火柴就赢得游戏.取胜位置是每堆火柴数目的一种置法,使得如果一个玩家可以把火柴拿走后,剩下火柴堆具有那种置法,则 (无论第二个玩家怎么做) 第一个玩家有必赢的方法. 这种位置的一个例子是有两堆火柴,每一堆包含一根火柴;这就是取胜位置,因为第二个玩家必须拿走一根火柴,而把拿走最后一根火柴的取胜机会留给第一个玩家."
+    },
+    {
+      "item_label": "30",
+      "ordinal_in_container": 32,
+      "item_type": "exercise",
+      "source_line_start": 127,
+      "source_line_end": 127,
+      "candidate_stem_md": "证明在拿子游戏中,有两堆火柴中每堆都包含两根火柴的位置是取胜位置.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "30. 证明在拿子游戏中,有两堆火柴中每堆都包含两根火柴的位置是取胜位置."
+    },
+    {
+      "item_label": "31",
+      "ordinal_in_container": 33,
+      "item_type": "exercise",
+      "source_line_start": 127,
+      "source_line_end": 131,
+      "candidate_stem_md": "对于火柴堆中火柴数目的每种组合,把每堆的火柴数目用二进制表示,然后把这些数每行一个排起来对齐 (如果必要在首位补零). 证明一个位置是取胜位置当且仅当在每一列中1的数目是偶数. (例如:三堆分别为3, 4和7的火柴可以写为\n\n$$\\begin{matrix}0 & 1 & 1 \\\\1 & 0 & 0 \\\\1 & 1 & 1\\end{matrix}$$\n\n其中每一列恰有两个1.) (提示:证明从一个取胜位置开始的任意一步都将产生非取胜位置,并证明从任意一个非取胜位置都存在一种做法达到一个取胜位置.)设 $a$ 为一个四位的十进制整数,其中所有的数字不全相同. 设 $a'$ 是通过把 $a$ 的各位数字按照递减的顺序排列得到的十进制整数,$a''$ 为通过把 $a$ 的各位数字按照递增的顺序排列得到的十进制整数. 定义 $T(a) = a' - a''$. 例如,$T(7318) = 8731 - 1378 = 7353$.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "31. 对于火柴堆中火柴数目的每种组合,把每堆的火柴数目用二进制表示,然后把这些数每行一个排起来对齐 (如果必要在首位补零). 证明一个位置是取胜位置当且仅当在每一列中1的数目是偶数. (例如:三堆分别为3, 4和7的火柴可以写为\n\n$$\\begin{matrix}0 & 1 & 1 \\\\1 & 0 & 0 \\\\1 & 1 & 1\\end{matrix}$$\n\n其中每一列恰有两个1.) (提示:证明从一个取胜位置开始的任意一步都将产生非取胜位置,并证明从任意一个非取胜位置都存在一种做法达到一个取胜位置.)设 $a$ 为一个四位的十进制整数,其中所有的数字不全相同. 设 $a'$ 是通过把 $a$ 的各位数字按照递减的顺序排列得到的十进制整数,$a''$ 为通过把 $a$ 的各位数字按照递增的顺序排列得到的十进制整数. 定义 $T(a) = a' - a''$. 例如,$T(7318) = 8731 - 1378 = 7353$.*"
+    },
+    {
+      "item_label": "32",
+      "ordinal_in_container": 34,
+      "item_type": "exercise",
+      "source_line_start": 131,
+      "source_line_end": 131,
+      "candidate_stem_md": "证明唯一一个使得 $T(a) = a$ 的四位十进制整数 (其中所有的数字不全相同) 为 $a = 6174$. 整数6174被称为卡普瑞卡常数 (Kaprekar'sconstant),是以印度数学家D. R. Kaprekar的名字命名的,因为它是具有这个性质的唯一整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "32. 证明唯一一个使得 $T(a) = a$ 的四位十进制整数 (其中所有的数字不全相同) 为 $a = 6174$. 整数6174被称为卡普瑞卡常数 (Kaprekar'sconstant),是以印度数学家D. R. Kaprekar的名字命名的,因为它是具有这个性质的唯一整数."
+    },
+    {
+      "item_label": "33",
+      "ordinal_in_container": 35,
+      "item_type": "exercise",
+      "source_line_start": 131,
+      "source_line_end": 137,
+      "candidate_stem_md": "a) 证明:如果 $a$ 是一个有着四位的十进制展开的正整数,并且所有的数字不全相同,则通过迭代 $T$ 得到的序列 $a, T(a), T(T(a)), \\cdots$,最终达到整数6174.b) 确定在 (a) 中定义的序列达到6174所需的最大步数.\n\n整数的表示法和运算\n\n卡普瑞卡(D. R. Kaprekar, 1905—1986)生于印度的Dahanu. 从小就对数字感兴趣. 他在Thana接受了中学教育, 并曾在Poona的Ferguson学院学习. 卡普瑞卡后来进入了庞拜大学并于1929年获得学士学位. 从1930年直到1962年退休, 他一直在印度的Devlali作教师. 卡普瑞卡发现了趣味数论中许多有意思的性质. 他发表过许多诸如幻方数、循环数以及其他具有特殊性质的整数的作品.\n\n设 $b$ 为正整数, $a$ 是以 $b$ 为基的四位展开整数, 并且所有的数字不全相同. 定义 $T_b(a) = a' - a''$, 其中 $a'$ 是通过把 $a$ 的基于 $b$ 进制展开的各位数字按照递减的顺序排列得到的基于 $b$ 展开的整数, $a''$ 为通过把 $a$ 的基于 $b$ 进制展开的各位数字按照递减的顺序排列得到的基于 $b$ 展开的整数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "33. a) 证明:如果 $a$ 是一个有着四位的十进制展开的正整数,并且所有的数字不全相同,则通过迭代 $T$ 得到的序列 $a, T(a), T(T(a)), \\cdots$,最终达到整数6174.b) 确定在 (a) 中定义的序列达到6174所需的最大步数.\n\n整数的表示法和运算\n\n卡普瑞卡(D. R. Kaprekar, 1905—1986)生于印度的Dahanu. 从小就对数字感兴趣. 他在Thana接受了中学教育, 并曾在Poona的Ferguson学院学习. 卡普瑞卡后来进入了庞拜大学并于1929年获得学士学位. 从1930年直到1962年退休, 他一直在印度的Devlali作教师. 卡普瑞卡发现了趣味数论中许多有意思的性质. 他发表过许多诸如幻方数、循环数以及其他具有特殊性质的整数的作品.\n\n设 $b$ 为正整数, $a$ 是以 $b$ 为基的四位展开整数, 并且所有的数字不全相同. 定义 $T_b(a) = a' - a''$, 其中 $a'$ 是通过把 $a$ 的基于 $b$ 进制展开的各位数字按照递减的顺序排列得到的基于 $b$ 展开的整数, $a''$ 为通过把 $a$ 的基于 $b$ 进制展开的各位数字按照递减的顺序排列得到的基于 $b$ 展开的整数."
+    },
+    {
+      "item_label": "34",
+      "ordinal_in_container": 36,
+      "item_type": "exercise",
+      "source_line_start": 137,
+      "source_line_end": 137,
+      "candidate_stem_md": "设 $b=5$. 求唯一的一个5进制展开的四位整数 $a_0$ 使得 $T_5(a_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "34. 设 $b=5$. 求唯一的一个5进制展开的四位整数 $a_0$ 使得 $T_5(a_"
+    },
+    {
+      "item_label": "0",
+      "ordinal_in_container": 37,
+      "item_type": "exercise",
+      "source_line_start": 137,
+      "source_line_end": 137,
+      "candidate_stem_md": "= a_0$. 证明这个整数 $a_0$ 是一个基于5的卡普瑞卡常数; 换句话说, 只要 $a_0$ 是以5为基的四位展开整数, 并且并非所有的数字都相同, 则 $a, T(a), T(T(a)), T(T(T(a))), \\cdots$ 最终达到 $a_0$.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "0) = a_0$. 证明这个整数 $a_0$ 是一个基于5的卡普瑞卡常数; 换句话说, 只要 $a_0$ 是以5为基的四位展开整数, 并且并非所有的数字都相同, 则 $a, T(a), T(T(a)), T(T(T(a))), \\cdots$ 最终达到 $a_0$.*"
+    },
+    {
+      "item_label": "35",
+      "ordinal_in_container": 38,
+      "item_type": "exercise",
+      "source_line_start": 137,
+      "source_line_end": 137,
+      "candidate_stem_md": "证明不存在基为6的四位数的卡普瑞卡常数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "35. 证明不存在基为6的四位数的卡普瑞卡常数.*"
+    },
+    {
+      "item_label": "36",
+      "ordinal_in_container": 39,
+      "item_type": "exercise",
+      "source_line_start": 137,
+      "source_line_end": 138,
+      "candidate_stem_md": "确定是否存在基为10的三位数的卡普瑞卡常数. 证明你的答案的正确性.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "36. 确定是否存在基为10的三位数的卡普瑞卡常数. 证明你的答案的正确性."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

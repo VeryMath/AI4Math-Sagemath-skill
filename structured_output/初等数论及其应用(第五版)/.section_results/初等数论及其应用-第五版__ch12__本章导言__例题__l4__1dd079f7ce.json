@@ -1,0 +1,82 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch12__本章导言__例题__l4",
+  "section_flags": [
+    "contains_non_item_prose",
+    "contains_theorems_definitions_and_proofs",
+    "contains_running_headers_or_page_markers"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例12.1",
+      "ordinal_in_container": 1,
+      "stem_md": "设 $(.c_1c_2c_3\\cdots)_b$ 为 $1/6$ 的八进制展开式,则",
+      "solution_md": "$$c_1 = \\left\\lfloor8 \\cdot \\frac{1}{6} \\right\\rfloor = 1, \\quad \\gamma_1 = 8 \\cdot \\frac{1}{6} - 1 = \\frac{1}{3},$$\n\nc_2 = \\left\\lfloor8 \\cdot \\frac{1}{3} \\right\\rfloor = 2, \\quad \\gamma_2 = 8 \\cdot \\frac{1}{3} - 2 = \\frac{2}{3},\n\n$$c_3 = \\left\\lfloor8 \\cdot \\frac{2}{3} \\right\\rfloor = 5, \\quad \\gamma_3 = 8 \\cdot \\frac{2}{3} - 5 = \\frac{1}{3},$$\n\nc_4 = \\left\\lfloor8 \\cdot \\frac{1}{3} \\right\\rfloor = 2, \\quad \\gamma_4 = 8 \\cdot \\frac{1}{3} - 2 = \\frac{2}{3},\n\n$$c_5 = \\left\\lfloor8 \\cdot \\frac{2}{3} \\right\\rfloor = 5, \\quad \\gamma_5 = 8 \\cdot \\frac{2}{3} - 5 = \\frac{1}{3},$$\n\n等等. 我们可以看到上述展开过程是循环的;因此,\n\n$$1/6 = (.1252525\\cdots)_8.$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 85,
+      "source_line_end": 101,
+      "validation_flags": [
+        "boundary_trimmed_to_exclude_following_general_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例12.2",
+      "ordinal_in_container": 2,
+      "stem_md": "$1/8$ 的十进制展开 $(.125000\\cdots)_{10} = (.125)_{10}$ 是有限的. 同样,$4/9$ 的6进制展开式 $(.24000\\cdots)_6 = (.24)_6$ 也是有限的.",
+      "solution_md": "$$\\alpha = (.c_1c_2\\cdotsc_n)_b.$$\n那么\n$$\\alpha = \\frac{c_1}{b} + \\frac{c_2}{b^2} + \\cdots + \\frac{c_n}{b^n}$$\n= \\frac{c_1b^{n-1} + c_2b^{n-2} + \\cdots + c_n}{b^n},$$所以 $\\alpha$ 为有理数,而且可以写为分母仅能被 $b$ 的素因子整除的分数形式.反过来,设 $0 \\leqslant \\alpha < 1$,且 $\\alpha = r/s$,其中 $s$ 的任一素因子都整除 $b$. 因此,存在 $b$ 的幂,不妨设为 $b^N$,能被 $s$ 整除 (例如,取 $N$ 为 $s$ 的素幂因子分解中指数最大的那个). 那么\n十进制分数与连分数\n$$b^N \\alpha = b^Nr/s = ar,$$\n其中,$sa = b^N$,$a$ 为一正整数,因为 $s \\mid b^N$. 现在设 $(a_ma_{m-1} \\cdotsa_1a_0)_b$ 为 $ar$ 的 $b$ 进制展开式,则\n$$\\begin{aligned}\\alpha &= ar/b^N = \\frac{a_mb^m + a_{m-1} b^{m-1} + \\cdots + a_1b + a_0}{b^N} \\\\&= a_mb^{m-N} + a_{m-1} b^{m-1-N} + \\cdots + a_1b^{1-N} + a_0b^{-N} \\\\&= (.00 \\cdotsa_ma_{m-1} \\cdotsa_1a_0)_b.\\end{aligned}$$\n因此,$\\alpha$ 具有有限的 $b$ 进制展开式. $\\blacksquare$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 101,
+      "source_line_end": 120,
+      "validation_flags": [
+        "boundary_trimmed_to_exclude_following_theorem",
+        "no_separate_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例12.3",
+      "ordinal_in_container": 3,
+      "stem_md": "$2/45$ 的三进制展开式为 $(.00 \\overline{1012})_3$,预循环是 $(00)_3$,循环节是 $(1012)_3$.",
+      "solution_md": "下面的定理告诉我们,有理数具有有限的或循环的 $b$ 进制展开式. 而且,该定理还给出了有理数的 $b$ 进制展开式的预循环和循环节的长度.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 143,
+      "source_line_end": 146,
+      "validation_flags": [
+        "boundary_trimmed_to_exclude_following_general_text",
+        "no_separate_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例12.4",
+      "ordinal_in_container": 4,
+      "stem_md": "令 $\\alpha = 5/28$. 因为 $28 = 2^2 \\cdot 7$,定理12.4表明预循环的长度为2,循环节的长度为 $\\text{ord}_710 = 6$. 由 $5/28 = (. \\overline{17857142})$,我们可以看到这两个结果都是正确的. $\\blacktriangleleft$",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 219,
+      "source_line_end": 220,
+      "validation_flags": [
+        "no_separate_solution_text",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例12.5",
+      "ordinal_in_container": 5,
+      "stem_md": "十进制展开式\n\n$$\\alpha = .10\\ 100\\ 100\\ 010\\ 000\\cdots$$",
+      "solution_md": "包含一个1,接着一个0,一个1,再接着两个0,一个1,再接着三个0,如此下去. 它表示的就是一个无理数,因为其十进制展开既不是有限的,也不是循环的.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 225,
+      "source_line_end": 240,
+      "validation_flags": [
+        "boundary_trimmed_to_exclude_following_general_text",
+        "running_header_inside_example_block"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:20:22+00:00"
+}

@@ -1,0 +1,63 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch04__4.3中国剩余定理在本节和4.5节中-我们讨论联__4.3节计算和程序设计练习__l538",
+  "section_flags": [
+    "dropped_container_level_instruction"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求解同余方程组 $x \\equiv1 \\pmod{12\\,341\\,234\\,567}$, $x \\equiv2 \\pmod{750\\,000\\,057}$, $x \\equiv3 \\pmod{1\\,099\\,511\\,627\\,776}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 539,
+      "source_line_end": 539,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求解同余方程组 $x \\equiv5269 \\pmod{40\\,320}$, $x \\equiv1248 \\pmod{11\\,111}$, $x \\equiv16\\,645 \\pmod{30\\,003}$, $x \\equiv2911 \\pmod{12\\,321}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 539,
+      "source_line_end": 539,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "利用本节的习题13构造100个连续的正整数的序列,其中每个整数都被一个完全平方数整除. 你能找出具有这种性质的更小的一组数吗?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 539,
+      "source_line_end": 539,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "求同余方程覆盖集(如习题30的导言定义),分别使得同余方程的最小模是3;同余方程的最小模是6;同余方程的最小模是8.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 539,
+      "source_line_end": 540,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:00:37+00:00"
+}

@@ -1,0 +1,274 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 8,
+  "chapter_title": "密码学",
+  "section_title": "8.4公钥密码",
+  "container_title": "8.4节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第08章-密码学.md",
+  "source_line_start": 602,
+  "source_line_end": 606,
+  "raw_markdown": "1. 如果 $n=pq=14\\,647$,并且 $\\phi(n)=14\\,440$,找出素数 $p$ 和 $q$.2. 如果 $n=pq=4\\,386\\,607$,并且 $\\phi(n)=4\\,382\\,136$,找到素数 $p$ 和 $q$.3. 假定密码分析员发现了信息 $P$,其与RSA密码中使用的加密模 $n=pq$ 不是互素的,证明密码分析员可以对 $n$ 整数分解.4. 习题3所描述的信息被找到的可能性是非常小的.这可通过证明后面的叙述来说明.一个信息 $P$ 与 $n$ 不互素的概率是 $\\frac{1}{p}+\\frac{1}{q}-\\frac{1}{pq}$,并且当 $p$ 和 $q$ 都大于 $10^{100}$ 时,这一概率小于 $10^{-99}$.5. 信息BESTWISHES用密钥为 $(e, n)=(3, 2669)$ 的RSA密码加密后生成的密文是什么?6. 信息LIFEISADREAM用密钥为 $(e, n)=(7, 2627)$ 的RSA密码加密后生成的密文是什么?7. 如果用密钥为 $(e, n)=(13, 2747)$ 的RSA密码加密后生成的密文是22060755043611651737,明文信息是什么?8. 如果用密钥为 $(e, n)=(5, 2881)$ 的RSA密码加密后生成的密文是05041874034705152088235607360468,明文信息是什么?9. 利用拉宾密码 $C \\equivP(P+5) \\pmod{2573}$ 加密信息SELLNOW.10. 利用拉宾密码 $C \\equivP(P+11) \\pmod{3901}$ 加密信息LEAVETOWN.11. 假设十分关心密码安全性的Bob,选定一个加密模 $n, n=pq$,其中 $p$ 和 $q$ 是大素数,并选定了两个加密次数 $e_1$ 和 $e_2$.他让Alice对信息进行双重加密.首先用加密密钥为 $(e_1, n)$ 的RSA密码加密信息,再对生成的密文用加密密钥为 $(e_2, n)$ 的RSA密码加密.通过此双重加密,Bob得到更多的安全性了吗?验证你的结论.12. 假定明文信息 $P$ 和 $n=pq$ 不互素,其中 $p$ 和 $q$ 是大素数.解密用密钥为 $(e, n)$ 的RSA密码加密 $p$ 生成的密文是可能的吗?13. 假定两个团队在RSA密码系统中使用共同的模数 $n$,但加密次数不相同.证明用各自RSA密钥加密的明文信息发送到这两个团队每一方的都可以从密文信息中恢复.14. 假定加密次数3被三个不同的人用不同的加密模来应用于RSA密码系统.用各自密钥加密的明文信息 $P$ 可以从生成的三条密文信息恢复.(提示:假设这三个密钥的模分别为 $n_1, n_2$ 和 $n_3$,首先找到同余方程组 $x_i \\equivP^3 \\pmod{n_i}, i=1, 2, 3$ 的解(这是一个哈式广播攻击的例子.)15. 当 $n$ 是三个素数而不是两个素数乘积时,RSA密码系统是怎样工作的?16. 假定两个人所使用的RSA密钥的加密模分别为 $n_1$ 和 $n_2$,并且 $n_1 \\neqn_2$.如果 $(n_1, n_2)>1$,怎样破解这一系统呢?\n\n密码学",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "如果 $n=pq=14\\,647$,并且 $\\phi(n)=14\\,440$,找出素数 $p$ 和 $q$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 如果 $n=pq=14\\,647$,并且 $\\phi(n)=14\\,440$,找出素数 $p$ 和 $q$."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "如果 $n=pq=4\\,386\\,607$,并且 $\\phi(n)=4\\,382\\,136$,找到素数 $p$ 和 $q$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 如果 $n=pq=4\\,386\\,607$,并且 $\\phi(n)=4\\,382\\,136$,找到素数 $p$ 和 $q$."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "假定密码分析员发现了信息 $P$,其与RSA密码中使用的加密模 $n=pq$ 不是互素的,证明密码分析员可以对 $n$ 整数分解.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 假定密码分析员发现了信息 $P$,其与RSA密码中使用的加密模 $n=pq$ 不是互素的,证明密码分析员可以对 $n$ 整数分解."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "习题3所描述的信息被找到的可能性是非常小的.这可通过证明后面的叙述来说明.一个信息 $P$ 与 $n$ 不互素的概率是 $\\frac{1}{p}+\\frac{1}{q}-\\frac{1}{pq}$,并且当 $p$ 和 $q$ 都大于 $10^{100}$ 时,这一概率小于 $10^{-99}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 习题3所描述的信息被找到的可能性是非常小的.这可通过证明后面的叙述来说明.一个信息 $P$ 与 $n$ 不互素的概率是 $\\frac{1}{p}+\\frac{1}{q}-\\frac{1}{pq}$,并且当 $p$ 和 $q$ 都大于 $10^{100}$ 时,这一概率小于 $10^{-99}$."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "信息BESTWISHES用密钥为 $(e, n)=(3, 2669)$ 的RSA密码加密后生成的密文是什么?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 信息BESTWISHES用密钥为 $(e, n)=(3, 2669)$ 的RSA密码加密后生成的密文是什么?"
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "信息LIFEISADREAM用密钥为 $(e, n)=(7, 2627)$ 的RSA密码加密后生成的密文是什么?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 信息LIFEISADREAM用密钥为 $(e, n)=(7, 2627)$ 的RSA密码加密后生成的密文是什么?"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "如果用密钥为 $(e, n)=(13, 2747)$ 的RSA密码加密后生成的密文是22060755043611651737,明文信息是什么?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 如果用密钥为 $(e, n)=(13, 2747)$ 的RSA密码加密后生成的密文是22060755043611651737,明文信息是什么?"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "如果用密钥为 $(e, n)=(5, 2881)$ 的RSA密码加密后生成的密文是05041874034705152088235607360468,明文信息是什么?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 如果用密钥为 $(e, n)=(5, 2881)$ 的RSA密码加密后生成的密文是05041874034705152088235607360468,明文信息是什么?"
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "利用拉宾密码 $C \\equivP(P+",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 利用拉宾密码 $C \\equivP(P+"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "\\pmod{2573}$ 加密信息SELLNOW.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5) \\pmod{2573}$ 加密信息SELLNOW."
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "利用拉宾密码 $C \\equivP(P+",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 利用拉宾密码 $C \\equivP(P+"
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "\\pmod{3901}$ 加密信息LEAVETOWN.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11) \\pmod{3901}$ 加密信息LEAVETOWN."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "假设十分关心密码安全性的Bob,选定一个加密模 $n, n=pq$,其中 $p$ 和 $q$ 是大素数,并选定了两个加密次数 $e_1$ 和 $e_2$.他让Alice对信息进行双重加密.首先用加密密钥为 $(e_1, n)$ 的RSA密码加密信息,再对生成的密文用加密密钥为 $(e_2, n)$ 的RSA密码加密.通过此双重加密,Bob得到更多的安全性了吗?验证你的结论.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 假设十分关心密码安全性的Bob,选定一个加密模 $n, n=pq$,其中 $p$ 和 $q$ 是大素数,并选定了两个加密次数 $e_1$ 和 $e_2$.他让Alice对信息进行双重加密.首先用加密密钥为 $(e_1, n)$ 的RSA密码加密信息,再对生成的密文用加密密钥为 $(e_2, n)$ 的RSA密码加密.通过此双重加密,Bob得到更多的安全性了吗?验证你的结论."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "假定明文信息 $P$ 和 $n=pq$ 不互素,其中 $p$ 和 $q$ 是大素数.解密用密钥为 $(e, n)$ 的RSA密码加密 $p$ 生成的密文是可能的吗?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 假定明文信息 $P$ 和 $n=pq$ 不互素,其中 $p$ 和 $q$ 是大素数.解密用密钥为 $(e, n)$ 的RSA密码加密 $p$ 生成的密文是可能的吗?"
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "假定两个团队在RSA密码系统中使用共同的模数 $n$,但加密次数不相同.证明用各自RSA密钥加密的明文信息发送到这两个团队每一方的都可以从密文信息中恢复.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 假定两个团队在RSA密码系统中使用共同的模数 $n$,但加密次数不相同.证明用各自RSA密钥加密的明文信息发送到这两个团队每一方的都可以从密文信息中恢复."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "假定加密次数3被三个不同的人用不同的加密模来应用于RSA密码系统.用各自密钥加密的明文信息 $P$ 可以从生成的三条密文信息恢复.(提示:假设这三个密钥的模分别为 $n_1, n_2$ 和 $n_3$,首先找到同余方程组 $x_i \\equivP^3 \\pmod{n_i}, i=1, 2, 3$ 的解(这是一个哈式广播攻击的例子.)",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 假定加密次数3被三个不同的人用不同的加密模来应用于RSA密码系统.用各自密钥加密的明文信息 $P$ 可以从生成的三条密文信息恢复.(提示:假设这三个密钥的模分别为 $n_1, n_2$ 和 $n_3$,首先找到同余方程组 $x_i \\equivP^3 \\pmod{n_i}, i=1, 2, 3$ 的解(这是一个哈式广播攻击的例子.)"
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 603,
+      "candidate_stem_md": "当 $n$ 是三个素数而不是两个素数乘积时,RSA密码系统是怎样工作的?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 当 $n$ 是三个素数而不是两个素数乘积时,RSA密码系统是怎样工作的?"
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 603,
+      "source_line_end": 606,
+      "candidate_stem_md": "假定两个人所使用的RSA密钥的加密模分别为 $n_1$ 和 $n_2$,并且 $n_1 \\neqn_2$.如果 $(n_1, n_2)>1$,怎样破解这一系统呢?\n\n密码学",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 假定两个人所使用的RSA密钥的加密模分别为 $n_1$ 和 $n_2$,并且 $n_1 \\neqn_2$.如果 $(n_1, n_2)>1$,怎样破解这一系统呢?\n\n密码学"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

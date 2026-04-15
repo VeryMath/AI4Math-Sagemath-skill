@@ -1,0 +1,63 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch13__13.2费马大定理__程序设计__l394",
+  "section_flags": [
+    "dropped_container_instruction"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "任给一个正整数 $n$,寻找丢番图方程 $x^n + y^n = z^n$ 的解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 397,
+      "source_line_end": 397,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "生成丢番图方程 $x^2 + y^2 = z^3$ 的解(参见习题16).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 397,
+      "source_line_end": 397,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "任给一个正整数 $k$,寻找巴舍方程 $y^2 = x^3 + k$ 的整数解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 397,
+      "source_line_end": 397,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "生成习题21中所定义的马尔可夫方程的解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 397,
+      "source_line_end": 398,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:23:15+00:00"
+}

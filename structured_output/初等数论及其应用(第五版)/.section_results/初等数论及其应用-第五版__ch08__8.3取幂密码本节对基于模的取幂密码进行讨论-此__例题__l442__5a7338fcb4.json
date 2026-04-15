@@ -1,0 +1,41 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch08__8.3取幂密码本节对基于模的取幂密码进行讨论-此__例题__l442",
+  "section_flags": [
+    "dropped_non_item_table",
+    "dropped_non_item_section_exposition",
+    "dropped_page_header_noise",
+    "dropped_general_theory_not_belonging_to_any_single_example"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例8.14",
+      "ordinal_in_container": 1,
+      "stem_md": "令 $p=2633$ 是加密过程中所使用的模,并令用作模取幂中的次数的加密密钥为 $e=29$,于是 $(e, p-1) = (29, 2632) = 1$. 加密下面的明文信息:THISISANEXAMPLEOFANEXPONENTIATIONCIPHER,首先将信息中的字母转换为它们的对应数值,分为长度为4的数据组,得到19070818081800130423 00121511041405001304 23151413041319080019 08141302081507041723.注意在信息的最后一个数据组中加上了字母X对应的等价数值23,以凑成四位数.接下来,用如下关系将每一明文数据组 $P$ 转换为密文数据组 $C$:",
+      "solution_md": "$$C \\equivP^{29} (\\bmod2633), \\quad 0 \\leqslant C < 2633.$$\n\n例如,加密第一个明文组可通过计算下式实现:\n\n$$C \\equiv1907^{29} \\equiv2199 (\\bmod2633).$$\n\n为了更有效地计算模的取幂,可以使用4.1节中的算法. 加密这些数据组,得到如下密文:21991745174512062437 24251729161909350960 10721541170115530735 20641351170418411459.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 455,
+      "source_line_end": 463,
+      "validation_flags": [
+        "trimmed_non_example_explanatory_text_after_ciphertext"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例8.15",
+      "ordinal_in_container": 2,
+      "stem_md": "为了解密用素数模 $p=2633$ 和加密密钥 $e=29$ 加密的密文数据组,需要用到 $e$ 模 $p-1=2632$ 的逆. 一个和4.2节中一样的简单计算表明 $d=2269$ 就是它的逆. 为了解密密文数据组 $C$,进而确定相应的明文数据组 $P$,利用下面的关系:",
+      "solution_md": "$$P \\equivC^{2269} (\\bmod2633).$$\n\n例如,对密文数据组2199进行解密,有\n\n$P \\equiv2199^{2269} \\equiv1907 (\\text{mod } 2633)$.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 471,
+      "source_line_end": 476,
+      "validation_flags": [
+        "dropped_page_header_noise",
+        "trimmed_following_general_discussion_not_specific_to_example"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:10:48+00:00"
+}

@@ -1,0 +1,50 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch14__14.3高斯整数与平方和__计算和研究__l514",
+  "section_flags": [
+    "dropped_container_preface"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "在13章中我们提到卡塔兰猜想已被解决,即 $2^3$ 和 $3^2$ 是唯一相差1的有理整数幂. 关于高斯整数的一个公开问题是找出所有相差为一个单位的高斯整数幂. 证明 $(11+11\\mathrm{i})^2$ 和 $(3\\mathrm{i})^5$,$(1-\\mathrm{i})^5$ 和 $(1+2\\mathrm{i})^2$,以及 $(78+78\\mathrm{i})^2$ 和 $(23\\mathrm{i})^3$ 都满足此条件. 能否找到其他的满足条件的数对?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 515,
+      "source_line_end": 515,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "证明:$(3+13\\mathrm{i})^3 + (7+\\mathrm{i})^3 = (3+10\\mathrm{i})^3 + (1+10\\mathrm{i})^3$,$(6+3\\mathrm{i})^4 + (2+6\\mathrm{i})^4 = (4+2\\mathrm{i})^4 + (2+\\mathrm{i})^4$,$(2+3\\mathrm{i})^5 + (2-3\\mathrm{i})^5 = 3^5 + 1$,$(1+6\\mathrm{i})^5 + (3-2\\mathrm{i})^5 = (6+\\mathrm{i})^5 + (-2+3\\mathrm{i})^5$,$(9+6\\mathrm{i})^5 + (3-10\\mathrm{i})^5 = (6+\\mathrm{i})^5 + (6-5\\mathrm{i})^5$ 和 $(15+14\\mathrm{i})^5 + (5-18\\mathrm{i})^5 = (18-7\\mathrm{i})^5 + (2+3\\mathrm{i})^5$. 你能否找到方程 $x^n + y^n = w^n + z^n$ 的其他解,其中 $x, y, z$ 和 $w$ 是高斯整数且 $n$ 为正整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 515,
+      "source_line_end": 515,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "比尔猜想是说:若 $a, b, c$ 均为不小于3的有理整数,则丢番图方程 $x^a + y^b = z^c$ 没有非平凡的有理整数解. 证明:当 $x, y, z$ 可以取两两互素的高斯整数时,这个猜想不再成立. 例如 $(-2+\\mathrm{i})^3 + (-2-\\mathrm{i})^3 = (1+\\mathrm{i})^4$. 你能否找到其他的反例?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 515,
+      "source_line_end": 516,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:26:00+00:00"
+}

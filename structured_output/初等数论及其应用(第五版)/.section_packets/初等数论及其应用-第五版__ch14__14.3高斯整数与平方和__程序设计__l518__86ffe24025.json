@@ -1,0 +1,650 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 14,
+  "chapter_title": "高斯整数",
+  "section_title": "14.3高斯整数与平方和",
+  "container_title": "程序设计",
+  "container_kind": "programming",
+  "default_item_type": "programming",
+  "source_file": "output/初等数论及其应用(第五版)/第14章-高斯整数.md",
+  "source_line_start": 518,
+  "source_line_end": 708,
+  "raw_markdown": "用Maple、Mathematica或选择一种语言编程完成以下问题:1. 找出把一个正整数 $n$ 写成两个有理整数平方和的方法数.2. 写出正整数 $n$ 表为两个有理整数平方和的所有表示法.\n\n附录A整数集公理\n\n在本附录中,我们给出整数集 $\\mathbb{Z} = \\{\\cdots, -1, 0, 1, 2, \\cdots\\}$ 的一系列重要性质,在这里我们作为公理来看待。这些公理在证明数论结果时是很重要的。我们先从整数集上的加法和乘法开始研究,与通常一样,$a$ 与 $b$ 的和我们用 $a+b$ 表示,乘积用 $a \\cdot b$ 表示,为方便起见,用 $ab$ 代替 $a \\cdot b$。\n\n* 封闭性:若 $a, b \\in \\mathbb{Z}$,则 $a+b \\in \\mathbb{Z}$,$ab \\in \\mathbb{Z}$。* 交换律:对任意 $a, b \\in \\mathbb{Z}$,$a+b=b+a$,$ab=ba$。* 结合律:对任意 $a, b, c \\in \\mathbb{Z}$,$(a+b)+c=a+(b+c)$,$(ab)c=a(bc)$。* 分配律:对任意 $a, b, c \\in \\mathbb{Z}$,$(a+b)c=ac+bc$。* 单位元:对任意 $a \\in \\mathbb{Z}$,$a+0=a$,$a \\cdot 1=a$。* 加法逆元:$\\forall a \\in \\mathbb{Z}$,方程 $a+x=0$ 有整数解,我们称 $x$ 为 $a$ 的加法逆元,记作 $-a$,另外,我们用 $b-a$ 表示 $b+(-a)$。* 消去律:若 $a, b, c \\in \\mathbb{Z}$,满足 $ac=bc$ 且 $c \\neq0$,则 $a=b$。\n\n我们可以利用以上这些公理和等式的基本性质来推导整数集的其他性质,下面的例子就说明了这个问题。我们将那些可以由这些公理简单推导出结论的证明过程省略。\n\n例A.1我们说明如何证明 $0 \\cdot a = 0$。由于 $0$ 是加法单位元,所以 $0+0=0$,两边同时乘以 $a$,可得 $(0+0) \\cdot a = 0 \\cdot a$,根据分配律,左边等于 $0 \\cdot a + 0 \\cdot a$,因此 $0 \\cdot a + 0 \\cdot a = 0 \\cdot a$,两边同时减去 $0 \\cdot a$ (同时加上 $0 \\cdot a$ 的加法逆元),可得 $0 \\cdot a = 0$。 $\\blacktriangleleft$\n\n利用加法结合律和 $0$ 是加法单位元,左边变为 $0 \\cdot a + (0 \\cdot a - 0 \\cdot a) = 0 \\cdot a + 0 = 0 \\cdot a$。右边变为 $0 \\cdot a - 0 \\cdot a = 0$。\n\n根据正整数集 $\\{1, 2, 3, \\cdots\\}$,我们可以定义整数的次序。\n\n定义设 $a, b \\in \\mathbb{Z}$,若 $b-a$ 是正整数,则称 $a < b$,$a < b$ 有时候也记作 $b > a$。\n\n注意到 $a$ 是正整数当且仅当 $a > 0$。\n\n下面是整数次序的基本性质。\n\n* 正整数的封闭性:只要 $a$ 和 $b$ 是正数,则 $a+b$ 和 $a \\cdot b$ 一定也是正的。* 三分律:对任意整数 $a$,$a > 0$,$a=0$ 和 $a < 0$ 中有且仅有一条成立。\n\n由于整数集具有在加法和乘法运算下封闭的正整数子集,且三分律成立,因此我们称整数集为有序集。\n\n根据上面的公理,我们可以证明整数次序的基本性质。本节中,一些简单的性质我们均直接利用而未加证明,请看下面的例子:\n\n例A.2假设 $a, b, c \\in \\mathbb{Z}$,$a < b$,$c > 0$,那么我们可以证明 $ac < bc$。首先根据定义,由 $a < b$ 可知 $b-a > 0$,根据正整数在乘法运算下的封闭性可知,$(b-a)c > 0$,从而可得 $ac < bc$。 $\\blacktriangleleft$\n\n完整的公理体系还需要下面这一条:\n\n* 良序性:正整数集的任意非空子集中均含有最小元素。\n\n整数集公理\n\n我们说,正整数集是良序的,但另一方面,整数集并不具有良序性,读者可以自行验证,整数集的子集并不一定都具有最小元素. 注意到1.3节的数学归纳法原理就是基于本附录的公理. 有时候,人们用数学归纳法代替良序公理,此时,良序就成了数学归纳法的推论了.\n\n习题\n\n1. 根据整数集的公理,对任意整数 $a$,$b$ 和 $c$,证明以下命题:a) $a \\cdot (b+c) = a \\cdot b + a \\cdot c$b) $(a+b)^2 = a^2 + 2ab + b^2$c) $a + (b+c) = (c+a) + b$d) $(b-a) + (c-b) + (a-c) = 0$2. 根据整数集的公理,对任意整数 $a$ 和 $b$,证明以下命题:a) $(-1)a = -a$b) $-(a \\cdot b) = a \\cdot (-b)$c) $(-a) \\cdot (-b) = ab$d) $-(a+b) = (-a) + (-b)$3. $-0$ 的值是多少?给出理由.4. 根据整数集的公理证明,如果 $ab=0$,则 $a=0$ 或 $b=0$.5. 证明整数 $a$ 是正整数当且仅当 $a>0$.6. 已知 $a, b, c \\in \\mathbb{Z}$,$a<b$,$c<0$,根据整数次序的定义和正整数的性质,证明以下命题:a) $a+c < b+c$b) $a^2 \\geqslant 0$c) $ac > bc$d) $c^3 < 0$7. 证明:如果 $a, b, c \\in \\mathbb{Z}$ 且 $a>b$,$b>c$,则 $a>c$.*8. 证明没有比1小的正整数.\n\n附录B二项式系数\n\n两个单项式的和叫做二项式. 二项式的幂次在数论乃至整个数学中都有比较重要的应用, 在本附录中, 我们将定义二项式系数, 证明二项式系数也就是二项式的幂次展开中相应项的系数.\n\n定义如果非负整数 $k$ 和 $m$ 满足 $k \\leqslant m$, 则二项式系数 $\\binom{m}{k}$ 定义如下:\n\n$$\\binom{m}{k} = \\frac{m!}{k!(m-k)!}$$\n\n当 $k$ 和 $m$ 是正整数, 且 $k > m$ 时, 定义 $\\binom{m}{k} = 0$.\n\n计算 $\\binom{m}{k}$ 时, 我们可以发现定义式中是可以约分的, 因为:\n\n$$\\begin{aligned}\\binom{m}{k} &= \\frac{m!}{k!(m-k)!} = \\frac{1 \\cdot 2 \\cdot 3 \\cdots (m-k)(m-k+1) \\cdots (m-1)m}{k! \\cdot 1 \\cdot 2 \\cdot 3 \\cdots (m-k)} \\\\&= \\frac{(m-k+1) \\cdots (m-1)m}{k!}\\end{aligned}$$\n\n例B.1计算 $\\binom{7}{3}$:\n\n$$\\binom{7}{3} = \\frac{7!}{3!4!} = \\frac{1 \\cdot 2 \\cdot 3 \\cdot 4 \\cdot 5 \\cdot 6 \\cdot 7}{1 \\cdot 2 \\cdot 3 \\cdot 1 \\cdot 2 \\cdot 3 \\cdot 4} = \\frac{5 \\cdot 6 \\cdot 7}{1 \\cdot 2 \\cdot 3} = 35.$$\n\n下面我们证明有关二项式系数的几个简单性质:\n\n定理B.1令 $k$ 和 $n$ 是满足 $k \\leqslant n$ 的非负整数, 则:\n\n(i) $\\binom{n}{0} = \\binom{n}{n} = 1$, 且\n\n(ii) $\\binom{n}{k} = \\binom{n}{n-k}$.\n\n证明为证(i)是正确的, 注意到\n\n$$\\binom{n}{0} = \\frac{n!}{0!n!} = \\frac{n!}{n!} = 1$$\n\n且\n\n$$\\binom{n}{n} = \\frac{n!}{n!0!} = \\frac{n!}{n!} = 1,$$\n\n对(ii)有\n\n$$\\binom{n}{k} = \\frac{n!}{k!(n-k)!} = \\frac{n!}{(n-k)!(n-(n-k))!} = \\binom{n}{n-k}.$$\n\n二项式系数的一个重要的性质是下面的等式.\n\n定理B.2 (帕斯卡(pascal)等式) 令 $k$ 和 $n$ 是满足 $k \\leqslant n$ 的非负整数, 则\n\n二项式系数\n\n$$\\binom{n}{k} + \\binom{n}{k-1} = \\binom{n+1}{k}.$$\n\n证明我们直接计算和式:\n\n$$\\binom{n}{k} + \\binom{n}{k-1} = \\frac{n!}{k!(n-k)!} + \\frac{n!}{(k-1)!(n-k+1)!},$$\n\n上式用公分母 $k!(n-k+1)!$ 通分后,得:\n\n$$\\begin{aligned}\\binom{n}{k} + \\binom{n}{k-1} &= \\frac{n!(n-k+1)}{k!(n-k+1)!} + \\frac{n!k}{k!(n-k+1)!} \\\\&= \\frac{n!((n-k+1)+k)}{k!(n-k+1)!} \\\\&= \\frac{n!(n+1)}{k!(n-k+1)!} \\\\&= \\frac{(n+1)!}{k!(n-k+1)!} \\\\&= \\binom{n+1}{k}.\\end{aligned}$$\n\n根据定理B.2,我们可以画出帕斯卡三角形,这个三角形在法国数学家帕斯卡 (BlaisePascal) 研究博弈的时候曾经用过。在帕斯卡三角形中,第 $(n+1)$ 行的第 $(k+1)$ 个元素就是二项式系数 $\\binom{n}{k}$。图B.1画出了帕斯卡三角形的前9行所有元素。其实帕斯卡三角形在帕斯卡研究之前就早已经被印度和一些伊斯兰国家的数学家研究过。\n\n$$\\begin{matrix}& & & & 1 & & & & \\\\& & & 1 & 2 & 1 & & & \\\\& & 1 & 3 & 3 & 1 & & & \\\\& 1 & 4 & 6 & 4 & 1 & & & \\\\1 & 5 & 10 & 10 & 5 & 1 & & & \\\\1 & 6 & 15 & 20 & 15 & 6 & 1 & & \\\\1 & 7 & 21 & 35 & 35 & 21 & 7 & 1 & \\\\1 & 8 & 28 & 56 & 70 & 56 & 28 & 8 & 1\\end{matrix}$$\n\n图B.1帕斯卡三角形\n\n可以发现在帕斯卡三角形中,两边的元素均是1。为计算中间的元素,我们只需将它上面对应位置的两侧元素求和即可。根据定理B.2可知该做法的合理性。二项式系数出现在和式方幂的展开中,具体情况参看下面二项式定理。定理B.3 (二项式定理) 令 $x$ 和 $y$ 为变量,$n$ 为正整数,则\n\n$$\\begin{aligned}(x+y)^n &= \\binom{n}{0}x^n + \\binom{n}{1}x^{n-1}y + \\binom{n}{2}x^{n-2}y^2 + \\cdots + \\binom{n}{n-2}x^2y^{n-2} \\\\&\\quad + \\binom{n}{n-1}xy^{n-1} + \\binom{n}{n}y^n.\\end{aligned}$$\n\n附录B\n\n布莱兹·帕斯卡(BlaisePascal,1623—1662)很小就显示出他的数学天分,他的父亲曾在分析几何上有很多发现,为了鼓励他有其他爱好,他的父亲不让他接触数学方面的书. 16岁的时候,他就得出了关于圆锥曲线的重要结论. 18岁的时候,他设计制造了一个计算器,并且把它成功地销售出去. 不久,帕斯卡在流体静力学方面做出了重要的贡献. 帕斯卡和费马一起奠定了现代概率学理论的基础. 就是在他的概率学的著作中,帕斯卡有了新的发现,我们今天称之为帕斯卡三角形,同时还第一次清晰地阐述了数学归纳法原理. 1654年,由于强烈的宗教体验的推动,帕斯卡放弃了对数学和科学的追求而投身于神学. 他再次重新开始数学研究是因为有天晚上,他牙疼失眠,为了转移注意力,他研究了一下关于旋轮线的数学性质. 他的牙疼竟然奇迹般地好了,于是他认为这是神赞成他进行数学研究的信号.\n\n利用求和符号,可以写作:\n\n$$(x + y)^n = \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^j$$\n\n证明我们利用数学归纳法来证明该命题的正确性. 当 $n=1$ 时候,由二项式定理,公式变为\n\n$$(x + y)^1 = \\binom{1}{0} x^1y^0 + \\binom{1}{1} x^0y^1.$$\n\n但由于 $\\binom{1}{0} = \\binom{1}{1} = 1$,这表明 $(x + y)^1 = x + y$,显然成立.现假设对于正整数 $n$ 命题成立,即:\n\n$$(x + y)^n = \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^j.$$\n\n我们证明对于正整数 $n+1$,命题也成立,根据归纳假设,有:\n\n$$\\begin{aligned}(x + y)^{n+1} &= (x + y)^n (x + y) \\\\&= \\left[ \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^j \\right] (x + y) \\\\&= \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j+1} y^j + \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^{j+1}.\\end{aligned}$$\n\n又:\n\n$$\\begin{aligned}\\sum_{j=0}^{n} \\binom{n}{j} x^{n-j+1} y^j &= x^{n+1} + \\sum_{j=1}^{n} \\binom{n}{j} x^{n-j+1} y^j \\\\\\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^{j+1} &= \\sum_{j=0}^{n-1} \\binom{n}{j} x^{n-j} y^{j+1} + y^{n+1} = \\sum_{j=1}^{n} \\binom{n}{j-1} x^{n-j+1} y^j + y^{n+1},\\end{aligned}$$\n\n因此,\n\n$$(x + y)^{n+1} = x^{n+1} + \\sum_{j=1}^{n} \\left[ \\binom{n}{j} + \\binom{n}{j-1} \\right] x^{n-j+1} y^j + y^{n+1}.$$\n\n根据帕斯卡等式,\n\n$$\\binom{n}{j} + \\binom{n}{j-1} = \\binom{n+1}{j},$$\n\n从而\n\n二项式系数\n\n$$(x+y)^{n+1} = x^{n+1} + \\sum_{j=1}^{n} \\binom{n+1}{j} x^{n-j+1}y^j + y^{n+1}$$\n\n= \\sum_{j=0}^{n+1} \\binom{n+1}{j} x^{n+1-j}y^j.\n\n$$命题得证.二项式定理说明,$(x+y)^n$ 展开式系数恰好就是帕斯卡三角形的第 $n+1$ 行中的数.下面给出二项式定理的一个应用.推论B.1令 $n$ 为非负整数,则:$$\n\n2^n = (1+1)^n = \\sum_{j=0}^{n} \\binom{n}{j} 1^{n-j}1^j = \\sum_{j=0}^{n} \\binom{n}{j}.\n\n$$证明令 $x=1, y=1$,代入二项式定理即可.推论B.1说明,如果我们对帕斯卡三角形的第 $n+1$ 行元素求和,其值为 $2^n$,例如,对于第5行,我们有:$$\n\n\\binom{4}{0} + \\binom{4}{1} + \\binom{4}{2} + \\binom{4}{3} + \\binom{4}{4} = 1+4+6+4+1 = 16 = 2^4.$$习题\n\n1. 计算下列二项式系数的值.a) $\\binom{100}{0}$ b) $\\binom{50}{1}$ c) $\\binom{20}{3}$ d) $\\binom{11}{5}$ e) $\\binom{10}{7}$ f) $\\binom{70}{70}$2. 计算二项式系数 $\\binom{9}{3}$,$\\binom{9}{4}$ 和 $\\binom{10}{4}$,并验证 $\\binom{9}{3} + \\binom{9}{4} = \\binom{10}{4}$.3. 利用二项式定理写出下列表达式展开的所有项.a) $(a+b)^5$ b) $(x+y)^{10}$ c) $(m-n)^7$ d) $(2a+3b)^4$ e) $(3x-4y)^5$ f) $(5x+7)^8$4. 在 $(2x+3y)^{200}$ 的展开式中,$x^{99}y^{101}$ 的系数是多少?5. 设 $n$ 是非负整数,利用二项式定理将 $(1+(-1))^n$ 展开,并以此证明:\n\n$$\\sum_{k=0}^{n} (-1)^k \\binom{n}{k} = 0.$$\n\n6. 根据推论B.1和习题5计算:\n\n$$\\binom{n}{0} + \\binom{n}{2} + \\binom{n}{4} + \\cdots$$\n\n\\binom{n}{1} + \\binom{n}{3} + \\binom{n}{5} + \\cdots.\n\n$$7. 证明:若整数 $n, r$ 和 $k$ 满足 $0 \\leqslant k \\leqslant r \\leqslant n$,则$$\n\n\\binom{n}{r} \\binom{r}{k} = \\binom{n}{k} \\binom{n-k}{r-k}.\n\n$$*8. 若 $m$ 为正整数,$n$ 为整数满足 $0 \\leqslant n \\leqslant m$,求 $\\binom{m}{n}$ 的最大值并证明之.9. 整数 $r, n$ 满足 $1 \\leqslant r \\leqslant n$,证明:$$\n\n\\binom{r}{r} + \\binom{r+1}{r} + \\cdots + \\binom{n}{r} = \\binom{n+1}{r+1}.$$\n\n附录B\n\n当 $x$ 是实数,$n$ 是正整数时,二项式系数 $\\binom{x}{n}$ 可以结合 $\\binom{x}{1} = x$,由下式递归定义:\n\n$$\\binom{x}{n+1} = \\frac{x-n}{n+1} \\binom{x}{n}.$$\n\n10. 根据递归定义证明,当 $x$ 是正整数时,$\\binom{x}{k} = \\frac{x!}{k!(x-k)!}$,其中整数 $k$ 满足 $1 \\leqslant k \\leqslant x$.11. 根据递归定义证明,当 $x$ 和 $n$ 是正整数时,$\\binom{x}{n} + \\binom{x}{n+1} = \\binom{x+1}{n+1}$.12. 二项式系数 $\\binom{n}{k}$,$n$ 和 $k$ 为整数且 $0 \\leqslant k \\leqslant n$,恰好就是从 $n$ 个元素的集合中选出 $k$ 个元素子集合的个数.13. 根据习题12,给出二项式定理的另一个证明.14. 令 $S$ 为一个 $n$ 元集合,$P_1$ 和 $P_2$ 是 $S$ 中元素可能具有的性质,$n(P_1)$,$n(P_2)$,$n(P_1, P_2)$ 分别表示具有性质 $P_1$,$P_2$ 和同时具 $P_1$、$P_2$ 的元素的个数,试证明 $S$ 中既不具有性质 $P_1$,也不具有性质 $P_2$ 的元素共有 $n - [n(P_1) + n(P_2) - n(P_1, P_2)]$ 个.15. 令 $S$ 为一个 $n$ 元集合,$P_1$,$P_2$ 和 $P_3$ 是 $S$ 中元素可能具有的性质,试证明 $S$ 中不具有性质 $P_1$,性质 $P_2$ 和性质 $P_3$ 的元素个数为:\n\n$$n - [n(P_1) + n(P_2) + n(P_3)] - n(P_1, P_2) - n(P_1, P_3) - n(P_2, P_3) + n(P_1, P_2, P_3)],$$\n\n其中 $n(P_{i_1}, \\cdots, P_{i_k})$ 表示同时具备性质 $P_{i_1}, \\cdots, P_{i_k}$ 的元素的个数.* 16. 这个习题主要是想介绍容斥定理:令 $S$ 为一个 $n$ 元集合,$P_1, P_2, \\cdots, P_t$ 是 $S$ 中元素可能具有的七个不同性质,证明 $S$ 中不具备上面 $t$ 个性质的元素个数为:\n\n$$n - [n(P_1) + n(P_2) + \\cdots + n(P_t)] + [n(P_1, P_2) + n(P_1, P_3) + \\cdots + n(P_{t-1}, P_t)]$$\n\n- [n(P_1, P_2, P_3) + n(P_1, P_2, P_4) + \\cdots + n(P_{t-2}, P_{t-1}, P_t)] + \\cdots + (-1)^tn(P_1, P_2, \\cdots, P_t) $$其中 $n(P_{i_1}, \\cdots, P_{i_k})$ 表示同时具备性质 $P_{i_1}, \\cdots, P_{i_k}$ 的元素的个数. 第一个方括号里表示所有具有一种性质的元素的个数,第二个方括号中表示所有同时具备两种性质的元素的个数,第三个方括号中表示同时具有三种性质的元素的和,依此类推. (提示:对于 $S$ 中的每个元素,确定它在上面这个等式中出现的次数. 如果一个元素具有 $k$ 个性质,证明它出现的次数为:$1 - \\binom{k}{1} + \\binom{k}{2} - \\cdots + (-1)^k \\binom{k}{k}$,而根据习题5,当 $k > 0$ 时,此值为0.)* 17. $(x_1 + x_2 + \\cdots + x_m)^n$ 展开的各项系数是多少?这些系数我们称之为多项式系数.18. 将 $(x+y+z)^7$ 的各项系数写出来.19. 在 $(2x-3y+5z)^{12}$ 的展开式中 $x^3y^4z^5$ 的系数是多少?\n\n计算和程序设计练习",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "programming",
+      "source_line_start": 519,
+      "source_line_end": 519,
+      "candidate_stem_md": "找出把一个正整数 $n$ 写成两个有理整数平方和的方法数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 找出把一个正整数 $n$ 写成两个有理整数平方和的方法数."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "programming",
+      "source_line_start": 519,
+      "source_line_end": 529,
+      "candidate_stem_md": "写出正整数 $n$ 表为两个有理整数平方和的所有表示法.\n\n附录A整数集公理\n\n在本附录中,我们给出整数集 $\\mathbb{Z} = \\{\\cdots, -1, 0, 1, 2, \\cdots\\}$ 的一系列重要性质,在这里我们作为公理来看待。这些公理在证明数论结果时是很重要的。我们先从整数集上的加法和乘法开始研究,与通常一样,$a$ 与 $b$ 的和我们用 $a+b$ 表示,乘积用 $a \\cdot b$ 表示,为方便起见,用 $ab$ 代替 $a \\cdot b$。\n\n* 封闭性:若 $a, b \\in \\mathbb{Z}$,则 $a+b \\in \\mathbb{Z}$,$ab \\in \\mathbb{Z}$。* 交换律:对任意 $a, b \\in \\mathbb{Z}$,$a+b=b+a$,$ab=ba$。* 结合律:对任意 $a, b, c \\in \\mathbb{Z}$,$(a+b)+c=a+(b+c)$,$(ab)c=a(bc)$。* 分配律:对任意 $a, b, c \\in \\mathbb{Z}$,$(a+b)c=ac+bc$。* 单位元:对任意 $a \\in \\mathbb{Z}$,$a+0=a$,$a \\cdot 1=a$。* 加法逆元:$\\forall a \\in \\mathbb{Z}$,方程 $a+x=0$ 有整数解,我们称 $x$ 为 $a$ 的加法逆元,记作 $-a$,另外,我们用 $b-a$ 表示 $b+(-a)$。* 消去律:若 $a, b, c \\in \\mathbb{Z}$,满足 $ac=bc$ 且 $c \\neq0$,则 $a=b$。\n\n我们可以利用以上这些公理和等式的基本性质来推导整数集的其他性质,下面的例子就说明了这个问题。我们将那些可以由这些公理简单推导出结论的证明过程省略。\n\n例A.1我们说明如何证明 $0 \\cdot a = 0$。由于 $0$ 是加法单位元,所以 $0+0=0$,两边同时乘以 $a$,可得 $(0+",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 写出正整数 $n$ 表为两个有理整数平方和的所有表示法.\n\n附录A整数集公理\n\n在本附录中,我们给出整数集 $\\mathbb{Z} = \\{\\cdots, -1, 0, 1, 2, \\cdots\\}$ 的一系列重要性质,在这里我们作为公理来看待。这些公理在证明数论结果时是很重要的。我们先从整数集上的加法和乘法开始研究,与通常一样,$a$ 与 $b$ 的和我们用 $a+b$ 表示,乘积用 $a \\cdot b$ 表示,为方便起见,用 $ab$ 代替 $a \\cdot b$。\n\n* 封闭性:若 $a, b \\in \\mathbb{Z}$,则 $a+b \\in \\mathbb{Z}$,$ab \\in \\mathbb{Z}$。* 交换律:对任意 $a, b \\in \\mathbb{Z}$,$a+b=b+a$,$ab=ba$。* 结合律:对任意 $a, b, c \\in \\mathbb{Z}$,$(a+b)+c=a+(b+c)$,$(ab)c=a(bc)$。* 分配律:对任意 $a, b, c \\in \\mathbb{Z}$,$(a+b)c=ac+bc$。* 单位元:对任意 $a \\in \\mathbb{Z}$,$a+0=a$,$a \\cdot 1=a$。* 加法逆元:$\\forall a \\in \\mathbb{Z}$,方程 $a+x=0$ 有整数解,我们称 $x$ 为 $a$ 的加法逆元,记作 $-a$,另外,我们用 $b-a$ 表示 $b+(-a)$。* 消去律:若 $a, b, c \\in \\mathbb{Z}$,满足 $ac=bc$ 且 $c \\neq0$,则 $a=b$。\n\n我们可以利用以上这些公理和等式的基本性质来推导整数集的其他性质,下面的例子就说明了这个问题。我们将那些可以由这些公理简单推导出结论的证明过程省略。\n\n例A.1我们说明如何证明 $0 \\cdot a = 0$。由于 $0$ 是加法单位元,所以 $0+0=0$,两边同时乘以 $a$,可得 $(0+"
+    },
+    {
+      "item_label": "0",
+      "ordinal_in_container": 3,
+      "item_type": "programming",
+      "source_line_start": 529,
+      "source_line_end": 558,
+      "candidate_stem_md": "\\cdot a = 0 \\cdot a$,根据分配律,左边等于 $0 \\cdot a + 0 \\cdot a$,因此 $0 \\cdot a + 0 \\cdot a = 0 \\cdot a$,两边同时减去 $0 \\cdot a$ (同时加上 $0 \\cdot a$ 的加法逆元),可得 $0 \\cdot a = 0$。 $\\blacktriangleleft$\n\n利用加法结合律和 $0$ 是加法单位元,左边变为 $0 \\cdot a + (0 \\cdot a - 0 \\cdot a) = 0 \\cdot a + 0 = 0 \\cdot a$。右边变为 $0 \\cdot a - 0 \\cdot a = 0$。\n\n根据正整数集 $\\{1, 2, 3, \\cdots\\}$,我们可以定义整数的次序。\n\n定义设 $a, b \\in \\mathbb{Z}$,若 $b-a$ 是正整数,则称 $a < b$,$a < b$ 有时候也记作 $b > a$。\n\n注意到 $a$ 是正整数当且仅当 $a > 0$。\n\n下面是整数次序的基本性质。\n\n* 正整数的封闭性:只要 $a$ 和 $b$ 是正数,则 $a+b$ 和 $a \\cdot b$ 一定也是正的。* 三分律:对任意整数 $a$,$a > 0$,$a=0$ 和 $a < 0$ 中有且仅有一条成立。\n\n由于整数集具有在加法和乘法运算下封闭的正整数子集,且三分律成立,因此我们称整数集为有序集。\n\n根据上面的公理,我们可以证明整数次序的基本性质。本节中,一些简单的性质我们均直接利用而未加证明,请看下面的例子:\n\n例A.2假设 $a, b, c \\in \\mathbb{Z}$,$a < b$,$c > 0$,那么我们可以证明 $ac < bc$。首先根据定义,由 $a < b$ 可知 $b-a > 0$,根据正整数在乘法运算下的封闭性可知,$(b-a)c > 0$,从而可得 $ac < bc$。 $\\blacktriangleleft$\n\n完整的公理体系还需要下面这一条:\n\n* 良序性:正整数集的任意非空子集中均含有最小元素。\n\n整数集公理\n\n我们说,正整数集是良序的,但另一方面,整数集并不具有良序性,读者可以自行验证,整数集的子集并不一定都具有最小元素. 注意到1.3节的数学归纳法原理就是基于本附录的公理. 有时候,人们用数学归纳法代替良序公理,此时,良序就成了数学归纳法的推论了.\n\n习题",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "0) \\cdot a = 0 \\cdot a$,根据分配律,左边等于 $0 \\cdot a + 0 \\cdot a$,因此 $0 \\cdot a + 0 \\cdot a = 0 \\cdot a$,两边同时减去 $0 \\cdot a$ (同时加上 $0 \\cdot a$ 的加法逆元),可得 $0 \\cdot a = 0$。 $\\blacktriangleleft$\n\n利用加法结合律和 $0$ 是加法单位元,左边变为 $0 \\cdot a + (0 \\cdot a - 0 \\cdot a) = 0 \\cdot a + 0 = 0 \\cdot a$。右边变为 $0 \\cdot a - 0 \\cdot a = 0$。\n\n根据正整数集 $\\{1, 2, 3, \\cdots\\}$,我们可以定义整数的次序。\n\n定义设 $a, b \\in \\mathbb{Z}$,若 $b-a$ 是正整数,则称 $a < b$,$a < b$ 有时候也记作 $b > a$。\n\n注意到 $a$ 是正整数当且仅当 $a > 0$。\n\n下面是整数次序的基本性质。\n\n* 正整数的封闭性:只要 $a$ 和 $b$ 是正数,则 $a+b$ 和 $a \\cdot b$ 一定也是正的。* 三分律:对任意整数 $a$,$a > 0$,$a=0$ 和 $a < 0$ 中有且仅有一条成立。\n\n由于整数集具有在加法和乘法运算下封闭的正整数子集,且三分律成立,因此我们称整数集为有序集。\n\n根据上面的公理,我们可以证明整数次序的基本性质。本节中,一些简单的性质我们均直接利用而未加证明,请看下面的例子:\n\n例A.2假设 $a, b, c \\in \\mathbb{Z}$,$a < b$,$c > 0$,那么我们可以证明 $ac < bc$。首先根据定义,由 $a < b$ 可知 $b-a > 0$,根据正整数在乘法运算下的封闭性可知,$(b-a)c > 0$,从而可得 $ac < bc$。 $\\blacktriangleleft$\n\n完整的公理体系还需要下面这一条:\n\n* 良序性:正整数集的任意非空子集中均含有最小元素。\n\n整数集公理\n\n我们说,正整数集是良序的,但另一方面,整数集并不具有良序性,读者可以自行验证,整数集的子集并不一定都具有最小元素. 注意到1.3节的数学归纳法原理就是基于本附录的公理. 有时候,人们用数学归纳法代替良序公理,此时,良序就成了数学归纳法的推论了.\n\n习题"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 4,
+      "item_type": "programming",
+      "source_line_start": 559,
+      "source_line_end": 559,
+      "candidate_stem_md": "根据整数集的公理,对任意整数 $a$,$b$ 和 $c$,证明以下命题:a) $a \\cdot (b+c) = a \\cdot b + a \\cdot c$b) $(a+b)^2 = a^2 + 2ab + b^2$c) $a + (b+c) = (c+a) + b$d) $(b-a) + (c-b) + (a-c) = 0$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 根据整数集的公理,对任意整数 $a$,$b$ 和 $c$,证明以下命题:a) $a \\cdot (b+c) = a \\cdot b + a \\cdot c$b) $(a+b)^2 = a^2 + 2ab + b^2$c) $a + (b+c) = (c+a) + b$d) $(b-a) + (c-b) + (a-c) = 0$"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 5,
+      "item_type": "programming",
+      "source_line_start": 559,
+      "source_line_end": 559,
+      "candidate_stem_md": "根据整数集的公理,对任意整数 $a$ 和 $b$,证明以下命题:a) $(-1)a = -a$b) $-(a \\cdot b) = a \\cdot (-b)$c) $(-a) \\cdot (-b) = ab$d) $-(a+b) = (-a) + (-b)$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 根据整数集的公理,对任意整数 $a$ 和 $b$,证明以下命题:a) $(-1)a = -a$b) $-(a \\cdot b) = a \\cdot (-b)$c) $(-a) \\cdot (-b) = ab$d) $-(a+b) = (-a) + (-b)$"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 6,
+      "item_type": "programming",
+      "source_line_start": 559,
+      "source_line_end": 559,
+      "candidate_stem_md": "$-0$ 的值是多少?给出理由.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. $-0$ 的值是多少?给出理由."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 7,
+      "item_type": "programming",
+      "source_line_start": 559,
+      "source_line_end": 559,
+      "candidate_stem_md": "根据整数集的公理证明,如果 $ab=0$,则 $a=0$ 或 $b=0$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 根据整数集的公理证明,如果 $ab=0$,则 $a=0$ 或 $b=0$."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 8,
+      "item_type": "programming",
+      "source_line_start": 559,
+      "source_line_end": 559,
+      "candidate_stem_md": "证明整数 $a$ 是正整数当且仅当 $a>0$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 证明整数 $a$ 是正整数当且仅当 $a>0$."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 9,
+      "item_type": "programming",
+      "source_line_start": 559,
+      "source_line_end": 559,
+      "candidate_stem_md": "已知 $a, b, c \\in \\mathbb{Z}$,$a<b$,$c<0$,根据整数次序的定义和正整数的性质,证明以下命题:a) $a+c < b+c$b) $a^2 \\geqslant 0$c) $ac > bc$d) $c^3 < 0$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 已知 $a, b, c \\in \\mathbb{Z}$,$a<b$,$c<0$,根据整数次序的定义和正整数的性质,证明以下命题:a) $a+c < b+c$b) $a^2 \\geqslant 0$c) $ac > bc$d) $c^3 < 0$"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 10,
+      "item_type": "programming",
+      "source_line_start": 559,
+      "source_line_end": 559,
+      "candidate_stem_md": "证明:如果 $a, b, c \\in \\mathbb{Z}$ 且 $a>b$,$b>c$,则 $a>c$.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 证明:如果 $a, b, c \\in \\mathbb{Z}$ 且 $a>b$,$b>c$,则 $a>c$.*"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 11,
+      "item_type": "programming",
+      "source_line_start": 559,
+      "source_line_end": 573,
+      "candidate_stem_md": "证明没有比1小的正整数.\n\n附录B二项式系数\n\n两个单项式的和叫做二项式. 二项式的幂次在数论乃至整个数学中都有比较重要的应用, 在本附录中, 我们将定义二项式系数, 证明二项式系数也就是二项式的幂次展开中相应项的系数.\n\n定义如果非负整数 $k$ 和 $m$ 满足 $k \\leqslant m$, 则二项式系数 $\\binom{m}{k}$ 定义如下:\n\n$$\\binom{m}{k} = \\frac{m!}{k!(m-k)!}$$\n\n当 $k$ 和 $m$ 是正整数, 且 $k > m$ 时, 定义 $\\binom{m}{k} = 0$.\n\n计算 $\\binom{m}{k}$ 时, 我们可以发现定义式中是可以约分的, 因为:\n\n$$\\begin{aligned}\\binom{m}{k} &= \\frac{m!}{k!(m-k)!} = \\frac{1 \\cdot 2 \\cdot 3 \\cdots (m-k)(m-k+",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 证明没有比1小的正整数.\n\n附录B二项式系数\n\n两个单项式的和叫做二项式. 二项式的幂次在数论乃至整个数学中都有比较重要的应用, 在本附录中, 我们将定义二项式系数, 证明二项式系数也就是二项式的幂次展开中相应项的系数.\n\n定义如果非负整数 $k$ 和 $m$ 满足 $k \\leqslant m$, 则二项式系数 $\\binom{m}{k}$ 定义如下:\n\n$$\\binom{m}{k} = \\frac{m!}{k!(m-k)!}$$\n\n当 $k$ 和 $m$ 是正整数, 且 $k > m$ 时, 定义 $\\binom{m}{k} = 0$.\n\n计算 $\\binom{m}{k}$ 时, 我们可以发现定义式中是可以约分的, 因为:\n\n$$\\begin{aligned}\\binom{m}{k} &= \\frac{m!}{k!(m-k)!} = \\frac{1 \\cdot 2 \\cdot 3 \\cdots (m-k)(m-k+"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 12,
+      "item_type": "programming",
+      "source_line_start": 573,
+      "source_line_end": 573,
+      "candidate_stem_md": "\\cdots (m-1)m}{k! \\cdot 1 \\cdot 2 \\cdot 3 \\cdots (m-k)} \\\\&= \\frac{(m-k+",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) \\cdots (m-1)m}{k! \\cdot 1 \\cdot 2 \\cdot 3 \\cdots (m-k)} \\\\&= \\frac{(m-k+"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 13,
+      "item_type": "programming",
+      "source_line_start": 573,
+      "source_line_end": 672,
+      "candidate_stem_md": "\\cdots (m-1)m}{k!}\\end{aligned}$$\n\n例B.1计算 $\\binom{7}{3}$:\n\n$$\\binom{7}{3} = \\frac{7!}{3!4!} = \\frac{1 \\cdot 2 \\cdot 3 \\cdot 4 \\cdot 5 \\cdot 6 \\cdot 7}{1 \\cdot 2 \\cdot 3 \\cdot 1 \\cdot 2 \\cdot 3 \\cdot 4} = \\frac{5 \\cdot 6 \\cdot 7}{1 \\cdot 2 \\cdot 3} = 35.$$\n\n下面我们证明有关二项式系数的几个简单性质:\n\n定理B.1令 $k$ 和 $n$ 是满足 $k \\leqslant n$ 的非负整数, 则:\n\n(i) $\\binom{n}{0} = \\binom{n}{n} = 1$, 且\n\n(ii) $\\binom{n}{k} = \\binom{n}{n-k}$.",
+      "candidate_solution_md": "证明为证(i)是正确的, 注意到\n\n$$\\binom{n}{0} = \\frac{n!}{0!n!} = \\frac{n!}{n!} = 1$$\n\n且\n\n$$\\binom{n}{n} = \\frac{n!}{n!0!} = \\frac{n!}{n!} = 1,$$\n\n对(ii)有\n\n$$\\binom{n}{k} = \\frac{n!}{k!(n-k)!} = \\frac{n!}{(n-k)!(n-(n-k))!} = \\binom{n}{n-k}.$$\n\n二项式系数的一个重要的性质是下面的等式.\n\n定理B.2 (帕斯卡(pascal)等式) 令 $k$ 和 $n$ 是满足 $k \\leqslant n$ 的非负整数, 则\n\n二项式系数\n\n$$\\binom{n}{k} + \\binom{n}{k-1} = \\binom{n+1}{k}.$$\n\n证明我们直接计算和式:\n\n$$\\binom{n}{k} + \\binom{n}{k-1} = \\frac{n!}{k!(n-k)!} + \\frac{n!}{(k-1)!(n-k+1)!},$$\n\n上式用公分母 $k!(n-k+1)!$ 通分后,得:\n\n$$\\begin{aligned}\\binom{n}{k} + \\binom{n}{k-1} &= \\frac{n!(n-k+1)}{k!(n-k+1)!} + \\frac{n!k}{k!(n-k+1)!} \\\\&= \\frac{n!((n-k+1)+k)}{k!(n-k+1)!} \\\\&= \\frac{n!(n+1)}{k!(n-k+1)!} \\\\&= \\frac{(n+1)!}{k!(n-k+1)!} \\\\&= \\binom{n+1}{k}.\\end{aligned}$$\n\n根据定理B.2,我们可以画出帕斯卡三角形,这个三角形在法国数学家帕斯卡 (BlaisePascal) 研究博弈的时候曾经用过。在帕斯卡三角形中,第 $(n+1)$ 行的第 $(k+1)$ 个元素就是二项式系数 $\\binom{n}{k}$。图B.1画出了帕斯卡三角形的前9行所有元素。其实帕斯卡三角形在帕斯卡研究之前就早已经被印度和一些伊斯兰国家的数学家研究过。\n\n$$\\begin{matrix}& & & & 1 & & & & \\\\& & & 1 & 2 & 1 & & & \\\\& & 1 & 3 & 3 & 1 & & & \\\\& 1 & 4 & 6 & 4 & 1 & & & \\\\1 & 5 & 10 & 10 & 5 & 1 & & & \\\\1 & 6 & 15 & 20 & 15 & 6 & 1 & & \\\\1 & 7 & 21 & 35 & 35 & 21 & 7 & 1 & \\\\1 & 8 & 28 & 56 & 70 & 56 & 28 & 8 & 1\\end{matrix}$$\n\n图B.1帕斯卡三角形\n\n可以发现在帕斯卡三角形中,两边的元素均是1。为计算中间的元素,我们只需将它上面对应位置的两侧元素求和即可。根据定理B.2可知该做法的合理性。二项式系数出现在和式方幂的展开中,具体情况参看下面二项式定理。定理B.3 (二项式定理) 令 $x$ 和 $y$ 为变量,$n$ 为正整数,则\n\n$$\\begin{aligned}(x+y)^n &= \\binom{n}{0}x^n + \\binom{n}{1}x^{n-1}y + \\binom{n}{2}x^{n-2}y^2 + \\cdots + \\binom{n}{n-2}x^2y^{n-2} \\\\&\\quad + \\binom{n}{n-1}xy^{n-1} + \\binom{n}{n}y^n.\\end{aligned}$$\n\n附录B\n\n布莱兹·帕斯卡(BlaisePascal,1623—1662)很小就显示出他的数学天分,他的父亲曾在分析几何上有很多发现,为了鼓励他有其他爱好,他的父亲不让他接触数学方面的书. 16岁的时候,他就得出了关于圆锥曲线的重要结论. 18岁的时候,他设计制造了一个计算器,并且把它成功地销售出去. 不久,帕斯卡在流体静力学方面做出了重要的贡献. 帕斯卡和费马一起奠定了现代概率学理论的基础. 就是在他的概率学的著作中,帕斯卡有了新的发现,我们今天称之为帕斯卡三角形,同时还第一次清晰地阐述了数学归纳法原理. 1654年,由于强烈的宗教体验的推动,帕斯卡放弃了对数学和科学的追求而投身于神学. 他再次重新开始数学研究是因为有天晚上,他牙疼失眠,为了转移注意力,他研究了一下关于旋轮线的数学性质. 他的牙疼竟然奇迹般地好了,于是他认为这是神赞成他进行数学研究的信号.\n\n利用求和符号,可以写作:\n\n$$(x + y)^n = \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^j$$\n\n证明我们利用数学归纳法来证明该命题的正确性. 当 $n=1$ 时候,由二项式定理,公式变为\n\n$$(x + y)^1 = \\binom{1}{0} x^1y^0 + \\binom{1}{1} x^0y^1.$$\n\n但由于 $\\binom{1}{0} = \\binom{1}{1} = 1$,这表明 $(x + y)^1 = x + y$,显然成立.现假设对于正整数 $n$ 命题成立,即:\n\n$$(x + y)^n = \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^j.$$\n\n我们证明对于正整数 $n+1$,命题也成立,根据归纳假设,有:\n\n$$\\begin{aligned}(x + y)^{n+1} &= (x + y)^n (x + y) \\\\&= \\left[ \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^j \\right] (x + y) \\\\&= \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j+1} y^j + \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^{j+1}.\\end{aligned}$$\n\n又:\n\n$$\\begin{aligned}\\sum_{j=0}^{n} \\binom{n}{j} x^{n-j+1} y^j &= x^{n+1} + \\sum_{j=1}^{n} \\binom{n}{j} x^{n-j+1} y^j \\\\\\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^{j+1} &= \\sum_{j=0}^{n-1} \\binom{n}{j} x^{n-j} y^{j+1} + y^{n+1} = \\sum_{j=1}^{n} \\binom{n}{j-1} x^{n-j+1} y^j + y^{n+1},\\end{aligned}$$\n\n因此,\n\n$$(x + y)^{n+1} = x^{n+1} + \\sum_{j=1}^{n} \\left[ \\binom{n}{j} + \\binom{n}{j-1} \\right] x^{n-j+1} y^j + y^{n+1}.$$\n\n根据帕斯卡等式,\n\n$$\\binom{n}{j} + \\binom{n}{j-1} = \\binom{n+1}{j},$$\n\n从而\n\n二项式系数\n\n$$(x+y)^{n+1} = x^{n+1} + \\sum_{j=1}^{n} \\binom{n+1}{j} x^{n-j+1}y^j + y^{n+1}$$\n\n= \\sum_{j=0}^{n+1} \\binom{n+1}{j} x^{n+1-j}y^j.\n\n$$命题得证.二项式定理说明,$(x+y)^n$ 展开式系数恰好就是帕斯卡三角形的第 $n+1$ 行中的数.下面给出二项式定理的一个应用.推论B.1令 $n$ 为非负整数,则:$$\n\n2^n = (1+1)^n = \\sum_{j=0}^{n} \\binom{n}{j} 1^{n-j}1^j = \\sum_{j=0}^{n} \\binom{n}{j}.\n\n$$证明令 $x=1, y=1$,代入二项式定理即可.推论B.1说明,如果我们对帕斯卡三角形的第 $n+1$ 行元素求和,其值为 $2^n$,例如,对于第5行,我们有:$$\n\n\\binom{4}{0} + \\binom{4}{1} + \\binom{4}{2} + \\binom{4}{3} + \\binom{4}{4} = 1+4+6+4+1 = 16 = 2^4.$$习题",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [],
+      "raw_md": "1) \\cdots (m-1)m}{k!}\\end{aligned}$$\n\n例B.1计算 $\\binom{7}{3}$:\n\n$$\\binom{7}{3} = \\frac{7!}{3!4!} = \\frac{1 \\cdot 2 \\cdot 3 \\cdot 4 \\cdot 5 \\cdot 6 \\cdot 7}{1 \\cdot 2 \\cdot 3 \\cdot 1 \\cdot 2 \\cdot 3 \\cdot 4} = \\frac{5 \\cdot 6 \\cdot 7}{1 \\cdot 2 \\cdot 3} = 35.$$\n\n下面我们证明有关二项式系数的几个简单性质:\n\n定理B.1令 $k$ 和 $n$ 是满足 $k \\leqslant n$ 的非负整数, 则:\n\n(i) $\\binom{n}{0} = \\binom{n}{n} = 1$, 且\n\n(ii) $\\binom{n}{k} = \\binom{n}{n-k}$.\n\n证明为证(i)是正确的, 注意到\n\n$$\\binom{n}{0} = \\frac{n!}{0!n!} = \\frac{n!}{n!} = 1$$\n\n且\n\n$$\\binom{n}{n} = \\frac{n!}{n!0!} = \\frac{n!}{n!} = 1,$$\n\n对(ii)有\n\n$$\\binom{n}{k} = \\frac{n!}{k!(n-k)!} = \\frac{n!}{(n-k)!(n-(n-k))!} = \\binom{n}{n-k}.$$\n\n二项式系数的一个重要的性质是下面的等式.\n\n定理B.2 (帕斯卡(pascal)等式) 令 $k$ 和 $n$ 是满足 $k \\leqslant n$ 的非负整数, 则\n\n二项式系数\n\n$$\\binom{n}{k} + \\binom{n}{k-1} = \\binom{n+1}{k}.$$\n\n证明我们直接计算和式:\n\n$$\\binom{n}{k} + \\binom{n}{k-1} = \\frac{n!}{k!(n-k)!} + \\frac{n!}{(k-1)!(n-k+1)!},$$\n\n上式用公分母 $k!(n-k+1)!$ 通分后,得:\n\n$$\\begin{aligned}\\binom{n}{k} + \\binom{n}{k-1} &= \\frac{n!(n-k+1)}{k!(n-k+1)!} + \\frac{n!k}{k!(n-k+1)!} \\\\&= \\frac{n!((n-k+1)+k)}{k!(n-k+1)!} \\\\&= \\frac{n!(n+1)}{k!(n-k+1)!} \\\\&= \\frac{(n+1)!}{k!(n-k+1)!} \\\\&= \\binom{n+1}{k}.\\end{aligned}$$\n\n根据定理B.2,我们可以画出帕斯卡三角形,这个三角形在法国数学家帕斯卡 (BlaisePascal) 研究博弈的时候曾经用过。在帕斯卡三角形中,第 $(n+1)$ 行的第 $(k+1)$ 个元素就是二项式系数 $\\binom{n}{k}$。图B.1画出了帕斯卡三角形的前9行所有元素。其实帕斯卡三角形在帕斯卡研究之前就早已经被印度和一些伊斯兰国家的数学家研究过。\n\n$$\\begin{matrix}& & & & 1 & & & & \\\\& & & 1 & 2 & 1 & & & \\\\& & 1 & 3 & 3 & 1 & & & \\\\& 1 & 4 & 6 & 4 & 1 & & & \\\\1 & 5 & 10 & 10 & 5 & 1 & & & \\\\1 & 6 & 15 & 20 & 15 & 6 & 1 & & \\\\1 & 7 & 21 & 35 & 35 & 21 & 7 & 1 & \\\\1 & 8 & 28 & 56 & 70 & 56 & 28 & 8 & 1\\end{matrix}$$\n\n图B.1帕斯卡三角形\n\n可以发现在帕斯卡三角形中,两边的元素均是1。为计算中间的元素,我们只需将它上面对应位置的两侧元素求和即可。根据定理B.2可知该做法的合理性。二项式系数出现在和式方幂的展开中,具体情况参看下面二项式定理。定理B.3 (二项式定理) 令 $x$ 和 $y$ 为变量,$n$ 为正整数,则\n\n$$\\begin{aligned}(x+y)^n &= \\binom{n}{0}x^n + \\binom{n}{1}x^{n-1}y + \\binom{n}{2}x^{n-2}y^2 + \\cdots + \\binom{n}{n-2}x^2y^{n-2} \\\\&\\quad + \\binom{n}{n-1}xy^{n-1} + \\binom{n}{n}y^n.\\end{aligned}$$\n\n附录B\n\n布莱兹·帕斯卡(BlaisePascal,1623—1662)很小就显示出他的数学天分,他的父亲曾在分析几何上有很多发现,为了鼓励他有其他爱好,他的父亲不让他接触数学方面的书. 16岁的时候,他就得出了关于圆锥曲线的重要结论. 18岁的时候,他设计制造了一个计算器,并且把它成功地销售出去. 不久,帕斯卡在流体静力学方面做出了重要的贡献. 帕斯卡和费马一起奠定了现代概率学理论的基础. 就是在他的概率学的著作中,帕斯卡有了新的发现,我们今天称之为帕斯卡三角形,同时还第一次清晰地阐述了数学归纳法原理. 1654年,由于强烈的宗教体验的推动,帕斯卡放弃了对数学和科学的追求而投身于神学. 他再次重新开始数学研究是因为有天晚上,他牙疼失眠,为了转移注意力,他研究了一下关于旋轮线的数学性质. 他的牙疼竟然奇迹般地好了,于是他认为这是神赞成他进行数学研究的信号.\n\n利用求和符号,可以写作:\n\n$$(x + y)^n = \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^j$$\n\n证明我们利用数学归纳法来证明该命题的正确性. 当 $n=1$ 时候,由二项式定理,公式变为\n\n$$(x + y)^1 = \\binom{1}{0} x^1y^0 + \\binom{1}{1} x^0y^1.$$\n\n但由于 $\\binom{1}{0} = \\binom{1}{1} = 1$,这表明 $(x + y)^1 = x + y$,显然成立.现假设对于正整数 $n$ 命题成立,即:\n\n$$(x + y)^n = \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^j.$$\n\n我们证明对于正整数 $n+1$,命题也成立,根据归纳假设,有:\n\n$$\\begin{aligned}(x + y)^{n+1} &= (x + y)^n (x + y) \\\\&= \\left[ \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^j \\right] (x + y) \\\\&= \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j+1} y^j + \\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^{j+1}.\\end{aligned}$$\n\n又:\n\n$$\\begin{aligned}\\sum_{j=0}^{n} \\binom{n}{j} x^{n-j+1} y^j &= x^{n+1} + \\sum_{j=1}^{n} \\binom{n}{j} x^{n-j+1} y^j \\\\\\sum_{j=0}^{n} \\binom{n}{j} x^{n-j} y^{j+1} &= \\sum_{j=0}^{n-1} \\binom{n}{j} x^{n-j} y^{j+1} + y^{n+1} = \\sum_{j=1}^{n} \\binom{n}{j-1} x^{n-j+1} y^j + y^{n+1},\\end{aligned}$$\n\n因此,\n\n$$(x + y)^{n+1} = x^{n+1} + \\sum_{j=1}^{n} \\left[ \\binom{n}{j} + \\binom{n}{j-1} \\right] x^{n-j+1} y^j + y^{n+1}.$$\n\n根据帕斯卡等式,\n\n$$\\binom{n}{j} + \\binom{n}{j-1} = \\binom{n+1}{j},$$\n\n从而\n\n二项式系数\n\n$$(x+y)^{n+1} = x^{n+1} + \\sum_{j=1}^{n} \\binom{n+1}{j} x^{n-j+1}y^j + y^{n+1}$$\n\n= \\sum_{j=0}^{n+1} \\binom{n+1}{j} x^{n+1-j}y^j.\n\n$$命题得证.二项式定理说明,$(x+y)^n$ 展开式系数恰好就是帕斯卡三角形的第 $n+1$ 行中的数.下面给出二项式定理的一个应用.推论B.1令 $n$ 为非负整数,则:$$\n\n2^n = (1+1)^n = \\sum_{j=0}^{n} \\binom{n}{j} 1^{n-j}1^j = \\sum_{j=0}^{n} \\binom{n}{j}.\n\n$$证明令 $x=1, y=1$,代入二项式定理即可.推论B.1说明,如果我们对帕斯卡三角形的第 $n+1$ 行元素求和,其值为 $2^n$,例如,对于第5行,我们有:$$\n\n\\binom{4}{0} + \\binom{4}{1} + \\binom{4}{2} + \\binom{4}{3} + \\binom{4}{4} = 1+4+6+4+1 = 16 = 2^4.$$习题"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 14,
+      "item_type": "programming",
+      "source_line_start": 673,
+      "source_line_end": 673,
+      "candidate_stem_md": "计算下列二项式系数的值.a) $\\binom{100}{0}$ b) $\\binom{50}{1}$ c) $\\binom{20}{3}$ d) $\\binom{11}{5}$ e) $\\binom{10}{7}$ f) $\\binom{70}{70}$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 计算下列二项式系数的值.a) $\\binom{100}{0}$ b) $\\binom{50}{1}$ c) $\\binom{20}{3}$ d) $\\binom{11}{5}$ e) $\\binom{10}{7}$ f) $\\binom{70}{70}$"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 15,
+      "item_type": "programming",
+      "source_line_start": 673,
+      "source_line_end": 673,
+      "candidate_stem_md": "计算二项式系数 $\\binom{9}{3}$,$\\binom{9}{4}$ 和 $\\binom{10}{4}$,并验证 $\\binom{9}{3} + \\binom{9}{4} = \\binom{10}{4}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 计算二项式系数 $\\binom{9}{3}$,$\\binom{9}{4}$ 和 $\\binom{10}{4}$,并验证 $\\binom{9}{3} + \\binom{9}{4} = \\binom{10}{4}$."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 16,
+      "item_type": "programming",
+      "source_line_start": 673,
+      "source_line_end": 673,
+      "candidate_stem_md": "利用二项式定理写出下列表达式展开的所有项.a) $(a+b)^5$ b) $(x+y)^{10}$ c) $(m-n)^7$ d) $(2a+3b)^4$ e) $(3x-4y)^5$ f) $(5x+7)^8$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 利用二项式定理写出下列表达式展开的所有项.a) $(a+b)^5$ b) $(x+y)^{10}$ c) $(m-n)^7$ d) $(2a+3b)^4$ e) $(3x-4y)^5$ f) $(5x+7)^8$"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 17,
+      "item_type": "programming",
+      "source_line_start": 673,
+      "source_line_end": 673,
+      "candidate_stem_md": "在 $(2x+3y)^{200}$ 的展开式中,$x^{99}y^{101}$ 的系数是多少?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 在 $(2x+3y)^{200}$ 的展开式中,$x^{99}y^{101}$ 的系数是多少?"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 18,
+      "item_type": "programming",
+      "source_line_start": 673,
+      "source_line_end": 676,
+      "candidate_stem_md": "设 $n$ 是非负整数,利用二项式定理将 $(1+(-1))^n$ 展开,并以此证明:\n\n$$\\sum_{k=0}^{n} (-1)^k \\binom{n}{k} = 0.$$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 设 $n$ 是非负整数,利用二项式定理将 $(1+(-1))^n$ 展开,并以此证明:\n\n$$\\sum_{k=0}^{n} (-1)^k \\binom{n}{k} = 0.$$"
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 19,
+      "item_type": "programming",
+      "source_line_start": 677,
+      "source_line_end": 683,
+      "candidate_stem_md": "根据推论B.1和习题5计算:\n\n$$\\binom{n}{0} + \\binom{n}{2} + \\binom{n}{4} + \\cdots$$\n\n\\binom{n}{1} + \\binom{n}{3} + \\binom{n}{5} + \\cdots.\n\n$$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 根据推论B.1和习题5计算:\n\n$$\\binom{n}{0} + \\binom{n}{2} + \\binom{n}{4} + \\cdots$$\n\n\\binom{n}{1} + \\binom{n}{3} + \\binom{n}{5} + \\cdots.\n\n$$"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 20,
+      "item_type": "programming",
+      "source_line_start": 683,
+      "source_line_end": 687,
+      "candidate_stem_md": "证明:若整数 $n, r$ 和 $k$ 满足 $0 \\leqslant k \\leqslant r \\leqslant n$,则$$\n\n\\binom{n}{r} \\binom{r}{k} = \\binom{n}{k} \\binom{n-k}{r-k}.\n\n$$*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 证明:若整数 $n, r$ 和 $k$ 满足 $0 \\leqslant k \\leqslant r \\leqslant n$,则$$\n\n\\binom{n}{r} \\binom{r}{k} = \\binom{n}{k} \\binom{n-k}{r-k}.\n\n$$*"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 21,
+      "item_type": "programming",
+      "source_line_start": 687,
+      "source_line_end": 687,
+      "candidate_stem_md": "若 $m$ 为正整数,$n$ 为整数满足 $0 \\leqslant n \\leqslant m$,求 $\\binom{m}{n}$ 的最大值并证明之.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 若 $m$ 为正整数,$n$ 为整数满足 $0 \\leqslant n \\leqslant m$,求 $\\binom{m}{n}$ 的最大值并证明之."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 22,
+      "item_type": "programming",
+      "source_line_start": 687,
+      "source_line_end": 696,
+      "candidate_stem_md": "整数 $r, n$ 满足 $1 \\leqslant r \\leqslant n$,证明:$$\n\n\\binom{r}{r} + \\binom{r+1}{r} + \\cdots + \\binom{n}{r} = \\binom{n+1}{r+1}.$$\n\n附录B\n\n当 $x$ 是实数,$n$ 是正整数时,二项式系数 $\\binom{x}{n}$ 可以结合 $\\binom{x}{1} = x$,由下式递归定义:\n\n$$\\binom{x}{n+1} = \\frac{x-n}{n+1} \\binom{x}{n}.$$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 整数 $r, n$ 满足 $1 \\leqslant r \\leqslant n$,证明:$$\n\n\\binom{r}{r} + \\binom{r+1}{r} + \\cdots + \\binom{n}{r} = \\binom{n+1}{r+1}.$$\n\n附录B\n\n当 $x$ 是实数,$n$ 是正整数时,二项式系数 $\\binom{x}{n}$ 可以结合 $\\binom{x}{1} = x$,由下式递归定义:\n\n$$\\binom{x}{n+1} = \\frac{x-n}{n+1} \\binom{x}{n}.$$"
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 23,
+      "item_type": "programming",
+      "source_line_start": 697,
+      "source_line_end": 697,
+      "candidate_stem_md": "根据递归定义证明,当 $x$ 是正整数时,$\\binom{x}{k} = \\frac{x!}{k!(x-k)!}$,其中整数 $k$ 满足 $1 \\leqslant k \\leqslant x$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 根据递归定义证明,当 $x$ 是正整数时,$\\binom{x}{k} = \\frac{x!}{k!(x-k)!}$,其中整数 $k$ 满足 $1 \\leqslant k \\leqslant x$."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 24,
+      "item_type": "programming",
+      "source_line_start": 697,
+      "source_line_end": 697,
+      "candidate_stem_md": "根据递归定义证明,当 $x$ 和 $n$ 是正整数时,$\\binom{x}{n} + \\binom{x}{n+1} = \\binom{x+1}{n+1}$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 根据递归定义证明,当 $x$ 和 $n$ 是正整数时,$\\binom{x}{n} + \\binom{x}{n+1} = \\binom{x+1}{n+1}$."
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 25,
+      "item_type": "programming",
+      "source_line_start": 697,
+      "source_line_end": 697,
+      "candidate_stem_md": "二项式系数 $\\binom{n}{k}$,$n$ 和 $k$ 为整数且 $0 \\leqslant k \\leqslant n$,恰好就是从 $n$ 个元素的集合中选出 $k$ 个元素子集合的个数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 二项式系数 $\\binom{n}{k}$,$n$ 和 $k$ 为整数且 $0 \\leqslant k \\leqslant n$,恰好就是从 $n$ 个元素的集合中选出 $k$ 个元素子集合的个数."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 26,
+      "item_type": "programming",
+      "source_line_start": 697,
+      "source_line_end": 697,
+      "candidate_stem_md": "根据习题12,给出二项式定理的另一个证明.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 根据习题12,给出二项式定理的另一个证明."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 27,
+      "item_type": "programming",
+      "source_line_start": 697,
+      "source_line_end": 697,
+      "candidate_stem_md": "令 $S$ 为一个 $n$ 元集合,$P_1$ 和 $P_2$ 是 $S$ 中元素可能具有的性质,$n(P_1)$,$n(P_2)$,$n(P_1, P_2)$ 分别表示具有性质 $P_1$,$P_2$ 和同时具 $P_1$、$P_2$ 的元素的个数,试证明 $S$ 中既不具有性质 $P_1$,也不具有性质 $P_2$ 的元素共有 $n - [n(P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 令 $S$ 为一个 $n$ 元集合,$P_1$ 和 $P_2$ 是 $S$ 中元素可能具有的性质,$n(P_1)$,$n(P_2)$,$n(P_1, P_2)$ 分别表示具有性质 $P_1$,$P_2$ 和同时具 $P_1$、$P_2$ 的元素的个数,试证明 $S$ 中既不具有性质 $P_1$,也不具有性质 $P_2$ 的元素共有 $n - [n(P_"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 28,
+      "item_type": "programming",
+      "source_line_start": 697,
+      "source_line_end": 697,
+      "candidate_stem_md": "+ n(P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) + n(P_"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 29,
+      "item_type": "programming",
+      "source_line_start": 697,
+      "source_line_end": 697,
+      "candidate_stem_md": "- n(P_1, P_2)]$ 个.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2) - n(P_1, P_2)]$ 个."
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 30,
+      "item_type": "programming",
+      "source_line_start": 697,
+      "source_line_end": 699,
+      "candidate_stem_md": "令 $S$ 为一个 $n$ 元集合,$P_1$,$P_2$ 和 $P_3$ 是 $S$ 中元素可能具有的性质,试证明 $S$ 中不具有性质 $P_1$,性质 $P_2$ 和性质 $P_3$ 的元素个数为:\n\n$$n - [n(P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 令 $S$ 为一个 $n$ 元集合,$P_1$,$P_2$ 和 $P_3$ 是 $S$ 中元素可能具有的性质,试证明 $S$ 中不具有性质 $P_1$,性质 $P_2$ 和性质 $P_3$ 的元素个数为:\n\n$$n - [n(P_"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 31,
+      "item_type": "programming",
+      "source_line_start": 699,
+      "source_line_end": 699,
+      "candidate_stem_md": "+ n(P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) + n(P_"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 32,
+      "item_type": "programming",
+      "source_line_start": 699,
+      "source_line_end": 699,
+      "candidate_stem_md": "+ n(P_3)] - n(P_1, P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2) + n(P_3)] - n(P_1, P_"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 33,
+      "item_type": "programming",
+      "source_line_start": 699,
+      "source_line_end": 699,
+      "candidate_stem_md": "- n(P_1, P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2) - n(P_1, P_"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 34,
+      "item_type": "programming",
+      "source_line_start": 699,
+      "source_line_end": 699,
+      "candidate_stem_md": "- n(P_2, P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3) - n(P_2, P_"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 35,
+      "item_type": "programming",
+      "source_line_start": 699,
+      "source_line_end": 701,
+      "candidate_stem_md": "+ n(P_1, P_2, P_3)],$$\n\n其中 $n(P_{i_1}, \\cdots, P_{i_k})$ 表示同时具备性质 $P_{i_1}, \\cdots, P_{i_k}$ 的元素的个数.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3) + n(P_1, P_2, P_3)],$$\n\n其中 $n(P_{i_1}, \\cdots, P_{i_k})$ 表示同时具备性质 $P_{i_1}, \\cdots, P_{i_k}$ 的元素的个数.*"
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 36,
+      "item_type": "programming",
+      "source_line_start": 701,
+      "source_line_end": 703,
+      "candidate_stem_md": "这个习题主要是想介绍容斥定理:令 $S$ 为一个 $n$ 元集合,$P_1, P_2, \\cdots, P_t$ 是 $S$ 中元素可能具有的七个不同性质,证明 $S$ 中不具备上面 $t$ 个性质的元素个数为:\n\n$$n - [n(P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 这个习题主要是想介绍容斥定理:令 $S$ 为一个 $n$ 元集合,$P_1, P_2, \\cdots, P_t$ 是 $S$ 中元素可能具有的七个不同性质,证明 $S$ 中不具备上面 $t$ 个性质的元素个数为:\n\n$$n - [n(P_"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 37,
+      "item_type": "programming",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "+ n(P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) + n(P_"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 38,
+      "item_type": "programming",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "+ \\cdots + n(P_t)] + [n(P_1, P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2) + \\cdots + n(P_t)] + [n(P_1, P_"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 39,
+      "item_type": "programming",
+      "source_line_start": 703,
+      "source_line_end": 703,
+      "candidate_stem_md": "+ n(P_1, P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2) + n(P_1, P_"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 40,
+      "item_type": "programming",
+      "source_line_start": 703,
+      "source_line_end": 705,
+      "candidate_stem_md": "+ \\cdots + n(P_{t-1}, P_t)]$$\n\n- [n(P_1, P_2, P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3) + \\cdots + n(P_{t-1}, P_t)]$$\n\n- [n(P_1, P_2, P_"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 41,
+      "item_type": "programming",
+      "source_line_start": 705,
+      "source_line_end": 705,
+      "candidate_stem_md": "+ n(P_1, P_2, P_",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3) + n(P_1, P_2, P_"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 42,
+      "item_type": "programming",
+      "source_line_start": 705,
+      "source_line_end": 705,
+      "candidate_stem_md": "+ \\cdots + n(P_{t-2}, P_{t-1}, P_t)] + \\cdots + (-1)^tn(P_1, P_2, \\cdots, P_t) $$其中 $n(P_{i_1}, \\cdots, P_{i_k})$ 表示同时具备性质 $P_{i_1}, \\cdots, P_{i_k}$ 的元素的个数. 第一个方括号里表示所有具有一种性质的元素的个数,第二个方括号中表示所有同时具备两种性质的元素的个数,第三个方括号中表示同时具有三种性质的元素的和,依此类推. (提示:对于 $S$ 中的每个元素,确定它在上面这个等式中出现的次数. 如果一个元素具有 $k$ 个性质,证明它出现的次数为:$1 - \\binom{k}{1} + \\binom{k}{2} - \\cdots + (-1)^k \\binom{k}{k}$,而根据习题5,当 $k > 0$ 时,此值为0.)*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4) + \\cdots + n(P_{t-2}, P_{t-1}, P_t)] + \\cdots + (-1)^tn(P_1, P_2, \\cdots, P_t) $$其中 $n(P_{i_1}, \\cdots, P_{i_k})$ 表示同时具备性质 $P_{i_1}, \\cdots, P_{i_k}$ 的元素的个数. 第一个方括号里表示所有具有一种性质的元素的个数,第二个方括号中表示所有同时具备两种性质的元素的个数,第三个方括号中表示同时具有三种性质的元素的和,依此类推. (提示:对于 $S$ 中的每个元素,确定它在上面这个等式中出现的次数. 如果一个元素具有 $k$ 个性质,证明它出现的次数为:$1 - \\binom{k}{1} + \\binom{k}{2} - \\cdots + (-1)^k \\binom{k}{k}$,而根据习题5,当 $k > 0$ 时,此值为0.)*"
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 43,
+      "item_type": "programming",
+      "source_line_start": 705,
+      "source_line_end": 705,
+      "candidate_stem_md": "$(x_1 + x_2 + \\cdots + x_m)^n$ 展开的各项系数是多少?这些系数我们称之为多项式系数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. $(x_1 + x_2 + \\cdots + x_m)^n$ 展开的各项系数是多少?这些系数我们称之为多项式系数."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 44,
+      "item_type": "programming",
+      "source_line_start": 705,
+      "source_line_end": 705,
+      "candidate_stem_md": "将 $(x+y+z)^7$ 的各项系数写出来.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 将 $(x+y+z)^7$ 的各项系数写出来."
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 45,
+      "item_type": "programming",
+      "source_line_start": 705,
+      "source_line_end": 708,
+      "candidate_stem_md": "在 $(2x-3y+5z)^{12}$ 的展开式中 $x^3y^4z^5$ 的系数是多少?\n\n计算和程序设计练习",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. 在 $(2x-3y+5z)^{12}$ 的展开式中 $x^3y^4z^5$ 的系数是多少?\n\n计算和程序设计练习"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "coverage": [
+    "rsa_encrypt",
+    "rsa_decrypt",
+    "elgamal_encrypt",
+    "elgamal_decrypt"
+  ],
+  "cases": [
+    {
+      "case_id": "rsa_encrypt_12",
+      "input": {
+        "mode": "rsa_encrypt",
+        "message": 12,
+        "e": 3,
+        "n": 55
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rsa_encrypt",
+        "ciphertext": 23
+      }
+    },
+    {
+      "case_id": "rsa_decrypt_23",
+      "input": {
+        "mode": "rsa_decrypt",
+        "ciphertext": 23,
+        "d": 27,
+        "n": 55
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rsa_decrypt",
+        "plaintext": 12
+      }
+    },
+    {
+      "case_id": "elgamal_encrypt_11",
+      "input": {
+        "mode": "elgamal_encrypt",
+        "message": 11,
+        "prime": 23,
+        "generator": 5,
+        "public_component": 8,
+        "k": 7
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "elgamal_encrypt",
+        "cipherpair": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "case_id": "elgamal_decrypt_17_17",
+      "input": {
+        "mode": "elgamal_decrypt",
+        "gamma": 17,
+        "delta": 17,
+        "prime": 23,
+        "private_key": 6
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "elgamal_decrypt",
+        "plaintext": 11
+      }
+    }
+  ]
+}

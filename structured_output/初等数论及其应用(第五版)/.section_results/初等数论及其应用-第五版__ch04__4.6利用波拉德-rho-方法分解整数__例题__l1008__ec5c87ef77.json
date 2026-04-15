@@ -1,0 +1,39 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch04__4.6利用波拉德-rho-方法分解整数__例题__l1008",
+  "section_flags": [
+    "dropped_non_item_intro_text",
+    "dropped_page_header_footer",
+    "dropped_general_explanatory_text_between_examples",
+    "dropped_image_and_caption_not_clearly_part_of_example",
+    "dropped_trailing_section_text"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例4.30",
+      "ordinal_in_container": 1,
+      "stem_md": "设 $n=8051, x_0=2, f(x)=x^2+1$.",
+      "solution_md": "我们得到 $x_1=5, x_2=26, x_3=677, x_4=7474, x_5=2839, x_6=871$, 等等.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 1021,
+      "source_line_end": 1021,
+      "validation_flags": []
+    },
+    {
+      "item_type": "example",
+      "item_label": "例4.31",
+      "ordinal_in_container": 2,
+      "stem_md": "取种子为 $x_0 = 2$,生成多项式为 $f(x) = x^2 + 1$,求 $n = 8051$ 的一个非平凡因子。",
+      "solution_md": "有 $x_1 = 5, x_2 = 26, x_3 = 677, x_4 = 7474, x_5 = 2839, x_6 = 871$。由欧几里得算法,$(x_2 - x_1, 8051) = (26 - 5, 8051) = (21, 8051) = 1, (x_4 - x_2, 8051) = (7474 - 26, 8051) = (7448, 8051) = 1$。但是接下来,我们得到8051的一个非平凡因子,因为 $(x_6 - x_3, 8051) = (871 - 677, 8051) = (194, 8051) = 97$。97就是8051的一个因子。要明白为什么称此方法为波拉德 $\\rho$ 方法,请看图4.1。此图说明了序列 $x_i$ 的周期特性,其中 $x_0 = 2, x_{i+1} \\equivx_i^2 + 1 (\\bmod97), i \\geqslant 1$。字母 $\\rho$ 的尾部是此序列周期性出现之前的部分,$\\rho$ 的环部就是周期性的部分。",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 1033,
+      "source_line_end": 1033,
+      "validation_flags": [
+        "inline_stem_solution_split"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:02:29+00:00"
+}

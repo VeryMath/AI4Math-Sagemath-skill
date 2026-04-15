@@ -1,0 +1,246 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 5,
+  "chapter_title": "同余的应用",
+  "section_title": "5.2万年历",
+  "container_title": "5.2节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第05章-同余的应用.md",
+  "source_line_start": 168,
+  "source_line_end": 178,
+  "raw_markdown": "1. 求出你出生那一天的星期数,并算出你今年生日的星期数.2. 求下列在美国历史上重要日期的星期数(1752年9月3号以前用凯撒历法,从1752年9月14号至今用格里哥利历法.)* a) 1492年10月12号哥伦布在加勒比发现大陆* b) 1692年5月6号彼得·米纽依特从当地土著购买了曼哈顿* c) 1752年6月15号本杰明·富兰克林发明了避雷针d) 1776年7月4号美国独立宣言发表\n\n$\\ominus$克里斯蒂安·采勒(1849—1899)生于德国Neckar的Muhlhausen. 他在完成神学学习后成为一名神父. 1874年到1898年,他担任Markgroningen女子学院院长. 他在1882年发表计算特定日期的星期数的公式.\n\n第5章\n\ne) 1867年3月30号美国从俄罗斯购买了阿拉斯加州f) 1888年3月17号美国东部发生特大暴风雪g) 1898年2月15号美国“缅因号”军舰在哈瓦那港突然发生爆炸沉没h) 1925年7月2号Scopes因教进化论获罪案i) 1945年7月16号第一颗原子弹爆炸成功j) 1969年7月20号人类第一次登上月球k) 1974年8月9号尼克松总统辞职l) 1979年3月28号三里岛核电站核泄露事件m) 1984年1月1号 “大贝尔”公司解体n) 1991年12月25号苏联解体o) 2027年6月5号人类第一次登上火星\n\n3. 在2020年有几个月的13号均是星期五?4. 从公元1年到公元10000年间一共包含多少个闰年?5. 为了修改格里哥利历法中每一年的天数与每年实际天数之间的微小差异,有人建议能被4000整除的年份将不是闰年.请考虑以上修改求给定日期星期数的公式以进行校正.6. 证明在同一个世纪里,如果两个不同的年份相差28,56或84年,则它们相同的历法日期具有相同的星期数.7. 在你出生后的一百年里,有哪些年的生日的星期数与你出生那天的星期数相同?8. 在序列1995, 1997, 1998, 1999, 2001, 2002, 2003中下一项应该是多少?9. 在序列1700, 1800, 1900, 2100, 2200, 2300中下一项应该是多少?10. 证明在连续的400年中闰年的数目总是相同的,并求出这个数.11. 证明一年中两个连续月份的13号均是星期五当且仅当这两个月是二月和三月并且这一年的1月1号是星期四.*12. 有人建议用一种新的历法叫做“国际固定日历”.这种历法有13个月,包括所有现有的月份,又增加了一个新的叫“Sol”的月份,并且插在了六月份和七月份之间.每个月都有28天,但闰年的6月份多一天(闰年的判定方法跟格里哥利历法一样).还有一天不属于任何一个月称为岁末天,可以把它认为是12月29号.为“国际固定历法”设计一个永久性的历法表,并给出历法日期的星期数.13. 证明:在格里哥利历法下,每年至少有一个月的13号是星期五.14. 对任意整数 $k$, $1 \\leqslant k \\leqslant 30$, 证明格里哥利历法的每年的12个月中的第 $k$ 天包含了所有七个星期数.15. 给定格里哥利历法中某一年,确定某个月的31号有多少可能的星期数.16. 求在一个世纪里最多有几个年份的2月份有五个星期天.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 169,
+      "source_line_end": 169,
+      "candidate_stem_md": "求出你出生那一天的星期数,并算出你今年生日的星期数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 求出你出生那一天的星期数,并算出你今年生日的星期数."
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 169,
+      "source_line_end": 176,
+      "candidate_stem_md": "求下列在美国历史上重要日期的星期数(1752年9月3号以前用凯撒历法,从1752年9月14号至今用格里哥利历法.)* a) 1492年10月12号哥伦布在加勒比发现大陆* b) 1692年5月6号彼得·米纽依特从当地土著购买了曼哈顿* c) 1752年6月15号本杰明·富兰克林发明了避雷针d) 1776年7月4号美国独立宣言发表\n\n$\\ominus$克里斯蒂安·采勒(1849—1899)生于德国Neckar的Muhlhausen. 他在完成神学学习后成为一名神父. 1874年到1898年,他担任Markgroningen女子学院院长. 他在1882年发表计算特定日期的星期数的公式.\n\n第5章\n\ne) 1867年3月30号美国从俄罗斯购买了阿拉斯加州f) 1888年3月17号美国东部发生特大暴风雪g) 1898年2月15号美国“缅因号”军舰在哈瓦那港突然发生爆炸沉没h) 1925年7月2号Scopes因教进化论获罪案i) 1945年7月16号第一颗原子弹爆炸成功j) 1969年7月20号人类第一次登上月球k) 1974年8月9号尼克松总统辞职l) 1979年3月28号三里岛核电站核泄露事件m) 1984年1月1号 “大贝尔”公司解体n) 1991年12月25号苏联解体o) 2027年6月5号人类第一次登上火星",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 求下列在美国历史上重要日期的星期数(1752年9月3号以前用凯撒历法,从1752年9月14号至今用格里哥利历法.)* a) 1492年10月12号哥伦布在加勒比发现大陆* b) 1692年5月6号彼得·米纽依特从当地土著购买了曼哈顿* c) 1752年6月15号本杰明·富兰克林发明了避雷针d) 1776年7月4号美国独立宣言发表\n\n$\\ominus$克里斯蒂安·采勒(1849—1899)生于德国Neckar的Muhlhausen. 他在完成神学学习后成为一名神父. 1874年到1898年,他担任Markgroningen女子学院院长. 他在1882年发表计算特定日期的星期数的公式.\n\n第5章\n\ne) 1867年3月30号美国从俄罗斯购买了阿拉斯加州f) 1888年3月17号美国东部发生特大暴风雪g) 1898年2月15号美国“缅因号”军舰在哈瓦那港突然发生爆炸沉没h) 1925年7月2号Scopes因教进化论获罪案i) 1945年7月16号第一颗原子弹爆炸成功j) 1969年7月20号人类第一次登上月球k) 1974年8月9号尼克松总统辞职l) 1979年3月28号三里岛核电站核泄露事件m) 1984年1月1号 “大贝尔”公司解体n) 1991年12月25号苏联解体o) 2027年6月5号人类第一次登上火星"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "在2020年有几个月的13号均是星期五?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 在2020年有几个月的13号均是星期五?"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "从公元1年到公元10000年间一共包含多少个闰年?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 从公元1年到公元10000年间一共包含多少个闰年?"
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "为了修改格里哥利历法中每一年的天数与每年实际天数之间的微小差异,有人建议能被4000整除的年份将不是闰年.请考虑以上修改求给定日期星期数的公式以进行校正.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 为了修改格里哥利历法中每一年的天数与每年实际天数之间的微小差异,有人建议能被4000整除的年份将不是闰年.请考虑以上修改求给定日期星期数的公式以进行校正."
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明在同一个世纪里,如果两个不同的年份相差28,56或84年,则它们相同的历法日期具有相同的星期数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 证明在同一个世纪里,如果两个不同的年份相差28,56或84年,则它们相同的历法日期具有相同的星期数."
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "在你出生后的一百年里,有哪些年的生日的星期数与你出生那天的星期数相同?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 在你出生后的一百年里,有哪些年的生日的星期数与你出生那天的星期数相同?"
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "在序列1995, 1997, 1998, 1999, 2001, 2002, 2003中下一项应该是多少?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 在序列1995, 1997, 1998, 1999, 2001, 2002, 2003中下一项应该是多少?"
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "在序列1700, 1800, 1900, 2100, 2200, 2300中下一项应该是多少?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 在序列1700, 1800, 1900, 2100, 2200, 2300中下一项应该是多少?"
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明在连续的400年中闰年的数目总是相同的,并求出这个数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 证明在连续的400年中闰年的数目总是相同的,并求出这个数."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明一年中两个连续月份的13号均是星期五当且仅当这两个月是二月和三月并且这一年的1月1号是星期四.*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 证明一年中两个连续月份的13号均是星期五当且仅当这两个月是二月和三月并且这一年的1月1号是星期四.*"
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "有人建议用一种新的历法叫做“国际固定日历”.这种历法有13个月,包括所有现有的月份,又增加了一个新的叫“Sol”的月份,并且插在了六月份和七月份之间.每个月都有28天,但闰年的6月份多一天(闰年的判定方法跟格里哥利历法一样).还有一天不属于任何一个月称为岁末天,可以把它认为是12月29号.为“国际固定历法”设计一个永久性的历法表,并给出历法日期的星期数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 有人建议用一种新的历法叫做“国际固定日历”.这种历法有13个月,包括所有现有的月份,又增加了一个新的叫“Sol”的月份,并且插在了六月份和七月份之间.每个月都有28天,但闰年的6月份多一天(闰年的判定方法跟格里哥利历法一样).还有一天不属于任何一个月称为岁末天,可以把它认为是12月29号.为“国际固定历法”设计一个永久性的历法表,并给出历法日期的星期数."
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "证明:在格里哥利历法下,每年至少有一个月的13号是星期五.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 证明:在格里哥利历法下,每年至少有一个月的13号是星期五."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "对任意整数 $k$, $1 \\leqslant k \\leqslant 30$, 证明格里哥利历法的每年的12个月中的第 $k$ 天包含了所有七个星期数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 对任意整数 $k$, $1 \\leqslant k \\leqslant 30$, 证明格里哥利历法的每年的12个月中的第 $k$ 天包含了所有七个星期数."
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 177,
+      "candidate_stem_md": "给定格里哥利历法中某一年,确定某个月的31号有多少可能的星期数.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 给定格里哥利历法中某一年,确定某个月的31号有多少可能的星期数."
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 177,
+      "source_line_end": 178,
+      "candidate_stem_md": "求在一个世纪里最多有几个年份的2月份有五个星期天.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 求在一个世纪里最多有几个年份的2月份有五个星期天."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

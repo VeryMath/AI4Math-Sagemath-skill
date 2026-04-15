@@ -1,0 +1,25 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch08__8.6密码协议及应用__例题__l744",
+  "section_flags": [
+    "discarded_non_example_expository_text_before_example"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例8.21",
+      "ordinal_in_container": 1,
+      "stem_md": "令 $K=4$ 为主密钥. 采用符合刚刚描述的类型的 $(2, 3)$-门限方案,其中 $p=7, m_1=11, m_2=12$ 以及 $m_3=17$,故 $M=m_1m_2=132 > pm_3=119$. 从小于 $M/p=132/7$ 的正整数中随机选择 $t=14$. 得到",
+      "solution_md": "$$K_0 = K + tp = 4 + 14 \\cdot 7 = 102.$$\n\n三个影子 $k_1, k_2$ 和 $k_3$ 是 $K_0$ 模 $m_1, m_2$ 和 $m_3$ 的最小正剩余;即\n\n$$k_1 \\equiv102 \\equiv3 (\\bmod11)$$\n\nk_2 \\equiv102 \\equiv6 (\\bmod12)\n\n$$k_3 \\equiv102 \\equiv0 (\\bmod17)$$\n\n所以这三个影子是 $k_1=3, k_2=6$ 和 $k_3=0$.我们可以从这三个影子中的任意两个恢复主密钥 $K$. 假定已知 $k_1=3$ 和 $k_3=0$. 利用中国剩余定理,能够找出 $K_0$ 模 $m_1m_3=11 \\cdot 17=187$;换句话说,因为 $K_0 \\equiv3 (\\bmod11)$ 和 $K_0 \\equiv0 (\\bmod17)$,所以有 $K_0 \\equiv102 (\\bmod187)$. 由于 $0 \\leqslant K_0 < M = 132 < 187$,知 $K_0=102$,因此主密钥 $K = K_0 - tp = 102 - 14 \\cdot 7 = 4$.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 877,
+      "source_line_end": 890,
+      "validation_flags": [
+        "ocr_formula_linebreak_suspected",
+        "dropped_trailing_general_reference_after_example"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:12:06+00:00"
+}

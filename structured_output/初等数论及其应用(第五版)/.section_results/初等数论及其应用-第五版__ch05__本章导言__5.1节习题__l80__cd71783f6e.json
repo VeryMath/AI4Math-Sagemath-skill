@@ -1,0 +1,355 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch05__本章导言__5.1节习题__l80",
+  "section_flags": [
+    "dropped_general_text_between_items",
+    "dropped_page_header"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求能够整除下列每个整数的2的幂的最大值.a) 201984 b) 1423408 c) 89375744 d) 41578912246",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求能够整除下列每个整数的5的幂的最大值.a) 112250 b) 4860625 c) 235555790 d) 48126953125",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "下列哪个整数可以被3整除? 在那些被3整除的数中, 哪个可以被9整除?a) 18381 b) 65412351 c) 987654321 d) 78918239735",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "下列哪个整数可以被11整除?a) 10763732 b) 1086320015 c) 674310976375 d) 8924310064537",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "求能够整除下列整数的2的幂的最大值.a) $(101111110)_2$b) $(1010000011)_2$c) $(111000000)_2$d) $(1011011101)_2$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "在习题5中确定可以被3整除的整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "下列哪些整数可以被11整除?a) $(1210122)_3$b) $(211102101)_3$c) $(1112201112)_3$d) $(10122222011101)_3$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "在习题7中哪些整数可以被4整除?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "下列哪些整数可以被3整除? 哪些可以被5整除?a) $(3\\text{EA}235)_{16}$b) $(\\text{ABCDEF})_{16}$c) $(\\text{F}117921173)_{16}$d) $(10\\text{AB}987301\\text{F})_{16}$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "在习题9中哪些整数可以被17整除?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text",
+        "dropped_trailing_general_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "求解什么样的幺循环整数可以被3整除? 哪些幺循环整数可以被9整除?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "求哪些幺循环整数可以被11整除?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "求哪些幺循环整数可以被1001整除? 哪些可以被7整除? 哪些可以被13整除?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "求位数不超过10位的且是素数的幺循环整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text",
+        "dropped_trailing_general_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "求可以被 $(b-1)$ 的因子整除的 $b$ 进制幺循环数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "求可以被 $(b+1)$ 的因子整除的 $b$ 进制幺循环数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text",
+        "dropped_trailing_general_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "求证任何一个偶数位的十进制回文数都可以被11整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "求证任何一个偶数位的七进制回文数都可以被8整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "基于 $10^3 \\equiv1 (\\text{mod } 37)$ 推导一个可以检验是否被37整除的检验, 并利用该检验验证443692和11092785是否被37整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "stem_md": "设计一个检验求一个 $b$ 进制表示的整数是否可以被 $n$ 整除, 其中 $n$ 是 $b^2+1$ 的因子 (提示: 把该整数在 $b$ 进制表示下从右边开始每两位分为一组).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 81,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "stem_md": "用在习题20中设计的检验判断下列命题:a) $(101110110)_2$ 可以被5整除.b) $(12100122)_3$ 可以被2整除, 又是否可以被5整除?c) $(364701244)_8$ 可以被5整除, 又是否可以被13整除?d) $(5837041320219)_{10}$ 可以被101整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 81,
+      "source_line_end": 85,
+      "validation_flags": [
+        "missing_solution_text",
+        "removed_page_header_from_stem"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "stem_md": "有一张字迹模糊的旧收据,上面写着88只鸡的价格是 $x4.2y$ 美元,其中 $x, y$ 代表已经读不出来的位上的数字,那么每只鸡的价格是多少呢?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 85,
+      "source_line_end": 85,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "stem_md": "利用模9的同余来找出丢失的数字,该等式是 $89\\,878 \\cdot 58\\,965 = 5299?56\\,270$,其中用问号来表示该位上的数字已丢失.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 85,
+      "source_line_end": 85,
+      "validation_flags": [
+        "missing_solution_text",
+        "dropped_trailing_general_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "stem_md": "利用弃九法检验下列乘法式.a) $875\\,961 \\cdot 2753 = 2\\,410\\,520\\,633$b) $14\\,789 \\cdot 23\\,567 = 348\\,532\\,367$c) $24\\,789 \\cdot 43\\,717 = 1\\,092\\,700\\,713$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 85,
+      "source_line_end": 85,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "25",
+      "ordinal_in_container": 25,
+      "stem_md": "利用弃九法检验一个乘法式是否足够可靠?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 85,
+      "source_line_end": 85,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "26",
+      "ordinal_in_container": 26,
+      "stem_md": "将一个整数按照十进制展开,怎样将它的各位数字组合使得得到的新数模99同余于该整数自身?利用你所得到的答案,推导出一个基于弃九十九法的乘法式检验。并利用该检验法检验习题24的各个乘法式.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 85,
+      "source_line_end": 86,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:03:35+00:00"
+}

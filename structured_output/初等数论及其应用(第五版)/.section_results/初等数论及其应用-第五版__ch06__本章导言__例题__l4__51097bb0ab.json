@@ -1,0 +1,110 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch06__本章导言__例题__l4",
+  "section_flags": [
+    "non_item_text_dropped",
+    "theorem_and_proof_text_dropped",
+    "introductory_text_dropped",
+    "page_header_footer_dropped"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例6.1",
+      "ordinal_in_container": 1,
+      "stem_md": "令 $p=7$. 则有 $(7-1)!=6!=1 \\cdot 2 \\cdot 3 \\cdot 4 \\cdot 5 \\cdot 6$. 重排乘积中各因子,并把乘积是模7的逆的分成一组. 注意到 $2 \\cdot 4 \\equiv1 \\pmod7$ 和 $3 \\cdot 5 \\equiv1 \\pmod7$. 因此,$6! \\equiv1 \\cdot (2 \\cdot 4) \\cdot (3 \\cdot 5) \\cdot 6 \\equiv1 \\cdot 6 \\equiv -1 \\pmod7$. 从而证明了威尔逊定理的一个特殊情形.",
+      "solution_md": "现在利用在上述例子中描述的技巧来证明威尔逊定理.\n证明当 $p=2$ 时,有 $(p-1)! \\equiv1 \\equiv -1 \\pmod2$. 因此,当 $p=2$ 时定理成立. 现在设 $p$ 是大于2的素数. 利用定理4.10,对每个满足 $1 \\leqslant a \\leqslant p-1$ 的整数 $a$,存在逆 $\\bar{a}$,使得 $1 \\leqslant \\bar{a} \\leqslant p-1$ 且 $a \\bar{a} \\equiv1 \\pmodp$. 由定理4.11知,在小于 $p$ 的正整数中,逆是其本身的数只有1和 $p-1$. 因此,可以将2到 $p-2$ 分成 $(p-3)/2$ 组整数对,并且每组的乘积模 $p$ 余1. 从而有\n$$2 \\cdot 3 \\cdots (p-3) \\cdot (p-2) \\equiv1 \\pmodp.$$\n将上面的同余式两边同时乘以1和 $p-1$ 得到\n$$(p-1)! = 1 \\cdot 2 \\cdot 3 \\cdots (p-3) \\cdot (p-2) \\cdot (p-1) \\equiv1 \\cdot (p-1) \\equiv -1 \\pmodp.$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 15,
+      "source_line_end": 15,
+      "validation_flags": [
+        "solution_embedded_in_stem",
+        "source_line_end_approx"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例6.2",
+      "ordinal_in_container": 2,
+      "stem_md": "因 $(6-1)! = 5! = 120 \\equiv0 \\pmod6$. 由定理6.1便可证明6不是素数这样一个显然的事实. $\\blacktriangleleft$",
+      "solution_md": "正如我们所看到的, 威尔逊定理及其逆命题给出了一种素性检验法. 为了判断一个整数 $n$ 是否是素数, 可以检查 $(n-1)! \\equiv -1 \\pmodn$ 是否成立. 遗憾的是, 这不是一个实用的检验法, 因为这需要进行 $n-2$ 次模 $n$ 的乘法运算才能得到 $(n-1)! \\bmodn$ 的值, 运算量达到了 $O(n(\\log_2n)^2)$ 次位运算.\n费马在数论领域有很多重要的发现, 其中包括这样一个事实: 若 $p$ 是素数, $a$ 是不能被 $p$ 整除的整数, 则 $p$ 整除 $a^{p-1}-1$. 他在1640年给他的一个数学笔友FrénicledeBessy写的一封信中叙述了上述结果. 费马在信中说怕该证明会太长, 因而在信中并没有给出证明. 与将在第13章讨论的著名的费马大定理不同, 大家毫不怀疑费马确实知道如何证明这个定理(为了将这个定理与费马大定理区分开, 称之为“费马小定理”). 欧拉在1736年第一个发表了他的证明. 他还给出了费马小定理的推广, 这将在6.3节中给出.定理6.3 (费马小定理) 设 $p$ 是一个素数, $a$ 是一个正整数且 $p \\nmida$, 则 $a^{p-1} \\equiv1 \\pmodp$.证明考虑 $p-1$ 个整数: $a, 2a, \\cdots, (p-1)a$. 它们都不能被 $p$ 整除. 若不然, $p \\mid ja$, 那么因 $p \\nmida$, 由引理3.4知 $p \\mid j$ 因 $1 \\leqslant j \\leqslant p-1$, 这是不可能的. 进一步, 在 $a, 2a, \\cdots, (p-1)a$ 中任何两个整数模 $p$ 不同余. 为了证明这一点, 设 $ja \\equivka \\pmodp$, 其中 $1 \\leqslant j < k \\leqslant p-1$. 那么根据推论4.4.1, 因 $(a, p)=1$, 故 $j \\equivk \\pmodp$. 这也是不可能的. 因为 $j$ 和 $k$ 都是小于\n特殊的同余式\n$p-1$ 的正整数.因为整数 $a, 2a, \\cdots, (p-1)a$ 是 $p-1$ 个满足模 $p$ 均不同余于 $0$,且任何两个都互不同余的整数组成的集合中的元素. 那么 $a, 2a, \\cdots, (p-1)a$ 模 $p$ 的最小正剩余,按照一定的顺序,必定是整数 $1, 2, \\cdots, p-1$. 由同余性,整数 $a, 2a, \\cdots, (p-1)a$ 的乘积模 $p$ 要同余于前 $p-1$ 个正整数的乘积,即\n$$a \\cdot 2a \\cdots (p-1)a \\equiv1 \\cdot 2 \\cdots (p-1) \\pmodp.$$\n因此,\n$$a^{p-1}(p-1)! \\equiv (p-1)! \\pmodp.$$\n又因 $((p-1)!, p) = 1$,利用推论4.4.1,消去 $(p-1)!$,可得:\n$$a^{p-1} \\equiv1 \\pmodp.$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 35,
+      "source_line_end": 35,
+      "validation_flags": [
+        "solution_embedded_in_stem",
+        "source_line_end_approx"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例6.3",
+      "ordinal_in_container": 3,
+      "stem_md": "令 $p=7$ 和 $a=3$. 那么 $1 \\cdot 3 \\equiv3 \\pmod7$, $2 \\cdot 3 \\equiv6 \\pmod7$, $3 \\cdot 3 \\equiv2 \\pmod7$, $4 \\cdot 3 \\equiv5 \\pmod7$, $5 \\cdot 3 \\equiv1 \\pmod7$, $6 \\cdot 3 \\equiv4 \\pmod7$. 因此,",
+      "solution_md": "$$(1 \\cdot 3) \\cdot (2 \\cdot 3) \\cdot (3 \\cdot 3) \\cdot (4 \\cdot 3) \\cdot (5 \\cdot 3) \\cdot (6 \\cdot 3) \\equiv3 \\cdot 6 \\cdot 2 \\cdot 5 \\cdot 1 \\cdot 4 \\pmod7.$$\n\n所以 $3^6 \\cdot 1 \\cdot 2 \\cdot 3 \\cdot 4 \\cdot 5 \\cdot 6 \\equiv3 \\cdot 6 \\cdot 2 \\cdot 5 \\cdot 1 \\cdot 4 \\pmod7$,即 $3^6 \\cdot 6! \\equiv6! \\pmod7$,因此,$3^6 \\equiv1 \\pmod7$.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 55,
+      "source_line_end": 58,
+      "validation_flags": [
+        "source_line_end_approx"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例6.4",
+      "ordinal_in_container": 4,
+      "stem_md": "利用费马小定理,可以得到 $3^{201}$ 模11的最小正剩余. 易知 $3^{10} \\equiv1 \\pmod{11}$. 因此,$3^{201} = (3^{10})^{20} \\cdot 3 \\equiv3 \\pmod{11}$.",
+      "solution_md": "",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 59,
+      "source_line_end": 59,
+      "validation_flags": [
+        "solution_embedded_in_stem",
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例6.5",
+      "ordinal_in_container": 5,
+      "stem_md": "由定理6.5易知:$2^9 = 512 \\equiv6 \\pmod{11}$ 是2模11的逆.",
+      "solution_md": "$$a^{p-2}ax \\equiva^{p-2}b \\pmodp.$$\n因此,\n第6章\n$$x \\equiva^{p-2}b \\pmodp.$$\n波拉德 $p-1$ 因子分解法\n基于费马小定理,波拉德在1974年发明了一种因子分解方法,称为波拉德 $p-1$ 法. 当整数 $n$ 有一个素因子 $p$ 且能够整除 $p-1$ 的素数相对较小时,利用该方法可以找出 $n$ 的一个非平凡因子.\n为了了解这种方法的实质,我们去求正整数 $n$ 的因子. 进一步,假设 $n$ 有一个素因子 $p$ 且 $p-1$ 整除 $k!$,其中 $k$ 是一个正整数. 要使 $p-1$ 仅有小的素因子,需要整数 $k$ 不能太大. 例如,若 $p=2269$,那么 $p-1=2268=2^2 \\cdot 3^4 \\cdot 7$,所以 $p-1$ 整除 $9!$,但取阶乘没有更小的值.\n令 $p-1$ 整除 $k!$ 的原因是为了应用费马小定理. 由费马小定理可知:$2^{p-1} \\equiv1 \\pmodp$. 现在,因 $p-1$ 整除 $k!$,故存在某个整数 $q$,使得 $k! = (p-1) \\cdot q$. 因此\n$$2^{k!} = 2^{(p-1)q} = (2^{p-1})^q \\equiv1^q = 1 \\pmodp,$$\n这意味着,$p$ 整除 $2^{k!}-1$. 现在令 $M$ 是 $2^{k!}-1$ 模 $n$ 的最小正剩余,所以存在整数 $t$,使得 $M = (2^{k!}-1) - nt$. 因 $p$ 同时整除 $2^{k!}-1$ 和 $n$,故 $p$ 整除 $M$.\n现在,为寻找 $n$ 的一个因子,只需计算 $M$ 和 $n$ 的最大公因子 $d=(M, n)$. 这可以利用欧几里得算法很快得到. 为了保证除数 $d$ 是非平凡的,$M$ 必须非 $0$. 这种情况下,$n$ 本身不整除 $2^{k!}-1$. 而在 $n$ 有大的素因子时,这种情况是很有可能发生的.\n为了利用这种方法,我们必须计算 $2^{k!}$,其中 $k$ 是一个正整数. 这可以很快地计算出来,因为可以很有效的计算模取幂. 为了求出 $2^{k!}$ 模 $n$ 的最小正剩余,令 $r_1=2$ 并利用下述计算序列:$r_2 \\equivr_1^2 \\pmodn$,$r_3 \\equivr_2^2 \\pmodn$,$\\cdots$,$r_k \\equivr_{k-1}^2 \\pmodn$. 我们在下面的例子中具体描述这个过程.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 59,
+      "source_line_end": 59,
+      "validation_flags": [
+        "solution_embedded_in_stem",
+        "shared_source_line_with_adjacent_item"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例6.6",
+      "ordinal_in_container": 6,
+      "stem_md": "为求 $2^{9!} \\pmod{5\\,157\\,437}$,做下面的计算序列:",
+      "solution_md": "$$\\begin{aligned}r_2 &\\equivr_1^2 = 2^2 \\equiv4 \\pmod{5\\,157\\,437} \\\\r_3 &\\equivr_2^2 = 4^3 \\equiv64 \\pmod{5\\,157\\,437} \\\\r_4 &\\equivr_3^4 = 64^4 \\equiv1\\,304\\,905 \\pmod{5\\,157\\,437} \\\\r_5 &\\equivr_4^5 = 1\\,304\\,905^5 \\equiv404\\,913 \\pmod{5\\,157\\,437} \\\\r_6 &\\equivr_5^6 = 404\\,913^6 \\equiv2\\,157\\,880 \\pmod{5\\,157\\,437} \\\\r_7 &\\equivr_6^7 = 2\\,157\\,880^7 \\equiv4\\,879\\,227 \\pmod{5\\,157\\,437} \\\\r_8 &\\equivr_7^8 = 4\\,879\\,227^8 \\equiv4\\,379\\,778 \\pmod{5\\,157\\,437} \\\\r_9 &\\equivr_8^9 = 4\\,379\\,778^9 \\equiv4\\,381\\,440 \\pmod{5\\,157\\,437}.\\end{aligned}$$\n\n因此,$2^{9!} \\equiv4\\,381\\,440 \\pmod{5\\,157\\,437}$.",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 85,
+      "source_line_end": 91,
+      "validation_flags": [
+        "source_line_end_approx"
+      ]
+    },
+    {
+      "item_type": "example",
+      "item_label": "例6.7",
+      "ordinal_in_container": 7,
+      "stem_md": "利用波拉德 $p-1$ 法,分解 $5\\,157\\,437$. 我们在例6.6中成功地求出了 $2^{k!}$ 模 $5\\,157\\,437$ 的最小正剩余 $r_k$,$k=1, 2, 3, \\cdots$. 对每一步求 $(r_k-1, 5\\,157\\,437)$. 因为对 $k=1$,",
+      "solution_md": "2, 3, 4, 5, 6, 7, 8, $(r_k - 1, 5\\ 157\\ 437) = 1$ (读者可自己验证). 而 $(r_9 - 1, 5\\ 157\\ 437) = (4\\ 381\\ 439, 5\\ 157\\ 437) = 2269$, 所以需要验证九步. 从而得到2269是5157437的一个因子.◄",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 93,
+      "source_line_end": 99,
+      "validation_flags": [
+        "page_header_removed",
+        "source_line_end_approx"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:05:46+00:00"
+}

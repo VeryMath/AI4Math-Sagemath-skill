@@ -1,0 +1,438 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 5,
+  "chapter_title": "同余的应用",
+  "section_title": "5.5校验位",
+  "container_title": "5.5节习题",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第05章-同余的应用.md",
+  "source_line_start": 400,
+  "source_line_end": 440,
+  "raw_markdown": "1. 下列每一个比特串的奇偶校验位是多少?a) 111111b) 000000c) 101010d) 100000e) 11111111f) 11001011 2. 假设你接收到了下列的比特串,其中最后一位是奇偶校验位. 下列哪个比特串是接收错误的?a) 111111111b) 0101010101010c) 1111010101010101 3. 假设下列末尾是奇偶校验位的字串全部接收正确,其中每一个字串有一个以问号表示的丢失的位. 那么丢失的位是多少呢?a) 1?11111b) 000?10101c) ?0101010100 4. 证明奇偶校验位可以检验出奇数次错误,却不能检验出偶数次错误.5. 利用本书中描述的校验位表,为下列护照识别码添加其校验位.a) 132999b) 805237c) 645153\n\n同余的应用\n\n6. 下列护照号码是有效的吗?其中每个号码的第七位数字是利用课本中描述的方法计算出来的校验位.a) 3300118 b) 4501824 c) 1873336\n\n7. 证明课本中描述的护照校验位可以检验出位 $x_i$ 和 $x_j$ 换位当且仅当 $|x_i - x_j| \\neq5$.\n\n8. 印刷在支票上的银行识别码包含前八位数 $x_1x_2 \\cdotsx_8$,最后的第九位是校验位 $x_9$,其中 $x_9 \\equiv7x_1 + 3x_2 + 9x_3 + 7x_4 + 3x_5 + 9x_6 + 7x_7 + 3x_8 \\pmod{10}$.a) 八位识别码00185430的校验位是多少?b) 用这种方法计算出的校验位可以检验出银行识别码中怎样的简单错误?c) 这种校验位方案能够检验出哪两个位被互换了?\n\n9. 为了补全下列ISBNs,应如何添加其校验位?a) 2-113-54001 b) 0-19-081082 c) 1-2123-9940 d) 0-07-038133\n\n10. 证明在一个ISBN $x_1x_2 \\cdotsx_{10}$ 中,其校验位 $x_{10}$ 可以由同余式 $x_{10} \\equiv \\sum_{i=1}^{9} ix_i \\pmod{11}$ 计算得出.\n\n11. 判断下列ISBN是否有效.a) 0-394-38049-5 b) 1-09-231221-3 c) 0-8218-0123-6 d) 0-404-50874-X e) 90-6191-705-2\n\n12. 在下列每个ISBN号中均有一位数被弄脏了,不能被读出,用问号表示这位数. 那么这位数应该是多少?a) 0-19-8?3804-9 b) 91-554-212?-6 c) ?-261-05073-X\n\n13. 某职员在抄写一本书的ISBN时,误将其中的两位互换了,ISBN变成了0-07-289095-0并且没有再出现其他的错误. 那么这本书正确的ISBN是什么?\n\n零售产品经常用通用产品代码 (UniversalProductCodes, UPC) 来标示,最通常的是包含12位十进制位. 第一位数表示产品种类,下五位数表示其生产商,再接下来的五位数表示特定的商品,最后一位数字代表校验位. 利用UPC的前11位数字,校验位可以通过下列三个步骤被确定下来. 第一步,从左边开始,计算将奇数位上的数字加起来所得的和的三倍. 第二步,将所有偶数位的数字的和加到第一步所得到的和中. 第三步,找出一个十进制数字,使得它加到前面所得的和中得到一个新的整数能够被10整除. 这个找到的十进制数就是校验位.\n\n14. 利用代表产品种类,生产商和特定商品的前11位数字,推导出UPC的校验位的同余式.\n\n15. 判断下列每个12位数能否作为某类产品的UPC.a) 047000001836 b) 311000010389 c) 058000001275 d) 226500011794\n\n16. 求以下列11位字串开头的12位UPC的校验位.a) 38137002918 b) 50117500557 c) 03300331439 d) 41100001028\n\n17. 判断12位的UPC码是否总可以判断出只是一位数字出现差错的情形.\n\n18. 判断12位的UPC码是否总可以检测出两位数字互换的情形.\n\n19. 假设有效的10位数字码 $x_1x_2 \\cdotsx_{10}$ 满足同余式 $\\sum_{i=1}^{10} x_i \\equiv0 \\pmod{11}$.a) 在一个码中能否判断出所有的单个数字差错的情形?b) 在一个码中能否判断出两个数字是否互换?\n\n* 20. 假设有效的10位码 $x_1x_2 \\cdotsx_{10}$ 是指满足同余式 $\\sum_{i=1}^{10} x_i \\equiv \\sum_{i=1}^{10} ix_i \\equiv0 \\pmod{11}$ 的十位数数字.a) 有效码的每一位是十进制的,即每一位均属于集合 $\\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\\}$. 证明有效码字的最后两位满足:$x_9 \\equiv \\sum_{i=1}^{8} (i+1)x_i \\pmod{11}$ 和 $x_{10} \\equiv \\sum_{i=1}^{8} (9-i)x_i \\pmod{11}$.b) 找出所有有效码的个数.c) 证明在一个码中可以发现并改正单个数字的差错,这是因为错误的位置和数值均可以被确定.\n\n第5章\n\nd) 证明在一个码中可以检查出因两位数字互换而导致的错误.21. 挪威政府为其每位市民分配了一个11位的十进制登记号码 $x_1x_2 \\cdotsx_{11}$. 这是由挪威数学家E. Selmer设计的. 数字 $x_1x_2 \\cdotsx_6$ 代表了出生的日期, 数字 $x_7x_8x_9$ 代表当天出生的特定的人. $x_{10}$ 和 $x_{11}$ 均是校验位, 它们是由下面的同余式计算出来的: $x_{10} \\equiv8x_1 + 4x_2 + 5x_3 + 10x_4 + 3x_5 + 2x_6 + 7x_7 + 6x_8 + 9x_9 \\pmod{11}$, $x_{11} \\equiv6x_1 + 7x_2 + 8x_3 + 9x_4 + 4x_5 + 5x_6 + 6x_7 + 7x_8 + 8x_9 + 9x_{10} \\pmod{11}$.a) 确定前九位数字是110491238的校验位.b) 证明这个方案可以检测出所有的登记号中的单个数字差错.* c) 哪些双重错误可以被检验出来?* 22. 假设有效的10位码 $x_1x_2 \\cdotsx_{10}$ 是指满足同余式 $\\sum_{i=1}^{10} x_i \\equiv \\sum_{i=1}^{10} ix_i \\equiv \\sum_{i=1}^{10} i^2x_i \\equiv \\sum_{i=1}^{10} i^3x_i \\equiv0 \\pmod{11}$ 的十位数数字.a) 共有多少个这样的有效10位码?b) 证明在一个码中任意两个错误可以被检测出并改正.c) 假设收到这样一个码: 0204906710. 若其中有两个错误, 那么正确的码应该是什么?飞机票有15位号码 $a_1a_2 \\cdotsa_{14} a_{15}$, 其中 $a_{15}$ 是校验位, 它等于整数 $a_1a_2 \\cdotsa_{14}$ 模7的最小非负剩余.23. 飞机票号码的前14位如下, 求每个号码的校验位.a) 00032781811224 b) 10238544122339 c) 00611133123278 24. 判断下列飞机票号码是否有效.a) 102284711033122 b) 004113711331240 c) 100261413001533 25. 利用飞机票上的校验位, 判断哪些单个数字错误可以被检验出, 哪些不能被检验出.26. 利用飞机票上的校验位, 判断哪些因飞机票号码相邻两位数字互换而导致的错误可以被检验出, 哪些不能被检验出.国际标准刊号(ISSN)被用来识别期刊, 它是由两组四位数组成, 第二组的最后一位是一个11进制的校验位. 在一个ISSN中, 字符X代表10(十进制符号下). 校验位 $d_8$ 是由同余式 $d_8 \\equiv3d_1 + 4d_2 + 5d_3 + 6d_4 + 7d_5 + 8d_6 + 9d_7 \\pmod{11}$ 确定的.27. 对下面每一个ISSN的前七位, 求其正确的校验位.a) 0317-847 b) 0423-555 c) 1063-669 d) 1363-837 28. 在一个ISSN中是否总可以检测出存在的单个错误? 即是否总可以检测出因为ISSN中某一个数字因复制差错而导致的错误? 证明你的判断.29. 在一个ISSN中是否总可以检测出因两个连续的数字被偶然互换而造成的错误? 证明你的判断.",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 401,
+      "source_line_end": 401,
+      "candidate_stem_md": "下列每一个比特串的奇偶校验位是多少?a) 111111b) 000000c) 101010d) 100000e) 11111111f) 11001011",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 下列每一个比特串的奇偶校验位是多少?a) 111111b) 000000c) 101010d) 100000e) 11111111f) 11001011"
+    },
+    {
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 401,
+      "source_line_end": 401,
+      "candidate_stem_md": "假设你接收到了下列的比特串,其中最后一位是奇偶校验位. 下列哪个比特串是接收错误的?a) 111111111b) 0101010101010c) 1111010101010101",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "2. 假设你接收到了下列的比特串,其中最后一位是奇偶校验位. 下列哪个比特串是接收错误的?a) 111111111b) 0101010101010c) 1111010101010101"
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 401,
+      "source_line_end": 401,
+      "candidate_stem_md": "假设下列末尾是奇偶校验位的字串全部接收正确,其中每一个字串有一个以问号表示的丢失的位. 那么丢失的位是多少呢?a) 1?11111b) 000?10101c) ?0101010100",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 假设下列末尾是奇偶校验位的字串全部接收正确,其中每一个字串有一个以问号表示的丢失的位. 那么丢失的位是多少呢?a) 1?11111b) 000?10101c) ?0101010100"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 401,
+      "source_line_end": 401,
+      "candidate_stem_md": "证明奇偶校验位可以检验出奇数次错误,却不能检验出偶数次错误.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 证明奇偶校验位可以检验出奇数次错误,却不能检验出偶数次错误."
+    },
+    {
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 401,
+      "source_line_end": 404,
+      "candidate_stem_md": "利用本书中描述的校验位表,为下列护照识别码添加其校验位.a) 132999b) 805237c) 645153\n\n同余的应用",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "5. 利用本书中描述的校验位表,为下列护照识别码添加其校验位.a) 132999b) 805237c) 645153\n\n同余的应用"
+    },
+    {
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 405,
+      "source_line_end": 406,
+      "candidate_stem_md": "下列护照号码是有效的吗?其中每个号码的第七位数字是利用课本中描述的方法计算出来的校验位.a) 3300118 b) 4501824 c) 1873336",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "6. 下列护照号码是有效的吗?其中每个号码的第七位数字是利用课本中描述的方法计算出来的校验位.a) 3300118 b) 4501824 c) 1873336"
+    },
+    {
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 407,
+      "source_line_end": 408,
+      "candidate_stem_md": "证明课本中描述的护照校验位可以检验出位 $x_i$ 和 $x_j$ 换位当且仅当 $|x_i - x_j| \\neq5$.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "7. 证明课本中描述的护照校验位可以检验出位 $x_i$ 和 $x_j$ 换位当且仅当 $|x_i - x_j| \\neq5$."
+    },
+    {
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 409,
+      "source_line_end": 410,
+      "candidate_stem_md": "印刷在支票上的银行识别码包含前八位数 $x_1x_2 \\cdotsx_8$,最后的第九位是校验位 $x_9$,其中 $x_9 \\equiv7x_1 + 3x_2 + 9x_3 + 7x_4 + 3x_5 + 9x_6 + 7x_7 + 3x_8 \\pmod{10}$.a) 八位识别码00185430的校验位是多少?b) 用这种方法计算出的校验位可以检验出银行识别码中怎样的简单错误?c) 这种校验位方案能够检验出哪两个位被互换了?",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "8. 印刷在支票上的银行识别码包含前八位数 $x_1x_2 \\cdotsx_8$,最后的第九位是校验位 $x_9$,其中 $x_9 \\equiv7x_1 + 3x_2 + 9x_3 + 7x_4 + 3x_5 + 9x_6 + 7x_7 + 3x_8 \\pmod{10}$.a) 八位识别码00185430的校验位是多少?b) 用这种方法计算出的校验位可以检验出银行识别码中怎样的简单错误?c) 这种校验位方案能够检验出哪两个位被互换了?"
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 411,
+      "source_line_end": 412,
+      "candidate_stem_md": "为了补全下列ISBNs,应如何添加其校验位?a) 2-113-54001 b) 0-19-081082 c) 1-2123-9940 d) 0-07-038133",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9. 为了补全下列ISBNs,应如何添加其校验位?a) 2-113-54001 b) 0-19-081082 c) 1-2123-9940 d) 0-07-038133"
+    },
+    {
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 413,
+      "source_line_end": 414,
+      "candidate_stem_md": "证明在一个ISBN $x_1x_2 \\cdotsx_{10}$ 中,其校验位 $x_{10}$ 可以由同余式 $x_{10} \\equiv \\sum_{i=1}^{9} ix_i \\pmod{11}$ 计算得出.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "10. 证明在一个ISBN $x_1x_2 \\cdotsx_{10}$ 中,其校验位 $x_{10}$ 可以由同余式 $x_{10} \\equiv \\sum_{i=1}^{9} ix_i \\pmod{11}$ 计算得出."
+    },
+    {
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 415,
+      "source_line_end": 416,
+      "candidate_stem_md": "判断下列ISBN是否有效.a) 0-394-38049-5 b) 1-09-231221-3 c) 0-8218-0123-6 d) 0-404-50874-X e) 90-6191-705-2",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "11. 判断下列ISBN是否有效.a) 0-394-38049-5 b) 1-09-231221-3 c) 0-8218-0123-6 d) 0-404-50874-X e) 90-6191-705-2"
+    },
+    {
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 417,
+      "source_line_end": 418,
+      "candidate_stem_md": "在下列每个ISBN号中均有一位数被弄脏了,不能被读出,用问号表示这位数. 那么这位数应该是多少?a) 0-19-8?3804-9 b) 91-554-212?-6 c) ?-261-05073-X",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "12. 在下列每个ISBN号中均有一位数被弄脏了,不能被读出,用问号表示这位数. 那么这位数应该是多少?a) 0-19-8?3804-9 b) 91-554-212?-6 c) ?-261-05073-X"
+    },
+    {
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 419,
+      "source_line_end": 422,
+      "candidate_stem_md": "某职员在抄写一本书的ISBN时,误将其中的两位互换了,ISBN变成了0-07-289095-0并且没有再出现其他的错误. 那么这本书正确的ISBN是什么?\n\n零售产品经常用通用产品代码 (UniversalProductCodes, UPC) 来标示,最通常的是包含12位十进制位. 第一位数表示产品种类,下五位数表示其生产商,再接下来的五位数表示特定的商品,最后一位数字代表校验位. 利用UPC的前11位数字,校验位可以通过下列三个步骤被确定下来. 第一步,从左边开始,计算将奇数位上的数字加起来所得的和的三倍. 第二步,将所有偶数位的数字的和加到第一步所得到的和中. 第三步,找出一个十进制数字,使得它加到前面所得的和中得到一个新的整数能够被10整除. 这个找到的十进制数就是校验位.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "13. 某职员在抄写一本书的ISBN时,误将其中的两位互换了,ISBN变成了0-07-289095-0并且没有再出现其他的错误. 那么这本书正确的ISBN是什么?\n\n零售产品经常用通用产品代码 (UniversalProductCodes, UPC) 来标示,最通常的是包含12位十进制位. 第一位数表示产品种类,下五位数表示其生产商,再接下来的五位数表示特定的商品,最后一位数字代表校验位. 利用UPC的前11位数字,校验位可以通过下列三个步骤被确定下来. 第一步,从左边开始,计算将奇数位上的数字加起来所得的和的三倍. 第二步,将所有偶数位的数字的和加到第一步所得到的和中. 第三步,找出一个十进制数字,使得它加到前面所得的和中得到一个新的整数能够被10整除. 这个找到的十进制数就是校验位."
+    },
+    {
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 423,
+      "source_line_end": 424,
+      "candidate_stem_md": "利用代表产品种类,生产商和特定商品的前11位数字,推导出UPC的校验位的同余式.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "14. 利用代表产品种类,生产商和特定商品的前11位数字,推导出UPC的校验位的同余式."
+    },
+    {
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 425,
+      "source_line_end": 426,
+      "candidate_stem_md": "判断下列每个12位数能否作为某类产品的UPC.a) 047000001836 b) 311000010389 c) 058000001275 d) 226500011794",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "15. 判断下列每个12位数能否作为某类产品的UPC.a) 047000001836 b) 311000010389 c) 058000001275 d) 226500011794"
+    },
+    {
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 427,
+      "source_line_end": 428,
+      "candidate_stem_md": "求以下列11位字串开头的12位UPC的校验位.a) 38137002918 b) 50117500557 c) 03300331439 d) 41100001028",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "16. 求以下列11位字串开头的12位UPC的校验位.a) 38137002918 b) 50117500557 c) 03300331439 d) 41100001028"
+    },
+    {
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "item_type": "exercise",
+      "source_line_start": 429,
+      "source_line_end": 430,
+      "candidate_stem_md": "判断12位的UPC码是否总可以判断出只是一位数字出现差错的情形.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "17. 判断12位的UPC码是否总可以判断出只是一位数字出现差错的情形."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "item_type": "exercise",
+      "source_line_start": 431,
+      "source_line_end": 432,
+      "candidate_stem_md": "判断12位的UPC码是否总可以检测出两位数字互换的情形.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18. 判断12位的UPC码是否总可以检测出两位数字互换的情形."
+    },
+    {
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "item_type": "exercise",
+      "source_line_start": 433,
+      "source_line_end": 435,
+      "candidate_stem_md": "假设有效的10位数字码 $x_1x_2 \\cdotsx_{10}$ 满足同余式 $\\sum_{i=1}^{10} x_i \\equiv0 \\pmod{11}$.a) 在一个码中能否判断出所有的单个数字差错的情形?b) 在一个码中能否判断出两个数字是否互换?\n\n*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "19. 假设有效的10位数字码 $x_1x_2 \\cdotsx_{10}$ 满足同余式 $\\sum_{i=1}^{10} x_i \\equiv0 \\pmod{11}$.a) 在一个码中能否判断出所有的单个数字差错的情形?b) 在一个码中能否判断出两个数字是否互换?\n\n*"
+    },
+    {
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "item_type": "exercise",
+      "source_line_start": 435,
+      "source_line_end": 439,
+      "candidate_stem_md": "假设有效的10位码 $x_1x_2 \\cdotsx_{10}$ 是指满足同余式 $\\sum_{i=1}^{10} x_i \\equiv \\sum_{i=1}^{10} ix_i \\equiv0 \\pmod{11}$ 的十位数数字.a) 有效码的每一位是十进制的,即每一位均属于集合 $\\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\\}$. 证明有效码字的最后两位满足:$x_9 \\equiv \\sum_{i=1}^{8} (i+1)x_i \\pmod{11}$ 和 $x_{10} \\equiv \\sum_{i=1}^{8} (9-i)x_i \\pmod{11}$.b) 找出所有有效码的个数.c) 证明在一个码中可以发现并改正单个数字的差错,这是因为错误的位置和数值均可以被确定.\n\n第5章\n\nd) 证明在一个码中可以检查出因两位数字互换而导致的错误.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "20. 假设有效的10位码 $x_1x_2 \\cdotsx_{10}$ 是指满足同余式 $\\sum_{i=1}^{10} x_i \\equiv \\sum_{i=1}^{10} ix_i \\equiv0 \\pmod{11}$ 的十位数数字.a) 有效码的每一位是十进制的,即每一位均属于集合 $\\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\\}$. 证明有效码字的最后两位满足:$x_9 \\equiv \\sum_{i=1}^{8} (i+1)x_i \\pmod{11}$ 和 $x_{10} \\equiv \\sum_{i=1}^{8} (9-i)x_i \\pmod{11}$.b) 找出所有有效码的个数.c) 证明在一个码中可以发现并改正单个数字的差错,这是因为错误的位置和数值均可以被确定.\n\n第5章\n\nd) 证明在一个码中可以检查出因两位数字互换而导致的错误."
+    },
+    {
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "item_type": "exercise",
+      "source_line_start": 439,
+      "source_line_end": 439,
+      "candidate_stem_md": "挪威政府为其每位市民分配了一个11位的十进制登记号码 $x_1x_2 \\cdotsx_{11}$. 这是由挪威数学家E. Selmer设计的. 数字 $x_1x_2 \\cdotsx_6$ 代表了出生的日期, 数字 $x_7x_8x_9$ 代表当天出生的特定的人. $x_{10}$ 和 $x_{11}$ 均是校验位, 它们是由下面的同余式计算出来的: $x_{10} \\equiv8x_1 + 4x_2 + 5x_3 + 10x_4 + 3x_5 + 2x_6 + 7x_7 + 6x_8 + 9x_9 \\pmod{11}$, $x_{11} \\equiv6x_1 + 7x_2 + 8x_3 + 9x_4 + 4x_5 + 5x_6 + 6x_7 + 7x_8 + 8x_9 + 9x_{10} \\pmod{11}$.a) 确定前九位数字是110491238的校验位.b) 证明这个方案可以检测出所有的登记号中的单个数字差错.* c) 哪些双重错误可以被检验出来?*",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "21. 挪威政府为其每位市民分配了一个11位的十进制登记号码 $x_1x_2 \\cdotsx_{11}$. 这是由挪威数学家E. Selmer设计的. 数字 $x_1x_2 \\cdotsx_6$ 代表了出生的日期, 数字 $x_7x_8x_9$ 代表当天出生的特定的人. $x_{10}$ 和 $x_{11}$ 均是校验位, 它们是由下面的同余式计算出来的: $x_{10} \\equiv8x_1 + 4x_2 + 5x_3 + 10x_4 + 3x_5 + 2x_6 + 7x_7 + 6x_8 + 9x_9 \\pmod{11}$, $x_{11} \\equiv6x_1 + 7x_2 + 8x_3 + 9x_4 + 4x_5 + 5x_6 + 6x_7 + 7x_8 + 8x_9 + 9x_{10} \\pmod{11}$.a) 确定前九位数字是110491238的校验位.b) 证明这个方案可以检测出所有的登记号中的单个数字差错.* c) 哪些双重错误可以被检验出来?*"
+    },
+    {
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "item_type": "exercise",
+      "source_line_start": 439,
+      "source_line_end": 439,
+      "candidate_stem_md": "假设有效的10位码 $x_1x_2 \\cdotsx_{10}$ 是指满足同余式 $\\sum_{i=1}^{10} x_i \\equiv \\sum_{i=1}^{10} ix_i \\equiv \\sum_{i=1}^{10} i^2x_i \\equiv \\sum_{i=1}^{10} i^3x_i \\equiv0 \\pmod{11}$ 的十位数数字.a) 共有多少个这样的有效10位码?b) 证明在一个码中任意两个错误可以被检测出并改正.c) 假设收到这样一个码:",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "22. 假设有效的10位码 $x_1x_2 \\cdotsx_{10}$ 是指满足同余式 $\\sum_{i=1}^{10} x_i \\equiv \\sum_{i=1}^{10} ix_i \\equiv \\sum_{i=1}^{10} i^2x_i \\equiv \\sum_{i=1}^{10} i^3x_i \\equiv0 \\pmod{11}$ 的十位数数字.a) 共有多少个这样的有效10位码?b) 证明在一个码中任意两个错误可以被检测出并改正.c) 假设收到这样一个码:"
+    },
+    {
+      "item_label": "0204906710",
+      "ordinal_in_container": 23,
+      "item_type": "exercise",
+      "source_line_start": 439,
+      "source_line_end": 439,
+      "candidate_stem_md": "若其中有两个错误, 那么正确的码应该是什么?飞机票有15位号码 $a_1a_2 \\cdotsa_{14} a_{15}$, 其中 $a_{15}$ 是校验位, 它等于整数 $a_1a_2 \\cdotsa_{14}$ 模7的最小非负剩余.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "0204906710. 若其中有两个错误, 那么正确的码应该是什么?飞机票有15位号码 $a_1a_2 \\cdotsa_{14} a_{15}$, 其中 $a_{15}$ 是校验位, 它等于整数 $a_1a_2 \\cdotsa_{14}$ 模7的最小非负剩余."
+    },
+    {
+      "item_label": "23",
+      "ordinal_in_container": 24,
+      "item_type": "exercise",
+      "source_line_start": 439,
+      "source_line_end": 439,
+      "candidate_stem_md": "飞机票号码的前14位如下, 求每个号码的校验位.a) 00032781811224 b) 10238544122339 c) 00611133123278",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "23. 飞机票号码的前14位如下, 求每个号码的校验位.a) 00032781811224 b) 10238544122339 c) 00611133123278"
+    },
+    {
+      "item_label": "24",
+      "ordinal_in_container": 25,
+      "item_type": "exercise",
+      "source_line_start": 439,
+      "source_line_end": 439,
+      "candidate_stem_md": "判断下列飞机票号码是否有效.a) 102284711033122 b) 004113711331240 c) 100261413001533",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "24. 判断下列飞机票号码是否有效.a) 102284711033122 b) 004113711331240 c) 100261413001533"
+    },
+    {
+      "item_label": "25",
+      "ordinal_in_container": 26,
+      "item_type": "exercise",
+      "source_line_start": 439,
+      "source_line_end": 439,
+      "candidate_stem_md": "利用飞机票上的校验位, 判断哪些单个数字错误可以被检验出, 哪些不能被检验出.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "25. 利用飞机票上的校验位, 判断哪些单个数字错误可以被检验出, 哪些不能被检验出."
+    },
+    {
+      "item_label": "26",
+      "ordinal_in_container": 27,
+      "item_type": "exercise",
+      "source_line_start": 439,
+      "source_line_end": 439,
+      "candidate_stem_md": "利用飞机票上的校验位, 判断哪些因飞机票号码相邻两位数字互换而导致的错误可以被检验出, 哪些不能被检验出.国际标准刊号(ISSN)被用来识别期刊, 它是由两组四位数组成, 第二组的最后一位是一个11进制的校验位. 在一个ISSN中, 字符X代表10(十进制符号下). 校验位 $d_8$ 是由同余式 $d_8 \\equiv3d_1 + 4d_2 + 5d_3 + 6d_4 + 7d_5 + 8d_6 + 9d_7 \\pmod{11}$ 确定的.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "26. 利用飞机票上的校验位, 判断哪些因飞机票号码相邻两位数字互换而导致的错误可以被检验出, 哪些不能被检验出.国际标准刊号(ISSN)被用来识别期刊, 它是由两组四位数组成, 第二组的最后一位是一个11进制的校验位. 在一个ISSN中, 字符X代表10(十进制符号下). 校验位 $d_8$ 是由同余式 $d_8 \\equiv3d_1 + 4d_2 + 5d_3 + 6d_4 + 7d_5 + 8d_6 + 9d_7 \\pmod{11}$ 确定的."
+    },
+    {
+      "item_label": "27",
+      "ordinal_in_container": 28,
+      "item_type": "exercise",
+      "source_line_start": 439,
+      "source_line_end": 439,
+      "candidate_stem_md": "对下面每一个ISSN的前七位, 求其正确的校验位.a) 0317-847 b) 0423-555 c) 1063-669 d) 1363-837",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "27. 对下面每一个ISSN的前七位, 求其正确的校验位.a) 0317-847 b) 0423-555 c) 1063-669 d) 1363-837"
+    },
+    {
+      "item_label": "28",
+      "ordinal_in_container": 29,
+      "item_type": "exercise",
+      "source_line_start": 439,
+      "source_line_end": 439,
+      "candidate_stem_md": "在一个ISSN中是否总可以检测出存在的单个错误? 即是否总可以检测出因为ISSN中某一个数字因复制差错而导致的错误?",
+      "candidate_solution_md": "证明你的判断.",
+      "candidate_solution_kind": "hint",
+      "candidate_flags": [],
+      "raw_md": "28. 在一个ISSN中是否总可以检测出存在的单个错误? 即是否总可以检测出因为ISSN中某一个数字因复制差错而导致的错误? 证明你的判断."
+    },
+    {
+      "item_label": "29",
+      "ordinal_in_container": 30,
+      "item_type": "exercise",
+      "source_line_start": 439,
+      "source_line_end": 440,
+      "candidate_stem_md": "在一个ISSN中是否总可以检测出因两个连续的数字被偶然互换而造成的错误?",
+      "candidate_solution_md": "证明你的判断.",
+      "candidate_solution_kind": "hint",
+      "candidate_flags": [],
+      "raw_md": "29. 在一个ISSN中是否总可以检测出因两个连续的数字被偶然互换而造成的错误? 证明你的判断."
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

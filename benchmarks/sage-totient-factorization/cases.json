@@ -1,0 +1,63 @@
+{
+  "coverage": [
+    "squarefree_totient",
+    "semiprime_totient",
+    "invalid_positive_integer"
+  ],
+  "cases": [
+    {
+      "case_id": "phi_1001",
+      "input": {
+        "n": 1001
+      },
+      "expect": {
+        "status": "ok",
+        "factorization": [
+          [
+            7,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "phi": 720
+      }
+    },
+    {
+      "case_id": "phi_5186",
+      "input": {
+        "n": 5186
+      },
+      "expect": {
+        "status": "ok",
+        "factorization": [
+          [
+            2,
+            1
+          ],
+          [
+            2593,
+            1
+          ]
+        ],
+        "phi": 2592
+      }
+    },
+    {
+      "case_id": "invalid_zero",
+      "input": {
+        "n": 0
+      },
+      "expect": {
+        "status": "reject",
+        "reason": "invalid_positive_integer"
+      }
+    }
+  ]
+}

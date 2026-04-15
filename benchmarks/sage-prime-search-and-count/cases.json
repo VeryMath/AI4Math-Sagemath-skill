@@ -1,0 +1,99 @@
+{
+  "coverage": [
+    "smallest_prime_between_19_and_38",
+    "twin_primes_below_30",
+    "first_twin_prime_after_100",
+    "verify_prime_progression_199_210_5"
+  ],
+  "cases": [
+    {
+      "case_id": "smallest_prime_between_19_and_38",
+      "input": {
+        "mode": "smallest_prime_between",
+        "lower": 19,
+        "upper": 38
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "smallest_prime_between",
+        "smallest_prime": 23,
+        "primes": [
+          23,
+          29,
+          31,
+          37
+        ]
+      }
+    },
+    {
+      "case_id": "twin_primes_below_30",
+      "input": {
+        "mode": "twin_primes_below",
+        "limit": 30
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "twin_primes_below",
+        "limit": 30,
+        "twins": [
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            17,
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "first_twin_prime_after_100",
+      "input": {
+        "mode": "first_twin_prime_after",
+        "start_after": 100
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "first_twin_prime_after",
+        "start_after": 100,
+        "pair": [
+          101,
+          103
+        ]
+      }
+    },
+    {
+      "case_id": "verify_prime_progression_199_210_5",
+      "input": {
+        "mode": "verify_prime_progression",
+        "start": 199,
+        "difference": 210,
+        "length": 5
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "verify_prime_progression",
+        "start": 199,
+        "difference": 210,
+        "length": 5,
+        "progression": [
+          199,
+          409,
+          619,
+          829,
+          1039
+        ],
+        "all_prime": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch06__6.2伪素数__6.3节习题__l312",
+  "section_flags": [
+    "dropped_non_item_text:特殊的同余式"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "找出模为下列整数的一个既约剩余系.a) 6b) 9c) 10d) 14e) 16f) 17",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 313,
+      "source_line_end": 313,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "找出模 $2^m$ 的既约剩余系,其中 $m$ 是一个正整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 313,
+      "source_line_end": 313,
+      "validation_flags": [
+        "missing_solution_text",
+        "dropped_non_item_text_after_item"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "证明:若 $c_1, c_2, \\cdots, c_{\\phi(m)}$ 是模 $m$ 的一个既约剩余系,其中 $m$ 是一个正整数且 $m \\neq2$,那么 $c_1 + c_2 + \\cdots + c_{\\phi(m)} \\equiv0 \\pmodm$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 317,
+      "source_line_end": 317,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "证明:若 $a$ 和 $m$ 是正整数且满足 $(a, m) = (a-1, m) = 1$,那么 $1 + a + a^2 + \\cdots + a^{\\phi(m)-1} \\equiv0 \\pmodm$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 317,
+      "source_line_end": 317,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "求 $3^{1000}$ 的十进制展开的最后一位数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 317,
+      "source_line_end": 317,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "求 $7^{999^{999}}$ 的十进制展开的最后一位数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 317,
+      "source_line_end": 317,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "利用欧拉定理求 $3^{100000}$ 模 $35$ 的最小正剩余.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 317,
+      "source_line_end": 317,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "设 $a$ 是一个整数满足或者不能被 $3$ 整除或者被 $9$ 整除. 证明:$a^7 \\equiva \\pmod{63}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 317,
+      "source_line_end": 317,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "证明:若 $a$ 是一个整数且与 $32760$ 互素,那么 $a^{12} \\equiv1 \\pmod{32760}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 317,
+      "source_line_end": 317,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "设 $a$ 和 $b$ 是互素的正整数. 证明:$a^{\\phi(b)} + b^{\\phi(a)} \\equiv1 \\pmod{ab}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 317,
+      "source_line_end": 317,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "利用欧拉定理解下列线性同余方程.a) $5x \\equiv3 \\pmod{14}$b) $4x \\equiv7 \\pmod{15}$c) $3x \\equiv5 \\pmod{16}$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 317,
+      "source_line_end": 317,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "证明同余方程组\n\n$$\\begin{aligned}x &\\equiva_1 \\pmod{m_1} \\\\x &\\equiva_2 \\pmod{m_2} \\\\&\\vdots \\\\x &\\equiva_r \\pmod{m_r}\\end{aligned}$$\n\n的解由 $x \\equiva_1M_1^{\\phi(m_1)} + a_2M_2^{\\phi(m_2)} + \\cdots + a_rM_r^{\\phi(m_r)} \\pmodM$ 给出,其中 $m_j$ 两两互素,$M = m_1m_2 \\cdotsm_r$,且 $M_j = M/m_j$,$j=1, 2, \\cdotsr$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 317,
+      "source_line_end": 321,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "利用习题12解4.3节习题4的各同余方程组.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 321,
+      "source_line_end": 321,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "利用习题12解4.3节习题5的同余方程组.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 321,
+      "source_line_end": 321,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "利用欧拉定理求 $7^{1000}$ 的十进制展开的最后一位数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 321,
+      "source_line_end": 321,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "利用欧拉定理求 $5^{1000000}$ 的十六进制展开的最后一位数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 321,
+      "source_line_end": 321,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "求 $\\phi(n)$,其中 $13 \\leqslant n \\leqslant 20$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 321,
+      "source_line_end": 321,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "证明:任何一个与 $10$ 互素的正整数整除无穷多的幺循环整数(见5.1节习题11的导言).(提示:$n$ 位的幺循环整数 $111\\cdots11 = (10^n - 1)/9$.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 321,
+      "source_line_end": 321,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "证明:任何一个与 $b$ 互素的正整数整除无穷多的以 $b$ 为基的幺循环整数(见5.1节习题15的导言).",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 321,
+      "source_line_end": 321,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "*20",
+      "ordinal_in_container": 20,
+      "stem_md": "设 $m$ 是一个正整数,$m > 1$,证明:$a^m \\equiva^{m-\\phi(m)} \\pmodm$ 对任意的正整数 $a$ 成立.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 321,
+      "source_line_end": 322,
+      "validation_flags": [
+        "missing_solution_text",
+        "starred_item_label_in_source"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:07:31+00:00"
+}

@@ -1,0 +1,242 @@
+{
+  "book_title": "初等数论及其应用(第五版)",
+  "chapter_no": 9,
+  "chapter_title": "原根",
+  "section_title": "9.5用整数的阶和原根进行素性检验",
+  "container_title": "程序设计",
+  "container_kind": "exercise",
+  "default_item_type": "exercise",
+  "source_file": "output/初等数论及其应用(第五版)/第09章-原根.md",
+  "source_line_start": 1018,
+  "source_line_end": 1164,
+  "raw_markdown": "用Maple、Mathematica或选择一种语言用下面所列的方法来编程证明正整数 $n$ 是一个素数.1. 费马小定理的卢卡斯逆命题.9.18.1.3. 波克林顿素性检验法.4. 庞特素性检验法.9.6通用指数\n\n假设正整数 $n$ 的素幂因子分解为\n\n$$n=p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n如果整数 $a$ 与 $n$ 互素, 则由欧拉定理得\n\n$$a^{\\phi(p^t)} \\equiv1(\\bmodp^t),$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中出现过的素数幂. 仿照定理9.13的证明, 设\n\n第9章\n\n$$U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})],$$\n\n即整数 $\\phi(p_i^{t_i})$ ($i=1, 2, \\cdots, m$) 的最小公倍数. 因为\n\n$$\\phi(p_i^{t_i}) \\mid U$$\n\n对 $i=1, 2, \\cdots, m$ 成立, 由定理9.1得\n\n$$a^U \\equiv1 \\pmod{p_i^{t_i}}$$\n\n对 $i=1, 2, \\cdots, m$ 成立. 因此, 再由推论4.8.1得\n\n$$a^U \\equiv1 \\pmodn.$$\n\n因此我们引入了下面的定义.定义正整数 $n$ 的通用指数是一个正整数 $U$ 使得\n\n$$a^U \\equiv1 \\pmodn$$\n\n对所有与 $n$ 互素的整数 $a$ 都成立.例9.26由于600的素因子分解为 $2^3 \\cdot 3 \\cdot 5^2$, 所以600的一个通用指数为 $U = [\\phi(2^3), \\phi(3), \\phi(5^2)] = [4, 2, 20] = 20$.由欧拉定理知 $\\phi(n)$ 是一个通用指数. 正如我们已经证明的, 整数 $U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})]$ 也是 $n = p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}$ 的一个通用指数. 但是我们感兴趣的只是 $n$ 的最小通用指数.定义正整数 $n$ 最小的那个通用指数称为 $n$ 的最小通用指数, 记作 $\\lambda(n)$.下面基于 $n$ 的素幂因子分解式来确定最小通用指数 $\\lambda(n)$ 的公式.首先, 如果 $n$ 有一个原根, 则 $\\lambda(n) = \\phi(n)$. 因为奇素数的幂都有原根, 故得\n\n$$\\lambda(p^t) = \\phi(p^t),$$\n\n其中 $p$ 是一个奇素数且 $t$ 是一个正整数. 类似地, 有 $\\lambda(2) = \\phi(2) = 1$ 和 $\\lambda(4) = \\phi(4) = 2$, 因为2和4都有原根. 另一方面, 如果 $t \\geqslant 3$, 则由定理9.11知\n\n$$a^{2^{t-2}} \\equiv1 \\pmod{2^t}$$\n\n且有 $\\text{ord}_{2^t} 5 = 2^{t-2}$, 因此如果 $t \\geqslant 3$, $\\lambda(2^t) = 2^{t-2}$.当 $n$ 是一个素数的幂时, $\\lambda(n)$ 的公式已经找到. 下面对任意的正整数 $n$ 给出它的公式.定理9.22假设正整数 $n$ 的素幂因子分解为\n\n$$n = 2^{t_0} p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n则 $n$ 的最小通用指数由下式给出:\n\n$$\\lambda(n) = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\cdots, \\phi(p_m^{t_m})].$$\n\n特别地, 存在一个整数 $a$ 满足 $\\text{ord}_na = \\lambda(n)$, 为一个整数对模 $n$ 最大可能的阶.证明设整数 $a$ 满足 $(a, n) = 1$. 为方便起见, 记\n\n$$M = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})].$$\n\n因为 $M$ 被整数 $\\lambda(2^{t_0})$, $\\phi(p_1^{t_1}) = \\lambda(p_1^{t_1})$, $\\phi(p_2^{t_2}) = \\lambda(p_2^{t_2})$, $\\cdots$, $\\phi(p_m^{t_m}) = \\lambda(p_m^{t_m})$ 整除, 且 $a^{\\lambda(p^t)} \\equiv1 \\pmod{p^t}$ 对 $n$ 的素因子分解中出现的素数的幂都成立, 故\n\n$$a^M \\equiv1 \\pmod{p^t},$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中的素数的幂.\n\n原根\n\n因此,由推论4.8.1就得\n\n$$a^M \\equiv1 (\\bmodn).$$\n\n最后一个同余式表明 $M$ 是一个通用指数. 还要证明 $M$ 是最小的那个通用指数. 为了做到这一步,需要找到一个整数 $a$,使得没有比 $M$ 更小的幂次数满足 $a$ 的幂模 $n$ 同余于1. 基于这个想法,设 $r_i$ 为 $p_i^{t_i}$ 的一个原根.考虑下面的同余方程组:\n\n$$\\begin{aligned}x &\\equiv5 (\\bmod2^{t_0}) \\\\x &\\equivr_1 (\\bmodp_1^{t_1}) \\\\x &\\equivr_2 (\\bmodp_2^{t_2}) \\\\&\\vdots \\\\x &\\equivr_m (\\bmodp_m^{t_m}).\\end{aligned}$$\n\n由中国剩余定理知,这个同余方程组存在一个模 $n = 2^{t_0} p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}$ 下唯一的解 $a$;下面将要证明 $\\text{ord}_na = M$. 要证明这一结论,假设 $N$ 是一个满足下式的正整数:\n\n$$a^N \\equiv1 (\\bmodn).$$\n\n那么,如果 $p^t$ 是 $n$ 的素幂因子,就有\n\n$$a^N \\equiv1 (\\bmodp^t),$$\n\n因此\n\n$$\\text{ord}_{p^t} a \\mid N.$$\n\n但是,又由于 $a$ 满足上面 $m+1$ 个同余方程,故有\n\n$$\\text{ord}_{p^t} a = \\lambda(p^t),$$\n\n对素因子分解中的每个素幂均成立. 因此,由定理9.1得\n\n$$\\lambda(p^t) \\mid N,$$\n\n对 $n$ 的因子分解中的所有素数的幂 $p^t$ 均成立. 从而根据推论4.8.1就得 $M = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})] \\mid N$.因为当 $a^N \\equiv1 (\\bmodn)$ 时有 $a^M \\equiv1 (\\bmodn)$ 和 $M \\mid N$,从而有\n\n$$\\text{ord}_na = M.$$\n\n这就表明 $M = \\lambda(n)$,且有一个正整数 $a$ 满足 $\\text{ord}_na = \\lambda(n)$. $\\blacksquare$\n\n例9.27由于180的素因子分解为 $2^2 \\cdot 3^2 \\cdot 5$,由定理9.22就得\n\n$$\\lambda(180) = [\\phi(2^2), \\phi(3^2), \\phi(5)] = 12.$$\n\n要找到一个整数 $a$ 满足 $\\text{ord}_{180} a = \\lambda(12)$,首先要确定 $3^2$ 和5的原根. 取2和3分别为模 $3^2$ 和5的原根. 则由中国剩余定理就可以确定下面方程组:\n\n$$\\begin{aligned}a &\\equiv3 (\\bmod4) \\\\a &\\equiv2 (\\bmod9) \\\\a &\\equiv3 (\\bmod5),\\end{aligned}$$\n\n其解为 $a \\equiv83 (\\bmod180)$. 由定理9.22的证明知,$\\text{ord}_{180} 83 = 12$.\n\n例9.28设 $n = 2^6 \\cdot 3^2 \\cdot 5 \\cdot 7 \\cdot 13 \\cdot 17 \\cdot 19 \\cdot 37 \\cdot 73$. 则有\n\n第9章\n\n$$\\begin{aligned}\\lambda(n) &= [\\lambda(2^6), \\phi(3^2), \\phi(5), \\phi(17), \\phi(13), \\phi(17), \\phi(19), \\phi(37), \\phi(73)] \\\\&= [2^4, 2 \\cdot 3, 2^2, 2 \\cdot 3, 2^2 \\cdot 3, 2^4, 2 \\cdot 3^2, 2^23^2, 2^33^2] \\\\&= 2^4 \\cdot 3^2 \\\\&= 144.\\end{aligned}$$\n\n因此,当 $a$ 是一个与 $2^6 \\cdot 3^2 \\cdot 5 \\cdot 7 \\cdot 13 \\cdot 17 \\cdot 19 \\cdot 37 \\cdot 73$ 互素的正整数时,就有 $a^{144} \\equiv1 \\pmod{2^6 \\cdot 3^2 \\cdot 5 \\cdot 7 \\cdot 13 \\cdot 17 \\cdot 19 \\cdot 37 \\cdot 73}$.\n\n卡迈克尔数的相关结果现在来考虑卡迈克尔数,这在6.2节已经讨论过。称一个合数 $n$ 是卡迈克尔数是说对一切满足 $(b, n) = 1$ 的正整数 $b$,有 $b^{n-1} \\equiv1 \\pmodn$ 成立。已证明 $n = q_1q_2 \\cdotsq_k$ 是一个卡迈克尔数,这里 $q_1, q_2, \\cdots, q_k$ 是不同的素数,且对 $j=1, 2, \\cdots, k$,有 $(q_j - 1) \\mid (n-1)$ 成立。下面证明它的逆命题。\n\n定理9.23如果 $n > 2$ 是一个卡迈克尔数,那么 $n = q_1q_2 \\cdotsq_k$,其中 $q_1, q_2, \\cdots, q_k$ 是不同的素数,且对 $j=1, 2, \\cdots, k$,有 $(q_j - 1) \\mid (n-1)$ 成立。\n\n证明如果 $n$ 是一个卡迈克尔数,则\n\n$$b^{n-1} \\equiv1 \\pmodn,$$\n\n对满足 $(b, n) = 1$ 的所有正整数 $b$ 均成立。定理9.22表明存在一个整数 $a$ 使得 $\\text{ord}_na = \\lambda(n)$,其中 $\\lambda(n)$ 是最小通用指数;由于 $a^{n-1} \\equiv1 \\pmodn$,由定理9.1知\n\n$$\\lambda(n) \\mid (n-1).$$\n\n则 $n$ 一定是奇数。若不然,$n$ 为偶数,$n-1$ 一定为奇数,但 $\\lambda(n)$ 是偶数(因为 $n > 2$),这与 $\\lambda(n) \\mid (n-1)$ 矛盾。\n\n现在证明 $n$ 一定是不同素数的乘积。假设 $n$ 有一个素幂因子 $p^t, t > 2$。则\n\n$$\\lambda(p^t) = \\phi(p^t) = p^{t-1}(p-1) \\mid \\lambda(n) = n-1.$$\n\n这就表明 $p \\mid n-1$,但又有 $p \\mid n$,故这是不可能的。因此 $n$ 一定是不同素数的乘积,即\n\n$$n = q_1q_2 \\cdotsq_k.$$\n\n再由 $\\lambda(q_i) = \\phi(q_i) = (q_i - 1) \\mid \\lambda(n) = n-1$ 就得到了定理的证明。\n\n可以很容易地证明关于卡迈克尔数的素因子分解的更多结果。\n\n定理9.24一个卡迈克尔数至少有三个不同的奇素因子。\n\n证明设 $n$ 是一个卡迈克尔数。那么 $n$ 不能只含有一个素因子,因为它是一个合数且是不同素数的乘积。因此假设 $n = pq$,其中 $p$ 和 $q$ 是奇素数且满足 $p > q$。则有\n\n$$n-1 = pq-1 = (p-1)q + (q-1) \\equivq-1 \\not\\equiv0 \\pmod{p-1},$$\n\n这就表明 $(p-1) \\nmid (n-1)$,与卡迈克尔数的相关性质矛盾。因此,如果一个数 $n$ 恰有两个不同的素因子,那么它不可能是卡迈克尔数。",
+  "candidate_item_starts": [
+    {
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "item_type": "exercise",
+      "source_line_start": 1019,
+      "source_line_end": 1019,
+      "candidate_stem_md": "费马小定理的卢卡斯逆命题.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 费马小定理的卢卡斯逆命题."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 2,
+      "item_type": "exercise",
+      "source_line_start": 1019,
+      "source_line_end": 1019,
+      "candidate_stem_md": "",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9."
+    },
+    {
+      "item_label": "18",
+      "ordinal_in_container": 3,
+      "item_type": "exercise",
+      "source_line_start": 1019,
+      "source_line_end": 1019,
+      "candidate_stem_md": "",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "18."
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 4,
+      "item_type": "exercise",
+      "source_line_start": 1019,
+      "source_line_end": 1019,
+      "candidate_stem_md": "",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1."
+    },
+    {
+      "item_label": "3",
+      "ordinal_in_container": 5,
+      "item_type": "exercise",
+      "source_line_start": 1019,
+      "source_line_end": 1019,
+      "candidate_stem_md": "波克林顿素性检验法.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "3. 波克林顿素性检验法."
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 6,
+      "item_type": "exercise",
+      "source_line_start": 1019,
+      "source_line_end": 1019,
+      "candidate_stem_md": "庞特素性检验法.",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4. 庞特素性检验法."
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 7,
+      "item_type": "exercise",
+      "source_line_start": 1019,
+      "source_line_end": 1083,
+      "candidate_stem_md": "6通用指数\n\n假设正整数 $n$ 的素幂因子分解为\n\n$$n=p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n如果整数 $a$ 与 $n$ 互素, 则由欧拉定理得\n\n$$a^{\\phi(p^t)} \\equiv1(\\bmodp^t),$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中出现过的素数幂. 仿照定理9.13的证明, 设\n\n第9章\n\n$$U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})],$$\n\n即整数 $\\phi(p_i^{t_i})$ ($i=1, 2, \\cdots, m$) 的最小公倍数. 因为\n\n$$\\phi(p_i^{t_i}) \\mid U$$\n\n对 $i=1, 2, \\cdots, m$ 成立, 由定理9.1得\n\n$$a^U \\equiv1 \\pmod{p_i^{t_i}}$$\n\n对 $i=1, 2, \\cdots, m$ 成立. 因此, 再由推论4.8.1得\n\n$$a^U \\equiv1 \\pmodn.$$\n\n因此我们引入了下面的定义.定义正整数 $n$ 的通用指数是一个正整数 $U$ 使得\n\n$$a^U \\equiv1 \\pmodn$$\n\n对所有与 $n$ 互素的整数 $a$ 都成立.例9.26由于600的素因子分解为 $2^3 \\cdot 3 \\cdot 5^2$, 所以600的一个通用指数为 $U = [\\phi(2^3), \\phi(3), \\phi(5^2)] = [4, 2, 20] = 20$.由欧拉定理知 $\\phi(n)$ 是一个通用指数. 正如我们已经证明的, 整数 $U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})]$ 也是 $n = p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}$ 的一个通用指数. 但是我们感兴趣的只是 $n$ 的最小通用指数.定义正整数 $n$ 最小的那个通用指数称为 $n$ 的最小通用指数, 记作 $\\lambda(n)$.下面基于 $n$ 的素幂因子分解式来确定最小通用指数 $\\lambda(n)$ 的公式.首先, 如果 $n$ 有一个原根, 则 $\\lambda(n) = \\phi(n)$. 因为奇素数的幂都有原根, 故得\n\n$$\\lambda(p^t) = \\phi(p^t),$$\n\n其中 $p$ 是一个奇素数且 $t$ 是一个正整数. 类似地, 有 $\\lambda(2) = \\phi(2) = 1$ 和 $\\lambda(4) = \\phi(4) = 2$, 因为2和4都有原根. 另一方面, 如果 $t \\geqslant 3$, 则由定理9.11知\n\n$$a^{2^{t-2}} \\equiv1 \\pmod{2^t}$$\n\n且有 $\\text{ord}_{2^t} 5 = 2^{t-2}$, 因此如果 $t \\geqslant 3$, $\\lambda(2^t) = 2^{t-2}$.当 $n$ 是一个素数的幂时, $\\lambda(n)$ 的公式已经找到. 下面对任意的正整数 $n$ 给出它的公式.定理9.22假设正整数 $n$ 的素幂因子分解为\n\n$$n = 2^{t_0} p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n则 $n$ 的最小通用指数由下式给出:\n\n$$\\lambda(n) = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\cdots, \\phi(p_m^{t_m})].$$\n\n特别地, 存在一个整数 $a$ 满足 $\\text{ord}_na = \\lambda(n)$, 为一个整数对模 $n$ 最大可能的阶.证明设整数 $a$ 满足 $(a, n) = 1$. 为方便起见, 记\n\n$$M = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})].$$\n\n因为 $M$ 被整数 $\\lambda(2^{t_0})$, $\\phi(p_1^{t_1}) = \\lambda(p_1^{t_1})$, $\\phi(p_2^{t_2}) = \\lambda(p_2^{t_2})$, $\\cdots$, $\\phi(p_m^{t_m}) = \\lambda(p_m^{t_m})$ 整除, 且 $a^{\\lambda(p^t)} \\equiv1 \\pmod{p^t}$ 对 $n$ 的素因子分解中出现的素数的幂都成立, 故\n\n$$a^M \\equiv1 \\pmod{p^t},$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中的素数的幂.\n\n原根\n\n因此,由推论4.8.1就得\n\n$$a^M \\equiv1 (\\bmodn).$$\n\n最后一个同余式表明 $M$ 是一个通用指数. 还要证明 $M$ 是最小的那个通用指数. 为了做到这一步,需要找到一个整数 $a$,使得没有比 $M$ 更小的幂次数满足 $a$ 的幂模 $n$ 同余于",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9.6通用指数\n\n假设正整数 $n$ 的素幂因子分解为\n\n$$n=p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n如果整数 $a$ 与 $n$ 互素, 则由欧拉定理得\n\n$$a^{\\phi(p^t)} \\equiv1(\\bmodp^t),$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中出现过的素数幂. 仿照定理9.13的证明, 设\n\n第9章\n\n$$U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})],$$\n\n即整数 $\\phi(p_i^{t_i})$ ($i=1, 2, \\cdots, m$) 的最小公倍数. 因为\n\n$$\\phi(p_i^{t_i}) \\mid U$$\n\n对 $i=1, 2, \\cdots, m$ 成立, 由定理9.1得\n\n$$a^U \\equiv1 \\pmod{p_i^{t_i}}$$\n\n对 $i=1, 2, \\cdots, m$ 成立. 因此, 再由推论4.8.1得\n\n$$a^U \\equiv1 \\pmodn.$$\n\n因此我们引入了下面的定义.定义正整数 $n$ 的通用指数是一个正整数 $U$ 使得\n\n$$a^U \\equiv1 \\pmodn$$\n\n对所有与 $n$ 互素的整数 $a$ 都成立.例9.26由于600的素因子分解为 $2^3 \\cdot 3 \\cdot 5^2$, 所以600的一个通用指数为 $U = [\\phi(2^3), \\phi(3), \\phi(5^2)] = [4, 2, 20] = 20$.由欧拉定理知 $\\phi(n)$ 是一个通用指数. 正如我们已经证明的, 整数 $U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})]$ 也是 $n = p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}$ 的一个通用指数. 但是我们感兴趣的只是 $n$ 的最小通用指数.定义正整数 $n$ 最小的那个通用指数称为 $n$ 的最小通用指数, 记作 $\\lambda(n)$.下面基于 $n$ 的素幂因子分解式来确定最小通用指数 $\\lambda(n)$ 的公式.首先, 如果 $n$ 有一个原根, 则 $\\lambda(n) = \\phi(n)$. 因为奇素数的幂都有原根, 故得\n\n$$\\lambda(p^t) = \\phi(p^t),$$\n\n其中 $p$ 是一个奇素数且 $t$ 是一个正整数. 类似地, 有 $\\lambda(2) = \\phi(2) = 1$ 和 $\\lambda(4) = \\phi(4) = 2$, 因为2和4都有原根. 另一方面, 如果 $t \\geqslant 3$, 则由定理9.11知\n\n$$a^{2^{t-2}} \\equiv1 \\pmod{2^t}$$\n\n且有 $\\text{ord}_{2^t} 5 = 2^{t-2}$, 因此如果 $t \\geqslant 3$, $\\lambda(2^t) = 2^{t-2}$.当 $n$ 是一个素数的幂时, $\\lambda(n)$ 的公式已经找到. 下面对任意的正整数 $n$ 给出它的公式.定理9.22假设正整数 $n$ 的素幂因子分解为\n\n$$n = 2^{t_0} p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n则 $n$ 的最小通用指数由下式给出:\n\n$$\\lambda(n) = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\cdots, \\phi(p_m^{t_m})].$$\n\n特别地, 存在一个整数 $a$ 满足 $\\text{ord}_na = \\lambda(n)$, 为一个整数对模 $n$ 最大可能的阶.证明设整数 $a$ 满足 $(a, n) = 1$. 为方便起见, 记\n\n$$M = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})].$$\n\n因为 $M$ 被整数 $\\lambda(2^{t_0})$, $\\phi(p_1^{t_1}) = \\lambda(p_1^{t_1})$, $\\phi(p_2^{t_2}) = \\lambda(p_2^{t_2})$, $\\cdots$, $\\phi(p_m^{t_m}) = \\lambda(p_m^{t_m})$ 整除, 且 $a^{\\lambda(p^t)} \\equiv1 \\pmod{p^t}$ 对 $n$ 的素因子分解中出现的素数的幂都成立, 故\n\n$$a^M \\equiv1 \\pmod{p^t},$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中的素数的幂.\n\n原根\n\n因此,由推论4.8.1就得\n\n$$a^M \\equiv1 (\\bmodn).$$\n\n最后一个同余式表明 $M$ 是一个通用指数. 还要证明 $M$ 是最小的那个通用指数. 为了做到这一步,需要找到一个整数 $a$,使得没有比 $M$ 更小的幂次数满足 $a$ 的幂模 $n$ 同余于"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 8,
+      "item_type": "exercise",
+      "source_line_start": 1083,
+      "source_line_end": 1119,
+      "candidate_stem_md": "基于这个想法,设 $r_i$ 为 $p_i^{t_i}$ 的一个原根.考虑下面的同余方程组:\n\n$$\\begin{aligned}x &\\equiv5 (\\bmod2^{t_0}) \\\\x &\\equivr_1 (\\bmodp_1^{t_1}) \\\\x &\\equivr_2 (\\bmodp_2^{t_2}) \\\\&\\vdots \\\\x &\\equivr_m (\\bmodp_m^{t_m}).\\end{aligned}$$\n\n由中国剩余定理知,这个同余方程组存在一个模 $n = 2^{t_0} p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}$ 下唯一的解 $a$;下面将要证明 $\\text{ord}_na = M$. 要证明这一结论,假设 $N$ 是一个满足下式的正整数:\n\n$$a^N \\equiv1 (\\bmodn).$$\n\n那么,如果 $p^t$ 是 $n$ 的素幂因子,就有\n\n$$a^N \\equiv1 (\\bmodp^t),$$\n\n因此\n\n$$\\text{ord}_{p^t} a \\mid N.$$\n\n但是,又由于 $a$ 满足上面 $m+1$ 个同余方程,故有\n\n$$\\text{ord}_{p^t} a = \\lambda(p^t),$$\n\n对素因子分解中的每个素幂均成立. 因此,由定理9.1得\n\n$$\\lambda(p^t) \\mid N,$$\n\n对 $n$ 的因子分解中的所有素数的幂 $p^t$ 均成立. 从而根据推论4.8.1就得 $M = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})] \\mid N$.因为当 $a^N \\equiv1 (\\bmodn)$ 时有 $a^M \\equiv1 (\\bmodn)$ 和 $M \\mid N$,从而有\n\n$$\\text{ord}_na = M.$$\n\n这就表明 $M = \\lambda(n)$,且有一个正整数 $a$ 满足 $\\text{ord}_na = \\lambda(n)$. $\\blacksquare$\n\n例9.27由于180的素因子分解为 $2^2 \\cdot 3^2 \\cdot 5$,由定理9.22就得\n\n$$\\lambda(180) = [\\phi(2^2), \\phi(3^2), \\phi(5)] = 12.$$\n\n要找到一个整数 $a$ 满足 $\\text{ord}_{180} a = \\lambda(12)$,首先要确定 $3^2$ 和5的原根. 取2和3分别为模 $3^2$ 和5的原根. 则由中国剩余定理就可以确定下面方程组:\n\n$$\\begin{aligned}a &\\equiv3 (\\bmod",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1. 基于这个想法,设 $r_i$ 为 $p_i^{t_i}$ 的一个原根.考虑下面的同余方程组:\n\n$$\\begin{aligned}x &\\equiv5 (\\bmod2^{t_0}) \\\\x &\\equivr_1 (\\bmodp_1^{t_1}) \\\\x &\\equivr_2 (\\bmodp_2^{t_2}) \\\\&\\vdots \\\\x &\\equivr_m (\\bmodp_m^{t_m}).\\end{aligned}$$\n\n由中国剩余定理知,这个同余方程组存在一个模 $n = 2^{t_0} p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}$ 下唯一的解 $a$;下面将要证明 $\\text{ord}_na = M$. 要证明这一结论,假设 $N$ 是一个满足下式的正整数:\n\n$$a^N \\equiv1 (\\bmodn).$$\n\n那么,如果 $p^t$ 是 $n$ 的素幂因子,就有\n\n$$a^N \\equiv1 (\\bmodp^t),$$\n\n因此\n\n$$\\text{ord}_{p^t} a \\mid N.$$\n\n但是,又由于 $a$ 满足上面 $m+1$ 个同余方程,故有\n\n$$\\text{ord}_{p^t} a = \\lambda(p^t),$$\n\n对素因子分解中的每个素幂均成立. 因此,由定理9.1得\n\n$$\\lambda(p^t) \\mid N,$$\n\n对 $n$ 的因子分解中的所有素数的幂 $p^t$ 均成立. 从而根据推论4.8.1就得 $M = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})] \\mid N$.因为当 $a^N \\equiv1 (\\bmodn)$ 时有 $a^M \\equiv1 (\\bmodn)$ 和 $M \\mid N$,从而有\n\n$$\\text{ord}_na = M.$$\n\n这就表明 $M = \\lambda(n)$,且有一个正整数 $a$ 满足 $\\text{ord}_na = \\lambda(n)$. $\\blacksquare$\n\n例9.27由于180的素因子分解为 $2^2 \\cdot 3^2 \\cdot 5$,由定理9.22就得\n\n$$\\lambda(180) = [\\phi(2^2), \\phi(3^2), \\phi(5)] = 12.$$\n\n要找到一个整数 $a$ 满足 $\\text{ord}_{180} a = \\lambda(12)$,首先要确定 $3^2$ 和5的原根. 取2和3分别为模 $3^2$ 和5的原根. 则由中国剩余定理就可以确定下面方程组:\n\n$$\\begin{aligned}a &\\equiv3 (\\bmod"
+    },
+    {
+      "item_label": "4",
+      "ordinal_in_container": 9,
+      "item_type": "exercise",
+      "source_line_start": 1119,
+      "source_line_end": 1119,
+      "candidate_stem_md": "\\\\a &\\equiv2 (\\bmod",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "4) \\\\a &\\equiv2 (\\bmod"
+    },
+    {
+      "item_label": "9",
+      "ordinal_in_container": 10,
+      "item_type": "exercise",
+      "source_line_start": 1119,
+      "source_line_end": 1131,
+      "candidate_stem_md": "\\\\a &\\equiv3 (\\bmod5),\\end{aligned}$$\n\n其解为 $a \\equiv83 (\\bmod180)$. 由定理9.22的证明知,$\\text{ord}_{180} 83 = 12$.\n\n例9.28设 $n = 2^6 \\cdot 3^2 \\cdot 5 \\cdot 7 \\cdot 13 \\cdot 17 \\cdot 19 \\cdot 37 \\cdot 73$. 则有\n\n第9章\n\n$$\\begin{aligned}\\lambda(n) &= [\\lambda(2^6), \\phi(3^2), \\phi(5), \\phi(17), \\phi(13), \\phi(17), \\phi(19), \\phi(37), \\phi(73)] \\\\&= [2^4, 2 \\cdot 3, 2^2, 2 \\cdot 3, 2^2 \\cdot 3, 2^4, 2 \\cdot 3^2, 2^23^2, 2^33^2] \\\\&= 2^4 \\cdot 3^2 \\\\&= 144.\\end{aligned}$$\n\n因此,当 $a$ 是一个与 $2^6 \\cdot 3^2 \\cdot 5 \\cdot 7 \\cdot 13 \\cdot 17 \\cdot 19 \\cdot 37 \\cdot 73$ 互素的正整数时,就有 $a^{144} \\equiv1 \\pmod{2^6 \\cdot 3^2 \\cdot 5 \\cdot 7 \\cdot 13 \\cdot 17 \\cdot 19 \\cdot 37 \\cdot 73}$.\n\n卡迈克尔数的相关结果现在来考虑卡迈克尔数,这在6.2节已经讨论过。称一个合数 $n$ 是卡迈克尔数是说对一切满足 $(b, n) = 1$ 的正整数 $b$,有 $b^{n-1} \\equiv1 \\pmodn$ 成立。已证明 $n = q_1q_2 \\cdotsq_k$ 是一个卡迈克尔数,这里 $q_1, q_2, \\cdots, q_k$ 是不同的素数,且对 $j=1, 2, \\cdots, k$,有 $(q_j -",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "9) \\\\a &\\equiv3 (\\bmod5),\\end{aligned}$$\n\n其解为 $a \\equiv83 (\\bmod180)$. 由定理9.22的证明知,$\\text{ord}_{180} 83 = 12$.\n\n例9.28设 $n = 2^6 \\cdot 3^2 \\cdot 5 \\cdot 7 \\cdot 13 \\cdot 17 \\cdot 19 \\cdot 37 \\cdot 73$. 则有\n\n第9章\n\n$$\\begin{aligned}\\lambda(n) &= [\\lambda(2^6), \\phi(3^2), \\phi(5), \\phi(17), \\phi(13), \\phi(17), \\phi(19), \\phi(37), \\phi(73)] \\\\&= [2^4, 2 \\cdot 3, 2^2, 2 \\cdot 3, 2^2 \\cdot 3, 2^4, 2 \\cdot 3^2, 2^23^2, 2^33^2] \\\\&= 2^4 \\cdot 3^2 \\\\&= 144.\\end{aligned}$$\n\n因此,当 $a$ 是一个与 $2^6 \\cdot 3^2 \\cdot 5 \\cdot 7 \\cdot 13 \\cdot 17 \\cdot 19 \\cdot 37 \\cdot 73$ 互素的正整数时,就有 $a^{144} \\equiv1 \\pmod{2^6 \\cdot 3^2 \\cdot 5 \\cdot 7 \\cdot 13 \\cdot 17 \\cdot 19 \\cdot 37 \\cdot 73}$.\n\n卡迈克尔数的相关结果现在来考虑卡迈克尔数,这在6.2节已经讨论过。称一个合数 $n$ 是卡迈克尔数是说对一切满足 $(b, n) = 1$ 的正整数 $b$,有 $b^{n-1} \\equiv1 \\pmodn$ 成立。已证明 $n = q_1q_2 \\cdotsq_k$ 是一个卡迈克尔数,这里 $q_1, q_2, \\cdots, q_k$ 是不同的素数,且对 $j=1, 2, \\cdots, k$,有 $(q_j -"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 11,
+      "item_type": "exercise",
+      "source_line_start": 1131,
+      "source_line_end": 1133,
+      "candidate_stem_md": "\\mid (n-1)$ 成立。下面证明它的逆命题。\n\n定理9.23如果 $n > 2$ 是一个卡迈克尔数,那么 $n = q_1q_2 \\cdotsq_k$,其中 $q_1, q_2, \\cdots, q_k$ 是不同的素数,且对 $j=1, 2, \\cdots, k$,有 $(q_j -",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) \\mid (n-1)$ 成立。下面证明它的逆命题。\n\n定理9.23如果 $n > 2$ 是一个卡迈克尔数,那么 $n = q_1q_2 \\cdotsq_k$,其中 $q_1, q_2, \\cdots, q_k$ 是不同的素数,且对 $j=1, 2, \\cdots, k$,有 $(q_j -"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 12,
+      "item_type": "exercise",
+      "source_line_start": 1133,
+      "source_line_end": 1147,
+      "candidate_stem_md": "\\mid (n-1)$ 成立。",
+      "candidate_solution_md": "证明如果 $n$ 是一个卡迈克尔数,则\n\n$$b^{n-1} \\equiv1 \\pmodn,$$\n\n对满足 $(b, n) = 1$ 的所有正整数 $b$ 均成立。定理9.22表明存在一个整数 $a$ 使得 $\\text{ord}_na = \\lambda(n)$,其中 $\\lambda(n)$ 是最小通用指数;由于 $a^{n-1} \\equiv1 \\pmodn$,由定理9.1知\n\n$$\\lambda(n) \\mid (n-1).$$\n\n则 $n$ 一定是奇数。若不然,$n$ 为偶数,$n-1$ 一定为奇数,但 $\\lambda(n)$ 是偶数(因为 $n > 2$),这与 $\\lambda(n) \\mid (n-1)$ 矛盾。\n\n现在证明 $n$ 一定是不同素数的乘积。假设 $n$ 有一个素幂因子 $p^t, t > 2$。则\n\n$$\\lambda(p^t) = \\phi(p^t) = p^{t-1}(p-",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [],
+      "raw_md": "1) \\mid (n-1)$ 成立。\n\n证明如果 $n$ 是一个卡迈克尔数,则\n\n$$b^{n-1} \\equiv1 \\pmodn,$$\n\n对满足 $(b, n) = 1$ 的所有正整数 $b$ 均成立。定理9.22表明存在一个整数 $a$ 使得 $\\text{ord}_na = \\lambda(n)$,其中 $\\lambda(n)$ 是最小通用指数;由于 $a^{n-1} \\equiv1 \\pmodn$,由定理9.1知\n\n$$\\lambda(n) \\mid (n-1).$$\n\n则 $n$ 一定是奇数。若不然,$n$ 为偶数,$n-1$ 一定为奇数,但 $\\lambda(n)$ 是偶数(因为 $n > 2$),这与 $\\lambda(n) \\mid (n-1)$ 矛盾。\n\n现在证明 $n$ 一定是不同素数的乘积。假设 $n$ 有一个素幂因子 $p^t, t > 2$。则\n\n$$\\lambda(p^t) = \\phi(p^t) = p^{t-1}(p-"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 13,
+      "item_type": "exercise",
+      "source_line_start": 1147,
+      "source_line_end": 1153,
+      "candidate_stem_md": "\\mid \\lambda(n) = n-1.$$\n\n这就表明 $p \\mid n-1$,但又有 $p \\mid n$,故这是不可能的。因此 $n$ 一定是不同素数的乘积,即\n\n$$n = q_1q_2 \\cdotsq_k.$$\n\n再由 $\\lambda(q_i) = \\phi(q_i) = (q_i -",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) \\mid \\lambda(n) = n-1.$$\n\n这就表明 $p \\mid n-1$,但又有 $p \\mid n$,故这是不可能的。因此 $n$ 一定是不同素数的乘积,即\n\n$$n = q_1q_2 \\cdotsq_k.$$\n\n再由 $\\lambda(q_i) = \\phi(q_i) = (q_i -"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 14,
+      "item_type": "exercise",
+      "source_line_start": 1153,
+      "source_line_end": 1161,
+      "candidate_stem_md": "\\mid \\lambda(n) = n-1$ 就得到了定理的证明。\n\n可以很容易地证明关于卡迈克尔数的素因子分解的更多结果。\n\n定理9.24一个卡迈克尔数至少有三个不同的奇素因子。",
+      "candidate_solution_md": "证明设 $n$ 是一个卡迈克尔数。那么 $n$ 不能只含有一个素因子,因为它是一个合数且是不同素数的乘积。因此假设 $n = pq$,其中 $p$ 和 $q$ 是奇素数且满足 $p > q$。则有\n\n$$n-1 = pq-1 = (p-1)q + (q-",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [],
+      "raw_md": "1) \\mid \\lambda(n) = n-1$ 就得到了定理的证明。\n\n可以很容易地证明关于卡迈克尔数的素因子分解的更多结果。\n\n定理9.24一个卡迈克尔数至少有三个不同的奇素因子。\n\n证明设 $n$ 是一个卡迈克尔数。那么 $n$ 不能只含有一个素因子,因为它是一个合数且是不同素数的乘积。因此假设 $n = pq$,其中 $p$ 和 $q$ 是奇素数且满足 $p > q$。则有\n\n$$n-1 = pq-1 = (p-1)q + (q-"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 15,
+      "item_type": "exercise",
+      "source_line_start": 1161,
+      "source_line_end": 1163,
+      "candidate_stem_md": "\\equivq-1 \\not\\equiv0 \\pmod{p-1},$$\n\n这就表明 $(p-",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) \\equivq-1 \\not\\equiv0 \\pmod{p-1},$$\n\n这就表明 $(p-"
+    },
+    {
+      "item_label": "1",
+      "ordinal_in_container": 16,
+      "item_type": "exercise",
+      "source_line_start": 1163,
+      "source_line_end": 1164,
+      "candidate_stem_md": "\\nmid (n-1)$,与卡迈克尔数的相关性质矛盾。因此,如果一个数 $n$ 恰有两个不同的素因子,那么它不可能是卡迈克尔数。",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "solution",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "1) \\nmid (n-1)$,与卡迈克尔数的相关性质矛盾。因此,如果一个数 $n$ 恰有两个不同的素因子,那么它不可能是卡迈克尔数。"
+    }
+  ],
+  "constraints": [
+    "只能依据给定 raw_markdown 与候选题起点抽取结构，不能补写数学内容。",
+    "不能合并相邻题，不能凭空新增题。",
+    "保持原始顺序；(1)(2)(3) 子问保留在同一题内部。",
+    "题目与解答同行时，可以切分，但必须保持原文表述。",
+    "validation_flags 只记录不确定性和修复痕迹。"
+  ]
+}

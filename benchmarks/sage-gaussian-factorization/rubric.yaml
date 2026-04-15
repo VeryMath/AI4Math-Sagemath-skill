@@ -1,0 +1,8 @@
+case_count: 3
+success_requires:
+- Gaussian prime tests and factorization outputs are deterministic for the benchmark
+  cases.
+reject_requires:
+- Malformed Gaussian-factorization payloads are rejected.
+notes:
+- The item extractor uses this family only for explicit small Gaussian integers.

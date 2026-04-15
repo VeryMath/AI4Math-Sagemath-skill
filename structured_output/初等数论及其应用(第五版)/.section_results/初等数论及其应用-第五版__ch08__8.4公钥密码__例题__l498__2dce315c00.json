@@ -1,0 +1,28 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch08__8.4公钥密码__例题__l498",
+  "section_flags": [
+    "non_item_intro_discarded",
+    "headers_footers_discarded",
+    "interleaved_biographical_text_discarded",
+    "general_theory_after_example_discarded"
+  ],
+  "items": [
+    {
+      "item_type": "example",
+      "item_label": "例8.16",
+      "ordinal_in_container": 1,
+      "stem_md": "下面举例说明RSA密码系统的加密过程, 假定加密模数是素数43和59的乘积(这比实际应用的大素数小很多), 这样得到以 $n = 43 \\cdot 59 = 2537$ 为模, 取 $e=13$ 作为次数; 注意到 $(e, \\phi(n)) = (13, 42 \\cdot 58) = 1$. 为了加密信息PUBLICKEYCRYPTOGRAPHY,首先将字母转为为对应的数值, 将这些数字分为长度为4的数据组. 得到1520011108021004 2402172415191406 170015072423,",
+      "solution_md": "其中添加了空字母 $X=23$ 以填满最后的数据组.利用下述关系式, 将每一明文数据组加密为密文数据组\n\n$$C \\equivP^{13} (\\bmod2537).$$\n\n例如, 当对第一明文数据组1520加密, 得到\n\n$$C \\equiv (1520)^{13} \\equiv95 (\\bmod2537).$$\n\n对所有明文数据组加密, 我们即得到了密文信息\n\n$$\\begin{array}{llll}0095 & 1648 & 1410 & 1299 \\\\0811 & 2333 & 2132 & 0370 \\\\1185 & 1957 & 1084 .\\end{array}$$\n\n要解密用RSA密码加密的信息, 必须找到 $e=13$ 模 $\\phi(2537)=\\phi(43 \\cdot 59)=42 \\cdot 58=2436$ 的逆. 利用欧拉算法进行简短的计算, 如4.2节所示, 可得 $d=937$ 是13模2436的逆. 因此利用下述关系来解密密文数据组 $C\n\n$$P \\equivC^{937}(\\bmod2537), \\quad 0 \\leqslant P<2537,$$\n\n这是有效的, 因为\n\n$$C^{937} \\equiv\\left(P^{13}\\right)^{937} \\equiv\\left(P^{2436}\\right)^{5} P \\equivP(\\bmod2537).$$",
+      "solution_kind": "example_walkthrough",
+      "source_line_start": 535,
+      "source_line_end": 564,
+      "validation_flags": [
+        "interleaved_biographical_text_removed",
+        "example_end_inferred_before_following_general_theory"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:11:20+00:00"
+}

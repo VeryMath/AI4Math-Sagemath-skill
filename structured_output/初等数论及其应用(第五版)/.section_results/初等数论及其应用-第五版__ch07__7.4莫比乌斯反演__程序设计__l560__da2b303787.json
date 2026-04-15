@@ -1,0 +1,50 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch07__7.4莫比乌斯反演__程序设计__l560",
+  "section_flags": [
+    "dropped_general_container_instruction"
+  ],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "给定一个正整数 $n$, 求 $\\mu(n)$ 的值.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 561,
+      "source_line_end": 561,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "给定一个正整数 $n$, 求 $M(n)$ 的值.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 561,
+      "source_line_end": 561,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "给定一个正整数 $n$, 判断Merten猜想是否对 $n$ 成立, 即是否有 $|M(n)| = \\left| \\sum_{i=1}^n \\mu(i) \\right| \\leqslant \\sqrt{n}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 561,
+      "source_line_end": 561,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:08:59+00:00"
+}

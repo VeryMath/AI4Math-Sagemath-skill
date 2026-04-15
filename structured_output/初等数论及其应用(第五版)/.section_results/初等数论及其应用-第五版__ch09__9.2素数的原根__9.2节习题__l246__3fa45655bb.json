@@ -1,0 +1,261 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch09__9.2素数的原根__9.2节习题__l246",
+  "section_flags": [
+    "dropped_running_header",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "确定下面每个多项式模11不同余的根的个数.a) $x^2 + 2$b) $x^2 + 10$c) $x^3 + x^2 + 2x + 2$d) $x^4 + x^2 + 1$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 247,
+      "source_line_end": 247,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "确定下面每个多项式模13不同余的根的个数.a) $x^2 + 1$b) $x^2 + 3x + 2$c) $x^3 + 12$d) $x^4 + x^2 + x + 1$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 247,
+      "source_line_end": 247,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "确定下面每个素数的原根的个数.a) 7 b) 13 c) 17 d) 19 e) 29 f) 47",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 247,
+      "source_line_end": 247,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "找出素数7所有互不同余的原根.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 247,
+      "source_line_end": 247,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "找出素数13所有互不同余的原根.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 247,
+      "source_line_end": 247,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "找出素数17所有互不同余的原根.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 247,
+      "source_line_end": 247,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "找出素数19所有互不同余的原根.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 247,
+      "source_line_end": 247,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "假设 $r$ 是素数 $p$ 的一个原根, 且 $p \\equiv1 \\pmod4$. 证明 $-r$ 也是一个原根.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 247,
+      "source_line_end": 247,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "证明: 如果 $p$ 是一个素数且 $p \\equiv1 \\pmod4$. 那么存在一个整数 $x$ 满足 $x^2 \\equiv -1 \\pmodp$. (提示: 应用定理9.8来证明存在一个模 $p$ 阶为4的整数 $x$.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 247,
+      "source_line_end": 247,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "a) 确定多项式 $x^2 - x$ 模6不同余的根的个数.b) 解释为什么 (a) 的答案与拉格朗日定理不矛盾.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 247,
+      "source_line_end": 247,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "a) 用拉格朗日定理来证明: 如果 $p$ 为素数且 $f(x)$ 是一个次数为 $n$ 的整系数多项式, 若 $f(x)$ 模 $p$ 的根的个数大于 $n$, 那么 $p$ 整除 $f(x)$ 的各项系数.\n\nb) 假设 $p$ 是一个素数. 利用(a)来证明多项式 $f(x) = (x-1)(x-2)\\cdots(x-p-1) - x^{p-1} + 1$ 的各项系数可被 $p$ 整除.c) 利用(b), 给出威尔逊定理(定理6.1)的一个证明. (提示: 考虑 $f(x)$ 的常数项.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 247,
+      "source_line_end": 251,
+      "validation_flags": [
+        "missing_solution_text",
+        "reconstructed_from_split_candidates",
+        "dropped_non_item_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "找出模 $p$ 的 $\\phi(p-1)$ 个不同余的原根的积的最小正剩余, 其中 $p$ 为素数.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 251,
+      "source_line_end": 251,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "假设 $p$ 是一个素数, 下面给出构造模 $p$ 原根的一个系统方法. 假设 $\\phi(p) = p-1$ 的素因子分解为 $p-1 = q_1^{i_1} q_2^{i_2} \\cdotsq_r^{i_r}$, 其中 $q_1, q_2, \\cdots, q_r$ 为素数.a) 应用定理9.8证明存在整数 $a_1, a_2, \\cdots, a_r$, 使得 $\\text{ord}_pa_1 = q_1^{i_1}$, $\\text{ord}_pa_2 = q_2^{i_2}$, $\\cdots$, $\\text{ord}_pa_r = q_r^{i_r}$ 成立.b) 利用9.1节习题10证明 $a = a_1a_2 \\cdotsa_r$ 是模 $p$ 的一个原根.c) 根据(a)题和(b)题给出的步骤, 找出模29的一个原根.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 251,
+      "source_line_end": 251,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "假设正合数 $n$ 有因子分解 $n = p_1^{a_1} p_2^{a_2} \\cdotsp_r^{a_r}$, 其中 $p_i (1 \\leqslant i \\leqslant r)$ 为素数. 证明对这样的 $n$, 模 $n$ 不同余的原根的个数是一个基为 $\\prod_{j=1}^r (n-1, p_j-1)$ 的伪素数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 251,
+      "source_line_end": 251,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "利用习题14证明每一个不是3的方幂的奇合数是一个伪素数, 且这个伪素数除 $\\pm1$ 外至少有两个基.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 251,
+      "source_line_end": 251,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "证明: 如果 $p$ 是一个素数且 $p=2q+1$, 这里 $q$ 是一个奇素数且存在一个正整数 $a$ 满足 $1 < a < p-1$. 那么 $p-a^2$ 是模 $p$ 的一个原根.*",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 251,
+      "source_line_end": 251,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "a) 假设 $f(x)$ 是一个次数为 $n-1$ 的整系数多项式. 设 $x_1, x_2, \\cdots, x_n$ 是模 $p$ 的 $n$ 个不同余的整数. 证明对所有的正整数 $x$, 同余式\n\n$$f(x) \\equiv \\sum_{j=1}^nf(x_j) \\prod_{\\substack{i=1 \\\\ i \\neqj}}^n (x-x_j) \\overline{(x_j-x_i)} \\pmodp$$\n\n成立. 其中 $\\overline{x_j-x_i}$ 是 $x_j-x_i$ 对模 $p$ 的逆. 这种寻找 $f(x)$ 模 $p$ 的剩余系的方法叫做拉格朗日插值法.b) 如果 $f(x)$ 是一个次数为3的多项式, 并且满足 $f(1)=8, f(2) \\equiv2, f(3) \\equiv4 \\pmod{11}$, 确定 $f(5)$ 对模11的最小正剩余.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 251,
+      "source_line_end": 255,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "在这个习题中, 为了区别于8.6节中介绍的方案, 我们给计算机系统的主密钥保护创建了一个门限方案. 假设 $f(x)$ 是一个被随机选用的次数为 $r-1$ 的多项式, 且这个多项式的常数项是主密钥 $K$. 设 $p$ 是一个素数且 $p > K, p > s$. 通过确定 $f(x_j)$ 对模 $p$ 的最小正剩余来计算 $s$ 个影子 $k_1, k_2, \\cdots, k_s$, 其中 $x_1, x_2, \\cdots, x_s$ 为模 $p$ 不同余的被随机选用的整数. 也就是说下式\n\n$$k_j \\equivf(x_j) \\pmodp, \\quad 0 \\leqslant k_j < p$$\n\n对 $j=1, 2, \\cdots, s$ 都成立.a) 利用第17题讲述的拉格朗日插值法, 证明主密钥 $K$ 可以由 $r$ 个影子来确定.b) 证明主密钥 $K$ 不能被少于 $r$ 个影子来确定.c) 假设 $K=33, p=47, r=4, s=7$, 且 $f(x) = 4x^3 + x^2 + 31x + 33$. 求 $f(x)$ 在 $x=1, 2, 3, 4, 5, 6, 7$ 处的值所对应的7个影子.d) 怎样由四个影子 $f(1), f(2), f(3), f(4)$ 来确定主密钥?",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 255,
+      "source_line_end": 259,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "证明: 如果 $p-1$ 和 $q-1$ 各自存在大的素因子 $p'$ 和 $q'$, 并且 $p'-1$ 和 $q'-1$ 各自存在大的素因子 $p''$ 和 $q''$, 那么循环攻击法(参看9.1节习题22的序文)对加密模为 $n=pq$ 的RSA密码无效.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 259,
+      "source_line_end": 260,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:14:12+00:00"
+}

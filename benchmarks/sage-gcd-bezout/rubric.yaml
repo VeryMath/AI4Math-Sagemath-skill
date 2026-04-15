@@ -1,0 +1,8 @@
+case_count: 3
+success_requires:
+  - The adapter returns the gcd and a deterministic Bezout coefficient pair.
+  - The reported linear combination exactly reconstructs the gcd.
+reject_requires:
+  - The degenerate zero pair is rejected with a stable canonical reason.
+notes:
+  - Official pilot reporting still treats Sage absence as an environment blocker.

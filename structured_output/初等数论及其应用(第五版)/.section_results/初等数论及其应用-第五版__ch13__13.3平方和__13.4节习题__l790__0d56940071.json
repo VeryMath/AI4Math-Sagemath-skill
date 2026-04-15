@@ -1,0 +1,200 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch13__13.3平方和__13.4节习题__l790",
+  "section_flags": [
+    "dropped_page_header_text",
+    "dropped_next_subsection_heading_and_instructions",
+    "dropped_items_belonging_to_next_subsection",
+    "container_tail_truncated_in_source",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "求出下列方程的所有的正整数解,其中 $x$ 和 $y$ 都是整数.\n\na) $x^2 + 3y^2 = 4$b) $x^2 + 5y^2 = 7$c) $2x^2 + 7y^2 = 30$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 791,
+      "source_line_end": 796,
+      "validation_flags": [
+        "missing_solution_text",
+        "removed_page_header_from_stem"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求出下列方程的所有的正整数解,其中 $x$ 和 $y$ 都是整数.a) $x^2 - y^2 = 8$b) $x^2 + 4y^2 = 40$c) $4x^2 + 9y^2 = 100$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 797,
+      "source_line_end": 798,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "现有丢番图方程 $x^2 - 31y^2 = n$,当 $n$ 取下列值时,哪个方程有解?a) 1 b) $-1$c) 2 d) $-3$e) 4 f) $-45$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 799,
+      "source_line_end": 800,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "求出下列丢番图方程的最小正整数解.a) $x^2 - 29y^2 = -1$b) $x^2 - 29y^2 = 1$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 801,
+      "source_line_end": 802,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "求出丢番图方程 $x^2 - 37y^2 = 1$ 的三个最小的正整数解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 803,
+      "source_line_end": 804,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "根据下列 $d$ 的值,确定丢番图方程 $x^2 - dy^2 = -1$ 是否有整数解.a) 2 b) 3 c) 6 d) 13 e) 17 f) 31 g) 41 h) 50",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 805,
+      "source_line_end": 806,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "丢番图方程 $x^2 - 61y^2 = 1$ 的最小正整数解是 $x_1 = 1\\,766\\,319\\,049$,$y_1 = 226\\,153\\,980$。请找出该方程除 $x_1, y_1$ 外的最小正整数解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 807,
+      "source_line_end": 809,
+      "validation_flags": [
+        "missing_solution_text",
+        "removed_stray_marker"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "证明:如果 $p_k/q_k$ 是 $\\sqrt{d}$ 的简单连分数展开式的收敛子,那么 $|p_k^2 - dq_k^2| < 1 + 2\\sqrt{d}$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 809,
+      "source_line_end": 810,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "证明:如果正整数 $d$ 含有 $4k+3$ 形式的素因子,那么丢番图方程 $x^2 - dy^2 = -1$ 无解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 811,
+      "source_line_end": 812,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "设 $d$ 和 $n$ 是正整数.a) 证明:如果 $r, s$ 是丢番图方程 $x^2 - dy^2 = 1$ 的一个解,并且 $X, Y$ 是丢番图方程 $x^2 - dy^2 = n$ 的一个解,那么 $Xr \\pmdYs, Xs \\pmYr$ 也是 $x^2 - dy^2 = n$ 的解.b) 证明:丢番图方程 $x^2 - dy^2 = n$ 或者没有解,或者有无穷多个解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 813,
+      "source_line_end": 814,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "找出所有的两条直角边是相邻的整数的直角三角形.(提示:运用定理13.1,将两条直角边写为 $x = s^2 - t^2, y = 2st$,其中,$s$ 和 $t$ 是互素的正整数,并且 $s > t$,$s$ 和 $t$ 具有不同的奇偶性. 那么 $x - y = \\pm1$ 就意味着 $(s - t)^2 - 2t^2 = \\pm1$.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 815,
+      "source_line_end": 816,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "证明丢番图方程 $x^4 - 2y^4 = 1$ 没有非平凡解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 817,
+      "source_line_end": 818,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "证明丢番图方程 $x^4 - 2y^4 = -1$ 没有非平凡解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 819,
+      "source_line_end": 820,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "证明:如果第 $n$ 个三角数 $t_n$ 等于 $m$ 的平方,即 $n(n+1)/2 = m^2$,那么 $x = 2n + 1, y = m$ 就是丢番图方程 $x^2 - 8y^2 = 1$ 的解. 按照 $x$ 以及对应的三角数和平方数的对的值的增序,找到该方程这种形式的前五个解.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 821,
+      "source_line_end": 821,
+      "validation_flags": [
+        "missing_solution_text",
+        "trimmed_trailing_next_section_heading"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:24:39+00:00"
+}

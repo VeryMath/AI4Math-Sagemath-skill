@@ -1,0 +1,335 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch13__13.3平方和__13.3节习题__l608",
+  "section_flags": [
+    "dropped_running_header",
+    "dropped_general_intro_text",
+    "dropped_biographical_sidebar_text",
+    "repaired_ocr_split_items",
+    "item_count_differs_from_candidates"
+  ],
+  "items": [
+    {
+      "item_type": "exercise",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "已知 $13 = 3^2 + 2^2$, $29 = 5^2 + 2^2$ 和 $50 = 7^2 + 1^2$, 将下列整数写为两个整数的平方和.a) $377 = 13 \\cdot 29$b) $650 = 13 \\cdot 50$c) $1450 = 29 \\cdot 50$d) $18\\,850 = 13 \\cdot 29 \\cdot 50$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "判断下列各整数能否写为两个整数的平方和.a) 19 b) 25 c) 29 d) 45 e) 65 f) 80 g) 99 h) 999 i) 1000",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "将下列各整数表示为两个整数的平方和.a) 34 b) 90 c) 101 d) 490 e) 21658 f) 324608",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "证明:一个正整数可以表示为两个整数的平方差当且仅当该整数不是 $4k+2$ 的形式,其中 $k$ 为整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "5",
+      "ordinal_in_container": 5,
+      "stem_md": "如果可能的话,将下列正整数表示为三个整数的平方和.a) 3 b) 90 c) 11 d) 18 e) 23 f) 28",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "6",
+      "ordinal_in_container": 6,
+      "stem_md": "证明:若一个正整数 $n$ 是 $8k+7$ 的形式,其中 $k$ 为整数,那么 $n$ 不能表示为三个整数的平方和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "7",
+      "ordinal_in_container": 7,
+      "stem_md": "证明:若一个正整数 $n$ 是 $4^m(8k+7)$ 的形式,其中 $k, m$ 为非负整数,那么 $n$ 不能表示为三个整数的平方和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "8",
+      "ordinal_in_container": 8,
+      "stem_md": "证明或者推翻命题:若两个整数都可以表示为三个整数的平方和,那么这两个整数的和也可以表示为三个整数的平方和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "9",
+      "ordinal_in_container": 9,
+      "stem_md": "已知 $7 = 2^2 + 1^2 + 1^2 + 1^2$, $15 = 3^2 + 2^2 + 1^2 + 1^2$ 并且 $34 = 4^2 + 4^2 + 1^2 + 1^2$, 将下列整数写为四个整数的平方和.a) $105 = 7 \\cdot 15$b) $510 = 15 \\cdot 34$c) $238 = 7 \\cdot 34$d) $3570 = 7 \\cdot 15 \\cdot 34$",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "10",
+      "ordinal_in_container": 10,
+      "stem_md": "将下列整数写为四个整数的平方和.a) 6 b) 12 c) 21 d) 89 e) 99 f) 555",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "11",
+      "ordinal_in_container": 11,
+      "stem_md": "证明:每一个大于等于170的整数 $n$, 都可以表示为五个正整数的平方和.(提示:将 $m = n - 169$ 写为四个整数的平方和,并且注意到 $169 = 13^2 = 12^2 + 5^2 = 12^2 + 4^2 + 3^2 = 10^2 + 8^2 + 2^2 + 1^2$.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "12",
+      "ordinal_in_container": 12,
+      "stem_md": "证明:不能表示为五个正整数的平方和的整数只有1, 2, 3, 4, 6, 7, 9, 10, 12, 15, 18, 33.(提示:运用习题11,证明以上整数无法按照上述要求表达,并且证明所有小于170的整数都可以按照上述要求表达.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text",
+        "trimmed_trailing_asterisk"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "13",
+      "ordinal_in_container": 13,
+      "stem_md": "证明:存在任意大的正整数不能表示为四个正整数的平方和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 609,
+      "source_line_end": 609,
+      "validation_flags": [
+        "missing_solution_text",
+        "removed_following_general_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "14",
+      "ordinal_in_container": 14,
+      "stem_md": "证明:如果 $p$ 为一个素数,并且整数 $a$ 不能被 $p$ 整除,那么就存在整数 $x$ 和 $y$,使得 $ax \\equivy \\pmodp$,其中 $0 < |x| < \\sqrt{p}$,$0 < |y| < \\sqrt{p}$. 这个结果被称为图厄引理,是以挪威数学家图厄 (AxelThue) 命名的. (提示:应用鸽笼原理证明:存在两个形如 $au-v$ 的整数,其中 $0 < |u| < [\\sqrt{p}]$,$0 < |v| < [\\sqrt{p}]$,它们模 $p$ 同余. 分别由 $u$ 和 $v$ 的两个值构造出 $x$ 和 $y$.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 613,
+      "source_line_end": 613,
+      "validation_flags": [
+        "missing_solution_text",
+        "removed_following_general_text",
+        "source_line_end_inferred"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "15",
+      "ordinal_in_container": 15,
+      "stem_md": "由习题14证明定理13.5. (提示:证明存在整数 $a$,使得 $a^2 \\equiv -1 \\pmodp$. 然后对 $a$ 使用图厄引理.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 617,
+      "source_line_end": 617,
+      "validation_flags": [
+        "missing_solution_text",
+        "merged_same_line_hint"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "16",
+      "ordinal_in_container": 16,
+      "stem_md": "证明:23可以表示为9个非负整数的三次方之和,但是无法表示为8个非负整数的三次方之和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 617,
+      "source_line_end": 617,
+      "validation_flags": [
+        "missing_solution_text",
+        "removed_following_general_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "17",
+      "ordinal_in_container": 17,
+      "stem_md": "证明\n\n$$ \\sum_{1 \\leqslant i < j \\leqslant 4} ((x_i + x_j)^4 + (x_i - x_j)^4) = 6 \\left( \\sum_{k=1}^4x_k^2 \\right)^2. $$\n\n(提示:考虑恒等式 $(x_i + x_j)^4 + (x_i - x_j)^4 = 2x_i^4 + 12x_i^2x_j^2 + 2x_j^4$.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 617,
+      "source_line_end": 621,
+      "validation_flags": [
+        "missing_solution_text",
+        "formula_spans_multiple_lines",
+        "source_line_end_inferred"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "18",
+      "ordinal_in_container": 18,
+      "stem_md": "根据习题17证明:每一个形如 $6n^2$ 的整数都可以写为12个整数的4次幂之和,其中 $n$ 为正整数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 621,
+      "source_line_end": 621,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "19",
+      "ordinal_in_container": 19,
+      "stem_md": "由习题18和每一个正整数都可以表示为4个整数的平方和的事实,证明每一个形如 $6m$ 的正整数,都可以写为48个整数的4次幂之和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 621,
+      "source_line_end": 621,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "20",
+      "ordinal_in_container": 20,
+      "stem_md": "证明:0, 1, 2, 81, 16, 17构成一个模6的完全剩余系,并且这些数都可以表示为至多两个整数的4次幂之和. 由此,证明任意一个大于81的整数 $n$ 都可以写为 $6m+k$ 的形式,其中 $m$ 是正整数,$k$ 是上述剩余系中的元素. 进一步,由此推出任意一个小于81的整数,都可以表示为50个整数的4次幂之和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 621,
+      "source_line_end": 621,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "21",
+      "ordinal_in_container": 21,
+      "stem_md": "证明:每一个小于等于81的正整数 $n$,都可以表示为至多50个整数的4次幂之和. (提示:对于 $51 \\leqslant n \\leqslant 81$ 的情形,令前三项都为 $2^k$.) 由此,结合习题20推出 $g(4) \\leqslant 50$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 621,
+      "source_line_end": 621,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "22",
+      "ordinal_in_container": 22,
+      "stem_md": "证明:形如 $n \\equiv \\pm4 \\pmod9$ 的正整数 $n$,无法表示为3个整数的三次方之和.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 621,
+      "source_line_end": 621,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "23",
+      "ordinal_in_container": 23,
+      "stem_md": "证明:正整数 $n$ 如果满足 $n \\equiv15 \\pmod{16}$,那么 $n$ 就无法表示为少于15个整数的4次幂之和. 进而证明 $G(4) \\leqslant 15$.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 621,
+      "source_line_end": 621,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "exercise",
+      "item_label": "24",
+      "ordinal_in_container": 24,
+      "stem_md": "利用31无法表示为15个整数4次幂之和的事实及无穷下降法,证明:具有 $31 \\cdot 16^m$ 形式的整数无法表示为15个整数的4次幂之和. (提示:假设 $\\sum_{i=1}^{15} x_i^4 = 31 \\cdot 16^m$. 证明 $x_i$ 必为偶数,进而有 $\\sum_{i=1}^{15} (x_i/2)^4 = 31 \\cdot 16^{m-1}$.)",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 621,
+      "source_line_end": 622,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-14T07:24:30+00:00"
+}
