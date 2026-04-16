@@ -590,32 +590,18 @@
       "ordinal_in_container": 42,
       "item_type": "exercise",
       "source_line_start": 411,
-      "source_line_end": 411,
-      "candidate_stem_md": "证明:如果 $n$ 是大于1的正整数,那么梅森数 $M_n$ 不可能为一个正整数的方幂.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "39. 证明:如果 $n$ 是大于1的正整数,那么梅森数 $M_n$ 不可能为一个正整数的方幂."
-    },
-    {
-      "item_label": "7",
-      "ordinal_in_container": 43,
-      "item_type": "exercise",
-      "source_line_start": 411,
       "source_line_end": 414,
-      "candidate_stem_md": "3节计算和程序设计练习计算和研究\n\n用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.",
+      "candidate_stem_md": "证明:如果 $n$ 是大于1的正整数,那么梅森数 $M_n$ 不可能为一个正整数的方幂.\n7.3节计算和程序设计练习计算和研究\n\n用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "7.3节计算和程序设计练习计算和研究\n\n用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究."
+      "raw_md": "39. 证明:如果 $n$ 是大于1的正整数,那么梅森数 $M_n$ 不可能为一个正整数的方幂.\n7.3节计算和程序设计练习计算和研究\n\n用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究."
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 44,
+      "ordinal_in_container": 43,
       "item_type": "exercise",
       "source_line_start": 415,
       "source_line_end": 415,
@@ -629,7 +615,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 45,
+      "ordinal_in_container": 44,
       "item_type": "exercise",
       "source_line_start": 415,
       "source_line_end": 415,
@@ -643,7 +629,7 @@
     },
     {
       "item_label": "3",
-      "ordinal_in_container": 46,
+      "ordinal_in_container": 45,
       "item_type": "exercise",
       "source_line_start": 415,
       "source_line_end": 415,
@@ -657,7 +643,7 @@
     },
     {
       "item_label": "4",
-      "ordinal_in_container": 47,
+      "ordinal_in_container": 46,
       "item_type": "exercise",
       "source_line_start": 415,
       "source_line_end": 415,
@@ -671,7 +657,7 @@
     },
     {
       "item_label": "5",
-      "ordinal_in_container": 48,
+      "ordinal_in_container": 47,
       "item_type": "exercise",
       "source_line_start": 415,
       "source_line_end": 415,
@@ -685,7 +671,7 @@
     },
     {
       "item_label": "6",
-      "ordinal_in_container": 49,
+      "ordinal_in_container": 48,
       "item_type": "exercise",
       "source_line_start": 415,
       "source_line_end": 415,
@@ -699,7 +685,7 @@
     },
     {
       "item_label": "7",
-      "ordinal_in_container": 50,
+      "ordinal_in_container": 49,
       "item_type": "exercise",
       "source_line_start": 415,
       "source_line_end": 415,
@@ -713,7 +699,7 @@
     },
     {
       "item_label": "8",
-      "ordinal_in_container": 51,
+      "ordinal_in_container": 50,
       "item_type": "exercise",
       "source_line_start": 415,
       "source_line_end": 415,
@@ -727,7 +713,7 @@
     },
     {
       "item_label": "9",
-      "ordinal_in_container": 52,
+      "ordinal_in_container": 51,
       "item_type": "exercise",
       "source_line_start": 415,
       "source_line_end": 415,
@@ -741,7 +727,7 @@
     },
     {
       "item_label": "10",
-      "ordinal_in_container": 53,
+      "ordinal_in_container": 52,
       "item_type": "exercise",
       "source_line_start": 415,
       "source_line_end": 415,
@@ -755,7 +741,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 54,
+      "ordinal_in_container": 53,
       "item_type": "exercise",
       "source_line_start": 415,
       "source_line_end": 418,
@@ -769,7 +755,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 55,
+      "ordinal_in_container": 54,
       "item_type": "exercise",
       "source_line_start": 419,
       "source_line_end": 419,
@@ -783,7 +769,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 56,
+      "ordinal_in_container": 55,
       "item_type": "exercise",
       "source_line_start": 419,
       "source_line_end": 419,
@@ -797,7 +783,7 @@
     },
     {
       "item_label": "3",
-      "ordinal_in_container": 57,
+      "ordinal_in_container": 56,
       "item_type": "exercise",
       "source_line_start": 419,
       "source_line_end": 419,
@@ -811,7 +797,7 @@
     },
     {
       "item_label": "4",
-      "ordinal_in_container": 58,
+      "ordinal_in_container": 57,
       "item_type": "exercise",
       "source_line_start": 419,
       "source_line_end": 419,
@@ -825,7 +811,7 @@
     },
     {
       "item_label": "5",
-      "ordinal_in_container": 59,
+      "ordinal_in_container": 58,
       "item_type": "exercise",
       "source_line_start": 419,
       "source_line_end": 422,

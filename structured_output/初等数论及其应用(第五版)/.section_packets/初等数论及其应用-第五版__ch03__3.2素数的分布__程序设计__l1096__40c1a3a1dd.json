@@ -58,32 +58,18 @@
       "ordinal_in_container": 4,
       "item_type": "exercise",
       "source_line_start": 1097,
-      "source_line_end": 1097,
-      "candidate_stem_md": "使用定理3.20,查找费马数 $F_n$ 的素因子,其中 $n$ 为正整数.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "4. 使用定理3.20,查找费马数 $F_n$ 的素因子,其中 $n$ 为正整数."
-    },
-    {
-      "item_label": "3",
-      "ordinal_in_container": 5,
-      "item_type": "exercise",
-      "source_line_start": 1097,
       "source_line_end": 1109,
-      "candidate_stem_md": "7线性丢番图方程\n\n考虑下面的问题:一个人想购买510美元的旅游支票. 支票只有20美元和50美元两种. 那么每一种应该买多少?如果我们令 $x$ 表示他应该买的20美元支票的数量,$y$ 表示50美元支票的数量,那么就应满足方程 $20x + 50y = 510$. 为了解决这一问题,我们应该求出这个方程的所有解,其中 $x, y$ 为非负整数.\n\n类似的问题有,当一个妇女想邮寄一个包裹. 邮局的职员测定邮寄这个包裹的费用是83美分,但是只有6美分和15美分的邮票. 那么是否有这两种邮票的组合后的面值恰好可以来邮寄这个包裹呢?为了回答这个问题,我们先令 $x$ 表示6美分邮票的数量,令 $y$ 表示15美分邮票的数量. 那么有 $6x + 15y = 83$,其中 $x, y$ 是非负整数.\n\n当我们需要求解特定方程的整数解的时候,那么就得到了一个丢番图方程. 这些方程是根据古希腊数学家丢番图而命名的,他写下了一些方程并将解限定在有理数域上. 方程 $ax + by = c$,其中 $a, b, c$ 是整数,被称为关于两个变量的线性丢番图方程.\n\n注意整数对 $(x, y)$ 是线性丢番图方程 $ax + by = c$ 的解当且仅当 $(x, y)$ 是在直线 $ax + by = c$ 上的格点. 我们将在图3.2中用线性丢番图方程 $2x + 3y = 5$ 加以说明.\n\n素数和最大公因子\n\n<!-- Image (186, 63, 822,",
+      "candidate_stem_md": "使用定理3.20,查找费马数 $F_n$ 的素因子,其中 $n$ 为正整数.\n3.7线性丢番图方程\n\n考虑下面的问题:一个人想购买510美元的旅游支票. 支票只有20美元和50美元两种. 那么每一种应该买多少?如果我们令 $x$ 表示他应该买的20美元支票的数量,$y$ 表示50美元支票的数量,那么就应满足方程 $20x + 50y = 510$. 为了解决这一问题,我们应该求出这个方程的所有解,其中 $x, y$ 为非负整数.\n\n类似的问题有,当一个妇女想邮寄一个包裹. 邮局的职员测定邮寄这个包裹的费用是83美分,但是只有6美分和15美分的邮票. 那么是否有这两种邮票的组合后的面值恰好可以来邮寄这个包裹呢?为了回答这个问题,我们先令 $x$ 表示6美分邮票的数量,令 $y$ 表示15美分邮票的数量. 那么有 $6x + 15y = 83$,其中 $x, y$ 是非负整数.\n\n当我们需要求解特定方程的整数解的时候,那么就得到了一个丢番图方程. 这些方程是根据古希腊数学家丢番图而命名的,他写下了一些方程并将解限定在有理数域上. 方程 $ax + by = c$,其中 $a, b, c$ 是整数,被称为关于两个变量的线性丢番图方程.\n\n注意整数对 $(x, y)$ 是线性丢番图方程 $ax + by = c$ 的解当且仅当 $(x, y)$ 是在直线 $ax + by = c$ 上的格点. 我们将在图3.2中用线性丢番图方程 $2x + 3y = 5$ 加以说明.\n\n素数和最大公因子\n\n<!-- Image (186, 63, 822,",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "3.7线性丢番图方程\n\n考虑下面的问题:一个人想购买510美元的旅游支票. 支票只有20美元和50美元两种. 那么每一种应该买多少?如果我们令 $x$ 表示他应该买的20美元支票的数量,$y$ 表示50美元支票的数量,那么就应满足方程 $20x + 50y = 510$. 为了解决这一问题,我们应该求出这个方程的所有解,其中 $x, y$ 为非负整数.\n\n类似的问题有,当一个妇女想邮寄一个包裹. 邮局的职员测定邮寄这个包裹的费用是83美分,但是只有6美分和15美分的邮票. 那么是否有这两种邮票的组合后的面值恰好可以来邮寄这个包裹呢?为了回答这个问题,我们先令 $x$ 表示6美分邮票的数量,令 $y$ 表示15美分邮票的数量. 那么有 $6x + 15y = 83$,其中 $x, y$ 是非负整数.\n\n当我们需要求解特定方程的整数解的时候,那么就得到了一个丢番图方程. 这些方程是根据古希腊数学家丢番图而命名的,他写下了一些方程并将解限定在有理数域上. 方程 $ax + by = c$,其中 $a, b, c$ 是整数,被称为关于两个变量的线性丢番图方程.\n\n注意整数对 $(x, y)$ 是线性丢番图方程 $ax + by = c$ 的解当且仅当 $(x, y)$ 是在直线 $ax + by = c$ 上的格点. 我们将在图3.2中用线性丢番图方程 $2x + 3y = 5$ 加以说明.\n\n素数和最大公因子\n\n<!-- Image (186, 63, 822,"
+      "raw_md": "4. 使用定理3.20,查找费马数 $F_n$ 的素因子,其中 $n$ 为正整数.\n3.7线性丢番图方程\n\n考虑下面的问题:一个人想购买510美元的旅游支票. 支票只有20美元和50美元两种. 那么每一种应该买多少?如果我们令 $x$ 表示他应该买的20美元支票的数量,$y$ 表示50美元支票的数量,那么就应满足方程 $20x + 50y = 510$. 为了解决这一问题,我们应该求出这个方程的所有解,其中 $x, y$ 为非负整数.\n\n类似的问题有,当一个妇女想邮寄一个包裹. 邮局的职员测定邮寄这个包裹的费用是83美分,但是只有6美分和15美分的邮票. 那么是否有这两种邮票的组合后的面值恰好可以来邮寄这个包裹呢?为了回答这个问题,我们先令 $x$ 表示6美分邮票的数量,令 $y$ 表示15美分邮票的数量. 那么有 $6x + 15y = 83$,其中 $x, y$ 是非负整数.\n\n当我们需要求解特定方程的整数解的时候,那么就得到了一个丢番图方程. 这些方程是根据古希腊数学家丢番图而命名的,他写下了一些方程并将解限定在有理数域上. 方程 $ax + by = c$,其中 $a, b, c$ 是整数,被称为关于两个变量的线性丢番图方程.\n\n注意整数对 $(x, y)$ 是线性丢番图方程 $ax + by = c$ 的解当且仅当 $(x, y)$ 是在直线 $ax + by = c$ 上的格点. 我们将在图3.2中用线性丢番图方程 $2x + 3y = 5$ 加以说明.\n\n素数和最大公因子\n\n<!-- Image (186, 63, 822,"
     },
     {
       "item_label": "521",
-      "ordinal_in_container": 6,
+      "ordinal_in_container": 5,
       "item_type": "exercise",
       "source_line_start": 1109,
       "source_line_end": 1145,
@@ -95,7 +81,7 @@
     },
     {
       "item_label": "0",
-      "ordinal_in_container": 7,
+      "ordinal_in_container": 6,
       "item_type": "exercise",
       "source_line_start": 1145,
       "source_line_end": 1149,
@@ -109,7 +95,7 @@
     },
     {
       "item_label": "0",
-      "ordinal_in_container": 8,
+      "ordinal_in_container": 7,
       "item_type": "exercise",
       "source_line_start": 1149,
       "source_line_end": 1149,
@@ -123,7 +109,7 @@
     },
     {
       "item_label": "0",
-      "ordinal_in_container": 9,
+      "ordinal_in_container": 8,
       "item_type": "exercise",
       "source_line_start": 1149,
       "source_line_end": 1153,
@@ -137,7 +123,7 @@
     },
     {
       "item_label": "0",
-      "ordinal_in_container": 10,
+      "ordinal_in_container": 9,
       "item_type": "exercise",
       "source_line_start": 1153,
       "source_line_end": 1157,
@@ -151,7 +137,7 @@
     },
     {
       "item_label": "0",
-      "ordinal_in_container": 11,
+      "ordinal_in_container": 10,
       "item_type": "exercise",
       "source_line_start": 1157,
       "source_line_end": 1159,
@@ -165,7 +151,7 @@
     },
     {
       "item_label": "0",
-      "ordinal_in_container": 12,
+      "ordinal_in_container": 11,
       "item_type": "exercise",
       "source_line_start": 1159,
       "source_line_end": 1159,
@@ -179,7 +165,7 @@
     },
     {
       "item_label": "0",
-      "ordinal_in_container": 13,
+      "ordinal_in_container": 12,
       "item_type": "exercise",
       "source_line_start": 1159,
       "source_line_end": 1165,
@@ -193,7 +179,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 14,
+      "ordinal_in_container": 13,
       "item_type": "exercise",
       "source_line_start": 1165,
       "source_line_end": 1165,
@@ -207,7 +193,7 @@
     },
     {
       "item_label": "10",
-      "ordinal_in_container": 15,
+      "ordinal_in_container": 14,
       "item_type": "exercise",
       "source_line_start": 1165,
       "source_line_end": 1173,
@@ -221,7 +207,7 @@
     },
     {
       "item_label": "15",
-      "ordinal_in_container": 16,
+      "ordinal_in_container": 15,
       "item_type": "exercise",
       "source_line_start": 1173,
       "source_line_end": 1177,
@@ -235,7 +221,7 @@
     },
     {
       "item_label": "50",
-      "ordinal_in_container": 17,
+      "ordinal_in_container": 16,
       "item_type": "exercise",
       "source_line_start": 1177,
       "source_line_end": 1177,
@@ -249,7 +235,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 18,
+      "ordinal_in_container": 17,
       "item_type": "exercise",
       "source_line_start": 1177,
       "source_line_end": 1177,
@@ -263,7 +249,7 @@
     },
     {
       "item_label": "102",
-      "ordinal_in_container": 19,
+      "ordinal_in_container": 18,
       "item_type": "exercise",
       "source_line_start": 1177,
       "source_line_end": 1196,

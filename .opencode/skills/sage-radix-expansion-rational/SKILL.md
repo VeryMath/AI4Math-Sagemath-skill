@@ -25,6 +25,7 @@ metadata:
 - The prompt gives a repeating expansion and asks for the fraction.
 - The prompt asks when an expansion is finite.
 
+
 ## Tool contract
 
 Invoke:
@@ -40,6 +41,12 @@ Invoke:
 ## Expected output
 
 - Top-level fields include `status`, `mode`, `integer_part`, `nonrepeating`, `repeating`, `is_terminating`, `fraction`, `required_prime_factors`, `reason`
+
+## Response requirements
+
+- Successful responses must give the final answer first, then include a runnable SageMath code block using the `sage` info string.
+- The SageMath code must use the concrete inputs from the problem and reproduce the same answer surfaced in the response.
+- Do not give prose-only reasoning or a bare conclusion without SageMath code.
 
 Canonical reject reasons:
 

@@ -30,32 +30,18 @@
       "ordinal_in_container": 2,
       "item_type": "programming",
       "source_line_start": 635,
-      "source_line_end": 635,
-      "candidate_stem_md": "给定一个正整数 $n$, 将 $n$ 表示为四个整数的平方和.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "2. 给定一个正整数 $n$, 将 $n$ 表示为四个整数的平方和."
-    },
-    {
-      "item_label": "13",
-      "ordinal_in_container": 3,
-      "item_type": "programming",
-      "source_line_start": 635,
       "source_line_end": 641,
-      "candidate_stem_md": "4佩尔方程\n\n在本节中, 我们将研究形如\n\n$$x^2 - dy^2 = n \\tag{13.4}$$\n\n的丢番图方程, 其中 $d$ 和 $n$ 是固定的整数. 当 $d < 0, n < 0$ 时, (13.",
+      "candidate_stem_md": "给定一个正整数 $n$, 将 $n$ 表示为四个整数的平方和.\n13.4佩尔方程\n\n在本节中, 我们将研究形如\n\n$$x^2 - dy^2 = n \\tag{13.4}$$\n\n的丢番图方程, 其中 $d$ 和 $n$ 是固定的整数. 当 $d < 0, n < 0$ 时, (13.",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "13.4佩尔方程\n\n在本节中, 我们将研究形如\n\n$$x^2 - dy^2 = n \\tag{13.4}$$\n\n的丢番图方程, 其中 $d$ 和 $n$ 是固定的整数. 当 $d < 0, n < 0$ 时, (13."
+      "raw_md": "2. 给定一个正整数 $n$, 将 $n$ 表示为四个整数的平方和.\n13.4佩尔方程\n\n在本节中, 我们将研究形如\n\n$$x^2 - dy^2 = n \\tag{13.4}$$\n\n的丢番图方程, 其中 $d$ 和 $n$ 是固定的整数. 当 $d < 0, n < 0$ 时, (13."
     },
     {
       "item_label": "4",
-      "ordinal_in_container": 4,
+      "ordinal_in_container": 3,
       "item_type": "programming",
       "source_line_start": 641,
       "source_line_end": 645,
@@ -69,7 +55,7 @@
     },
     {
       "item_label": "4",
-      "ordinal_in_container": 5,
+      "ordinal_in_container": 4,
       "item_type": "programming",
       "source_line_start": 645,
       "source_line_end": 769,
@@ -81,7 +67,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 6,
+      "ordinal_in_container": 5,
       "item_type": "programming",
       "source_line_start": 769,
       "source_line_end": 788,

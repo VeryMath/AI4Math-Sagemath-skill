@@ -45,59 +45,31 @@
       "item_type": "exercise",
       "source_line_start": 975,
       "source_line_end": 975,
-      "candidate_stem_md": "",
+      "candidate_stem_md": "18.1, 取 $x=3$, 证明233是一个素数.",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "9."
+      "raw_md": "9.\n18.1, 取 $x=3$, 证明233是一个素数."
     },
     {
-      "item_label": "18",
+      "item_label": "9",
       "ordinal_in_container": 4,
       "item_type": "exercise",
       "source_line_start": 975,
       "source_line_end": 975,
-      "candidate_stem_md": "1, 取 $x=3$, 证明233是一个素数.",
+      "candidate_stem_md": "18.1, 取 $x=3$, 证明257是一个素数.",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "18.1, 取 $x=3$, 证明233是一个素数."
-    },
-    {
-      "item_label": "9",
-      "ordinal_in_container": 5,
-      "item_type": "exercise",
-      "source_line_start": 975,
-      "source_line_end": 975,
-      "candidate_stem_md": "",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "9."
-    },
-    {
-      "item_label": "18",
-      "ordinal_in_container": 6,
-      "item_type": "exercise",
-      "source_line_start": 975,
-      "source_line_end": 975,
-      "candidate_stem_md": "1, 取 $x=3$, 证明257是一个素数.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "18.1, 取 $x=3$, 证明257是一个素数."
+      "raw_md": "9.\n18.1, 取 $x=3$, 证明257是一个素数."
     },
     {
       "item_label": "5",
-      "ordinal_in_container": 7,
+      "ordinal_in_container": 5,
       "item_type": "exercise",
       "source_line_start": 975,
       "source_line_end": 983,
@@ -111,7 +83,7 @@
     },
     {
       "item_label": "6",
-      "ordinal_in_container": 8,
+      "ordinal_in_container": 6,
       "item_type": "exercise",
       "source_line_start": 983,
       "source_line_end": 991,
@@ -125,7 +97,7 @@
     },
     {
       "item_label": "7",
-      "ordinal_in_container": 9,
+      "ordinal_in_container": 7,
       "item_type": "exercise",
       "source_line_start": 991,
       "source_line_end": 1007,
@@ -137,7 +109,7 @@
     },
     {
       "item_label": "8",
-      "ordinal_in_container": 10,
+      "ordinal_in_container": 8,
       "item_type": "exercise",
       "source_line_start": 1007,
       "source_line_end": 1011,
@@ -151,7 +123,7 @@
     },
     {
       "item_label": "9",
-      "ordinal_in_container": 11,
+      "ordinal_in_container": 9,
       "item_type": "exercise",
       "source_line_start": 1011,
       "source_line_end": 1011,
@@ -165,7 +137,7 @@
     },
     {
       "item_label": "10",
-      "ordinal_in_container": 12,
+      "ordinal_in_container": 10,
       "item_type": "exercise",
       "source_line_start": 1011,
       "source_line_end": 1011,
@@ -179,7 +151,7 @@
     },
     {
       "item_label": "11",
-      "ordinal_in_container": 13,
+      "ordinal_in_container": 11,
       "item_type": "exercise",
       "source_line_start": 1011,
       "source_line_end": 1011,
@@ -193,7 +165,7 @@
     },
     {
       "item_label": "12",
-      "ordinal_in_container": 14,
+      "ordinal_in_container": 12,
       "item_type": "exercise",
       "source_line_start": 1011,
       "source_line_end": 1011,
@@ -207,7 +179,7 @@
     },
     {
       "item_label": "13",
-      "ordinal_in_container": 15,
+      "ordinal_in_container": 13,
       "item_type": "exercise",
       "source_line_start": 1011,
       "source_line_end": 1011,
@@ -221,31 +193,17 @@
     },
     {
       "item_label": "14",
-      "ordinal_in_container": 16,
-      "item_type": "exercise",
-      "source_line_start": 1011,
-      "source_line_end": 1011,
-      "candidate_stem_md": "谢尔宾斯基数 (Sierpinskinumber) 是正奇数 $k$, 使得所有形如 $k2^n+1$ 的数都是合数, 这里 $n$ 是大于1的整数. 证明78557是谢尔宾斯基基数.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "14. 谢尔宾斯基数 (Sierpinskinumber) 是正奇数 $k$, 使得所有形如 $k2^n+1$ 的数都是合数, 这里 $n$ 是大于1的整数. 证明78557是谢尔宾斯基基数."
-    },
-    {
-      "item_label": "9",
-      "ordinal_in_container": 17,
+      "ordinal_in_container": 14,
       "item_type": "exercise",
       "source_line_start": 1011,
       "source_line_end": 1012,
-      "candidate_stem_md": "5节计算和程序设计练习",
+      "candidate_stem_md": "谢尔宾斯基数 (Sierpinskinumber) 是正奇数 $k$, 使得所有形如 $k2^n+1$ 的数都是合数, 这里 $n$ 是大于1的整数. 证明78557是谢尔宾斯基基数.\n9.5节计算和程序设计练习",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "9.5节计算和程序设计练习"
+      "raw_md": "14. 谢尔宾斯基数 (Sierpinskinumber) 是正奇数 $k$, 使得所有形如 $k2^n+1$ 的数都是合数, 这里 $n$ 是大于1的整数. 证明78557是谢尔宾斯基基数.\n9.5节计算和程序设计练习"
     }
   ],
   "constraints": [

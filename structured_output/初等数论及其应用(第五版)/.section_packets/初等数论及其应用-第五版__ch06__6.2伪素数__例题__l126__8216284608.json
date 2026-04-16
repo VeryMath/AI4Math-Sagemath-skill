@@ -76,12 +76,14 @@
       "ordinal_in_container": 6,
       "item_type": "example",
       "source_line_start": 205,
-      "source_line_end": 209,
-      "candidate_stem_md": "定理6.7说明 $6601 = 7 \\cdot 23 \\cdot 41$ 是一个卡迈克尔数. 这是因为 $7, 23$ 和 $41$ 均是素数, $6 = (7 - 1) \\mid 6600$, $22 = (23 - 1) \\mid 6600$ 和 $40 = (41 - 1) \\mid 6600$.$\\blacktriangleleft$定理6.7的逆也是成立的, 即所有的卡迈克尔数都具有形式 $q_1q_2 \\cdotsq_k$, 其中 $q_j$ 是互不相同的素数且对所有的 $j$ 满足 $(q_j - 1) \\mid (n - 1)$. 我们将在第9章证明这一事实.另外, 我们可以证明尽管不超过 $10^6$ 仅有43个卡迈克尔数, 但有105212个不超过 $10^{15}$ 的卡迈克尔数.",
-      "candidate_solution_md": "米勒检验\n一旦同余式 $b^{n-1} \\equiv1 \\pmodn$ 得到验证, 其中 $n$ 是一个奇整数. 另外一个可能的方法是考虑 $b^{(n-1)/2}$ 模 $n$ 的最小正剩余. 注意到若 $x = b^{(n-1)/2}$, 则 $x^2 = b^{n-1} \\equiv1 \\pmodn$. 若 $n$ 是一个素数, 由定理4.11可知, 或者 $x \\equiv1$ 或者 $x \\equiv -1 \\pmodn$. 因此, 一旦我们有 $b^{n-1} \\equiv1 \\pmodn$, 则可以检验 $b^{(n-1)/2} \\equiv \\pm1 \\pmodn$ 是否成立. 若该同余式不成立, 则可知 $n$ 是合数.",
+      "source_line_end": 205,
+      "candidate_stem_md": "定理6.7说明 $6601 = 7 \\cdot 23 \\cdot 41$ 是一个卡迈克尔数. 这是因为 $7, 23$ 和 $41$ 均是素数, $6 = (7 - 1) \\mid 6600$, $22 = (23 - 1) \\mid 6600$ 和 $40 = (41 - 1) \\mid 6600$.$\\blacktriangleleft$",
+      "candidate_solution_md": "",
       "candidate_solution_kind": "example_walkthrough",
-      "candidate_flags": [],
-      "raw_md": "例6.13定理6.7说明 $6601 = 7 \\cdot 23 \\cdot 41$ 是一个卡迈克尔数. 这是因为 $7, 23$ 和 $41$ 均是素数, $6 = (7 - 1) \\mid 6600$, $22 = (23 - 1) \\mid 6600$ 和 $40 = (41 - 1) \\mid 6600$.$\\blacktriangleleft$定理6.7的逆也是成立的, 即所有的卡迈克尔数都具有形式 $q_1q_2 \\cdotsq_k$, 其中 $q_j$ 是互不相同的素数且对所有的 $j$ 满足 $(q_j - 1) \\mid (n - 1)$. 我们将在第9章证明这一事实.另外, 我们可以证明尽管不超过 $10^6$ 仅有43个卡迈克尔数, 但有105212个不超过 $10^{15}$ 的卡迈克尔数.\n\n米勒检验\n\n一旦同余式 $b^{n-1} \\equiv1 \\pmodn$ 得到验证, 其中 $n$ 是一个奇整数. 另外一个可能的方法是考虑 $b^{(n-1)/2}$ 模 $n$ 的最小正剩余. 注意到若 $x = b^{(n-1)/2}$, 则 $x^2 = b^{n-1} \\equiv1 \\pmodn$. 若 $n$ 是一个素数, 由定理4.11可知, 或者 $x \\equiv1$ 或者 $x \\equiv -1 \\pmodn$. 因此, 一旦我们有 $b^{n-1} \\equiv1 \\pmodn$, 则可以检验 $b^{(n-1)/2} \\equiv \\pm1 \\pmodn$ 是否成立. 若该同余式不成立, 则可知 $n$ 是合数."
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例6.13定理6.7说明 $6601 = 7 \\cdot 23 \\cdot 41$ 是一个卡迈克尔数. 这是因为 $7, 23$ 和 $41$ 均是素数, $6 = (7 - 1) \\mid 6600$, $22 = (23 - 1) \\mid 6600$ 和 $40 = (41 - 1) \\mid 6600$.$\\blacktriangleleft$"
     },
     {
       "item_label": "例6.14",
@@ -89,39 +91,41 @@
       "item_type": "example",
       "source_line_start": 209,
       "source_line_end": 209,
-      "candidate_stem_md": "令 $b = 5$ 和 $n = 561$ 为最小的卡迈克尔数. 可知: $5^{(561-1)/2} = 5^{280} \\equiv67 \\pmod{561}$. 因此, 561是合数.$\\blacktriangleleft$为了继续发展素性检验法, 需要下列定义.定义令 $n$ 是一个正整数, 满足 $n > 2$ 且 $n - 1 = 2^st$, 其中 $s$ 是一个非负整数, $t$ 是一个奇正整数. 称 $n$ 通过以 $b$ 为基的米勒检验, 如果有 $b^t \\equiv1 \\pmodn$ 或者 $b^{2^jt} \\equiv -1 \\pmodn$ 对某个 $j$ 成立, 其中 $1 \\leqslant j \\leqslant s - 1$.下面的例子证明2047通过了以2为基的米勒检验.",
+      "candidate_stem_md": "令 $b = 5$ 和 $n = 561$ 为最小的卡迈克尔数. 可知: $5^{(561-1)/2} = 5^{280} \\equiv67 \\pmod{561}$. 因此, 561是合数.$\\blacktriangleleft$",
       "candidate_solution_md": "",
       "candidate_solution_kind": "example_walkthrough",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "例6.14令 $b = 5$ 和 $n = 561$ 为最小的卡迈克尔数. 可知: $5^{(561-1)/2} = 5^{280} \\equiv67 \\pmod{561}$. 因此, 561是合数.$\\blacktriangleleft$为了继续发展素性检验法, 需要下列定义.定义令 $n$ 是一个正整数, 满足 $n > 2$ 且 $n - 1 = 2^st$, 其中 $s$ 是一个非负整数, $t$ 是一个奇正整数. 称 $n$ 通过以 $b$ 为基的米勒检验, 如果有 $b^t \\equiv1 \\pmodn$ 或者 $b^{2^jt} \\equiv -1 \\pmodn$ 对某个 $j$ 成立, 其中 $1 \\leqslant j \\leqslant s - 1$.下面的例子证明2047通过了以2为基的米勒检验."
+      "raw_md": "例6.14令 $b = 5$ 和 $n = 561$ 为最小的卡迈克尔数. 可知: $5^{(561-1)/2} = 5^{280} \\equiv67 \\pmod{561}$. 因此, 561是合数.$\\blacktriangleleft$"
     },
     {
       "item_label": "例6.15",
       "ordinal_in_container": 8,
       "item_type": "example",
       "source_line_start": 209,
-      "source_line_end": 214,
-      "candidate_stem_md": "令 $n = 2047 = 23 \\cdot 89$, 那么 $2^{2046} = (2^{11})^{186} = (2048)^{186} \\equiv1 \\pmod{2047}$. 因此, 2047是以2为基的伪素数. 而 $2^{2046/2} = 2^{1023} = (2^{11})^{93} = (2048)^{93} \\equiv1 \\pmod{2047}$, 所以, 2047通过了以2为基的米勒检验.$\\blacktriangleleft$现在来证明: 若 $n$ 是素数, 则 $n$ 通过所有以 $b$ 为基的米勒检验, 其中 $n \\nmidb$.定理6.8若 $n$ 是素数且 $b$ 是正整数满足 $n \\nmidb$, 那么 $n$ 能通过以 $b$ 为基的米勒检验.证明令 $n - 1 = 2^st$, 其中 $s$ 是一个非负整数且 $t$ 是一个奇正整数. 令 $x_k = b^{(n-1)/2^k} = b^{2^{s-k}t}$, $k = 0, 1, 2, \\cdots, s$. 因为 $n$ 是素数, 费马小定理告诉我们 $x_0 = b^{n-1} \\equiv1 \\pmodn$. 由定理4.11, 因 $x_1^2 = (b^{(n-1)/2})^2 = x_0 \\equiv1 \\pmodn$, 所以或者 $x_1 \\equiv -1 \\pmodn$ 或者 $x_1 \\equiv1 \\pmodn$. 如果 $x_1 \\equiv1 \\pmodn$, 则因 $x_2^2 = x_1 \\equiv1 \\pmodn$, 或者 $x_2 \\equiv1 \\pmodn$ 或者 $x_2 \\equiv -1 \\pmodn$. 一般地, 若已经有了 $x_0 \\equivx_1 \\equivx_2 \\equiv \\cdots \\equivx_k \\equiv1 \\pmodn$, 其中 $k < s$, 那么因 $x_{k+1}^2 = x_k \\equiv1 \\pmodn$, 知或者 $x_{k+1} \\equiv -1 \\pmodn$ 或者 $x_{k+1} \\equiv1 \\pmodn$.对 $k = 1, 2, \\cdots, s$ 继续这个过程, 会发现: 或者 $x_s \\equiv1 \\pmodn$ 或者 $x_k \\equiv -1 \\pmodn$ 对某个整数 $k$, $0 \\leqslant k \\leqslant s$ 成立. 因此, $n$ 通过了以 $b$ 为基的米勒检验.$\\blacksquare$若正整数 $n$ 通过了以 $b$ 为基的米勒检验, 则或者 $b^t \\equiv1 \\pmodn$ 或者 $b^{2^jt} \\equiv -1 \\pmodn$ 对某个 $j$ 成立, 其中 $0 \\leqslant j \\leqslant s - 1$, 这里 $n - 1 = 2^st$ 且 $t$ 为奇数.两种情况下, 我们都有 $b^{n-1} \\equiv1 \\pmodn$, 因 $b^{n-1} = (b^{2^jt})^{2^{s-j}}$ 对 $j = 0, 1, 2, \\cdots, s$ 成立, 所",
-      "candidate_solution_md": "特殊的同余式\n以能够通过以 $b$ 为基的米勒检验的合数 $n$ 必然是以 $b$ 为基的伪素数. 通过这个观察, 可以导出以下定义.",
+      "source_line_end": 209,
+      "candidate_stem_md": "令 $n = 2047 = 23 \\cdot 89$, 那么 $2^{2046} = (2^{11})^{186} = (2048)^{186} \\equiv1 \\pmod{2047}$. 因此, 2047是以2为基的伪素数. 而 $2^{2046/2} = 2^{1023} = (2^{11})^{93} = (2048)^{93} \\equiv1 \\pmod{2047}$, 所以, 2047通过了以2为基的米勒检验.$\\blacktriangleleft$",
+      "candidate_solution_md": "",
       "candidate_solution_kind": "example_walkthrough",
-      "candidate_flags": [],
-      "raw_md": "例6.15令 $n = 2047 = 23 \\cdot 89$, 那么 $2^{2046} = (2^{11})^{186} = (2048)^{186} \\equiv1 \\pmod{2047}$. 因此, 2047是以2为基的伪素数. 而 $2^{2046/2} = 2^{1023} = (2^{11})^{93} = (2048)^{93} \\equiv1 \\pmod{2047}$, 所以, 2047通过了以2为基的米勒检验.$\\blacktriangleleft$现在来证明: 若 $n$ 是素数, 则 $n$ 通过所有以 $b$ 为基的米勒检验, 其中 $n \\nmidb$.定理6.8若 $n$ 是素数且 $b$ 是正整数满足 $n \\nmidb$, 那么 $n$ 能通过以 $b$ 为基的米勒检验.证明令 $n - 1 = 2^st$, 其中 $s$ 是一个非负整数且 $t$ 是一个奇正整数. 令 $x_k = b^{(n-1)/2^k} = b^{2^{s-k}t}$, $k = 0, 1, 2, \\cdots, s$. 因为 $n$ 是素数, 费马小定理告诉我们 $x_0 = b^{n-1} \\equiv1 \\pmodn$. 由定理4.11, 因 $x_1^2 = (b^{(n-1)/2})^2 = x_0 \\equiv1 \\pmodn$, 所以或者 $x_1 \\equiv -1 \\pmodn$ 或者 $x_1 \\equiv1 \\pmodn$. 如果 $x_1 \\equiv1 \\pmodn$, 则因 $x_2^2 = x_1 \\equiv1 \\pmodn$, 或者 $x_2 \\equiv1 \\pmodn$ 或者 $x_2 \\equiv -1 \\pmodn$. 一般地, 若已经有了 $x_0 \\equivx_1 \\equivx_2 \\equiv \\cdots \\equivx_k \\equiv1 \\pmodn$, 其中 $k < s$, 那么因 $x_{k+1}^2 = x_k \\equiv1 \\pmodn$, 知或者 $x_{k+1} \\equiv -1 \\pmodn$ 或者 $x_{k+1} \\equiv1 \\pmodn$.对 $k = 1, 2, \\cdots, s$ 继续这个过程, 会发现: 或者 $x_s \\equiv1 \\pmodn$ 或者 $x_k \\equiv -1 \\pmodn$ 对某个整数 $k$, $0 \\leqslant k \\leqslant s$ 成立. 因此, $n$ 通过了以 $b$ 为基的米勒检验.$\\blacksquare$若正整数 $n$ 通过了以 $b$ 为基的米勒检验, 则或者 $b^t \\equiv1 \\pmodn$ 或者 $b^{2^jt} \\equiv -1 \\pmodn$ 对某个 $j$ 成立, 其中 $0 \\leqslant j \\leqslant s - 1$, 这里 $n - 1 = 2^st$ 且 $t$ 为奇数.两种情况下, 我们都有 $b^{n-1} \\equiv1 \\pmodn$, 因 $b^{n-1} = (b^{2^jt})^{2^{s-j}}$ 对 $j = 0, 1, 2, \\cdots, s$ 成立, 所\n\n特殊的同余式\n\n以能够通过以 $b$ 为基的米勒检验的合数 $n$ 必然是以 $b$ 为基的伪素数. 通过这个观察, 可以导出以下定义."
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例6.15令 $n = 2047 = 23 \\cdot 89$, 那么 $2^{2046} = (2^{11})^{186} = (2048)^{186} \\equiv1 \\pmod{2047}$. 因此, 2047是以2为基的伪素数. 而 $2^{2046/2} = 2^{1023} = (2^{11})^{93} = (2048)^{93} \\equiv1 \\pmod{2047}$, 所以, 2047通过了以2为基的米勒检验.$\\blacktriangleleft$"
     },
     {
       "item_label": "例6.16",
       "ordinal_in_container": 9,
       "item_type": "example",
       "source_line_start": 215,
-      "source_line_end": 216,
-      "candidate_stem_md": "在例6.15中, 我们可以看到2047是以2为基的强伪素数. $\\blacktriangleleft$尽管强伪素数极其稀少, 但仍然有无穷多个. 下面的定理表明了以2为基的强伪素数有无穷多个.",
+      "source_line_end": 215,
+      "candidate_stem_md": "在例6.15中, 我们可以看到2047是以2为基的强伪素数. $\\blacktriangleleft$",
       "candidate_solution_md": "",
       "candidate_solution_kind": "example_walkthrough",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "例6.16在例6.15中, 我们可以看到2047是以2为基的强伪素数. $\\blacktriangleleft$尽管强伪素数极其稀少, 但仍然有无穷多个. 下面的定理表明了以2为基的强伪素数有无穷多个."
+      "raw_md": "例6.16在例6.15中, 我们可以看到2047是以2为基的强伪素数. $\\blacktriangleleft$"
     }
   ],
   "constraints": [

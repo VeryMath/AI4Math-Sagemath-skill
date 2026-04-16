@@ -58,32 +58,18 @@
       "ordinal_in_container": 4,
       "item_type": "programming",
       "source_line_start": 269,
-      "source_line_end": 269,
-      "candidate_stem_md": "实现在习题18中所讲述的门限方案.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "2. 实现在习题18中所讲述的门限方案."
-    },
-    {
-      "item_label": "9",
-      "ordinal_in_container": 5,
-      "item_type": "programming",
-      "source_line_start": 269,
       "source_line_end": 273,
-      "candidate_stem_md": "3原根的存在性\n\n在前面的章节已经证明每个素数都有一个原根. 而这一节将会确定所有存在原根的正整数. 首先证明每个奇素数的幂都有原根.模 $p^2$ 的原根, $p$ 为素数证明每个奇素数的幂都有原根的第一步是要证明每个奇素数的平方都有原根.定理9.9如果 $p$ 是一个奇素数且有原根 $r$, 那么 $r$ 或 $r+p$ 是模 $p^2$ 的一个原根.证明因为 $r$ 是模 $p$ 的一个原根, 因此有\n\n$$ \\text{ord}_pr = \\phi(p) = p -",
+      "candidate_stem_md": "实现在习题18中所讲述的门限方案.\n9.3原根的存在性\n\n在前面的章节已经证明每个素数都有一个原根. 而这一节将会确定所有存在原根的正整数. 首先证明每个奇素数的幂都有原根.模 $p^2$ 的原根, $p$ 为素数证明每个奇素数的幂都有原根的第一步是要证明每个奇素数的平方都有原根.定理9.9如果 $p$ 是一个奇素数且有原根 $r$, 那么 $r$ 或 $r+p$ 是模 $p^2$ 的一个原根.证明因为 $r$ 是模 $p$ 的一个原根, 因此有\n\n$$ \\text{ord}_pr = \\phi(p) = p -",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "9.3原根的存在性\n\n在前面的章节已经证明每个素数都有一个原根. 而这一节将会确定所有存在原根的正整数. 首先证明每个奇素数的幂都有原根.模 $p^2$ 的原根, $p$ 为素数证明每个奇素数的幂都有原根的第一步是要证明每个奇素数的平方都有原根.定理9.9如果 $p$ 是一个奇素数且有原根 $r$, 那么 $r$ 或 $r+p$ 是模 $p^2$ 的一个原根.证明因为 $r$ 是模 $p$ 的一个原根, 因此有\n\n$$ \\text{ord}_pr = \\phi(p) = p -"
+      "raw_md": "2. 实现在习题18中所讲述的门限方案.\n9.3原根的存在性\n\n在前面的章节已经证明每个素数都有一个原根. 而这一节将会确定所有存在原根的正整数. 首先证明每个奇素数的幂都有原根.模 $p^2$ 的原根, $p$ 为素数证明每个奇素数的幂都有原根的第一步是要证明每个奇素数的平方都有原根.定理9.9如果 $p$ 是一个奇素数且有原根 $r$, 那么 $r$ 或 $r+p$ 是模 $p^2$ 的一个原根.证明因为 $r$ 是模 $p$ 的一个原根, 因此有\n\n$$ \\text{ord}_pr = \\phi(p) = p -"
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 6,
+      "ordinal_in_container": 5,
       "item_type": "programming",
       "source_line_start": 273,
       "source_line_end": 291,
@@ -97,7 +83,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 7,
+      "ordinal_in_container": 6,
       "item_type": "programming",
       "source_line_start": 291,
       "source_line_end": 311,
@@ -111,7 +97,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 8,
+      "ordinal_in_container": 7,
       "item_type": "programming",
       "source_line_start": 311,
       "source_line_end": 361,
@@ -123,7 +109,7 @@
     },
     {
       "item_label": "3",
-      "ordinal_in_container": 9,
+      "ordinal_in_container": 8,
       "item_type": "programming",
       "source_line_start": 361,
       "source_line_end": 361,
@@ -137,7 +123,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 10,
+      "ordinal_in_container": 9,
       "item_type": "programming",
       "source_line_start": 361,
       "source_line_end": 363,
@@ -151,7 +137,7 @@
     },
     {
       "item_label": "3",
-      "ordinal_in_container": 11,
+      "ordinal_in_container": 10,
       "item_type": "programming",
       "source_line_start": 363,
       "source_line_end": 363,
@@ -165,7 +151,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 12,
+      "ordinal_in_container": 11,
       "item_type": "programming",
       "source_line_start": 363,
       "source_line_end": 389,
@@ -179,7 +165,7 @@
     },
     {
       "item_label": "3",
-      "ordinal_in_container": 13,
+      "ordinal_in_container": 12,
       "item_type": "programming",
       "source_line_start": 389,
       "source_line_end": 397,
@@ -191,7 +177,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 14,
+      "ordinal_in_container": 13,
       "item_type": "programming",
       "source_line_start": 397,
       "source_line_end": 439,
@@ -203,7 +189,7 @@
     },
     {
       "item_label": "8",
-      "ordinal_in_container": 15,
+      "ordinal_in_container": 14,
       "item_type": "programming",
       "source_line_start": 439,
       "source_line_end": 459,
@@ -217,7 +203,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 16,
+      "ordinal_in_container": 15,
       "item_type": "programming",
       "source_line_start": 459,
       "source_line_end": 526,

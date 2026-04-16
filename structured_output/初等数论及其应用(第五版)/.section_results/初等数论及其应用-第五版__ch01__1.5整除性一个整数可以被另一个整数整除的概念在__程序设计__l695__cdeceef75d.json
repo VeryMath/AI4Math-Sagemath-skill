@@ -1,0 +1,61 @@
+{
+  "container_uid": "初等数论及其应用-第五版__ch01__1.5整除性一个整数可以被另一个整数整除的概念在__程序设计__l695",
+  "section_flags": [],
+  "items": [
+    {
+      "item_type": "programming",
+      "item_label": "1",
+      "ordinal_in_container": 1,
+      "stem_md": "确定一个整数是否能被一个给定的整数整除.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 695,
+      "source_line_end": 695,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "2",
+      "ordinal_in_container": 2,
+      "stem_md": "求带余除法中的商和余数.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 695,
+      "source_line_end": 695,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "3",
+      "ordinal_in_container": 3,
+      "stem_md": "求在习题18中给出的特殊带余除法中的商, 余数和符号.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 695,
+      "source_line_end": 695,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    },
+    {
+      "item_type": "programming",
+      "item_label": "4",
+      "ordinal_in_container": 4,
+      "stem_md": "对给定的正整数 $n$, 计算习题41前的导言中定义的序列 $n$, $T(n)$, $T(T(n))$, $T(T(T(n)))$, $\\cdots$ 中的项.",
+      "solution_md": "",
+      "solution_kind": "solution",
+      "source_line_start": 695,
+      "source_line_end": 695,
+      "validation_flags": [
+        "missing_solution_text"
+      ]
+    }
+  ],
+  "agent_model": "gpt-5.4",
+  "agent_reasoning_effort": "medium",
+  "generated_at": "2026-04-16T13:09:57+00:00"
+}

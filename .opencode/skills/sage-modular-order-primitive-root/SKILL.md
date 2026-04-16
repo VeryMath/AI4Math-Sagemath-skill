@@ -1,6 +1,6 @@
 ---
 name: sage-modular-order-primitive-root
-description: Compute multiplicative orders and search for primitive roots modulo n. Use when the user asks for ord_n(a), primitive roots, or generator checks in modular arithmetic.
+description: Compute multiplicative orders and search for primitive roots modulo n. Use when the user asks for ord_n(a), primitive roots, or generic generator checks in modular arithmetic, not explicit index-table arithmetic.
 compatibility: opencode
 metadata:
   category: tool_contract
@@ -27,6 +27,11 @@ metadata:
 - The prompt asks whether an integer is a primitive root.
 - The prompt asks to find one primitive root modulo `n`.
 
+## Do not use
+
+- Do not use this skill when the prompt explicitly mentions an index table, 指数表, 指数系, or Chapter 9.4 index arithmetic; use `sage-index-arithmetic-discrete-log`.
+- Do not use this skill when the task is framed as “use a declared primitive-root base / index table to solve a congruence”; that also belongs to `sage-index-arithmetic-discrete-log`.
+
 ## Tool contract
 
 Invoke:
@@ -46,10 +51,21 @@ Invoke:
   - `mode = "discrete_log"`: `base`, `target`
   - `mode = "is_power_solution"`: `base`, `target`
   - `mode = "good_multiplier"`: none
+  - `mode = "order_product_lcm_claim"`: none
+  - `mode = "order_product_coprime_claim"`: none
+  - `mode = "order_power_division_claim"`: none
+  - `mode = "full_order_implies_prime_claim"`: none
+  - `mode = "primitive_root_criterion_prime_claim"`: none
 
 ## Expected output
 
 - Top-level output fields: `status`, `mode`, `order`, `has_primitive_root`, `primitive_root`, `diagnostics`, `reason`
+
+## Response requirements
+
+- Successful responses must give the final answer first, then include a runnable SageMath code block using the `sage` info string.
+- The SageMath code must use the concrete inputs from the problem and reproduce the same answer surfaced in the response.
+- Do not give prose-only reasoning or a bare conclusion without SageMath code.
 
 Canonical reject reasons:
 

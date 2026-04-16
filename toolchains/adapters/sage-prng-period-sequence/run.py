@@ -13,8 +13,11 @@ from toolchains.runtime.number_theory import (
     fibonacci_mod_sequence,
     lcg_sequence,
     middle_square_sequence,
+    multiplicative_order,
     solve_linear_congruence,
 )
+
+PURE_MULTIPLICATIVE_PERIOD_MAX_MODULUS = 100000
 
 
 def recover_lcg_parameters(modulus: int, x0: int, x2: int, x3: int) -> list[dict[str, int]]:
@@ -115,6 +118,18 @@ def handle(payload, diagnostics):
             return reject_result("invalid_generator_payload", diagnostics=diagnostics)
         sequence, period = iterate_until_repeat(seed % modulus, lambda value: pow(value, exponent, modulus), max_steps)
         return ok_result(mode=mode, modulus=modulus, exponent=exponent, seed=seed, sequence=sequence, period=period, diagnostics=diagnostics)
+    if mode == "pure_multiplicative_period":
+        try:
+            modulus = int(payload["modulus"])
+            multiplier = int(payload["multiplier"])
+        except (KeyError, TypeError, ValueError):
+            return reject_result("invalid_generator_payload", diagnostics=diagnostics)
+        if modulus <= 0:
+            return reject_result("invalid_generator_payload", diagnostics=diagnostics)
+        if modulus > PURE_MULTIPLICATIVE_PERIOD_MAX_MODULUS:
+            return reject_result("generator_modulus_too_large", diagnostics=diagnostics)
+        period = multiplicative_order(multiplier, modulus)
+        return ok_result(mode=mode, modulus=modulus, multiplier=multiplier, period=period, diagnostics=diagnostics)
     return reject_result("invalid_mode", diagnostics=diagnostics)
 
 

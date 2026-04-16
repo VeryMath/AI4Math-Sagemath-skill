@@ -25,6 +25,7 @@ metadata:
 - The prompt asks for a modular inverse or whether an inverse exists.
 - The prompt asks whether cancellation is valid modulo m.
 
+
 ## Tool contract
 
 Invoke:
@@ -35,11 +36,19 @@ Invoke:
 
 - Required inputs: `mode`, `a`, `modulus`
 - `mode = "inverse"`: compute invertibility and one inverse witness
+- `mode = "order_inverse_claim"`: theorem claim for the order of an inverse
+- `mode = "inverse_primitive_root_claim"`: theorem claim that the inverse of a primitive root is again a primitive root
 - `mode = "cancellation"`: additionally require `left`, `right`
 
 ## Expected output
 
 - Top-level fields include `status`, `mode`, `exists`, `inverse`, `gcd`, `claim`, `obligations_satisfied`, `counterexample_found`, `witness`, `reason`
+
+## Response requirements
+
+- Successful responses must give the final answer first, then include a runnable SageMath code block using the `sage` info string.
+- The SageMath code must use the concrete inputs from the problem and reproduce the same answer surfaced in the response.
+- Do not give prose-only reasoning or a bare conclusion without SageMath code.
 
 Canonical reject reasons:
 

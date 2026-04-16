@@ -1,0 +1,8 @@
+case_count: 3
+success_requires:
+- Single-factor and full-factorization modes return deterministic finite outputs.
+- Seed-comparison mode preserves the requested configuration order.
+reject_requires:
+- Malformed Pollard rho payloads are rejected.
+notes:
+- The trace mode is bounded and intentionally omits unbounded logs.

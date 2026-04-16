@@ -296,28 +296,14 @@
       "ordinal_in_container": 21,
       "item_type": "exercise",
       "source_line_start": 245,
-      "source_line_end": 245,
-      "candidate_stem_md": "证明:若 $n$ 是一个正整数且 $n \\equiv3 \\pmod4$,那么其米勒检验共需 $O((\\log_2n)^3)$ 次位运算.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "21. 证明:若 $n$ 是一个正整数且 $n \\equiv3 \\pmod4$,那么其米勒检验共需 $O((\\log_2n)^3)$ 次位运算."
-    },
-    {
-      "item_label": "6",
-      "ordinal_in_container": 22,
-      "item_type": "exercise",
-      "source_line_start": 245,
       "source_line_end": 246,
-      "candidate_stem_md": "2节计算和程序设计练习",
+      "candidate_stem_md": "证明:若 $n$ 是一个正整数且 $n \\equiv3 \\pmod4$,那么其米勒检验共需 $O((\\log_2n)^3)$ 次位运算.\n6.2节计算和程序设计练习",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "6.2节计算和程序设计练习"
+      "raw_md": "21. 证明:若 $n$ 是一个正整数且 $n \\equiv3 \\pmod4$,那么其米勒检验共需 $O((\\log_2n)^3)$ 次位运算.\n6.2节计算和程序设计练习"
     }
   ],
   "constraints": [

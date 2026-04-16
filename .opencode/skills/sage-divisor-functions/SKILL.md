@@ -25,6 +25,7 @@ metadata:
 - The prompt asks for the number of divisors or the sum of divisors.
 - The task uses Chapter 7 divisor-function formulas computationally.
 
+
 ## Tool contract
 
 Invoke:
@@ -38,6 +39,12 @@ Invoke:
 ## Expected output
 
 - Top-level output fields: `status`, `factorization`, `tau`, `sigma`, `diagnostics`, `reason`
+
+## Response requirements
+
+- Successful responses must give the final answer first, then include a runnable SageMath code block using the `sage` info string.
+- The SageMath code must use the concrete inputs from the problem and reproduce the same answer surfaced in the response.
+- Do not give prose-only reasoning or a bare conclusion without SageMath code.
 
 Canonical reject reasons:
 

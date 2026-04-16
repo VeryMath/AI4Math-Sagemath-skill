@@ -1,0 +1,8 @@
+case_count: 4
+success_requires:
+- Fibonacci and Lucas values are exact and stable.
+- Identity-check mode returns deterministic boolean/witness data instead of prose.
+reject_requires:
+- Malformed Fibonacci/Lucas payloads are rejected.
+notes:
+- The family intentionally covers only a small fixed identity set in phase 1.
