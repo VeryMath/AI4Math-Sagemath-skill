@@ -86,32 +86,18 @@
       "ordinal_in_container": 6,
       "item_type": "exercise",
       "source_line_start": 1019,
-      "source_line_end": 1019,
-      "candidate_stem_md": "庞特素性检验法.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "4. 庞特素性检验法."
-    },
-    {
-      "item_label": "9",
-      "ordinal_in_container": 7,
-      "item_type": "exercise",
-      "source_line_start": 1019,
       "source_line_end": 1083,
-      "candidate_stem_md": "6通用指数\n\n假设正整数 $n$ 的素幂因子分解为\n\n$$n=p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n如果整数 $a$ 与 $n$ 互素, 则由欧拉定理得\n\n$$a^{\\phi(p^t)} \\equiv1(\\bmodp^t),$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中出现过的素数幂. 仿照定理9.13的证明, 设\n\n第9章\n\n$$U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})],$$\n\n即整数 $\\phi(p_i^{t_i})$ ($i=1, 2, \\cdots, m$) 的最小公倍数. 因为\n\n$$\\phi(p_i^{t_i}) \\mid U$$\n\n对 $i=1, 2, \\cdots, m$ 成立, 由定理9.1得\n\n$$a^U \\equiv1 \\pmod{p_i^{t_i}}$$\n\n对 $i=1, 2, \\cdots, m$ 成立. 因此, 再由推论4.8.1得\n\n$$a^U \\equiv1 \\pmodn.$$\n\n因此我们引入了下面的定义.定义正整数 $n$ 的通用指数是一个正整数 $U$ 使得\n\n$$a^U \\equiv1 \\pmodn$$\n\n对所有与 $n$ 互素的整数 $a$ 都成立.例9.26由于600的素因子分解为 $2^3 \\cdot 3 \\cdot 5^2$, 所以600的一个通用指数为 $U = [\\phi(2^3), \\phi(3), \\phi(5^2)] = [4, 2, 20] = 20$.由欧拉定理知 $\\phi(n)$ 是一个通用指数. 正如我们已经证明的, 整数 $U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})]$ 也是 $n = p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}$ 的一个通用指数. 但是我们感兴趣的只是 $n$ 的最小通用指数.定义正整数 $n$ 最小的那个通用指数称为 $n$ 的最小通用指数, 记作 $\\lambda(n)$.下面基于 $n$ 的素幂因子分解式来确定最小通用指数 $\\lambda(n)$ 的公式.首先, 如果 $n$ 有一个原根, 则 $\\lambda(n) = \\phi(n)$. 因为奇素数的幂都有原根, 故得\n\n$$\\lambda(p^t) = \\phi(p^t),$$\n\n其中 $p$ 是一个奇素数且 $t$ 是一个正整数. 类似地, 有 $\\lambda(2) = \\phi(2) = 1$ 和 $\\lambda(4) = \\phi(4) = 2$, 因为2和4都有原根. 另一方面, 如果 $t \\geqslant 3$, 则由定理9.11知\n\n$$a^{2^{t-2}} \\equiv1 \\pmod{2^t}$$\n\n且有 $\\text{ord}_{2^t} 5 = 2^{t-2}$, 因此如果 $t \\geqslant 3$, $\\lambda(2^t) = 2^{t-2}$.当 $n$ 是一个素数的幂时, $\\lambda(n)$ 的公式已经找到. 下面对任意的正整数 $n$ 给出它的公式.定理9.22假设正整数 $n$ 的素幂因子分解为\n\n$$n = 2^{t_0} p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n则 $n$ 的最小通用指数由下式给出:\n\n$$\\lambda(n) = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\cdots, \\phi(p_m^{t_m})].$$\n\n特别地, 存在一个整数 $a$ 满足 $\\text{ord}_na = \\lambda(n)$, 为一个整数对模 $n$ 最大可能的阶.证明设整数 $a$ 满足 $(a, n) = 1$. 为方便起见, 记\n\n$$M = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})].$$\n\n因为 $M$ 被整数 $\\lambda(2^{t_0})$, $\\phi(p_1^{t_1}) = \\lambda(p_1^{t_1})$, $\\phi(p_2^{t_2}) = \\lambda(p_2^{t_2})$, $\\cdots$, $\\phi(p_m^{t_m}) = \\lambda(p_m^{t_m})$ 整除, 且 $a^{\\lambda(p^t)} \\equiv1 \\pmod{p^t}$ 对 $n$ 的素因子分解中出现的素数的幂都成立, 故\n\n$$a^M \\equiv1 \\pmod{p^t},$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中的素数的幂.\n\n原根\n\n因此,由推论4.8.1就得\n\n$$a^M \\equiv1 (\\bmodn).$$\n\n最后一个同余式表明 $M$ 是一个通用指数. 还要证明 $M$ 是最小的那个通用指数. 为了做到这一步,需要找到一个整数 $a$,使得没有比 $M$ 更小的幂次数满足 $a$ 的幂模 $n$ 同余于",
+      "candidate_stem_md": "庞特素性检验法.\n9.6通用指数\n\n假设正整数 $n$ 的素幂因子分解为\n\n$$n=p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n如果整数 $a$ 与 $n$ 互素, 则由欧拉定理得\n\n$$a^{\\phi(p^t)} \\equiv1(\\bmodp^t),$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中出现过的素数幂. 仿照定理9.13的证明, 设\n\n第9章\n\n$$U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})],$$\n\n即整数 $\\phi(p_i^{t_i})$ ($i=1, 2, \\cdots, m$) 的最小公倍数. 因为\n\n$$\\phi(p_i^{t_i}) \\mid U$$\n\n对 $i=1, 2, \\cdots, m$ 成立, 由定理9.1得\n\n$$a^U \\equiv1 \\pmod{p_i^{t_i}}$$\n\n对 $i=1, 2, \\cdots, m$ 成立. 因此, 再由推论4.8.1得\n\n$$a^U \\equiv1 \\pmodn.$$\n\n因此我们引入了下面的定义.定义正整数 $n$ 的通用指数是一个正整数 $U$ 使得\n\n$$a^U \\equiv1 \\pmodn$$\n\n对所有与 $n$ 互素的整数 $a$ 都成立.例9.26由于600的素因子分解为 $2^3 \\cdot 3 \\cdot 5^2$, 所以600的一个通用指数为 $U = [\\phi(2^3), \\phi(3), \\phi(5^2)] = [4, 2, 20] = 20$.由欧拉定理知 $\\phi(n)$ 是一个通用指数. 正如我们已经证明的, 整数 $U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})]$ 也是 $n = p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}$ 的一个通用指数. 但是我们感兴趣的只是 $n$ 的最小通用指数.定义正整数 $n$ 最小的那个通用指数称为 $n$ 的最小通用指数, 记作 $\\lambda(n)$.下面基于 $n$ 的素幂因子分解式来确定最小通用指数 $\\lambda(n)$ 的公式.首先, 如果 $n$ 有一个原根, 则 $\\lambda(n) = \\phi(n)$. 因为奇素数的幂都有原根, 故得\n\n$$\\lambda(p^t) = \\phi(p^t),$$\n\n其中 $p$ 是一个奇素数且 $t$ 是一个正整数. 类似地, 有 $\\lambda(2) = \\phi(2) = 1$ 和 $\\lambda(4) = \\phi(4) = 2$, 因为2和4都有原根. 另一方面, 如果 $t \\geqslant 3$, 则由定理9.11知\n\n$$a^{2^{t-2}} \\equiv1 \\pmod{2^t}$$\n\n且有 $\\text{ord}_{2^t} 5 = 2^{t-2}$, 因此如果 $t \\geqslant 3$, $\\lambda(2^t) = 2^{t-2}$.当 $n$ 是一个素数的幂时, $\\lambda(n)$ 的公式已经找到. 下面对任意的正整数 $n$ 给出它的公式.定理9.22假设正整数 $n$ 的素幂因子分解为\n\n$$n = 2^{t_0} p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n则 $n$ 的最小通用指数由下式给出:\n\n$$\\lambda(n) = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\cdots, \\phi(p_m^{t_m})].$$\n\n特别地, 存在一个整数 $a$ 满足 $\\text{ord}_na = \\lambda(n)$, 为一个整数对模 $n$ 最大可能的阶.证明设整数 $a$ 满足 $(a, n) = 1$. 为方便起见, 记\n\n$$M = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})].$$\n\n因为 $M$ 被整数 $\\lambda(2^{t_0})$, $\\phi(p_1^{t_1}) = \\lambda(p_1^{t_1})$, $\\phi(p_2^{t_2}) = \\lambda(p_2^{t_2})$, $\\cdots$, $\\phi(p_m^{t_m}) = \\lambda(p_m^{t_m})$ 整除, 且 $a^{\\lambda(p^t)} \\equiv1 \\pmod{p^t}$ 对 $n$ 的素因子分解中出现的素数的幂都成立, 故\n\n$$a^M \\equiv1 \\pmod{p^t},$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中的素数的幂.\n\n原根\n\n因此,由推论4.8.1就得\n\n$$a^M \\equiv1 (\\bmodn).$$\n\n最后一个同余式表明 $M$ 是一个通用指数. 还要证明 $M$ 是最小的那个通用指数. 为了做到这一步,需要找到一个整数 $a$,使得没有比 $M$ 更小的幂次数满足 $a$ 的幂模 $n$ 同余于",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "9.6通用指数\n\n假设正整数 $n$ 的素幂因子分解为\n\n$$n=p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n如果整数 $a$ 与 $n$ 互素, 则由欧拉定理得\n\n$$a^{\\phi(p^t)} \\equiv1(\\bmodp^t),$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中出现过的素数幂. 仿照定理9.13的证明, 设\n\n第9章\n\n$$U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})],$$\n\n即整数 $\\phi(p_i^{t_i})$ ($i=1, 2, \\cdots, m$) 的最小公倍数. 因为\n\n$$\\phi(p_i^{t_i}) \\mid U$$\n\n对 $i=1, 2, \\cdots, m$ 成立, 由定理9.1得\n\n$$a^U \\equiv1 \\pmod{p_i^{t_i}}$$\n\n对 $i=1, 2, \\cdots, m$ 成立. 因此, 再由推论4.8.1得\n\n$$a^U \\equiv1 \\pmodn.$$\n\n因此我们引入了下面的定义.定义正整数 $n$ 的通用指数是一个正整数 $U$ 使得\n\n$$a^U \\equiv1 \\pmodn$$\n\n对所有与 $n$ 互素的整数 $a$ 都成立.例9.26由于600的素因子分解为 $2^3 \\cdot 3 \\cdot 5^2$, 所以600的一个通用指数为 $U = [\\phi(2^3), \\phi(3), \\phi(5^2)] = [4, 2, 20] = 20$.由欧拉定理知 $\\phi(n)$ 是一个通用指数. 正如我们已经证明的, 整数 $U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})]$ 也是 $n = p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}$ 的一个通用指数. 但是我们感兴趣的只是 $n$ 的最小通用指数.定义正整数 $n$ 最小的那个通用指数称为 $n$ 的最小通用指数, 记作 $\\lambda(n)$.下面基于 $n$ 的素幂因子分解式来确定最小通用指数 $\\lambda(n)$ 的公式.首先, 如果 $n$ 有一个原根, 则 $\\lambda(n) = \\phi(n)$. 因为奇素数的幂都有原根, 故得\n\n$$\\lambda(p^t) = \\phi(p^t),$$\n\n其中 $p$ 是一个奇素数且 $t$ 是一个正整数. 类似地, 有 $\\lambda(2) = \\phi(2) = 1$ 和 $\\lambda(4) = \\phi(4) = 2$, 因为2和4都有原根. 另一方面, 如果 $t \\geqslant 3$, 则由定理9.11知\n\n$$a^{2^{t-2}} \\equiv1 \\pmod{2^t}$$\n\n且有 $\\text{ord}_{2^t} 5 = 2^{t-2}$, 因此如果 $t \\geqslant 3$, $\\lambda(2^t) = 2^{t-2}$.当 $n$ 是一个素数的幂时, $\\lambda(n)$ 的公式已经找到. 下面对任意的正整数 $n$ 给出它的公式.定理9.22假设正整数 $n$ 的素幂因子分解为\n\n$$n = 2^{t_0} p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n则 $n$ 的最小通用指数由下式给出:\n\n$$\\lambda(n) = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\cdots, \\phi(p_m^{t_m})].$$\n\n特别地, 存在一个整数 $a$ 满足 $\\text{ord}_na = \\lambda(n)$, 为一个整数对模 $n$ 最大可能的阶.证明设整数 $a$ 满足 $(a, n) = 1$. 为方便起见, 记\n\n$$M = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})].$$\n\n因为 $M$ 被整数 $\\lambda(2^{t_0})$, $\\phi(p_1^{t_1}) = \\lambda(p_1^{t_1})$, $\\phi(p_2^{t_2}) = \\lambda(p_2^{t_2})$, $\\cdots$, $\\phi(p_m^{t_m}) = \\lambda(p_m^{t_m})$ 整除, 且 $a^{\\lambda(p^t)} \\equiv1 \\pmod{p^t}$ 对 $n$ 的素因子分解中出现的素数的幂都成立, 故\n\n$$a^M \\equiv1 \\pmod{p^t},$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中的素数的幂.\n\n原根\n\n因此,由推论4.8.1就得\n\n$$a^M \\equiv1 (\\bmodn).$$\n\n最后一个同余式表明 $M$ 是一个通用指数. 还要证明 $M$ 是最小的那个通用指数. 为了做到这一步,需要找到一个整数 $a$,使得没有比 $M$ 更小的幂次数满足 $a$ 的幂模 $n$ 同余于"
+      "raw_md": "4. 庞特素性检验法.\n9.6通用指数\n\n假设正整数 $n$ 的素幂因子分解为\n\n$$n=p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n如果整数 $a$ 与 $n$ 互素, 则由欧拉定理得\n\n$$a^{\\phi(p^t)} \\equiv1(\\bmodp^t),$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中出现过的素数幂. 仿照定理9.13的证明, 设\n\n第9章\n\n$$U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})],$$\n\n即整数 $\\phi(p_i^{t_i})$ ($i=1, 2, \\cdots, m$) 的最小公倍数. 因为\n\n$$\\phi(p_i^{t_i}) \\mid U$$\n\n对 $i=1, 2, \\cdots, m$ 成立, 由定理9.1得\n\n$$a^U \\equiv1 \\pmod{p_i^{t_i}}$$\n\n对 $i=1, 2, \\cdots, m$ 成立. 因此, 再由推论4.8.1得\n\n$$a^U \\equiv1 \\pmodn.$$\n\n因此我们引入了下面的定义.定义正整数 $n$ 的通用指数是一个正整数 $U$ 使得\n\n$$a^U \\equiv1 \\pmodn$$\n\n对所有与 $n$ 互素的整数 $a$ 都成立.例9.26由于600的素因子分解为 $2^3 \\cdot 3 \\cdot 5^2$, 所以600的一个通用指数为 $U = [\\phi(2^3), \\phi(3), \\phi(5^2)] = [4, 2, 20] = 20$.由欧拉定理知 $\\phi(n)$ 是一个通用指数. 正如我们已经证明的, 整数 $U = [\\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})]$ 也是 $n = p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}$ 的一个通用指数. 但是我们感兴趣的只是 $n$ 的最小通用指数.定义正整数 $n$ 最小的那个通用指数称为 $n$ 的最小通用指数, 记作 $\\lambda(n)$.下面基于 $n$ 的素幂因子分解式来确定最小通用指数 $\\lambda(n)$ 的公式.首先, 如果 $n$ 有一个原根, 则 $\\lambda(n) = \\phi(n)$. 因为奇素数的幂都有原根, 故得\n\n$$\\lambda(p^t) = \\phi(p^t),$$\n\n其中 $p$ 是一个奇素数且 $t$ 是一个正整数. 类似地, 有 $\\lambda(2) = \\phi(2) = 1$ 和 $\\lambda(4) = \\phi(4) = 2$, 因为2和4都有原根. 另一方面, 如果 $t \\geqslant 3$, 则由定理9.11知\n\n$$a^{2^{t-2}} \\equiv1 \\pmod{2^t}$$\n\n且有 $\\text{ord}_{2^t} 5 = 2^{t-2}$, 因此如果 $t \\geqslant 3$, $\\lambda(2^t) = 2^{t-2}$.当 $n$ 是一个素数的幂时, $\\lambda(n)$ 的公式已经找到. 下面对任意的正整数 $n$ 给出它的公式.定理9.22假设正整数 $n$ 的素幂因子分解为\n\n$$n = 2^{t_0} p_1^{t_1} p_2^{t_2} \\cdotsp_m^{t_m}.$$\n\n则 $n$ 的最小通用指数由下式给出:\n\n$$\\lambda(n) = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\cdots, \\phi(p_m^{t_m})].$$\n\n特别地, 存在一个整数 $a$ 满足 $\\text{ord}_na = \\lambda(n)$, 为一个整数对模 $n$ 最大可能的阶.证明设整数 $a$ 满足 $(a, n) = 1$. 为方便起见, 记\n\n$$M = [\\lambda(2^{t_0}), \\phi(p_1^{t_1}), \\phi(p_2^{t_2}), \\cdots, \\phi(p_m^{t_m})].$$\n\n因为 $M$ 被整数 $\\lambda(2^{t_0})$, $\\phi(p_1^{t_1}) = \\lambda(p_1^{t_1})$, $\\phi(p_2^{t_2}) = \\lambda(p_2^{t_2})$, $\\cdots$, $\\phi(p_m^{t_m}) = \\lambda(p_m^{t_m})$ 整除, 且 $a^{\\lambda(p^t)} \\equiv1 \\pmod{p^t}$ 对 $n$ 的素因子分解中出现的素数的幂都成立, 故\n\n$$a^M \\equiv1 \\pmod{p^t},$$\n\n其中 $p^t$ 是 $n$ 的素因子分解中的素数的幂.\n\n原根\n\n因此,由推论4.8.1就得\n\n$$a^M \\equiv1 (\\bmodn).$$\n\n最后一个同余式表明 $M$ 是一个通用指数. 还要证明 $M$ 是最小的那个通用指数. 为了做到这一步,需要找到一个整数 $a$,使得没有比 $M$ 更小的幂次数满足 $a$ 的幂模 $n$ 同余于"
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 8,
+      "ordinal_in_container": 7,
       "item_type": "exercise",
       "source_line_start": 1083,
       "source_line_end": 1119,
@@ -125,7 +111,7 @@
     },
     {
       "item_label": "4",
-      "ordinal_in_container": 9,
+      "ordinal_in_container": 8,
       "item_type": "exercise",
       "source_line_start": 1119,
       "source_line_end": 1119,
@@ -139,7 +125,7 @@
     },
     {
       "item_label": "9",
-      "ordinal_in_container": 10,
+      "ordinal_in_container": 9,
       "item_type": "exercise",
       "source_line_start": 1119,
       "source_line_end": 1131,
@@ -153,7 +139,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 11,
+      "ordinal_in_container": 10,
       "item_type": "exercise",
       "source_line_start": 1131,
       "source_line_end": 1133,
@@ -167,7 +153,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 12,
+      "ordinal_in_container": 11,
       "item_type": "exercise",
       "source_line_start": 1133,
       "source_line_end": 1147,
@@ -179,7 +165,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 13,
+      "ordinal_in_container": 12,
       "item_type": "exercise",
       "source_line_start": 1147,
       "source_line_end": 1153,
@@ -193,7 +179,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 14,
+      "ordinal_in_container": 13,
       "item_type": "exercise",
       "source_line_start": 1153,
       "source_line_end": 1161,
@@ -205,7 +191,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 15,
+      "ordinal_in_container": 14,
       "item_type": "exercise",
       "source_line_start": 1161,
       "source_line_end": 1163,
@@ -219,7 +205,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 16,
+      "ordinal_in_container": 15,
       "item_type": "exercise",
       "source_line_start": 1163,
       "source_line_end": 1164,

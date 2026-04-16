@@ -1,9 +1,9 @@
 {
   "container_uid": "初等数论及其应用-第五版__ch03__3.2素数的分布__程序设计__l402",
   "section_flags": [
-    "non_item_general_text_discarded",
-    "ocr_merged_heading_after_item_2",
-    "possible_missing_item_3_due_to_ocr_merge",
+    "dropped_non_item_text",
+    "dropped_next_subsection_content",
+    "contains_page_headers_or_running_headers",
     "item_count_differs_from_candidates"
   ],
   "items": [
@@ -30,11 +30,12 @@
       "source_line_start": 405,
       "source_line_end": 405,
       "validation_flags": [
-        "missing_solution_text"
+        "missing_solution_text",
+        "ocr_runon_with_next_heading"
       ]
     }
   ],
   "agent_model": "gpt-5.4",
   "agent_reasoning_effort": "medium",
-  "generated_at": "2026-04-14T06:56:33+00:00"
+  "generated_at": "2026-04-16T09:04:33+00:00"
 }

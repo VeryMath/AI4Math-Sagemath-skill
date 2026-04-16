@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -16,6 +17,30 @@ from toolchains.runtime.number_theory import (
     e_continued_fraction_terms,
 )
 from toolchains.runtime.sage_support import runtime_diagnostics, sage_continued_fraction_rational
+
+
+def periodic_sqrt_continued_fraction(d: int) -> dict[str, object] | None:
+    if d <= 0 or int(math.isqrt(d)) ** 2 == d:
+        return None
+    a0 = int(math.isqrt(d))
+    m = 0
+    q = 1
+    a = a0
+    period: list[int] = []
+    while True:
+        m = q * a - m
+        q = (d - m * m) // q
+        a = (a0 + m) // q
+        period.append(a)
+        if a == 2 * a0:
+            break
+    parts = [a0, *period, *period]
+    return {
+        "a0": a0,
+        "period": period,
+        "partial_quotients": parts,
+        "convergents": convergents(parts),
+    }
 
 
 def handle(payload, diagnostics):
@@ -63,6 +88,16 @@ def handle(payload, diagnostics):
             best_approximation=best_rational_approximation_for_bound(parts, max_denominator),
             diagnostics=diagnostics,
         )
+    if mode == "quadratic_irrational":
+        try:
+            d = int(payload["d"])
+        except (KeyError, TypeError, ValueError):
+            return reject_result("invalid_quadratic_irrational", diagnostics=diagnostics)
+        result = periodic_sqrt_continued_fraction(d)
+        if result is None:
+            return reject_result("invalid_quadratic_irrational", diagnostics=diagnostics)
+        diagnostics = runtime_diagnostics(diagnostics, using_sage=False)
+        return ok_result(mode=mode, d=d, diagnostics=diagnostics, **result)
     return reject_result("invalid_mode", diagnostics=diagnostics)
 
 

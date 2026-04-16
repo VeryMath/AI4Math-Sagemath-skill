@@ -394,32 +394,18 @@
       "ordinal_in_container": 28,
       "item_type": "exercise",
       "source_line_start": 625,
-      "source_line_end": 625,
-      "candidate_stem_md": "假设 $a, b$ 是两个整数数且 $a \\geqslant b$. 令 $q_i$ 和 $r_i$ $(i = 1, 2, \\cdots, n)$ 是欧几里得算法中各步的余数和商,其中 $r_n$ 是最后一个非零余数. 令 $Q_i = \\begin{pmatrix} q_i & 1 \\\\ 1 & 0 \\end{pmatrix}$ 和 $Q = \\prod_{i=0}^nQ_i$. 证明 $\\begin{pmatrix} a \\\\ b \\end{pmatrix} = Q \\begin{pmatrix} r_n \\\\ 0 \\end{pmatrix}$.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "25. 假设 $a, b$ 是两个整数数且 $a \\geqslant b$. 令 $q_i$ 和 $r_i$ $(i = 1, 2, \\cdots, n)$ 是欧几里得算法中各步的余数和商,其中 $r_n$ 是最后一个非零余数. 令 $Q_i = \\begin{pmatrix} q_i & 1 \\\\ 1 & 0 \\end{pmatrix}$ 和 $Q = \\prod_{i=0}^nQ_i$. 证明 $\\begin{pmatrix} a \\\\ b \\end{pmatrix} = Q \\begin{pmatrix} r_n \\\\ 0 \\end{pmatrix}$."
-    },
-    {
-      "item_label": "3",
-      "ordinal_in_container": 29,
-      "item_type": "exercise",
-      "source_line_start": 625,
       "source_line_end": 628,
-      "candidate_stem_md": "4节计算和程序设计练习计算和研究\n\n用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.",
+      "candidate_stem_md": "假设 $a, b$ 是两个整数数且 $a \\geqslant b$. 令 $q_i$ 和 $r_i$ $(i = 1, 2, \\cdots, n)$ 是欧几里得算法中各步的余数和商,其中 $r_n$ 是最后一个非零余数. 令 $Q_i = \\begin{pmatrix} q_i & 1 \\\\ 1 & 0 \\end{pmatrix}$ 和 $Q = \\prod_{i=0}^nQ_i$. 证明 $\\begin{pmatrix} a \\\\ b \\end{pmatrix} = Q \\begin{pmatrix} r_n \\\\ 0 \\end{pmatrix}$.\n3.4节计算和程序设计练习计算和研究\n\n用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究.",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "3.4节计算和程序设计练习计算和研究\n\n用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究."
+      "raw_md": "25. 假设 $a, b$ 是两个整数数且 $a \\geqslant b$. 令 $q_i$ 和 $r_i$ $(i = 1, 2, \\cdots, n)$ 是欧几里得算法中各步的余数和商,其中 $r_n$ 是最后一个非零余数. 令 $Q_i = \\begin{pmatrix} q_i & 1 \\\\ 1 & 0 \\end{pmatrix}$ 和 $Q = \\prod_{i=0}^nQ_i$. 证明 $\\begin{pmatrix} a \\\\ b \\end{pmatrix} = Q \\begin{pmatrix} r_n \\\\ 0 \\end{pmatrix}$.\n3.4节计算和程序设计练习计算和研究\n\n用Maple或Mathematica之类的计算程序,或你所编写的程序来进行下面的计算和研究."
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 30,
+      "ordinal_in_container": 29,
       "item_type": "exercise",
       "source_line_start": 629,
       "source_line_end": 629,
@@ -433,7 +419,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 31,
+      "ordinal_in_container": 30,
       "item_type": "exercise",
       "source_line_start": 629,
       "source_line_end": 629,
@@ -447,7 +433,7 @@
     },
     {
       "item_label": "3",
-      "ordinal_in_container": 32,
+      "ordinal_in_container": 31,
       "item_type": "exercise",
       "source_line_start": 629,
       "source_line_end": 629,
@@ -461,7 +447,7 @@
     },
     {
       "item_label": "4",
-      "ordinal_in_container": 33,
+      "ordinal_in_container": 32,
       "item_type": "exercise",
       "source_line_start": 629,
       "source_line_end": 632,
@@ -475,7 +461,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 34,
+      "ordinal_in_container": 33,
       "item_type": "exercise",
       "source_line_start": 633,
       "source_line_end": 633,
@@ -489,7 +475,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 35,
+      "ordinal_in_container": 34,
       "item_type": "exercise",
       "source_line_start": 633,
       "source_line_end": 633,
@@ -503,7 +489,7 @@
     },
     {
       "item_label": "3",
-      "ordinal_in_container": 36,
+      "ordinal_in_container": 35,
       "item_type": "exercise",
       "source_line_start": 633,
       "source_line_end": 633,
@@ -517,7 +503,7 @@
     },
     {
       "item_label": "4",
-      "ordinal_in_container": 37,
+      "ordinal_in_container": 36,
       "item_type": "exercise",
       "source_line_start": 633,
       "source_line_end": 633,
@@ -531,7 +517,7 @@
     },
     {
       "item_label": "5",
-      "ordinal_in_container": 38,
+      "ordinal_in_container": 37,
       "item_type": "exercise",
       "source_line_start": 633,
       "source_line_end": 633,
@@ -545,7 +531,7 @@
     },
     {
       "item_label": "6",
-      "ordinal_in_container": 39,
+      "ordinal_in_container": 38,
       "item_type": "exercise",
       "source_line_start": 633,
       "source_line_end": 633,
@@ -559,7 +545,7 @@
     },
     {
       "item_label": "7",
-      "ordinal_in_container": 40,
+      "ordinal_in_container": 39,
       "item_type": "exercise",
       "source_line_start": 633,
       "source_line_end": 645,
@@ -573,7 +559,7 @@
     },
     {
       "item_label": "13",
-      "ordinal_in_container": 41,
+      "ordinal_in_container": 40,
       "item_type": "exercise",
       "source_line_start": 645,
       "source_line_end": 691,
@@ -585,7 +571,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 42,
+      "ordinal_in_container": 41,
       "item_type": "exercise",
       "source_line_start": 691,
       "source_line_end": 695,
@@ -599,7 +585,7 @@
     },
     {
       "item_label": "0",
-      "ordinal_in_container": 43,
+      "ordinal_in_container": 42,
       "item_type": "exercise",
       "source_line_start": 695,
       "source_line_end": 707,
@@ -613,7 +599,7 @@
     },
     {
       "item_label": "0",
-      "ordinal_in_container": 44,
+      "ordinal_in_container": 43,
       "item_type": "exercise",
       "source_line_start": 707,
       "source_line_end": 743,
@@ -627,7 +613,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 45,
+      "ordinal_in_container": 44,
       "item_type": "exercise",
       "source_line_start": 743,
       "source_line_end": 749,
@@ -641,7 +627,7 @@
     },
     {
       "item_label": "3",
-      "ordinal_in_container": 46,
+      "ordinal_in_container": 45,
       "item_type": "exercise",
       "source_line_start": 749,
       "source_line_end": 782,

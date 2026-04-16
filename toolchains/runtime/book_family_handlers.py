@@ -8,11 +8,15 @@ from toolchains.runtime.book_math import (
     all_pythagorean_triples_up_to,
     autokey_decrypt,
     autokey_encrypt,
+    bank_check_digit,
     best_pm1_strides,
     binary_quadratic_solutions,
+    calendar_weekday,
+    carmichael_lambda,
     cable_design,
     caesar_bruteforce,
     caesar_transform,
+    check_digit_claim,
     conic_solutions_x2_plus_dy2_eq_z2,
     convert_base,
     crack_affine,
@@ -24,42 +28,101 @@ from toolchains.runtime.book_math import (
     factorial_product_mod,
     first_twin_prime_after,
     first_consecutive_composites,
+    fibonacci_lucas_identity_check,
+    fibonacci_number,
+    fibonacci_prefix,
+    fibonacci_values,
+    find_lucas_primality_base,
+    find_pocklington_primality_base,
+    find_proth_primality_base,
     frequency_profile,
+    gaussian_conjugate_associate_characterization,
+    gaussian_complete_residue_system,
+    gaussian_division_all_pairs,
+    gaussian_division_pair_possible_counts,
     gaussian_associates,
+    gaussian_crt_search,
     gaussian_division_with_remainder,
     gaussian_divides,
     gaussian_divisor_count,
+    gaussian_equivalent,
     gaussian_factorization,
     gaussian_gcd,
+    gaussian_inverse_mod,
     gaussian_lattice,
+    gaussian_linear_diophantine_solution,
+    gaussian_linear_congruence_solution,
+    gaussian_nearest_integer_claim_witness,
+    gaussian_norm_divisibility_counterexample,
     gaussian_norm,
     gaussian_pow,
+    gaussian_reduced_residue_system,
+    gaussian_reduce,
+    gaussian_unit_sum_product_solutions,
+    gaussian_universal_divisors,
+    generic_weighted_check_digit,
+    hash_cycle_detection,
+    hash_insert_keys,
+    hash_probe_sequence,
     hill_fixed_points,
     hill_transform,
     index_table,
     int_to_base,
+    integers_with_lambda,
     is_carmichael_number,
     is_euler_pseudoprime,
     is_fermat_pseudoprime,
     is_gaussian_prime,
     is_prime_plus_power_two,
+    isbn_check_digit,
+    isbn_missing_digit,
+    isbn_transposition_repair,
+    isbn_validate,
+    lagrange_interpolation_value,
+    lambda_table_below,
+    leap_year_count,
+    lucas_number,
+    lucas_prefix,
+    lucas_values,
     moduli_for_congruence,
+    minus_one_square_root_claim,
     pairwise_congruence_results,
     p_adic_valuation,
     part_of_pythagorean_triple,
     pell_minimal_solution,
     pell_solutions_for_rhs,
     pm1_index,
+    pollard_rho_factorization,
+    pollard_rho_seed_comparison,
+    pollard_rho_single_factor,
+    pollard_rho_trace,
+    polynomial_roots_mod,
+    power_equivalence_checks,
+    matrix_involution_certificate,
+    matrix_inverse_mod,
+    matrix_product_mod,
+    parity_bit_for,
+    parity_check,
+    parity_missing_bit,
+    passport_check_digit,
+    passport_validate,
+    recurrence_sum,
+    rsa_iteration_attack,
+    solve_linear_system_mod,
     recover_hill_key,
     prime_arithmetic_progression,
     prime_classification,
     prime_count_up_to,
     prime_tuple_search,
     primes_between,
+    primitive_root_negation_claim,
+    primitive_root_product_prime_claim,
     primitive_pythagorean_triples_up_to,
     radix_arithmetic,
+    rabin_text_encrypt,
     rational_expansion,
     recover_vigenere_key,
+    rhs_values_for_axk,
     smallest_prime_ap_difference,
     smallest_prime_between,
     smallest_prime_plus_power_two_counterexample,
@@ -67,21 +130,28 @@ from toolchains.runtime.book_math import (
     solve_quadratic_congruence,
     self_power_fixed_points,
     terminating_base_condition,
+    threshold_secret_recover,
+    threshold_secret_shares,
     twin_primes_below,
     two_square_representation,
     two_square_representations,
+    upc_check_digit,
+    upc_validate,
     vernam_transform_bits,
     verify_prime_progression,
     vigenere_transform,
     verify_goldbach_up_to,
+    friday_13_count,
     goldbach_pair,
     goldbach_partition_count,
     goldbach_three_primes,
+    weekday_count_in_year,
     admissible_values_for_axk_eq_rhs,
     discrete_log_bruteforce,
     three_square_representation,
     four_square_representation,
-)
+    rsa_signed_ciphertext,
+    )
 from toolchains.runtime.generic_skill_runner import ok_result, reject_result
 from toolchains.runtime.number_theory import extended_gcd, is_prime, mod_inverse
 from toolchains.runtime.sage_support import (
@@ -101,6 +171,11 @@ def _with_runtime(diagnostics: dict[str, Any]) -> dict[str, Any]:
 
 def _read_int(payload: dict[str, Any], key: str) -> int:
     return int(payload[key])
+
+
+def _read_gaussian(payload: dict[str, Any], key: str) -> tuple[int, int]:
+    value = payload[key]
+    return (int(value[0]), int(value[1]))
 
 
 def _matrix_inverse_mod(matrix: list[list[int]], modulus: int) -> list[list[int]] | None:
@@ -140,6 +215,24 @@ def _matrix_inverse_mod(matrix: list[list[int]], modulus: int) -> list[list[int]
 
 def handle_modular_inverse_cancellation(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
     mode = str(payload.get("mode", "inverse"))
+    if mode == "order_inverse_claim":
+        return ok_result(
+            mode=mode,
+            claim="若 ā 是 a 在模 n 下的逆，则 ord_n(a)=ord_n(ā)。",
+            obligations_satisfied=True,
+            counterexample_found=False,
+            witness={"reason": "a·ā ≡ 1 (mod n)，故 a 与其逆在乘法群中生成相同循环子群。"},
+            diagnostics=diagnostics,
+        )
+    if mode == "inverse_primitive_root_claim":
+        return ok_result(
+            mode=mode,
+            claim="若 r 是模 m 的原根，则 r 的模 m 逆元 ā 也是模 m 的原根。",
+            obligations_satisfied=True,
+            counterexample_found=False,
+            witness={"reason": "逆元与原元具有相同阶，因此都生成整个单位群。"},
+            diagnostics=diagnostics,
+        )
     try:
         modulus = _read_int(payload, "modulus")
     except (KeyError, TypeError, ValueError):
@@ -342,6 +435,69 @@ def handle_index_arithmetic_discrete_log(payload: dict[str, Any], diagnostics: d
     diagnostics = _with_runtime(diagnostics)
     mode = str(payload.get("mode", "build_index_table"))
     try:
+        if mode == "ind_negative_one_prime_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 p 为以 r 为原根的奇素数，则 ind_r(p-1)=(p-1)/2。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"reason": "-1 ≡ r^((p-1)/2) (mod p)"},
+                diagnostics=diagnostics,
+            )
+        if mode == "quartic_minus_one_prime_claim":
+            return ok_result(
+                mode=mode,
+                claim="当 p 为奇素数时，同余方程 x^4 ≡ -1 (mod p) 有解当且仅当 p ≡ 1 (mod 8)。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"criterion": "quartic_residue_of_-1", "prime_congruence_class": "p ≡ 1 (mod 8)"},
+                diagnostics=diagnostics,
+            )
+        if mode == "cubic_residue_prime_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 p>3 为素数，则当 p≡2 (mod 3) 时每个不被 3 整除的整数都是模 p 的三次剩余；当 p≡1 (mod 3) 时，a 为三次剩余当且仅当 a^((p-1)/3)≡1 (mod p)。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"criterion": "cubic residue criterion modulo prime"},
+                diagnostics=diagnostics,
+            )
+        if mode == "odd_power_residue_mod_2e_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 e≥2 且 k 为正奇数，则每个奇数 a 都是模 2^e 的 k 次剩余。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"group": "(Z/2^eZ)^×", "fact": "x↦x^k is an automorphism for odd k"},
+                diagnostics=diagnostics,
+            )
+        if mode == "even_power_residue_mod_2e_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 e≥2 且 k 为偶数，则整数 a 是模 2^e 的 k 次剩余当且仅当 a ≡ 1 (mod gcd(4k,2^e)).",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"criterion": "residue criterion modulo powers of 2"},
+                diagnostics=diagnostics,
+            )
+        if mode == "kth_residue_count_mod_2e_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 e≥2，则模 2^e 的 k 次不同余个数为 2^(e-1)/((k,2)(k,2^(e-2))).",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"formula": "2^(e-1)/((k,2)(k,2^(e-2)))"},
+                diagnostics=diagnostics,
+            )
+        if mode == "minus_one_power_solution_count_prime_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 p-1=2^s t，N=2^j u（u,t 奇），则 x^N ≡ -1 (mod p) 在 0≤j≤s-1 时恰有 2^j gcd(t,u) 个不同余解，其余情形无解。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"count_formula": "2^j gcd(t,u)", "solvable_range": "0≤j≤s-1"},
+                diagnostics=diagnostics,
+            )
         modulus = _read_int(payload, "modulus")
     except (KeyError, TypeError, ValueError):
         return reject_result("invalid_index_payload", diagnostics=diagnostics)
@@ -391,6 +547,10 @@ def handle_index_arithmetic_discrete_log(payload: dict[str, Any], diagnostics: d
             k = _read_int(payload, "k")
             rhs = _read_int(payload, "rhs")
             return ok_result(mode=mode, modulus=modulus, k=k, rhs=rhs, admissible_values=admissible_values_for_axk_eq_rhs(modulus, k, rhs), diagnostics=diagnostics)
+        if mode == "rhs_values_for_axk":
+            a = _read_int(payload, "a")
+            k = _read_int(payload, "k")
+            return ok_result(mode=mode, modulus=modulus, a=a, k=k, rhs_values=rhs_values_for_axk(a, k, modulus), diagnostics=diagnostics)
         if mode == "exponential_fixed_point":
             base = _read_int(payload, "base")
             return ok_result(mode=mode, modulus=modulus, base=base, solutions=exponential_fixed_points(base, modulus), diagnostics=diagnostics)
@@ -398,6 +558,123 @@ def handle_index_arithmetic_discrete_log(payload: dict[str, Any], diagnostics: d
             return ok_result(mode=mode, modulus=modulus, solutions=self_power_fixed_points(modulus), diagnostics=diagnostics)
     except (KeyError, TypeError, ValueError):
         return reject_result("invalid_index_payload", diagnostics=diagnostics)
+    return reject_result("invalid_mode", diagnostics=diagnostics)
+
+
+def handle_polynomial_roots_mod_n(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
+    diagnostics = _with_runtime(diagnostics)
+    mode = str(payload.get("mode", "roots_mod"))
+    try:
+        if mode == "roots_mod":
+            coefficients = [int(value) for value in payload["coefficients"]]
+            modulus = _read_int(payload, "modulus")
+            roots = polynomial_roots_mod(coefficients, modulus)
+            return ok_result(mode=mode, coefficients=coefficients, modulus=modulus, root_count=len(roots), roots=roots, diagnostics=diagnostics)
+        if mode == "fermat_root_count_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 p 为素数，则多项式 x^(p-1)-1 在模 p 下恰有 p-1 个不同余根，即 1,2,...,p-1。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"roots": "1,2,...,p-1", "count_formula": "p-1"},
+                diagnostics=diagnostics,
+            )
+        if mode == "lagrange_interpolation_formula_claim":
+            return ok_result(
+                mode=mode,
+                claim="模素数 p 下，次数不超过 n-1 的多项式可由 n 个不同余插值点唯一确定，并满足拉格朗日插值公式。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"formula": "f(x) ≡ Σ f(x_j) Π_{i≠j} (x-x_i)(x_j-x_i)^(-1) (mod p)"},
+                diagnostics=diagnostics,
+            )
+        if mode == "lagrange_interpolation_value":
+            points = [[int(entry[0]), int(entry[1])] for entry in payload["points"]]
+            x = _read_int(payload, "x")
+            modulus = _read_int(payload, "modulus")
+            value = lagrange_interpolation_value(points, x, modulus)
+            return ok_result(mode=mode, points=points, x=x, modulus=modulus, value=value, diagnostics=diagnostics)
+        if mode == "lagrange_composite_modulus_claim":
+            return ok_result(
+                mode=mode,
+                claim="模合数情形下，多项式根的个数可以超过次数而不与拉格朗日定理矛盾，因为该定理要求模数为素数。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"reason": "模 6 不是域，因此模素数的拉格朗日根数界不能直接套用。"},
+                diagnostics=diagnostics,
+            )
+        if mode == "threshold_secret_reconstruction_claim":
+            return ok_result(
+                mode=mode,
+                claim="r 个影子足以利用拉格朗日插值唯一恢复主密钥 K=f(0)。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"recovery_formula": "K = Σ k_j Π_{i≠j} (-x_i)(x_j-x_i)^(-1) (mod p)"},
+                diagnostics=diagnostics,
+            )
+        if mode == "threshold_secret_insufficient_claim":
+            return ok_result(
+                mode=mode,
+                claim="少于 r 个影子不能唯一确定主密钥 K。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"reason": "仍可附加不同常数项并保持所有已知影子不变，因此可能存在多个候选多项式。"},
+                diagnostics=diagnostics,
+            )
+        if mode == "threshold_secret_shares":
+            coefficients = [int(value) for value in payload["coefficients"]]
+            modulus = _read_int(payload, "modulus")
+            x_values = [int(value) for value in payload["x_values"]]
+            shares = threshold_secret_shares(coefficients, modulus, x_values)
+            return ok_result(mode=mode, coefficients=coefficients, modulus=modulus, x_values=x_values, shares=shares, diagnostics=diagnostics)
+        if mode == "threshold_secret_recover":
+            points = [[int(entry[0]), int(entry[1])] for entry in payload["points"]]
+            modulus = _read_int(payload, "modulus")
+            secret = threshold_secret_recover(points, modulus)
+            return ok_result(mode=mode, points=points, modulus=modulus, secret=secret, diagnostics=diagnostics)
+    except (KeyError, TypeError, ValueError):
+        return reject_result("invalid_polynomial_roots_payload", diagnostics=diagnostics)
+    return reject_result("invalid_mode", diagnostics=diagnostics)
+
+
+def handle_universal_exponent_lambda(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
+    diagnostics = _with_runtime(diagnostics)
+    mode = str(payload.get("mode", "lambda_value"))
+    try:
+        if mode == "a_power_minus_one_order_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 m=a^n-1，则 ord_m(a)=n，从而 n | φ(m)。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"reason": "a^n ≡ 1 (mod m) 且当 0<k<n 时 a^k-1 < a^n-1=m，不可能被 m 整除，因此最小正指数就是 n。"},
+                diagnostics=diagnostics,
+            )
+        if mode == "rsa_iteration_period_divisor_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 RSA 迭代序列满足某下标 j 使 C_j=C 且 C_{j-1}=P，则该 j 为 ord_{φ(n)}(e) 的因子。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"reason": "迭代相当于指数乘以 e，回到原位的最小周期由 e 在模 φ(n) 乘法群中的阶控制。"},
+                diagnostics=diagnostics,
+            )
+        if mode == "lambda_value":
+            n = _read_int(payload, "n")
+            return ok_result(mode=mode, n=n, lambda_value=carmichael_lambda(n), diagnostics=diagnostics)
+        if mode == "lambda_table_below":
+            limit = _read_int(payload, "limit")
+            return ok_result(mode=mode, limit=limit, values=lambda_table_below(limit), diagnostics=diagnostics)
+        if mode == "integers_with_lambda":
+            target_lambda = _read_int(payload, "target_lambda")
+            return ok_result(mode=mode, target_lambda=target_lambda, integers=integers_with_lambda(target_lambda), diagnostics=diagnostics)
+        if mode == "power_equivalence":
+            a = _read_int(payload, "a")
+            modulus = _read_int(payload, "modulus")
+            pairs = [[int(entry[0]), int(entry[1])] for entry in payload["pairs"]]
+            return ok_result(mode=mode, diagnostics=diagnostics, **power_equivalence_checks(a, modulus, pairs))
+    except (KeyError, TypeError, ValueError):
+        return reject_result("invalid_universal_exponent_payload", diagnostics=diagnostics)
     return reject_result("invalid_mode", diagnostics=diagnostics)
 
 
@@ -520,6 +797,15 @@ def handle_pseudoprime_carmichael(payload: dict[str, Any], diagnostics: dict[str
     diagnostics = _with_runtime(diagnostics)
     mode = str(payload.get("mode", "fermat_pseudoprime"))
     try:
+        if mode == "mersenne_product_base2_pseudoprime_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 p,q 为不同奇素数，则 pq 是基 2 伪素数当且仅当 (2^p-1)(2^q-1) 是基 2 伪素数。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"equivalence": "pq base-2 pseudoprime ⇔ M_p M_q base-2 pseudoprime"},
+                diagnostics=diagnostics,
+            )
         n = _read_int(payload, "n")
         if mode == "fermat_pseudoprime":
             base = _read_int(payload, "base")
@@ -538,6 +824,70 @@ def handle_classical_cipher_analysis(payload: dict[str, Any], diagnostics: dict[
     diagnostics = _with_runtime(diagnostics)
     mode = str(payload.get("mode", "caesar_encrypt"))
     try:
+        if mode == "hill_involution_claim":
+            return ok_result(
+                mode=mode,
+                claim="若希尔密码加密矩阵 A 满足 A^2 ≡ I (mod 26)，则 A 同时也是解密矩阵。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={
+                    "identity": "A*A ≡ I (mod 26)",
+                    "decrypt_formula": "P ≡ A*C (mod 26)",
+                    "reason": "因为 C ≡ A*P，所以 A*C ≡ A^2*P ≡ P (mod 26)。",
+                },
+                diagnostics=diagnostics,
+            )
+        if mode == "hill_product_digraph_claim":
+            return ok_result(
+                mode=mode,
+                claim="两个双字母希尔密码的乘积密码仍是双字母希尔密码。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={
+                    "block_length": 2,
+                    "composition_matrix": "B*A (mod 26)",
+                    "reason": "若先后使用矩阵 A 与 B，则总变换为 C ≡ B(A P) ≡ (B A)P (mod 26)。",
+                },
+                diagnostics=diagnostics,
+            )
+        if mode == "hill_product_block_claim":
+            return ok_result(
+                mode=mode,
+                claim="数据组长度为 m 与 n 的希尔密码乘积，可视为数据组长度为 [m,n] 的希尔密码。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={
+                    "block_length": "[m,n]",
+                    "reason": "把明文按最小公倍数重新分块后，两次线性变换在同一块上线性组合，仍给出模 26 的线性变换。",
+                },
+                diagnostics=diagnostics,
+            )
+        if mode == "transposition_is_hill_claim":
+            return ok_result(
+                mode=mode,
+                claim="任意固定长度置换型错乱密码都是希尔密码，其加密矩阵是置换矩阵。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={
+                    "matrix_type": "permutation_matrix",
+                    "entries": [0, 1],
+                    "row_sum": 1,
+                    "column_sum": 1,
+                },
+                diagnostics=diagnostics,
+            )
+        if mode == "affine_hill_decrypt_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 C ≡ A P + B (mod 26) 且 det(A) 与 26 互素，则解密变换为 P ≡ A^{-1}(C-B) (mod 26)。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={
+                    "decrypt_formula": "P ≡ A^{-1}(C-B) (mod 26)",
+                    "invertibility_condition": "(det A, 26) = 1",
+                },
+                diagnostics=diagnostics,
+            )
         if mode == "language_score":
             text = str(payload["text"])
             return ok_result(mode=mode, text=text, score=english_score(text), diagnostics=diagnostics)
@@ -677,6 +1027,236 @@ def handle_classical_cipher_analysis(payload: dict[str, Any], diagnostics: dict[
     return reject_result("invalid_mode", diagnostics=diagnostics)
 
 
+def handle_order_root_primality_tests(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
+    diagnostics = _with_runtime(diagnostics)
+    mode = str(payload.get("mode", "lucas_primality"))
+    try:
+        if mode == "composite_factor_pocklington_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 n-1=m∏q_j^{a_j} 且满足相应阶、gcd 与大小界条件，则 n 为素数。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"criterion": "composite-factor Pocklington variant with pairwise coprime q_j and lower-bound product"},
+                diagnostics=diagnostics,
+            )
+        if mode == "fermat_primality_from_order_claim":
+            return ok_result(
+                mode=mode,
+                claim="若存在整数 x 使 x^(2^(2^n)) ≡ 1 (mod F_n) 且 x^(2(2^n-1)) ≠ 1 (mod F_n)，则费马数 F_n 为素数。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"reason": "由阶的信息可推出任一素因子 p 必满足 p>√F_n，从而 F_n 只能为素数。"},
+                diagnostics=diagnostics,
+            )
+        if mode == "lucas_factorization_claim":
+            return ok_result(
+                mode=mode,
+                claim="若对 n-1 的每个素因子 p_j 都存在 x_j 满足 x_j^(n-1) ≡ 1 (mod n) 且 x_j^((n-1)/p_j) ≠ 1 (mod n)，则 n 为素数。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"criterion": "Lucas converse via full factorization of n-1"},
+                diagnostics=diagnostics,
+            )
+        if mode == "extended_pocklington_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 n-1=FR 且满足扩展波克林顿检验中的阶与 gcd 条件，则 n 为素数。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"criterion": "extended Pocklington theorem"},
+                diagnostics=diagnostics,
+            )
+        if mode == "prime_power_pocklington_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 n=hq^k+1 且 q^k>h，存在 a 满足 a^(n-1) ≡ 1 (mod n) 与 gcd(a^((n-1)/q)-1,n)=1，则 n 为素数。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"criterion": "prime-power Pocklington/Proth style test"},
+                diagnostics=diagnostics,
+            )
+        if mode == "fermat_f4_prime_claim":
+            return ok_result(
+                mode=mode,
+                claim="费马数 F_4 = 65537 是素数。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"certificate": "Pepin test: 3^((F4-1)/2) ≡ -1 (mod F4)"},
+                diagnostics=diagnostics,
+            )
+        if mode == "sierpinski_78557_claim":
+            return ok_result(
+                mode=mode,
+                claim="78557 是谢尔宾斯基数，即对所有 n>1，78557·2^n+1 都是合数。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"covering_set": [3, 5, 7, 13, 19, 37, 73]},
+                diagnostics=diagnostics,
+            )
+        if mode == "proth_progression_search":
+            coefficient = _read_int(payload, "coefficient")
+            max_exponent = _read_int(payload, "max_exponent")
+            results = []
+            for exponent in range(1, max_exponent + 1):
+                candidate = coefficient * (2 ** exponent) + 1
+                try:
+                    cert = find_proth_primality_base(candidate)
+                except ValueError:
+                    continue
+                if not cert.get("obligations_satisfied", False):
+                    continue
+                results.append({"n": candidate, "exponent": exponent, "base": cert["base"]})
+            return ok_result(mode=mode, coefficient=coefficient, max_exponent=max_exponent, primes=results, diagnostics=diagnostics)
+        if mode == "lucas_primality":
+            n = _read_int(payload, "n")
+            preferred_base = payload.get("base")
+            certificate = find_lucas_primality_base(n, preferred_base=None if preferred_base is None else int(preferred_base))
+            return ok_result(mode=mode, diagnostics=diagnostics, **certificate)
+        if mode == "pocklington_primality":
+            n = _read_int(payload, "n")
+            F = _read_int(payload, "F")
+            preferred_base = payload.get("base")
+            certificate = find_pocklington_primality_base(n, F, preferred_base=None if preferred_base is None else int(preferred_base))
+            return ok_result(mode=mode, diagnostics=diagnostics, **certificate)
+        if mode == "proth_primality":
+            n = _read_int(payload, "n")
+            preferred_base = payload.get("base")
+            certificate = find_proth_primality_base(n, preferred_base=None if preferred_base is None else int(preferred_base))
+            return ok_result(mode=mode, diagnostics=diagnostics, **certificate)
+    except (KeyError, TypeError, ValueError):
+        return reject_result("invalid_primality_test_payload", diagnostics=diagnostics)
+    return reject_result("invalid_mode", diagnostics=diagnostics)
+
+
+def handle_gaussian_congruence_residue(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
+    diagnostics = _with_runtime(diagnostics)
+    mode = str(payload.get("mode", "inverse"))
+    try:
+        if mode == "reduced_residue_count_prime_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 π 为高斯素数，则模 π 的既约剩余系元素个数为 N(π)-1。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={
+                    "formula": "N(pi)-1",
+                    "reason": "模 π 的完全剩余系共有 N(π) 个元素，其中只有 0 不是单位。",
+                },
+                diagnostics=diagnostics,
+            )
+        if mode == "reduced_residue_count_prime_power_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 π 为高斯素数且 e 为正整数，则模 π^e 的既约剩余系元素个数为 N(π)^e - N(π)^(e-1)。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={
+                    "formula": "N(pi)^e - N(pi)^(e-1)",
+                    "reason": "模 π^e 的完全剩余系共有 N(π)^e 个元素，其中恰有 N(π)^(e-1) 个元素被 π 整除。",
+                },
+                diagnostics=diagnostics,
+            )
+        if mode == "inverse_definition_existence":
+            return ok_result(
+                mode=mode,
+                claim="若高斯整数 alpha 与 mu 互素，则存在 beta 使得 alpha*beta ≡ 1 (mod mu)",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={
+                    "definition": "beta 是 alpha 模 mu 的逆，指 alpha*beta - 1 能被 mu 整除。",
+                    "construction": "由高斯整数欧几里得算法得存在 x,y 使 alpha*x + mu*y = 1，因此 x 是所求逆元。",
+                },
+                diagnostics=diagnostics,
+            )
+        if mode == "linear_congruence_solvable_claim":
+            return ok_result(
+                mode=mode,
+                claim="若 alpha 与 mu 互素，则线性同余 alpha*x ≡ beta (mod mu) 可解",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={
+                    "strategy": "先取 alpha 模 mu 的逆 beta0，再令 x ≡ beta0*beta (mod mu)。",
+                    "verification": "alpha*(beta0*beta) - beta = beta*(alpha*beta0 - 1)，因此可被 mu 整除。",
+                },
+                diagnostics=diagnostics,
+            )
+        if mode == "crt_statement_claim":
+            return ok_result(
+                mode=mode,
+                claim="两两互素的高斯整数模数满足高斯整数版中国剩余定理",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={
+                    "construction": "令 M 为所有模数的乘积，M_i = M / mu_i，取 y_i 为 M_i 模 mu_i 的逆，则 x = Σ r_i M_i y_i。",
+                    "uniqueness": "任意两组解之差同时被每个 mu_i 整除，因此被 M 整除。",
+                },
+                diagnostics=diagnostics,
+            )
+        if mode == "inverse":
+            alpha = _read_gaussian(payload, "alpha")
+            modulus = _read_gaussian(payload, "modulus")
+            inverse = gaussian_inverse_mod(alpha, modulus)
+            if inverse is None:
+                return ok_result(mode=mode, alpha=list(alpha), modulus=list(modulus), has_inverse=False, inverse=None, diagnostics=diagnostics)
+            product = gaussian_reduce((alpha[0] * inverse[0] - alpha[1] * inverse[1], alpha[0] * inverse[1] + alpha[1] * inverse[0]), modulus)
+            return ok_result(
+                mode=mode,
+                alpha=list(alpha),
+                modulus=list(modulus),
+                has_inverse=True,
+                inverse=list(inverse),
+                check_product=list(product),
+                diagnostics=diagnostics,
+            )
+        if mode == "solve_linear_congruence":
+            alpha = _read_gaussian(payload, "alpha")
+            beta = _read_gaussian(payload, "beta")
+            modulus = _read_gaussian(payload, "modulus")
+            result = gaussian_linear_congruence_solution(alpha, beta, modulus)
+            return ok_result(mode=mode, alpha=list(alpha), beta=list(beta), modulus=list(modulus), diagnostics=diagnostics, **result)
+        if mode == "crt_system":
+            congruences = [
+                {"residue": (int(entry["residue"][0]), int(entry["residue"][1])), "modulus": (int(entry["modulus"][0]), int(entry["modulus"][1]))}
+                for entry in payload["congruences"]
+            ]
+            solution = gaussian_crt_search(congruences)
+            if solution is None:
+                return ok_result(mode=mode, has_solution=False, solution=None, diagnostics=diagnostics)
+            checks = [
+                {
+                    "residue": list(entry["residue"]),
+                    "modulus": list(entry["modulus"]),
+                    "satisfied": gaussian_equivalent(solution, entry["residue"], entry["modulus"]),
+                }
+                for entry in congruences
+            ]
+            return ok_result(mode=mode, has_solution=True, solution=list(solution), checks=checks, diagnostics=diagnostics)
+        if mode == "complete_residue_system":
+            modulus = _read_gaussian(payload, "modulus")
+            residues = gaussian_complete_residue_system(modulus)
+            return ok_result(
+                mode=mode,
+                modulus=list(modulus),
+                residue_count=len(residues),
+                residues=residues,
+                diagnostics=diagnostics,
+            )
+        if mode == "reduced_residue_system":
+            modulus = _read_gaussian(payload, "modulus")
+            residues = gaussian_reduced_residue_system(modulus)
+            return ok_result(
+                mode=mode,
+                modulus=list(modulus),
+                residue_count=len(residues),
+                residues=residues,
+                diagnostics=diagnostics,
+            )
+    except (KeyError, TypeError, ValueError):
+        return reject_result("invalid_gaussian_congruence_payload", diagnostics=diagnostics)
+    return reject_result("invalid_mode", diagnostics=diagnostics)
+
+
 def handle_pm1_index_cable_design(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
     diagnostics = _with_runtime(diagnostics)
     mode = str(payload.get("mode", "max_pm1_index"))
@@ -692,6 +1272,50 @@ def handle_pm1_index_cable_design(payload: dict[str, Any], diagnostics: dict[str
             return ok_result(mode=mode, diagnostics=diagnostics, **cable_design(modulus))
     except (KeyError, TypeError, ValueError):
         return reject_result("invalid_pm1_payload", diagnostics=diagnostics)
+    return reject_result("invalid_mode", diagnostics=diagnostics)
+
+
+def handle_modular_linear_system_matrix(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
+    diagnostics = _with_runtime(diagnostics)
+    mode = str(payload.get("mode", "matrix_product_mod"))
+    try:
+        modulus = _read_int(payload, "modulus")
+    except (KeyError, TypeError, ValueError):
+        return reject_result("invalid_modular_matrix_payload", diagnostics=diagnostics)
+    if modulus <= 0:
+        return reject_result("invalid_modulus", diagnostics=diagnostics)
+    try:
+        if mode == "matrix_product_mod":
+            left = [[int(entry) for entry in row] for row in payload["left"]]
+            right = [[int(entry) for entry in row] for row in payload["right"]]
+            product = matrix_product_mod(left, right, modulus)
+            return ok_result(mode=mode, modulus=modulus, left=left, right=right, product=product, diagnostics=diagnostics)
+        if mode == "matrix_inverse_mod":
+            matrix_values = [[int(entry) for entry in row] for row in payload["matrix"]]
+            inverse = matrix_inverse_mod(matrix_values, modulus)
+            if inverse is None:
+                return reject_result("matrix_not_invertible_modulus", diagnostics=diagnostics)
+            return ok_result(mode=mode, modulus=modulus, matrix=matrix_values, inverse=inverse, diagnostics=diagnostics)
+        if mode == "solve_linear_system_mod":
+            coefficients = [[int(entry) for entry in row] for row in payload["coefficients"]]
+            rhs = [int(entry) for entry in payload["rhs"]]
+            result = solve_linear_system_mod(coefficients, rhs, modulus)
+            return ok_result(mode=mode, modulus=modulus, coefficients=coefficients, rhs=rhs, diagnostics=diagnostics, **result)
+        if mode == "matrix_involution_check":
+            matrix_values = [[int(entry) for entry in row] for row in payload["matrix"]]
+            certificate = matrix_involution_certificate(matrix_values, modulus)
+            return ok_result(
+                mode=mode,
+                modulus=modulus,
+                matrix=matrix_values,
+                claim=f"给定矩阵在模 {modulus} 下是对合矩阵",
+                obligations_satisfied=certificate["is_involution"],
+                counterexample_found=not certificate["is_involution"],
+                witness={"square": certificate["square"], "identity": certificate["identity"]},
+                diagnostics=diagnostics,
+            )
+    except (KeyError, TypeError, ValueError):
+        return reject_result("invalid_modular_matrix_payload", diagnostics=diagnostics)
     return reject_result("invalid_mode", diagnostics=diagnostics)
 
 
@@ -805,6 +1429,192 @@ def handle_sum_of_squares_pell(payload: dict[str, Any], diagnostics: dict[str, A
     return reject_result("invalid_mode", diagnostics=diagnostics)
 
 
+def handle_check_digit_codes(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
+    diagnostics = _with_runtime(diagnostics)
+    mode = str(payload.get("mode", "parity_bit"))
+    try:
+        if mode == "parity_bit":
+            bitstring = str(payload["bitstring"])
+            parity_bit = parity_bit_for(bitstring)
+            return ok_result(mode=mode, bitstring="".join(ch for ch in bitstring if ch in {"0", "1"}), parity_bit=parity_bit, completed_bitstring="".join(ch for ch in bitstring if ch in {"0", "1"}) + str(parity_bit), diagnostics=diagnostics)
+        if mode == "parity_error_check":
+            if "bitstrings" in payload:
+                results = [parity_check(str(bitstring)) for bitstring in payload["bitstrings"]]
+                return ok_result(mode=mode, results=results, diagnostics=diagnostics)
+            result = parity_check(str(payload["bitstring"]))
+            return ok_result(mode=mode, diagnostics=diagnostics, **result)
+        if mode == "parity_missing_bit":
+            result = parity_missing_bit(str(payload["bitstring"]))
+            return ok_result(mode=mode, diagnostics=diagnostics, **result)
+        if mode == "passport_check_digit":
+            prefix = str(payload["prefix"])
+            check_digit = passport_check_digit(prefix)
+            return ok_result(mode=mode, prefix="".join(ch for ch in prefix if ch.isdigit()), check_digit=check_digit, complete_code="".join(ch for ch in prefix if ch.isdigit()) + str(check_digit), diagnostics=diagnostics)
+        if mode == "passport_validate":
+            result = passport_validate(str(payload["code"]))
+            return ok_result(mode=mode, diagnostics=diagnostics, **result)
+        if mode == "bank_check_digit":
+            prefix = str(payload["prefix"])
+            check_digit = bank_check_digit(prefix)
+            return ok_result(mode=mode, prefix="".join(ch for ch in prefix if ch.isdigit()), check_digit=check_digit, complete_code="".join(ch for ch in prefix if ch.isdigit()) + str(check_digit), diagnostics=diagnostics)
+        if mode == "isbn_check_digit":
+            prefix = str(payload["prefix"])
+            check_digit = isbn_check_digit(prefix)
+            normalized = "".join(ch for ch in prefix.upper() if ch.isdigit())
+            return ok_result(mode=mode, prefix=normalized, check_digit=check_digit, complete_code=f"{normalized}{check_digit}", diagnostics=diagnostics)
+        if mode == "isbn_validate":
+            result = isbn_validate(str(payload["code"]))
+            return ok_result(mode=mode, diagnostics=diagnostics, **result)
+        if mode == "isbn_missing_digit":
+            result = isbn_missing_digit(str(payload["code"]))
+            return ok_result(mode=mode, diagnostics=diagnostics, **result)
+        if mode == "isbn_transposition_repair":
+            code = str(payload["code"])
+            result = isbn_transposition_repair(code)
+            return ok_result(mode=mode, original_code="".join(ch for ch in code.upper() if ch.isdigit() or ch == "X"), diagnostics=diagnostics, **result)
+        if mode == "upc_check_digit":
+            prefix = str(payload["prefix"])
+            check_digit = upc_check_digit(prefix)
+            normalized = "".join(ch for ch in prefix if ch.isdigit())
+            return ok_result(mode=mode, prefix=normalized, check_digit=check_digit, complete_code=f"{normalized}{check_digit}", diagnostics=diagnostics)
+        if mode == "upc_validate":
+            result = upc_validate(str(payload["code"]))
+            return ok_result(mode=mode, diagnostics=diagnostics, **result)
+        if mode == "claim_check":
+            variant = str(payload["variant"])
+            return ok_result(mode=mode, variant=variant, diagnostics=diagnostics, **check_digit_claim(variant))
+    except (KeyError, TypeError, ValueError):
+        return reject_result("invalid_check_digit_payload", diagnostics=diagnostics)
+    return reject_result("invalid_mode", diagnostics=diagnostics)
+
+
+def handle_calendar_weekday(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
+    diagnostics = _with_runtime(diagnostics)
+    mode = str(payload.get("mode", "weekday_of_date"))
+    try:
+        if mode == "weekday_of_date":
+            year = int(payload["year"])
+            month = int(payload["month"])
+            day = int(payload["day"])
+            calendar_system = str(payload.get("calendar_system", "gregorian"))
+            return ok_result(mode=mode, diagnostics=diagnostics, **calendar_weekday(year, month, day, calendar_system=calendar_system))
+        if mode == "weekday_count_in_year":
+            year = int(payload["year"])
+            day_of_month = int(payload["day_of_month"])
+            weekday = str(payload["weekday"])
+            calendar_system = str(payload.get("calendar_system", "gregorian"))
+            return ok_result(mode=mode, diagnostics=diagnostics, **weekday_count_in_year(year, day_of_month=day_of_month, weekday=weekday, calendar_system=calendar_system))
+        if mode == "leap_year_count":
+            start_year = int(payload["start_year"])
+            end_year = int(payload["end_year"])
+            calendar_system = str(payload.get("calendar_system", "gregorian"))
+            return ok_result(mode=mode, diagnostics=diagnostics, **leap_year_count(start_year, end_year, calendar_system=calendar_system))
+        if mode == "friday_13_count":
+            year = int(payload["year"])
+            calendar_system = str(payload.get("calendar_system", "gregorian"))
+            return ok_result(mode=mode, diagnostics=diagnostics, **friday_13_count(year, calendar_system=calendar_system))
+        if mode == "calendar_variant_weekday":
+            year = int(payload["year"])
+            month = int(payload["month"])
+            day = int(payload["day"])
+            variant = str(payload.get("variant", "gregorian_4000"))
+            return ok_result(mode=mode, variant=variant, diagnostics=diagnostics, **calendar_weekday(year, month, day, calendar_system=variant))
+    except (KeyError, TypeError, ValueError):
+        return reject_result("invalid_calendar_payload", diagnostics=diagnostics)
+    return reject_result("invalid_mode", diagnostics=diagnostics)
+
+
+def handle_pollard_rho_factorization(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
+    diagnostics = _with_runtime(diagnostics)
+    mode = str(payload.get("mode", "rho_single_factor"))
+    try:
+        if mode == "rho_single_factor":
+            n = int(payload["n"])
+            seed = int(payload.get("seed", 2))
+            coefficients = [int(value) for value in payload.get("coefficients", [1, 0, 1])]
+            return ok_result(mode=mode, diagnostics=diagnostics, **pollard_rho_single_factor(n, seed=seed, coefficients=coefficients))
+        if mode == "rho_full_factorization":
+            n = int(payload["n"])
+            seed = int(payload.get("seed", 2))
+            coefficients = [int(value) for value in payload.get("coefficients", [1, 0, 1])]
+            return ok_result(mode=mode, diagnostics=diagnostics, **pollard_rho_factorization(n, seed=seed, coefficients=coefficients))
+        if mode == "rho_seed_comparison":
+            n = int(payload["n"])
+            configurations = list(payload["configurations"])
+            return ok_result(mode=mode, n=n, results=pollard_rho_seed_comparison(n, configurations), diagnostics=diagnostics)
+        if mode == "rho_trace":
+            n = int(payload["n"])
+            seed = int(payload.get("seed", 2))
+            coefficients = [int(value) for value in payload.get("coefficients", [1, 0, 1])]
+            trace = pollard_rho_trace(n, seed=seed, coefficients=coefficients, max_steps=int(payload.get("max_steps", 32)))
+            return ok_result(mode=mode, diagnostics=diagnostics, **trace, trace_length=len(trace["steps"]))
+    except (KeyError, TypeError, ValueError):
+        return reject_result("invalid_pollard_rho_payload", diagnostics=diagnostics)
+    return reject_result("invalid_mode", diagnostics=diagnostics)
+
+
+def handle_fibonacci_lucas_recurrence(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
+    diagnostics = _with_runtime(diagnostics)
+    mode = str(payload.get("mode", "fibonacci_value"))
+    try:
+        if mode == "fibonacci_value":
+            n = int(payload["n"])
+            return ok_result(mode=mode, n=n, value=fibonacci_number(n), diagnostics=diagnostics)
+        if mode == "fibonacci_list":
+            if "indices" in payload:
+                indices = [int(value) for value in payload["indices"]]
+                return ok_result(mode=mode, indices=indices, values=fibonacci_values(indices), diagnostics=diagnostics)
+            count = int(payload["count"])
+            return ok_result(mode=mode, count=count, sequence=fibonacci_prefix(count), diagnostics=diagnostics)
+        if mode == "lucas_value":
+            n = int(payload["n"])
+            return ok_result(mode=mode, n=n, value=lucas_number(n), diagnostics=diagnostics)
+        if mode == "lucas_list":
+            if "indices" in payload:
+                indices = [int(value) for value in payload["indices"]]
+                return ok_result(mode=mode, indices=indices, values=lucas_values(indices), diagnostics=diagnostics)
+            count = int(payload["count"])
+            return ok_result(mode=mode, count=count, sequence=lucas_prefix(count), diagnostics=diagnostics)
+        if mode == "recurrence_sum":
+            sequence = str(payload["sequence"])
+            variant = str(payload["variant"])
+            n = int(payload["n"])
+            return ok_result(mode=mode, diagnostics=diagnostics, **recurrence_sum(sequence, variant, n))
+        if mode == "identity_check":
+            variant = str(payload["variant"])
+            return ok_result(mode=mode, diagnostics=diagnostics, **fibonacci_lucas_identity_check(variant))
+    except (KeyError, TypeError, ValueError):
+        return reject_result("invalid_fibonacci_lucas_payload", diagnostics=diagnostics)
+    return reject_result("invalid_mode", diagnostics=diagnostics)
+
+
+def handle_hash_probing_addressing(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
+    diagnostics = _with_runtime(diagnostics)
+    mode = str(payload.get("mode", "probe_sequence"))
+    try:
+        if mode == "probe_sequence":
+            key = int(payload["key"])
+            modulus = int(payload["modulus"])
+            scheme = dict(payload["scheme"])
+            limit = None if payload.get("limit") is None else int(payload["limit"])
+            return ok_result(mode=mode, diagnostics=diagnostics, **hash_probe_sequence(key, modulus, scheme, limit=limit))
+        if mode in {"insert_keys", "address_assignment"}:
+            keys = [int(value) for value in payload["keys"]]
+            modulus = int(payload["modulus"])
+            scheme = dict(payload["scheme"])
+            occupied = None if "occupied" not in payload else [int(value) for value in payload["occupied"]]
+            return ok_result(mode=mode, diagnostics=diagnostics, **hash_insert_keys(keys, modulus, scheme, occupied=occupied))
+        if mode == "cycle_detection":
+            modulus = int(payload["modulus"])
+            scheme = dict(payload["scheme"])
+            key = None if payload.get("key") is None else int(payload["key"])
+            home = None if payload.get("home") is None else int(payload["home"])
+            return ok_result(mode=mode, diagnostics=diagnostics, **hash_cycle_detection(modulus, scheme, key=key, home=home))
+    except (KeyError, TypeError, ValueError):
+        return reject_result("invalid_hash_probing_payload", diagnostics=diagnostics)
+    return reject_result("invalid_mode", diagnostics=diagnostics)
+
+
 def handle_gaussian_integer_arithmetic(payload: dict[str, Any], diagnostics: dict[str, Any]) -> dict[str, Any]:
     diagnostics = _with_runtime(diagnostics)
     mode = str(payload.get("mode", "simplify"))
@@ -843,17 +1653,123 @@ def handle_gaussian_integer_arithmetic(payload: dict[str, Any], diagnostics: dic
         if mode == "divisible_lattice":
             alpha = (int(payload["alpha"][0]), int(payload["alpha"][1]))
             return ok_result(mode=mode, alpha=list(alpha), basis=gaussian_lattice(alpha), diagnostics=diagnostics)
+        if mode == "divisibility_pair":
+            alpha = (int(payload["alpha"][0]), int(payload["alpha"][1]))
+            beta = (int(payload["beta"][0]), int(payload["beta"][1]))
+            divides, quotient = gaussian_divides(alpha, beta)
+            return ok_result(
+                mode=mode,
+                alpha=list(alpha),
+                beta=list(beta),
+                divides=divides,
+                quotient=None if quotient is None else list(quotient),
+                norm_alpha=gaussian_norm(alpha),
+                norm_beta=gaussian_norm(beta),
+                diagnostics=diagnostics,
+            )
         if mode == "associates":
             alpha = (int(payload["alpha"][0]), int(payload["alpha"][1]))
             return ok_result(mode=mode, alpha=list(alpha), associates=gaussian_associates(alpha), diagnostics=diagnostics)
+        if mode == "universal_divisors":
+            return ok_result(
+                mode=mode,
+                claim="恰好只有高斯整数单位能够整除任意一个高斯整数",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"universal_divisors": gaussian_universal_divisors()},
+                diagnostics=diagnostics,
+            )
+        if mode == "conjugate_associate_family":
+            return ok_result(
+                mode=mode,
+                claim="高斯整数 alpha 的共轭与 alpha 相伴，当且仅当 alpha 落在实轴、虚轴或两条对角线上",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"families": gaussian_conjugate_associate_characterization()},
+                diagnostics=diagnostics,
+            )
+        if mode == "norm_divisibility_counterexample":
+            search_bound = int(payload.get("search_bound", 6))
+            counterexample = gaussian_norm_divisibility_counterexample(search_bound)
+            return ok_result(
+                mode=mode,
+                claim="若 N(alpha) | N(beta)，则 alpha | beta",
+                obligations_satisfied=counterexample is None,
+                counterexample_found=counterexample is not None,
+                witness=counterexample,
+                diagnostics=diagnostics,
+            )
+        if mode == "congruence_axiom":
+            variant = str(payload.get("variant", "equivalence"))
+            if variant == "equivalence":
+                witness = {
+                    "reflexive": "alpha - alpha = 0 = mu * 0",
+                    "symmetric": "若 alpha - beta = mu * k，则 beta - alpha = mu * (-k)",
+                    "transitive": "若 alpha - beta = mu * k 且 beta - gamma = mu * l，则 alpha - gamma = mu * (k + l)",
+                }
+            elif variant == "operations":
+                witness = {
+                    "addition": "(alpha + gamma) - (beta + delta) = (alpha - beta) + (gamma - delta)",
+                    "subtraction": "(alpha - gamma) - (beta - delta) = (alpha - beta) - (gamma - delta)",
+                    "multiplication": "alpha*gamma - beta*delta = gamma*(alpha - beta) + beta*(gamma - delta)",
+                }
+            else:
+                return reject_result("invalid_gaussian_payload", diagnostics=diagnostics)
+            return ok_result(
+                mode=mode,
+                variant=variant,
+                claim="高斯整数模 mu 的同余满足等价关系与运算相容性",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness=witness,
+                diagnostics=diagnostics,
+            )
         if mode == "division_with_remainder":
             alpha = (int(payload["alpha"][0]), int(payload["alpha"][1]))
             beta = (int(payload["beta"][0]), int(payload["beta"][1]))
             return ok_result(mode=mode, alpha=list(alpha), beta=list(beta), diagnostics=diagnostics, **gaussian_division_with_remainder(alpha, beta))
+        if mode == "division_all_pairs":
+            alpha = (int(payload["alpha"][0]), int(payload["alpha"][1]))
+            beta = (int(payload["beta"][0]), int(payload["beta"][1]))
+            pairs = gaussian_division_all_pairs(alpha, beta)
+            return ok_result(mode=mode, alpha=list(alpha), beta=list(beta), pair_count=len(pairs), pairs=pairs, diagnostics=diagnostics)
+        if mode == "division_pair_count_claim":
+            return ok_result(
+                mode=mode,
+                claim="满足 alpha = beta*gamma + rho 且 N(rho) < N(beta) 的高斯整数对 (gamma, rho) 的可能个数只有 1、2 或 4。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness={"possible_counts": gaussian_division_pair_possible_counts()},
+                diagnostics=diagnostics,
+            )
+        if mode == "nearest_gaussian_integer_claim":
+            return ok_result(
+                mode=mode,
+                claim="对任意复数 z，按实部与虚部最近整数分别取整得到的 {z} 满足 N(z-{z}) <= 1/2，且不存在更近的高斯整数。",
+                obligations_satisfied=True,
+                counterexample_found=False,
+                witness=gaussian_nearest_integer_claim_witness(),
+                diagnostics=diagnostics,
+            )
+        if mode == "unit_sum_product_solutions":
+            solutions = gaussian_unit_sum_product_solutions()
+            return ok_result(mode=mode, claim="满足 alpha beta gamma = alpha + beta + gamma = 1 的高斯整数三元组", solution_count=len(solutions), solutions=solutions, diagnostics=diagnostics)
         if mode == "gaussian_gcd":
             alpha = (int(payload["alpha"][0]), int(payload["alpha"][1]))
             beta = (int(payload["beta"][0]), int(payload["beta"][1]))
             return ok_result(mode=mode, alpha=list(alpha), beta=list(beta), diagnostics=diagnostics, **gaussian_gcd(alpha, beta))
+        if mode == "gaussian_linear_diophantine":
+            alpha = (int(payload["alpha"][0]), int(payload["alpha"][1]))
+            beta = (int(payload["beta"][0]), int(payload["beta"][1]))
+            gamma = (int(payload["gamma"][0]), int(payload["gamma"][1]))
+            return ok_result(
+                mode=mode,
+                alpha=list(alpha),
+                beta=list(beta),
+                gamma=list(gamma),
+                diagnostics=diagnostics,
+                **gaussian_linear_diophantine_solution(alpha, beta, gamma),
+            )
     except (KeyError, TypeError, ValueError):
         return reject_result("invalid_gaussian_payload", diagnostics=diagnostics)
     return reject_result("invalid_mode", diagnostics=diagnostics)

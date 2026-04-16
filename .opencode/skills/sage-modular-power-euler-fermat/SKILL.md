@@ -24,6 +24,7 @@ metadata:
 - The prompt asks for a modular residue of a large power.
 - The prompt asks for the last digit in base 10 or base 16.
 
+
 ## Tool contract
 
 Invoke:
@@ -39,6 +40,12 @@ Invoke:
 ## Expected output
 
 - Top-level output fields: `status`, `mode`, `residue`, `modulus`, `radix`, `diagnostics`, `reason`
+
+## Response requirements
+
+- Successful responses must give the final answer first, then include a runnable SageMath code block using the `sage` info string.
+- The SageMath code must use the concrete inputs from the problem and reproduce the same answer surfaced in the response.
+- Do not give prose-only reasoning or a bare conclusion without SageMath code.
 
 Canonical reject reasons:
 

@@ -26,6 +26,7 @@ metadata:
 - The prompt asks whether an integer can be written as a sum of two squares.
 - The prompt asks for the number of two-square representations.
 
+
 ## Tool contract
 
 Invoke:
@@ -43,6 +44,12 @@ Invoke:
 ## Expected output
 
 - Top-level fields include `status`, `mode`, `n`, `has_representation`, `representation`, `representation_count`, `representations`, `reason`
+
+## Response requirements
+
+- Successful responses must give the final answer first, then include a runnable SageMath code block using the `sage` info string.
+- The SageMath code must use the concrete inputs from the problem and reproduce the same answer surfaced in the response.
+- Do not give prose-only reasoning or a bare conclusion without SageMath code.
 
 Canonical reject reasons:
 

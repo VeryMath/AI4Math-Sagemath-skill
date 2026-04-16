@@ -1,0 +1,9 @@
+case_count: 3
+success_requires:
+- Lucas, Pocklington, and Proth modes return deterministic certificate data.
+- The chosen base and each residue/gcd check are machine-checkable.
+reject_requires:
+- Malformed primality-test payloads are rejected.
+notes:
+- This family intentionally covers the computational certificate side of Chapter 9.5,
+  not the open-ended theory prompts.

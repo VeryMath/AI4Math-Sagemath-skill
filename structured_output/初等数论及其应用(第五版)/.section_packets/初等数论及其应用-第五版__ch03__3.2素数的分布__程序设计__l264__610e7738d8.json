@@ -1044,28 +1044,14 @@
       "ordinal_in_container": 75,
       "item_type": "programming",
       "source_line_start": 393,
-      "source_line_end": 393,
-      "candidate_stem_md": "如果 $c, d$ 是两个互素的正整数,那么定义整数 $a_j (j = 0, 1, 2, \\cdots)$ 为 $a_0 = c$ 且 $a_n = a_0a_1 \\cdotsa_{n-1} + d, n = 1, 2, \\cdots$, 证明 $a_j (j = 0, 1, 2 \\cdots)$ 是两两互素的.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "36. 如果 $c, d$ 是两个互素的正整数,那么定义整数 $a_j (j = 0, 1, 2, \\cdots)$ 为 $a_0 = c$ 且 $a_n = a_0a_1 \\cdotsa_{n-1} + d, n = 1, 2, \\cdots$, 证明 $a_j (j = 0, 1, 2 \\cdots)$ 是两两互素的."
-    },
-    {
-      "item_label": "3",
-      "ordinal_in_container": 76,
-      "item_type": "programming",
-      "source_line_start": 393,
       "source_line_end": 394,
-      "candidate_stem_md": "3节计算和程序设计练习",
+      "candidate_stem_md": "如果 $c, d$ 是两个互素的正整数,那么定义整数 $a_j (j = 0, 1, 2, \\cdots)$ 为 $a_0 = c$ 且 $a_n = a_0a_1 \\cdotsa_{n-1} + d, n = 1, 2, \\cdots$, 证明 $a_j (j = 0, 1, 2 \\cdots)$ 是两两互素的.\n3.3节计算和程序设计练习",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "3.3节计算和程序设计练习"
+      "raw_md": "36. 如果 $c, d$ 是两个互素的正整数,那么定义整数 $a_j (j = 0, 1, 2, \\cdots)$ 为 $a_0 = c$ 且 $a_n = a_0a_1 \\cdotsa_{n-1} + d, n = 1, 2, \\cdots$, 证明 $a_j (j = 0, 1, 2 \\cdots)$ 是两两互素的.\n3.3节计算和程序设计练习"
     }
   ],
   "constraints": [

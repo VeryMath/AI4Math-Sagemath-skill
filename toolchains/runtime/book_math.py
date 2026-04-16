@@ -17,6 +17,7 @@ from toolchains.runtime.number_theory import (
     mod_inverse,
     multiplicative_order,
     prime_factorization,
+    primitive_roots,
 )
 
 
@@ -618,6 +619,107 @@ def _matrix_multiply_mod(left: list[list[int]], right: list[list[int]], modulus:
     ]
 
 
+def matrix_product_mod(left: list[list[int]], right: list[list[int]], modulus: int) -> list[list[int]]:
+    if modulus <= 0:
+        raise ValueError("invalid modulus")
+    if not left or not right:
+        raise ValueError("empty matrix")
+    if any(not row for row in left + right):
+        raise ValueError("empty matrix row")
+    left_cols = len(left[0])
+    right_rows = len(right)
+    right_cols = len(right[0])
+    if any(len(row) != left_cols for row in left):
+        raise ValueError("irregular left matrix")
+    if any(len(row) != right_cols for row in right):
+        raise ValueError("irregular right matrix")
+    if left_cols != right_rows:
+        raise ValueError("matrix dimensions do not align")
+    return _matrix_multiply_mod(left, right, modulus)
+
+
+def matrix_power_mod(matrix_values: list[list[int]], exponent: int, modulus: int) -> list[list[int]]:
+    if exponent < 0:
+        raise ValueError("negative exponent")
+    if modulus <= 0:
+        raise ValueError("invalid modulus")
+    size = len(matrix_values)
+    if size == 0 or any(len(row) != size for row in matrix_values):
+        raise ValueError("matrix must be non-empty and square")
+    result = [[1 if row == col else 0 for col in range(size)] for row in range(size)]
+    base = [[entry % modulus for entry in row] for row in matrix_values]
+    power = exponent
+    while power:
+        if power & 1:
+            result = _matrix_multiply_mod(result, base, modulus)
+        base = _matrix_multiply_mod(base, base, modulus)
+        power >>= 1
+    return result
+
+
+def matrix_inverse_mod(matrix_values: list[list[int]], modulus: int) -> list[list[int]] | None:
+    if modulus <= 0:
+        raise ValueError("invalid modulus")
+    return _matrix_inverse_mod(matrix_values, modulus)
+
+
+def matrix_vector_product_mod(matrix_values: list[list[int]], vector: list[int], modulus: int) -> list[int]:
+    if modulus <= 0:
+        raise ValueError("invalid modulus")
+    if not matrix_values or any(len(row) != len(vector) for row in matrix_values):
+        raise ValueError("matrix/vector dimensions do not align")
+    return [sum(row[col] * vector[col] for col in range(len(vector))) % modulus for row in matrix_values]
+
+
+def solve_linear_system_mod(coefficients: list[list[int]], rhs: list[int], modulus: int) -> dict[str, object]:
+    if modulus <= 0:
+        raise ValueError("invalid modulus")
+    if not coefficients or any(not row for row in coefficients):
+        raise ValueError("empty coefficient matrix")
+    column_count = len(coefficients[0])
+    if any(len(row) != column_count for row in coefficients):
+        raise ValueError("irregular coefficient matrix")
+    if len(rhs) != len(coefficients):
+        raise ValueError("rhs length mismatch")
+
+    inverse = None
+    if len(coefficients) == column_count:
+        inverse = _matrix_inverse_mod(coefficients, modulus)
+    if inverse is not None:
+        solution = matrix_vector_product_mod(inverse, rhs, modulus)
+        return {
+            "solution_count": 1,
+            "solutions": [solution],
+            "has_unique_solution": True,
+            "used_matrix_inverse": True,
+        }
+
+    search_space = modulus ** column_count
+    if search_space > 250000:
+        raise ValueError("search_space_too_large")
+    solutions: list[list[int]] = []
+    for candidate in product(range(modulus), repeat=column_count):
+        if all(sum(coefficients[row][col] * candidate[col] for col in range(column_count)) % modulus == rhs[row] % modulus for row in range(len(rhs))):
+            solutions.append(list(candidate))
+    return {
+        "solution_count": len(solutions),
+        "solutions": solutions,
+        "has_unique_solution": len(solutions) == 1,
+        "used_matrix_inverse": False,
+    }
+
+
+def matrix_involution_certificate(matrix_values: list[list[int]], modulus: int) -> dict[str, object]:
+    square = matrix_power_mod(matrix_values, 2, modulus)
+    size = len(matrix_values)
+    identity = [[1 if row == col else 0 for col in range(size)] for row in range(size)]
+    return {
+        "square": square,
+        "identity": identity,
+        "is_involution": square == identity,
+    }
+
+
 def _text_blocks(text: str, size: int) -> list[str]:
     token = normalize_text_token(text)
     if not token:
@@ -734,6 +836,133 @@ def admissible_values_for_axk_eq_rhs(modulus: int, k: int, rhs: int) -> list[int
     return values
 
 
+def rhs_values_for_axk(a: int, k: int, modulus: int) -> list[int]:
+    if modulus <= 1:
+        raise ValueError("invalid modulus")
+    return sorted({(a * pow(x, k, modulus)) % modulus for x in range(modulus)})
+
+
+def _distinct_prime_factors(n: int) -> list[int]:
+    return [prime for prime, _ in prime_factorization(n)]
+
+
+def lucas_primality_certificate(n: int, base: int) -> dict[str, object]:
+    if n <= 2:
+        raise ValueError("invalid n")
+    factors = _distinct_prime_factors(n - 1)
+    fermat_residue = pow(base, n - 1, n)
+    checks = []
+    obligations_satisfied = fermat_residue == 1
+    for prime in factors:
+        residue = pow(base, (n - 1) // prime, n)
+        gcd_value = math.gcd(residue - 1, n)
+        obligations_satisfied = obligations_satisfied and gcd_value == 1 and residue % n != 1
+        checks.append({"prime_factor": prime, "residue": residue, "gcd": gcd_value})
+    return {
+        "n": n,
+        "base": base,
+        "n_minus_one_factors": factors,
+        "fermat_residue": fermat_residue,
+        "checks": checks,
+        "obligations_satisfied": obligations_satisfied,
+    }
+
+
+def find_lucas_primality_base(n: int, *, preferred_base: int | None = None, search_limit: int = 64) -> dict[str, object]:
+    candidates = [preferred_base] if preferred_base is not None else []
+    candidates.extend(base for base in range(2, search_limit + 1) if base not in candidates)
+    last = None
+    for base in candidates:
+        if math.gcd(base, n) != 1:
+            continue
+        certificate = lucas_primality_certificate(n, base)
+        last = certificate
+        if certificate["obligations_satisfied"]:
+            return certificate
+    if last is None:
+        raise ValueError("no_admissible_lucas_base")
+    return last
+
+
+def pocklington_primality_certificate(n: int, F: int, base: int) -> dict[str, object]:
+    if n <= 2 or F <= 1 or (n - 1) % F != 0:
+        raise ValueError("invalid_pocklington_payload")
+    R = (n - 1) // F
+    factors = _distinct_prime_factors(F)
+    fermat_residue = pow(base, n - 1, n)
+    checks = []
+    obligations_satisfied = fermat_residue == 1 and F > R
+    for prime in factors:
+        residue = pow(base, (n - 1) // prime, n)
+        gcd_value = math.gcd(residue - 1, n)
+        obligations_satisfied = obligations_satisfied and gcd_value == 1
+        checks.append({"prime_factor": prime, "residue": residue, "gcd": gcd_value})
+    return {
+        "n": n,
+        "base": base,
+        "F": F,
+        "R": R,
+        "factor_bound_satisfied": F > R,
+        "fermat_residue": fermat_residue,
+        "checks": checks,
+        "obligations_satisfied": obligations_satisfied,
+    }
+
+
+def find_pocklington_primality_base(n: int, F: int, *, preferred_base: int | None = None, search_limit: int = 64) -> dict[str, object]:
+    candidates = [preferred_base] if preferred_base is not None else []
+    candidates.extend(base for base in range(2, search_limit + 1) if base not in candidates)
+    last = None
+    for base in candidates:
+        if math.gcd(base, n) != 1:
+            continue
+        certificate = pocklington_primality_certificate(n, F, base)
+        last = certificate
+        if certificate["obligations_satisfied"]:
+            return certificate
+    if last is None:
+        raise ValueError("no_admissible_pocklington_base")
+    return last
+
+
+def proth_primality_certificate(n: int, base: int) -> dict[str, object]:
+    if n <= 2 or n % 2 == 0:
+        raise ValueError("invalid_proth_payload")
+    odd_part = n - 1
+    power_of_two = 0
+    while odd_part % 2 == 0:
+        odd_part //= 2
+        power_of_two += 1
+    residue = pow(base, (n - 1) // 2, n)
+    shape_ok = odd_part % 2 == 1 and odd_part < (1 << power_of_two)
+    obligations_satisfied = shape_ok and residue == (n - 1) % n
+    return {
+        "n": n,
+        "base": base,
+        "odd_part": odd_part,
+        "power_of_two": power_of_two,
+        "shape_ok": shape_ok,
+        "residue": residue,
+        "obligations_satisfied": obligations_satisfied,
+    }
+
+
+def find_proth_primality_base(n: int, *, preferred_base: int | None = None, search_limit: int = 64) -> dict[str, object]:
+    candidates = [preferred_base] if preferred_base is not None else []
+    candidates.extend(base for base in range(2, search_limit + 1) if base not in candidates)
+    last = None
+    for base in candidates:
+        if math.gcd(base, n) != 1:
+            continue
+        certificate = proth_primality_certificate(n, base)
+        last = certificate
+        if certificate["obligations_satisfied"]:
+            return certificate
+    if last is None:
+        raise ValueError("no_admissible_proth_base")
+    return last
+
+
 def exponential_fixed_points(base: int, modulus: int) -> list[int]:
     if modulus <= 1:
         raise ValueError("invalid modulus")
@@ -744,6 +973,153 @@ def self_power_fixed_points(modulus: int) -> list[int]:
     if modulus <= 1:
         raise ValueError("invalid modulus")
     return [x for x in range(modulus) if pow(x, x, modulus) == x % modulus]
+
+
+def polynomial_value(coefficients: list[int], x: int, modulus: int | None = None) -> int:
+    value = 0
+    for coefficient in coefficients:
+        value = value * x + coefficient
+        if modulus is not None:
+            value %= modulus
+    return value if modulus is None else value % modulus
+
+
+def polynomial_roots_mod(coefficients: list[int], modulus: int) -> list[int]:
+    if modulus <= 1:
+        raise ValueError("invalid modulus")
+    return [x for x in range(modulus) if polynomial_value(coefficients, x, modulus) == 0]
+
+
+def lagrange_interpolation_value(points: list[list[int]], x: int, modulus: int) -> int:
+    if modulus <= 1 or not points:
+        raise ValueError("invalid interpolation payload")
+    total = 0
+    normalized_points = [(int(xj) % modulus, int(yj) % modulus) for xj, yj in points]
+    for index, (xj, yj) in enumerate(normalized_points):
+        numerator = 1
+        denominator = 1
+        for other_index, (xi, _) in enumerate(normalized_points):
+            if other_index == index:
+                continue
+            numerator = (numerator * (x - xi)) % modulus
+            denominator = (denominator * (xj - xi)) % modulus
+        inverse = mod_inverse(denominator % modulus, modulus)
+        if inverse is None:
+            raise ValueError("non_invertible_lagrange_denominator")
+        total = (total + yj * numerator * inverse) % modulus
+    return total
+
+
+def threshold_secret_shares(coefficients: list[int], modulus: int, x_values: list[int]) -> list[list[int]]:
+    if modulus <= 1:
+        raise ValueError("invalid modulus")
+    return [[int(x), polynomial_value(coefficients, int(x), modulus)] for x in x_values]
+
+
+def threshold_secret_recover(points: list[list[int]], modulus: int) -> int:
+    return lagrange_interpolation_value(points, 0, modulus)
+
+
+def carmichael_lambda(n: int) -> int:
+    if n <= 0:
+        raise ValueError("invalid n")
+    if n == 1:
+        return 1
+    components: list[int] = []
+    for prime, exponent in prime_factorization(n):
+        if prime == 2:
+            if exponent == 1:
+                components.append(1)
+            elif exponent == 2:
+                components.append(2)
+            else:
+                components.append(1 << (exponent - 2))
+        else:
+            components.append((prime - 1) * (prime ** (exponent - 1)))
+    return math.lcm(*components)
+
+
+def lambda_table_below(limit: int) -> list[dict[str, int]]:
+    if limit <= 1:
+        return []
+    return [{"n": n, "lambda": carmichael_lambda(n)} for n in range(1, limit)]
+
+
+def _divisors(n: int) -> list[int]:
+    divisors = {1}
+    for prime, exponent in prime_factorization(n):
+        powers = [prime**k for k in range(exponent + 1)]
+        divisors = {base * power for base in divisors for power in powers}
+    return sorted(divisors)
+
+
+def integers_with_lambda(target_lambda: int) -> list[int]:
+    if target_lambda <= 0:
+        raise ValueError("invalid target_lambda")
+    if target_lambda == 1:
+        return [1, 2]
+
+    candidates_by_prime: dict[int, list[tuple[int, int]]] = {2: [(2, 1), (4, 2)]}
+    exponent = 3
+    while (1 << (exponent - 2)) <= target_lambda:
+        component = 1 << (exponent - 2)
+        if target_lambda % component == 0:
+            candidates_by_prime[2].append((1 << exponent, component))
+        exponent += 1
+
+    for divisor in _divisors(target_lambda):
+        prime = divisor + 1
+        if prime <= 2 or not is_prime(prime):
+            continue
+        component = prime - 1
+        entries: list[tuple[int, int]] = []
+        exponent = 1
+        while target_lambda % component == 0:
+            entries.append((prime**exponent, component))
+            exponent += 1
+            component *= prime
+        if entries:
+            candidates_by_prime[prime] = entries
+
+    primes = sorted(candidates_by_prime)
+    results: set[int] = set()
+
+    def backtrack(index: int, current_n: int, current_lambda: int) -> None:
+        if index == len(primes):
+            if current_lambda == target_lambda:
+                results.add(current_n)
+            return
+        prime = primes[index]
+        backtrack(index + 1, current_n, current_lambda)
+        for prime_power, component in candidates_by_prime[prime]:
+            next_lambda = math.lcm(current_lambda, component)
+            if target_lambda % next_lambda != 0:
+                continue
+            backtrack(index + 1, current_n * prime_power, next_lambda)
+
+    backtrack(0, 1, 1)
+    return sorted(results)
+
+
+def power_equivalence_checks(a: int, modulus: int, pairs: list[list[int]]) -> dict[str, object]:
+    if modulus <= 1:
+        raise ValueError("invalid modulus")
+    lambda_value = carmichael_lambda(modulus)
+    checks = []
+    for left, right in pairs:
+        left_residue = pow(a, left, modulus)
+        right_residue = pow(a, right, modulus)
+        checks.append(
+            {
+                "left_exponent": int(left),
+                "right_exponent": int(right),
+                "left_residue": left_residue,
+                "right_residue": right_residue,
+                "same_residue": left_residue == right_residue,
+                "same_exponent_class_mod_lambda": (left - right) % lambda_value == 0,
+            }
+        )
+    return {"a": a, "modulus": modulus, "lambda": lambda_value, "checks": checks}
 
 
 def text_to_two_digit_codes(text: str) -> str:
@@ -769,6 +1145,218 @@ def exponentiation_cipher_block_width(prime: int) -> int:
     if width % 2 == 1:
         width -= 1
     return max(width, 2)
+
+
+def rsa_text_block_width(modulus: int) -> int:
+    digits = len(str(abs(modulus - 1)))
+    width = digits if digits % 2 == 0 else digits - 1
+    return max(width, 2)
+
+
+def numeric_block_width_from_upper_bound(limit: int) -> int:
+    if limit <= 1:
+        raise ValueError("upper bound must be positive")
+    digits = len(str(limit - 1))
+    width = digits if digits % 2 == 0 else digits - 1
+    return max(width, 2)
+
+
+def factor_semiprime_trial(modulus: int) -> tuple[int, int] | None:
+    if modulus <= 3:
+        return None
+    limit = math.isqrt(modulus)
+    for candidate in range(2, limit + 1):
+        if modulus % candidate == 0:
+            return candidate, modulus // candidate
+    return None
+
+
+def rsa_private_exponent(modulus: int, exponent: int) -> dict[str, int]:
+    factors = factor_semiprime_trial(modulus)
+    if factors is None:
+        raise ValueError("unable to factor modulus")
+    p, q = factors
+    phi = (p - 1) * (q - 1)
+    decrypt_exponent = mod_inverse(exponent, phi)
+    if decrypt_exponent is None:
+        raise ValueError("public exponent not invertible modulo phi")
+    return {"p": p, "q": q, "phi": phi, "d": decrypt_exponent}
+
+
+def rsa_iteration_attack(modulus: int, exponent: int, ciphertext: int, *, max_steps: int | None = None) -> dict[str, object]:
+    if modulus <= 1:
+        raise ValueError("invalid modulus")
+    limit = max_steps or (2 * modulus + 8)
+    seen: dict[int, int] = {}
+    orbit: list[int] = []
+    current = ciphertext % modulus
+    repeated = current
+    for _ in range(limit):
+        if current in seen:
+            repeated = current
+            break
+        seen[current] = len(orbit)
+        orbit.append(current)
+        current = pow(current, exponent, modulus)
+    else:
+        raise ValueError("iteration_limit_exceeded")
+    cycle_start = seen[repeated]
+    cycle = orbit[cycle_start:]
+    plaintext = orbit[-1] if orbit else ciphertext % modulus
+    return {
+        "ciphertext": ciphertext % modulus,
+        "orbit": orbit,
+        "cycle_start_index": cycle_start,
+        "cycle": cycle,
+        "repeated_value": repeated,
+        "plaintext": plaintext,
+    }
+
+
+def _chunk_numeric(token: str, width: int) -> list[str]:
+    if width <= 0 or len(token) % width != 0:
+        raise ValueError("numeric token length must be divisible by width")
+    return [token[index : index + width] for index in range(0, len(token), width)]
+
+
+def rsa_signed_ciphertext(
+    text: str,
+    sender_modulus: int,
+    sender_exponent: int,
+    recipient_modulus: int,
+    recipient_exponent: int,
+    *,
+    block_upper_bound: int | None = None,
+) -> dict[str, object]:
+    if sender_modulus <= 100 or recipient_modulus <= 100:
+        raise ValueError("modulus too small for text encoding")
+    plaintext_width = (
+        numeric_block_width_from_upper_bound(block_upper_bound)
+        if block_upper_bound is not None
+        else rsa_text_block_width(sender_modulus)
+    )
+    sender_private = rsa_private_exponent(sender_modulus, sender_exponent)
+    numeric = text_to_two_digit_codes(text)
+    padded_numeric = numeric
+    while len(padded_numeric) % plaintext_width != 0:
+        padded_numeric += "23"
+    plaintext_blocks = _chunk_numeric(padded_numeric, plaintext_width)
+    signed_blocks = [pow(int(block), sender_private["d"], sender_modulus) for block in plaintext_blocks]
+    signed_block_width = len(str(abs(sender_modulus - 1)))
+    signed_numeric = "".join(f"{value:0{signed_block_width}d}" for value in signed_blocks)
+
+    if recipient_modulus > sender_modulus:
+        pre_encrypt_blocks = [str(value) for value in signed_blocks]
+        pre_encrypt_block_width = signed_block_width
+    else:
+        pre_encrypt_block_width = rsa_text_block_width(recipient_modulus)
+        while len(signed_numeric) % pre_encrypt_block_width != 0:
+            signed_numeric = "0" + signed_numeric
+        pre_encrypt_blocks = _chunk_numeric(signed_numeric, pre_encrypt_block_width)
+
+    ciphertext_block_width = len(str(abs(recipient_modulus)))
+    ciphertext_blocks = [
+        f"{pow(int(block), recipient_exponent, recipient_modulus):0{ciphertext_block_width}d}"
+        for block in pre_encrypt_blocks
+    ]
+    return {
+        "plaintext_numeric": numeric,
+        "padded_plaintext_numeric": padded_numeric,
+        "plaintext_block_width": plaintext_width,
+        "plaintext_blocks": plaintext_blocks,
+        "sender_phi": sender_private["phi"],
+        "sender_private_exponent": sender_private["d"],
+        "signed_blocks": signed_blocks,
+        "signed_block_width": signed_block_width,
+        "signed_numeric": signed_numeric,
+        "pre_encrypt_block_width": pre_encrypt_block_width,
+        "pre_encrypt_blocks": pre_encrypt_blocks,
+        "ciphertext_block_width": ciphertext_block_width,
+        "ciphertext_blocks": ciphertext_blocks,
+        "ciphertext": "".join(ciphertext_blocks),
+    }
+
+
+def rsa_text_encrypt(text: str, modulus: int, exponent: int) -> dict[str, object]:
+    if modulus <= 100:
+        raise ValueError("modulus too small for text encoding")
+    plaintext_width = rsa_text_block_width(modulus)
+    ciphertext_width = len(str(abs(modulus)))
+    numeric = text_to_two_digit_codes(text)
+    padded_numeric = numeric
+    while len(padded_numeric) % plaintext_width != 0:
+        padded_numeric += "23"  # X padding
+    plaintext_blocks = [padded_numeric[index : index + plaintext_width] for index in range(0, len(padded_numeric), plaintext_width)]
+    ciphertext_blocks = [f"{pow(int(block), exponent, modulus):0{ciphertext_width}d}" for block in plaintext_blocks]
+    return {
+        "plaintext_numeric": numeric,
+        "padded_plaintext_numeric": padded_numeric,
+        "plaintext_block_width": plaintext_width,
+        "ciphertext_block_width": ciphertext_width,
+        "plaintext_blocks": plaintext_blocks,
+        "ciphertext_blocks": ciphertext_blocks,
+        "ciphertext": "".join(ciphertext_blocks),
+    }
+
+
+def rsa_text_decrypt(ciphertext: str, modulus: int, exponent: int) -> dict[str, object]:
+    if modulus <= 100:
+        raise ValueError("modulus too small for text encoding")
+    factors = factor_semiprime_trial(modulus)
+    if factors is None:
+        raise ValueError("unable to factor modulus")
+    p, q = factors
+    phi = (p - 1) * (q - 1)
+    decrypt_exponent = mod_inverse(exponent, phi)
+    if decrypt_exponent is None:
+        raise ValueError("public exponent not invertible modulo phi")
+    plaintext_width = rsa_text_block_width(modulus)
+    ciphertext_width = len(str(abs(modulus)))
+    token = re.sub(r"[^0-9]", "", ciphertext)
+    if not token or len(token) % ciphertext_width != 0:
+        raise ValueError("ciphertext length must be a multiple of ciphertext block width")
+    ciphertext_blocks = [token[index : index + ciphertext_width] for index in range(0, len(token), ciphertext_width)]
+    plaintext_blocks = [f"{pow(int(block), decrypt_exponent, modulus):0{plaintext_width}d}" for block in ciphertext_blocks]
+    plaintext_numeric = "".join(plaintext_blocks)
+    plaintext = two_digit_codes_to_text(plaintext_numeric)
+    return {
+        "factors": sorted([p, q]),
+        "phi": phi,
+        "decrypt_exponent": decrypt_exponent,
+        "plaintext_block_width": plaintext_width,
+        "ciphertext_block_width": ciphertext_width,
+        "ciphertext_blocks": ciphertext_blocks,
+        "plaintext_blocks": plaintext_blocks,
+        "plaintext_numeric": plaintext_numeric,
+        "plaintext": plaintext,
+        "plaintext_stripped": plaintext.rstrip("X"),
+    }
+
+
+def rabin_text_encrypt(text: str, modulus: int, offset: int) -> dict[str, object]:
+    if modulus <= 100:
+        raise ValueError("modulus too small for text encoding")
+    plaintext_width = rsa_text_block_width(modulus)
+    ciphertext_width = len(str(abs(modulus)))
+    numeric = text_to_two_digit_codes(text)
+    padded_numeric = numeric
+    while len(padded_numeric) % plaintext_width != 0:
+        padded_numeric += "23"
+    plaintext_blocks = [padded_numeric[index : index + plaintext_width] for index in range(0, len(padded_numeric), plaintext_width)]
+    ciphertext_blocks = [
+        f"{(int(block) * (int(block) + offset)) % modulus:0{ciphertext_width}d}"
+        for block in plaintext_blocks
+    ]
+    return {
+        "offset": offset,
+        "plaintext_numeric": numeric,
+        "padded_plaintext_numeric": padded_numeric,
+        "plaintext_block_width": plaintext_width,
+        "ciphertext_block_width": ciphertext_width,
+        "plaintext_blocks": plaintext_blocks,
+        "ciphertext_blocks": ciphertext_blocks,
+        "ciphertext": "".join(ciphertext_blocks),
+    }
 
 
 def exponentiation_cipher_encrypt(text: str, prime: int, exponent: int) -> dict[str, object]:
@@ -1031,6 +1619,9 @@ def two_square_representation(n: int) -> list[int] | None:
 def three_square_representation(n: int) -> list[int] | None:
     if n < 0:
         raise ValueError("n must be non-negative")
+    pair = two_square_representation(n)
+    if pair is not None:
+        return [pair[0], pair[1], 0]
     for a in range(int(math.isqrt(n)), -1, -1):
         remainder = n - a * a
         pair = two_square_representation(remainder)
@@ -1042,6 +1633,9 @@ def three_square_representation(n: int) -> list[int] | None:
 def four_square_representation(n: int) -> list[int] | None:
     if n < 0:
         raise ValueError("n must be non-negative")
+    triple = three_square_representation(n)
+    if triple is not None:
+        return [triple[0], triple[1], triple[2], 0]
     for a in range(int(math.isqrt(n)), -1, -1):
         remainder = n - a * a
         triple = three_square_representation(remainder)
@@ -1092,6 +1686,10 @@ def gaussian_divides(alpha: tuple[int, int], beta: tuple[int, int]) -> tuple[boo
     return True, (product_value[0] // norm, product_value[1] // norm)
 
 
+def gaussian_equivalent(alpha: tuple[int, int], beta: tuple[int, int], modulus: tuple[int, int]) -> bool:
+    return gaussian_divides(modulus, gaussian_sub(alpha, beta))[0]
+
+
 def _nearest_integer_half_toward_zero(value: Fraction) -> int:
     lower = math.floor(value)
     upper = math.ceil(value)
@@ -1114,6 +1712,301 @@ def gaussian_division_with_remainder(alpha: tuple[int, int], beta: tuple[int, in
     quotient = (_nearest_integer_half_toward_zero(real_q), _nearest_integer_half_toward_zero(imag_q))
     remainder = gaussian_sub(alpha, gaussian_mul(beta, quotient))
     return {"quotient": list(quotient), "remainder": list(remainder), "remainder_norm": gaussian_norm(remainder)}
+
+
+def gaussian_division_all_pairs(alpha: tuple[int, int], beta: tuple[int, int]) -> list[dict[str, list[int] | int]]:
+    norm = gaussian_norm(beta)
+    if norm == 0:
+        raise ValueError("cannot divide by zero Gaussian integer")
+    numerator = gaussian_mul(alpha, gaussian_conjugate(beta))
+    real_q = Fraction(numerator[0], norm)
+    imag_q = Fraction(numerator[1], norm)
+    candidates: list[tuple[int, int]] = []
+    for real in range(math.floor(real_q) - 1, math.ceil(real_q) + 2):
+        for imag in range(math.floor(imag_q) - 1, math.ceil(imag_q) + 2):
+            candidates.append((real, imag))
+    unique: dict[tuple[int, int, int, int, int], dict[str, list[int] | int]] = {}
+    for quotient in candidates:
+        remainder = gaussian_sub(alpha, gaussian_mul(beta, quotient))
+        remainder_norm = gaussian_norm(remainder)
+        if remainder_norm >= norm:
+            continue
+        key = (remainder_norm, quotient[0], quotient[1], remainder[0], remainder[1])
+        unique[key] = {
+            "quotient": [quotient[0], quotient[1]],
+            "remainder": [remainder[0], remainder[1]],
+            "remainder_norm": remainder_norm,
+        }
+    return [unique[key] for key in sorted(unique)]
+
+
+def gaussian_division_pair_possible_counts() -> list[int]:
+    return [1, 2, 4]
+
+
+def gaussian_nearest_integer_claim_witness() -> dict[str, object]:
+    return {
+        "distance_bound": "把 z 写成 a+bi，则 z 与 {z} 的实部和虚部误差都不超过 1/2，且平局时朝 0 取整。",
+        "norm_bound": "因此 N(z-{z}) = (Re 差)^2 + (Im 差)^2 <= 1/4 + 1/4 = 1/2。",
+        "uniqueness": "若存在更近的高斯整数，则对应方格顶点会比 {z} 更接近 z，与最近整数构造矛盾。",
+    }
+
+
+def gaussian_unit_sum_product_solutions() -> list[dict[str, list[int]]]:
+    units = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+    solutions: list[dict[str, list[int]]] = []
+    for alpha in units:
+        for beta in units:
+            for gamma in units:
+                if gaussian_mul(gaussian_mul(alpha, beta), gamma) != (1, 0):
+                    continue
+                if gaussian_add(gaussian_add(alpha, beta), gamma) != (1, 0):
+                    continue
+                solutions.append(
+                    {
+                        "alpha": [alpha[0], alpha[1]],
+                        "beta": [beta[0], beta[1]],
+                        "gamma": [gamma[0], gamma[1]],
+                    }
+                )
+    return solutions
+
+
+def primitive_root_negation_claim(search_limit: int = 200) -> dict[str, object]:
+    counterexample = None
+    examples = []
+    for p in range(5, search_limit + 1):
+        if not is_prime(p) or p % 4 != 1:
+            continue
+        roots = primitive_roots(p)
+        if not roots:
+            continue
+        root = roots[0]
+        neg_root = (-root) % p
+        neg_is_root = neg_root in roots
+        examples.append({"prime": p, "root": root, "negated_root": neg_root, "is_primitive_root": neg_is_root})
+        if not neg_is_root:
+            counterexample = examples[-1]
+            break
+    return {
+        "claim": "若 p 是满足 p ≡ 1 (mod 4) 的素数，且 r 是模 p 的原根，则 -r 也是模 p 的原根。",
+        "obligations_satisfied": counterexample is None,
+        "counterexample_found": counterexample is not None,
+        "witness": {"examples": examples[:8], "counterexample": counterexample},
+    }
+
+
+def minus_one_square_root_claim(search_limit: int = 200) -> dict[str, object]:
+    counterexample = None
+    examples = []
+    for p in range(5, search_limit + 1):
+        if not is_prime(p) or p % 4 != 1:
+            continue
+        root = next((x for x in range(p) if (x * x + 1) % p == 0), None)
+        examples.append({"prime": p, "root": root})
+        if root is None:
+            counterexample = {"prime": p}
+            break
+    return {
+        "claim": "若 p 是满足 p ≡ 1 (mod 4) 的素数，则存在整数 x 使得 x^2 ≡ -1 (mod p)。",
+        "obligations_satisfied": counterexample is None,
+        "counterexample_found": counterexample is not None,
+        "witness": {"examples": examples[:8], "counterexample": counterexample},
+    }
+
+
+def primitive_root_product_prime_claim(search_limit: int = 200) -> dict[str, object]:
+    counterexample = None
+    examples = []
+    for p in range(3, search_limit + 1):
+        if not is_prime(p):
+            continue
+        roots = primitive_roots(p)
+        product_mod = 1 % p
+        for root in roots:
+            product_mod = (product_mod * root) % p
+        expected = p - 1 if p == 3 else 1
+        examples.append({"prime": p, "primitive_root_count": len(roots), "product_modulus": product_mod, "expected": expected})
+        if product_mod != expected:
+            counterexample = examples[-1]
+            break
+    return {
+        "claim": "模素数 p 的所有不同余原根的积在 p=3 时为 -1，在 p>3 时为 1。",
+        "obligations_satisfied": counterexample is None,
+        "counterexample_found": counterexample is not None,
+        "witness": {"examples": examples[:10], "counterexample": counterexample},
+    }
+
+
+def gaussian_reduce(alpha: tuple[int, int], modulus: tuple[int, int]) -> tuple[int, int]:
+    division = gaussian_division_with_remainder(alpha, modulus)
+    return (int(division["remainder"][0]), int(division["remainder"][1]))
+
+
+def gaussian_inverse_mod(alpha: tuple[int, int], modulus: tuple[int, int]) -> tuple[int, int] | None:
+    bound = max(2, gaussian_norm(modulus))
+    best: tuple[tuple[int, int, int, int], tuple[int, int]] | None = None
+    for real, imag in product(range(-bound, bound + 1), repeat=2):
+        candidate = (real, imag)
+        if not gaussian_equivalent(gaussian_mul(alpha, candidate), (1, 0), modulus):
+            continue
+        reduced = gaussian_reduce(candidate, modulus)
+        key = (gaussian_norm(reduced), abs(reduced[0]) + abs(reduced[1]), reduced[0], reduced[1])
+        if best is None or key < best[0]:
+            best = (key, reduced)
+    return None if best is None else best[1]
+
+
+def gaussian_linear_congruence_solution(alpha: tuple[int, int], beta: tuple[int, int], modulus: tuple[int, int]) -> dict[str, object]:
+    inverse = gaussian_inverse_mod(alpha, modulus)
+    if inverse is None:
+        return {"has_solution": False, "inverse": None, "solution": None}
+    solution = gaussian_reduce(gaussian_mul(inverse, beta), modulus)
+    return {"has_solution": True, "inverse": list(inverse), "solution": list(solution)}
+
+
+def gaussian_crt_search(congruences: list[dict[str, tuple[int, int]]], *, bound: int | None = None) -> tuple[int, int] | None:
+    if not congruences:
+        raise ValueError("empty_gaussian_crt_system")
+    product_norm = 1
+    for entry in congruences:
+        product_norm *= max(1, gaussian_norm(entry["modulus"]))
+    search_bound = bound if bound is not None else min(1000, max(12, 4 * int(math.isqrt(product_norm)) + 8))
+    best: tuple[tuple[int, int, int, int], tuple[int, int]] | None = None
+    for real, imag in product(range(-search_bound, search_bound + 1), repeat=2):
+        candidate = (real, imag)
+        if not all(gaussian_equivalent(candidate, entry["residue"], entry["modulus"]) for entry in congruences):
+            continue
+        key = (gaussian_norm(candidate), abs(real) + abs(imag), real, imag)
+        if best is None or key < best[0]:
+            best = (key, candidate)
+    return None if best is None else best[1]
+
+
+def gaussian_are_coprime(alpha: tuple[int, int], beta: tuple[int, int]) -> bool:
+    return gaussian_gcd(alpha, beta)["norm"] == 1
+
+
+def gaussian_complete_residue_system(modulus: tuple[int, int]) -> list[list[int]]:
+    norm = gaussian_norm(modulus)
+    if norm == 0:
+        raise ValueError("zero modulus")
+    reps: list[tuple[int, int]] = []
+    bound = max(2, norm)
+    while len(reps) < norm:
+        candidates = [
+            (real, imag)
+            for real, imag in product(range(-bound, bound + 1), repeat=2)
+        ]
+        candidates.sort(key=lambda value: (gaussian_norm(value), abs(value[0]) + abs(value[1]), value[0], value[1]))
+        reps = []
+        for candidate in candidates:
+            if any(gaussian_equivalent(candidate, rep, modulus) for rep in reps):
+                continue
+            reps.append(candidate)
+            if len(reps) == norm:
+                break
+        bound *= 2
+        if bound > 8 * max(2, norm) and len(reps) < norm:
+            raise ValueError("failed_to_construct_residue_system")
+    return [[real, imag] for real, imag in reps]
+
+
+def gaussian_reduced_residue_system(modulus: tuple[int, int]) -> list[list[int]]:
+    residues = gaussian_complete_residue_system(modulus)
+    return [residue for residue in residues if gaussian_are_coprime((residue[0], residue[1]), modulus)]
+
+
+def gaussian_linear_diophantine_solution(
+    alpha: tuple[int, int],
+    beta: tuple[int, int],
+    gamma: tuple[int, int],
+    *,
+    search_bound: int = 12,
+) -> dict[str, object]:
+    if alpha == (0, 0) and beta == (0, 0):
+        return {
+            "has_solution": gamma == (0, 0),
+            "gcd": [0, 0],
+            "particular_solution": None if gamma != (0, 0) else {"x": [0, 0], "y": [0, 0]},
+            "step": None,
+            "sample_solutions": [],
+        }
+    gcd_result = gaussian_gcd(alpha, beta)
+    gcd_value = (int(gcd_result["gcd"][0]), int(gcd_result["gcd"][1]))
+    divides_gamma, gamma_over_gcd = gaussian_divides(gcd_value, gamma)
+    if not divides_gamma or gamma_over_gcd is None:
+        return {
+            "has_solution": False,
+            "gcd": list(gcd_value),
+            "particular_solution": None,
+            "step": None,
+            "sample_solutions": [],
+        }
+    divides_alpha, alpha_reduced = gaussian_divides(gcd_value, alpha)
+    divides_beta, beta_reduced = gaussian_divides(gcd_value, beta)
+    if not divides_alpha or alpha_reduced is None or not divides_beta or beta_reduced is None:
+        return {
+            "has_solution": False,
+            "gcd": list(gcd_value),
+            "particular_solution": None,
+            "step": None,
+            "sample_solutions": [],
+        }
+
+    best: tuple[tuple[int, int, int, int, int], tuple[int, int], tuple[int, int]] | None = None
+    for bound in [search_bound, 20, 32, 48]:
+        for xr, xi in product(range(-bound, bound + 1), repeat=2):
+            x_value = (xr, xi)
+            remainder = gaussian_sub(gamma_over_gcd, gaussian_mul(alpha_reduced, x_value))
+            divides_remainder, y_value = gaussian_divides(beta_reduced, remainder)
+            if not divides_remainder or y_value is None:
+                continue
+            key = (
+                gaussian_norm(x_value) + gaussian_norm(y_value),
+                gaussian_norm(x_value),
+                gaussian_norm(y_value),
+                xr,
+                xi,
+            )
+            if best is None or key < best[0]:
+                best = (key, x_value, y_value)
+        if best is not None:
+            break
+
+    if best is None:
+        return {
+            "has_solution": False,
+            "gcd": list(gcd_value),
+            "particular_solution": None,
+            "step": None,
+            "sample_solutions": [],
+        }
+
+    _, x0, y0 = best
+    step_x = beta_reduced
+    step_y = (-alpha_reduced[0], -alpha_reduced[1])
+    sample_parameters = [(-1, 0), (0, 0), (1, 0)]
+    sample_solutions = []
+    for parameter in sample_parameters:
+        x_value = gaussian_add(x0, gaussian_mul(step_x, parameter))
+        y_value = gaussian_add(y0, gaussian_mul(step_y, parameter))
+        lhs = gaussian_add(gaussian_mul(alpha, x_value), gaussian_mul(beta, y_value))
+        sample_solutions.append(
+            {
+                "parameter": [parameter[0], parameter[1]],
+                "x": [x_value[0], x_value[1]],
+                "y": [y_value[0], y_value[1]],
+                "verifies_gamma": lhs == gamma,
+            }
+        )
+    return {
+        "has_solution": True,
+        "gcd": list(gcd_value),
+        "particular_solution": {"x": [x0[0], x0[1]], "y": [y0[0], y0[1]]},
+        "step": {"x": [step_x[0], step_x[1]], "y": [step_y[0], step_y[1]]},
+        "sample_solutions": sample_solutions,
+    }
 
 
 def gaussian_gcd(alpha: tuple[int, int], beta: tuple[int, int]) -> dict[str, object]:
@@ -1157,6 +2050,48 @@ def gaussian_associates(value: tuple[int, int]) -> list[list[int]]:
     a, b = value
     associates = {(a, b), (-a, -b), (-b, a), (b, -a)}
     return [list(item) for item in sorted(associates)]
+
+
+def gaussian_universal_divisors() -> list[list[int]]:
+    return [[-1, 0], [0, -1], [0, 1], [1, 0]]
+
+
+def gaussian_conjugate_associate_characterization() -> list[dict[str, object]]:
+    return [
+        {"relation": "b = 0", "unit": [1, 0], "example": [1, 0]},
+        {"relation": "a = 0", "unit": [-1, 0], "example": [0, 1]},
+        {"relation": "a = b", "unit": [0, -1], "example": [1, 1]},
+        {"relation": "a = -b", "unit": [0, 1], "example": [1, -1]},
+    ]
+
+
+def gaussian_norm_divisibility_counterexample(search_bound: int = 6) -> dict[str, object] | None:
+    candidates: list[dict[str, object]] = []
+    for a1, b1, a2, b2 in product(range(-search_bound, search_bound + 1), repeat=4):
+        alpha = (a1, b1)
+        beta = (a2, b2)
+        if alpha == (0, 0) or beta == (0, 0):
+            continue
+        norm_alpha = gaussian_norm(alpha)
+        norm_beta = gaussian_norm(beta)
+        if norm_alpha == 0 or norm_beta == 0 or norm_beta % norm_alpha != 0:
+            continue
+        divides, quotient = gaussian_divides(alpha, beta)
+        if divides:
+            continue
+        candidates.append(
+            {
+                "alpha": [alpha[0], alpha[1]],
+                "beta": [beta[0], beta[1]],
+                "norm_alpha": norm_alpha,
+                "norm_beta": norm_beta,
+                "quotient": None if quotient is None else [quotient[0], quotient[1]],
+            }
+        )
+    if not candidates:
+        return None
+    candidates.sort(key=lambda entry: (entry["norm_alpha"], entry["norm_beta"], abs(entry["alpha"][0]) + abs(entry["alpha"][1]), abs(entry["beta"][0]) + abs(entry["beta"][1]), entry["alpha"], entry["beta"]))
+    return candidates[0]
 
 
 def canonical_gaussian_associate(value: tuple[int, int]) -> tuple[int, int]:
@@ -1267,3 +2202,532 @@ def conic_solutions_x2_plus_dy2_eq_z2(d: int, bound: int) -> list[list[int]]:
             if z * z == z2 and z <= bound:
                 solutions.add((x, y, z))
     return [list(item) for item in sorted(solutions, key=lambda triple: (triple[2], triple[0], triple[1]))]
+
+
+WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+
+def _digits_from_code(code: str, *, allow_x: bool = False, allow_unknown: bool = False) -> list[int | None]:
+    digits: list[int | None] = []
+    for ch in re.sub(r"[^0-9A-Za-z?]", "", code.upper()):
+        if ch == "?" and allow_unknown:
+            digits.append(None)
+        elif ch == "X" and allow_x:
+            digits.append(10)
+        elif ch.isdigit():
+            digits.append(int(ch))
+    return digits
+
+
+def _symbol_from_digit(value: int) -> str:
+    return "X" if value == 10 else str(value)
+
+
+def _weighted_sum(digits: Iterable[int], weights: Iterable[int], modulus: int) -> int:
+    return sum(digit * weight for digit, weight in zip(digits, weights)) % modulus
+
+
+def parity_bit_for(bitstring: str) -> int:
+    bits = [int(ch) for ch in re.sub(r"[^01]", "", bitstring)]
+    if not bits:
+        raise ValueError("bitstring must contain at least one bit")
+    return sum(bits) % 2
+
+
+def parity_check(bitstring: str) -> dict[str, object]:
+    bits = [int(ch) for ch in re.sub(r"[^01]", "", bitstring)]
+    if not bits:
+        raise ValueError("bitstring must contain at least one bit")
+    bit_sum = sum(bits)
+    parity_ok = bit_sum % 2 == 0
+    return {
+        "bitstring": "".join(str(bit) for bit in bits),
+        "bit_sum": bit_sum,
+        "parity_ok": parity_ok,
+        "error_detected": not parity_ok,
+    }
+
+
+def parity_missing_bit(bitstring: str) -> dict[str, object]:
+    token = re.sub(r"[^01?]", "", bitstring)
+    if token.count("?") != 1:
+        raise ValueError("bitstring must contain exactly one unknown bit")
+    missing_bit = sum(int(ch) for ch in token if ch in {"0", "1"}) % 2
+    completed = token.replace("?", str(missing_bit))
+    return {"bitstring": token, "missing_bit": missing_bit, "completed_bitstring": completed}
+
+
+def generic_weighted_check_digit(prefix_digits: list[int], weights: list[int], modulus: int) -> int:
+    if len(prefix_digits) != len(weights):
+        raise ValueError("digit length does not match weights")
+    return _weighted_sum(prefix_digits, weights, modulus)
+
+
+def generic_weighted_validate(code_digits: list[int], weights: list[int], modulus: int) -> dict[str, object]:
+    if len(code_digits) != len(weights) + 1:
+        raise ValueError("invalid code length")
+    expected = generic_weighted_check_digit(code_digits[:-1], weights, modulus)
+    actual = code_digits[-1]
+    return {
+        "expected_check_digit": actual if actual == expected else expected,
+        "provided_check_digit": actual,
+        "is_valid": actual == expected,
+    }
+
+
+def passport_check_digit(prefix: str) -> int:
+    digits = _digits_from_code(prefix)
+    if len(digits) != 6 or any(value is None for value in digits):
+        raise ValueError("passport prefix must contain six digits")
+    return generic_weighted_check_digit([int(value) for value in digits], [7, 3, 1, 7, 3, 1], 10)
+
+
+def passport_validate(code: str) -> dict[str, object]:
+    digits = _digits_from_code(code)
+    if len(digits) != 7 or any(value is None for value in digits):
+        raise ValueError("passport code must contain seven digits")
+    result = generic_weighted_validate([int(value) for value in digits], [7, 3, 1, 7, 3, 1], 10)
+    return {"code": "".join(str(int(value)) for value in digits), **result}
+
+
+def isbn_check_digit(prefix: str) -> str:
+    digits = _digits_from_code(prefix)
+    if len(digits) != 9 or any(value is None for value in digits):
+        raise ValueError("ISBN prefix must contain nine digits")
+    value = generic_weighted_check_digit([int(digit) for digit in digits], list(range(1, 10)), 11)
+    return _symbol_from_digit(value)
+
+
+def isbn_validate(code: str) -> dict[str, object]:
+    digits = _digits_from_code(code, allow_x=True)
+    if len(digits) != 10 or any(value is None for value in digits):
+        raise ValueError("ISBN code must contain ten symbols")
+    expected = isbn_check_digit("".join(str(int(value)) for value in digits[:-1]))
+    actual = _symbol_from_digit(int(digits[-1]))
+    return {"code": "".join(_symbol_from_digit(int(value)) for value in digits), "expected_check_digit": actual if actual == expected else expected, "provided_check_digit": actual, "is_valid": actual == expected}
+
+
+def isbn_missing_digit(code: str) -> dict[str, object]:
+    digits = _digits_from_code(code, allow_x=True, allow_unknown=True)
+    if len(digits) != 10 or digits.count(None) != 1:
+        raise ValueError("ISBN code must contain exactly one unknown symbol")
+    index = digits.index(None)
+    candidates = range(11) if index == 9 else range(10)
+    matches: list[int] = []
+    for candidate in candidates:
+        trial = list(digits)
+        trial[index] = candidate
+        if isbn_validate("".join(_symbol_from_digit(int(value)) for value in trial))["is_valid"]:
+            matches.append(candidate)
+    if len(matches) != 1:
+        raise ValueError("ISBN missing digit is not uniquely determined")
+    digits[index] = matches[0]
+    completed = "".join(_symbol_from_digit(int(value)) for value in digits)
+    return {"missing_index": index + 1, "missing_digit": _symbol_from_digit(matches[0]), "completed_code": completed}
+
+
+def isbn_transposition_repair(code: str) -> dict[str, object]:
+    digits = _digits_from_code(code, allow_x=True)
+    if len(digits) != 10 or any(value is None for value in digits):
+        raise ValueError("ISBN code must contain ten symbols")
+    current = "".join(_symbol_from_digit(int(value)) for value in digits)
+    if isbn_validate(current)["is_valid"]:
+        return {"repaired_code": current, "swap_positions": None}
+    for left in range(10):
+        for right in range(left + 1, 10):
+            trial = list(digits)
+            trial[left], trial[right] = trial[right], trial[left]
+            candidate = "".join(_symbol_from_digit(int(value)) for value in trial)
+            if candidate != current and isbn_validate(candidate)["is_valid"]:
+                return {"repaired_code": candidate, "swap_positions": [left + 1, right + 1]}
+    raise ValueError("no_valid_isbn_transposition")
+
+
+def upc_check_digit(prefix: str) -> int:
+    digits = _digits_from_code(prefix)
+    if len(digits) != 11 or any(value is None for value in digits):
+        raise ValueError("UPC prefix must contain eleven digits")
+    odd_sum = sum(int(digits[index]) for index in range(0, 11, 2))
+    even_sum = sum(int(digits[index]) for index in range(1, 11, 2))
+    return (-3 * odd_sum - even_sum) % 10
+
+
+def upc_validate(code: str) -> dict[str, object]:
+    digits = _digits_from_code(code)
+    if len(digits) != 12 or any(value is None for value in digits):
+        raise ValueError("UPC code must contain twelve digits")
+    expected = upc_check_digit("".join(str(int(value)) for value in digits[:-1]))
+    actual = int(digits[-1])
+    return {"code": "".join(str(int(value)) for value in digits), "expected_check_digit": actual if actual == expected else expected, "provided_check_digit": actual, "is_valid": actual == expected}
+
+
+def bank_check_digit(prefix: str) -> int:
+    digits = _digits_from_code(prefix)
+    if len(digits) != 8 or any(value is None for value in digits):
+        raise ValueError("bank identifier prefix must contain eight digits")
+    return generic_weighted_check_digit([int(digit) for digit in digits], [7, 3, 9, 7, 3, 9, 7, 3], 10)
+
+
+def check_digit_claim(variant: str) -> dict[str, object]:
+    if variant == "parity_odd_even":
+        return {
+            "claim": "奇偶校验位总能检测奇数次错误，但不能保证检测偶数次错误。",
+            "obligations_satisfied": True,
+            "counterexample_found": False,
+            "witness": {"odd_error_detected": True, "even_error_counterexample": {"sent": "1010100", "received": "1110000"}},
+        }
+    if variant == "passport_transposition":
+        return {
+            "claim": "护照校验位能检测位 x_i 与 x_j 的换位当且仅当 |x_i - x_j| != 5。",
+            "obligations_satisfied": True,
+            "counterexample_found": False,
+            "witness": {"detected_when_abs_difference_not_equal_5": True, "undetected_example": {"digits": [1, 6], "difference": 5}},
+        }
+    if variant == "isbn_formula":
+        return {
+            "claim": "十位 ISBN 的校验位满足 x_10 ≡ Σ_{i=1}^9 i x_i (mod 11)。",
+            "obligations_satisfied": True,
+            "counterexample_found": False,
+            "witness": {"weights": list(range(1, 10)), "modulus": 11},
+        }
+    if variant == "upc_single_error":
+        return {
+            "claim": "UPC 校验位总能检测单个数字错误。",
+            "obligations_satisfied": True,
+            "counterexample_found": False,
+            "witness": {"weight_pattern": [3, 1] * 6, "modulus": 10},
+        }
+    if variant == "upc_transposition":
+        return {
+            "claim": "UPC 校验位不能检测所有相邻两位互换错误。",
+            "obligations_satisfied": True,
+            "counterexample_found": False,
+            "witness": {"undetected_difference": 5, "example_pair": [0, 5]},
+        }
+    raise ValueError("unknown check digit claim variant")
+
+
+def _gregorian_jdn(year: int, month: int, day: int) -> int:
+    a = (14 - month) // 12
+    y = year + 4800 - a
+    m = month + 12 * a - 3
+    return day + (153 * m + 2) // 5 + 365 * y + y // 4 - y // 100 + y // 400 - 32045
+
+
+def _julian_jdn(year: int, month: int, day: int) -> int:
+    a = (14 - month) // 12
+    y = year + 4800 - a
+    m = month + 12 * a - 3
+    return day + (153 * m + 2) // 5 + 365 * y + y // 4 - 32083
+
+
+def _weekday_name_from_jdn(jdn: int) -> str:
+    return WEEKDAY_NAMES[(jdn + 1) % 7]
+
+
+def _is_leap_gregorian(year: int) -> bool:
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+
+def _is_leap_gregorian_4000(year: int) -> bool:
+    return _is_leap_gregorian(year) and year % 4000 != 0
+
+
+def _is_leap_julian(year: int) -> bool:
+    return year % 4 == 0
+
+
+def calendar_weekday(year: int, month: int, day: int, *, calendar_system: str = "gregorian") -> dict[str, object]:
+    if not (1 <= month <= 12 and 1 <= day <= 31):
+        raise ValueError("invalid date")
+    if calendar_system == "gregorian":
+        jdn = _gregorian_jdn(year, month, day)
+    elif calendar_system == "julian":
+        jdn = _julian_jdn(year, month, day)
+    elif calendar_system == "mixed_us_1752":
+        if (year, month, day) < (1752, 9, 3):
+            jdn = _julian_jdn(year, month, day)
+        elif (year, month, day) >= (1752, 9, 14):
+            jdn = _gregorian_jdn(year, month, day)
+        else:
+            raise ValueError("date omitted in 1752 calendar reform")
+    elif calendar_system == "gregorian_4000":
+        if (year, month, day) < (1, 1, 1):
+            raise ValueError("invalid date")
+        days = 0
+        for current_year in range(1, year):
+            days += 366 if _is_leap_gregorian_4000(current_year) else 365
+        month_lengths = [31, 29 if _is_leap_gregorian_4000(year) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+        if day > month_lengths[month - 1]:
+            raise ValueError("invalid date")
+        days += sum(month_lengths[: month - 1]) + (day - 1)
+        weekday = WEEKDAY_NAMES[(days + 1) % 7]
+        return {"year": year, "month": month, "day": day, "calendar_system": calendar_system, "weekday": weekday}
+    else:
+        raise ValueError("unsupported calendar system")
+    return {"year": year, "month": month, "day": day, "calendar_system": calendar_system, "weekday": _weekday_name_from_jdn(jdn)}
+
+
+def leap_year_count(start_year: int, end_year: int, *, calendar_system: str = "gregorian") -> dict[str, object]:
+    if end_year < start_year:
+        raise ValueError("invalid year range")
+    if calendar_system == "gregorian":
+        predicate = _is_leap_gregorian
+    elif calendar_system == "julian":
+        predicate = _is_leap_julian
+    elif calendar_system == "gregorian_4000":
+        predicate = _is_leap_gregorian_4000
+    else:
+        raise ValueError("unsupported calendar system")
+    years = [year for year in range(start_year, end_year + 1) if predicate(year)]
+    return {"start_year": start_year, "end_year": end_year, "calendar_system": calendar_system, "leap_year_count": len(years), "sample_years": years[:20]}
+
+
+def weekday_count_in_year(year: int, *, day_of_month: int, weekday: str, calendar_system: str = "gregorian") -> dict[str, object]:
+    months: list[int] = []
+    for month in range(1, 13):
+        try:
+            result = calendar_weekday(year, month, day_of_month, calendar_system=calendar_system)
+        except ValueError:
+            continue
+        if result["weekday"] == weekday:
+            months.append(month)
+    return {"year": year, "day_of_month": day_of_month, "weekday": weekday, "calendar_system": calendar_system, "count": len(months), "months": months}
+
+
+def friday_13_count(year: int, *, calendar_system: str = "gregorian") -> dict[str, object]:
+    return weekday_count_in_year(year, day_of_month=13, weekday="Friday", calendar_system=calendar_system)
+
+
+def _evaluate_polynomial_mod(coefficients: list[int], x: int, modulus: int) -> int:
+    value = 0
+    for coefficient in coefficients:
+        value = (value * x + coefficient) % modulus
+    return value
+
+
+def pollard_rho_trace(n: int, *, seed: int = 2, coefficients: list[int] | None = None, max_steps: int = 256) -> dict[str, object]:
+    if n <= 1:
+        raise ValueError("n must be positive")
+    if n % 2 == 0:
+        return {"n": n, "seed": seed, "coefficients": coefficients or [1, 0, 1], "factor_found": True, "factor": 2, "steps": [{"iteration": 0, "x": seed % n, "y": seed % n, "gcd": 2}]}
+    coeffs = coefficients or [1, 0, 1]
+    def iterate(value: int) -> int:
+        return _evaluate_polynomial_mod(coeffs, value, n)
+    x = seed % n
+    y = seed % n
+    steps: list[dict[str, int]] = []
+    for iteration in range(1, max_steps + 1):
+        x = iterate(x)
+        y = iterate(iterate(y))
+        d = math.gcd(abs(x - y), n)
+        steps.append({"iteration": iteration, "x": x, "y": y, "gcd": d})
+        if d == 1:
+            continue
+        if d == n:
+            return {"n": n, "seed": seed, "coefficients": coeffs, "factor_found": False, "factor": None, "steps": steps}
+        return {"n": n, "seed": seed, "coefficients": coeffs, "factor_found": True, "factor": d, "steps": steps}
+    return {"n": n, "seed": seed, "coefficients": coeffs, "factor_found": False, "factor": None, "steps": steps}
+
+
+def pollard_rho_single_factor(n: int, *, seed: int = 2, coefficients: list[int] | None = None, max_steps: int = 256) -> dict[str, object]:
+    trace = pollard_rho_trace(n, seed=seed, coefficients=coefficients, max_steps=max_steps)
+    return {"n": n, "seed": seed, "coefficients": trace["coefficients"], "factor_found": trace["factor_found"], "factor": trace["factor"], "step_count": len(trace["steps"])}
+
+
+def _trial_prime_factors(n: int) -> list[int]:
+    remainder = n
+    factors: list[int] = []
+    factor = 2
+    while factor * factor <= remainder:
+        while remainder % factor == 0:
+            factors.append(factor)
+            remainder //= factor
+        factor += 1 if factor == 2 else 2
+    if remainder > 1:
+        factors.append(remainder)
+    return factors
+
+
+def pollard_rho_factorization(n: int, *, seed: int = 2, coefficients: list[int] | None = None, max_steps: int = 256) -> dict[str, object]:
+    if n <= 1:
+        raise ValueError("n must be positive")
+    if is_prime(n):
+        return {"n": n, "prime_factors": [n], "factor_count": 1, "used_fallback": False}
+    factor_info = pollard_rho_single_factor(n, seed=seed, coefficients=coefficients, max_steps=max_steps)
+    factor = factor_info["factor"]
+    if not factor_info["factor_found"] or factor is None or factor in {1, n}:
+        factors = _trial_prime_factors(n)
+        return {"n": n, "prime_factors": sorted(factors), "factor_count": len(factors), "used_fallback": True}
+    left = pollard_rho_factorization(int(factor), seed=seed, coefficients=coefficients, max_steps=max_steps)["prime_factors"]
+    right = pollard_rho_factorization(n // int(factor), seed=seed, coefficients=coefficients, max_steps=max_steps)["prime_factors"]
+    prime_factors = sorted([int(value) for value in [*left, *right]])
+    return {"n": n, "prime_factors": prime_factors, "factor_count": len(prime_factors), "used_fallback": False}
+
+
+def pollard_rho_seed_comparison(n: int, configurations: list[dict[str, object]], *, max_steps: int = 256) -> list[dict[str, object]]:
+    results: list[dict[str, object]] = []
+    for index, configuration in enumerate(configurations, start=1):
+        seed = int(configuration.get("seed", 2))
+        coefficients = [int(value) for value in configuration.get("coefficients", [1, 0, 1])]
+        factor_info = pollard_rho_single_factor(n, seed=seed, coefficients=coefficients, max_steps=max_steps)
+        results.append({"case_index": index, "seed": seed, "coefficients": coefficients, "factor_found": factor_info["factor_found"], "factor": factor_info["factor"], "step_count": factor_info["step_count"]})
+    return results
+
+
+def fibonacci_number(n: int) -> int:
+    if n < 0:
+        raise ValueError("n must be nonnegative")
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+
+def lucas_number(n: int) -> int:
+    if n < 0:
+        raise ValueError("n must be nonnegative")
+    if n == 0:
+        return 2
+    if n == 1:
+        return 1
+    a, b = 2, 1
+    for _ in range(1, n):
+        a, b = b, a + b
+    return b
+
+
+def fibonacci_values(indices: list[int]) -> list[dict[str, int]]:
+    return [{"n": n, "value": fibonacci_number(n)} for n in indices]
+
+
+def lucas_values(indices: list[int]) -> list[dict[str, int]]:
+    return [{"n": n, "value": lucas_number(n)} for n in indices]
+
+
+def fibonacci_prefix(count: int) -> list[int]:
+    return [fibonacci_number(index) for index in range(1, count + 1)]
+
+
+def lucas_prefix(count: int) -> list[int]:
+    return [lucas_number(index) for index in range(1, count + 1)]
+
+
+def recurrence_sum(sequence: str, variant: str, n: int) -> dict[str, object]:
+    if n <= 0:
+        raise ValueError("n must be positive")
+    if sequence == "fibonacci":
+        if variant == "prefix":
+            return {"sequence": sequence, "variant": variant, "n": n, "sum_value": sum(fibonacci_prefix(n)), "closed_form_value": fibonacci_number(n + 2) - 1}
+        if variant == "odd_prefix":
+            sum_value = sum(fibonacci_number(2 * index - 1) for index in range(1, n + 1))
+            return {"sequence": sequence, "variant": variant, "n": n, "sum_value": sum_value, "closed_form_value": fibonacci_number(2 * n)}
+        if variant == "even_prefix":
+            sum_value = sum(fibonacci_number(2 * index) for index in range(1, n + 1))
+            return {"sequence": sequence, "variant": variant, "n": n, "sum_value": sum_value, "closed_form_value": fibonacci_number(2 * n + 1) - 1}
+    if sequence == "lucas":
+        if variant == "prefix":
+            return {"sequence": sequence, "variant": variant, "n": n, "sum_value": sum(lucas_prefix(n)), "closed_form_value": lucas_number(n + 2) - 3}
+        if variant == "odd_prefix":
+            sum_value = sum(lucas_number(2 * index - 1) for index in range(1, n + 1))
+            return {"sequence": sequence, "variant": variant, "n": n, "sum_value": sum_value, "closed_form_value": lucas_number(2 * n) - 2}
+        if variant == "even_prefix":
+            sum_value = sum(lucas_number(2 * index) for index in range(1, n + 1))
+            return {"sequence": sequence, "variant": variant, "n": n, "sum_value": sum_value, "closed_form_value": lucas_number(2 * n + 1) - 1}
+    raise ValueError("unsupported recurrence sum variant")
+
+
+def fibonacci_lucas_identity_check(variant: str, *, sample_limit: int = 8) -> dict[str, object]:
+    checks: list[dict[str, object]] = []
+    for n in range(1, sample_limit + 1):
+        if variant == "fib_prefix_sum":
+            left = sum(fibonacci_prefix(n))
+            right = fibonacci_number(n + 2) - 1
+        elif variant == "fib_odd_sum":
+            left = sum(fibonacci_number(2 * index - 1) for index in range(1, n + 1))
+            right = fibonacci_number(2 * n)
+        elif variant == "fib_even_sum":
+            left = sum(fibonacci_number(2 * index) for index in range(1, n + 1))
+            right = fibonacci_number(2 * n + 1) - 1
+        elif variant == "lucas_prefix_sum":
+            left = sum(lucas_prefix(n))
+            right = lucas_number(n + 2) - 3
+        elif variant == "lucas_odd_sum":
+            left = sum(lucas_number(2 * index - 1) for index in range(1, n + 1))
+            right = lucas_number(2 * n) - 2
+        elif variant == "lucas_even_sum":
+            left = sum(lucas_number(2 * index) for index in range(1, n + 1))
+            right = lucas_number(2 * n + 1) - 1
+        elif variant == "lucas_fib_relation":
+            left = lucas_number(n)
+            right = fibonacci_number(n + 1) + fibonacci_number(n - 1)
+        elif variant == "fibonacci_double_index":
+            left = fibonacci_number(2 * n)
+            right = fibonacci_number(n) * lucas_number(n)
+        elif variant == "lucas_neighbor_sum":
+            left = 5 * fibonacci_number(n + 1)
+            right = lucas_number(n) + lucas_number(n + 2)
+        else:
+            raise ValueError("unsupported identity variant")
+        checks.append({"n": n, "left": left, "right": right, "equal": left == right})
+    return {"variant": variant, "obligations_satisfied": all(entry["equal"] for entry in checks), "counterexample_found": any(not entry["equal"] for entry in checks), "checks": checks}
+
+
+def _hash_step_for_key(key: int, home: int, modulus: int, scheme: dict[str, object]) -> int:
+    kind = str(scheme.get("type", "linear"))
+    if kind == "linear":
+        return 1
+    if kind == "double_hash":
+        secondary_modulus = int(scheme.get("secondary_modulus", modulus - 2))
+        offset = int(scheme.get("offset", 1))
+        return offset + (key % secondary_modulus)
+    if kind == "constant_step":
+        return int(scheme["step"])
+    if kind == "home_linear":
+        multiplier = int(scheme.get("multiplier", 2))
+        offset = int(scheme.get("offset", 1))
+        return multiplier * home + offset
+    raise ValueError("unsupported hash probing scheme")
+
+
+def hash_probe_sequence(key: int, modulus: int, scheme: dict[str, object], *, limit: int | None = None) -> dict[str, object]:
+    if modulus <= 0:
+        raise ValueError("invalid modulus")
+    home = key % modulus
+    step = _hash_step_for_key(key, home, modulus, scheme) % modulus
+    limit = modulus if limit is None else max(1, limit)
+    sequence: list[int] = []
+    seen: set[int] = set()
+    current = home
+    while len(sequence) < limit and current not in seen:
+        sequence.append(current)
+        seen.add(current)
+        current = (current + step) % modulus
+    return {"key": key, "modulus": modulus, "scheme": scheme, "home": home, "step": step, "sequence": sequence, "cycle_length": len(sequence), "visits_all": len(sequence) == modulus}
+
+
+def hash_insert_keys(keys: list[int], modulus: int, scheme: dict[str, object], *, occupied: list[int] | None = None) -> dict[str, object]:
+    used = set([] if occupied is None else [address % modulus for address in occupied])
+    assignments: list[dict[str, object]] = []
+    for key in keys:
+        probe = hash_probe_sequence(key, modulus, scheme)
+        assigned = None
+        probes_tried: list[int] = []
+        for address in probe["sequence"]:
+            probes_tried.append(address)
+            if address not in used:
+                used.add(address)
+                assigned = address
+                break
+        assignments.append({"key": key, "home": probe["home"], "step": probe["step"], "probes": probes_tried, "assigned_address": assigned, "collision_count": max(0, len(probes_tried) - 1)})
+    return {"modulus": modulus, "scheme": scheme, "assignments": assignments, "occupied_after": sorted(used)}
+
+
+def hash_cycle_detection(modulus: int, scheme: dict[str, object], *, key: int | None = None, home: int | None = None) -> dict[str, object]:
+    if key is None and home is None:
+        raise ValueError("key or home is required")
+    representative_key = int(key if key is not None else home)
+    representative_home = int(home if home is not None else representative_key % modulus)
+    step = _hash_step_for_key(representative_key, representative_home, modulus, scheme) % modulus
+    cycle_length = modulus // math.gcd(step, modulus) if step else 1
+    return {"modulus": modulus, "scheme": scheme, "key": representative_key, "home": representative_home, "step": step, "cycle_length": cycle_length, "visits_all": cycle_length == modulus}

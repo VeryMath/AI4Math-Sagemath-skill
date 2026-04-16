@@ -29,27 +29,41 @@
       "item_type": "example",
       "source_line_start": 621,
       "source_line_end": 621,
-      "candidate_stem_md": "设 $a=1028, b=34$, 则 $a=bq+r, 0 \\leqslant r<b$, 其中 $q=\\lfloor1028/34 \\rfloor=30, r=1028-\\lfloor1028/34 \\rfloor \\cdot 34=1028-30 \\cdot 34=8$. $\\blacktriangleleft$例1.35设 $a=-380, b=75$, 则 $a=bq+r, 0 \\leqslant r<b$, 其中 $q=\\lfloor -380/75 \\rfloor=-6, r=-380-\\lfloor -380/75 \\rfloor \\cdot 75=-380-(-6)75=70$. $\\blacktriangleleft$我们可以使用等式(1.4)来证明关于最大整数函数的一个有用的性质.",
+      "candidate_stem_md": "设 $a=1028, b=34$, 则 $a=bq+r, 0 \\leqslant r<b$, 其中 $q=\\lfloor1028/34 \\rfloor=30, r=1028-\\lfloor1028/34 \\rfloor \\cdot 34=1028-30 \\cdot 34=8$. $\\blacktriangleleft$",
       "candidate_solution_md": "",
       "candidate_solution_kind": "example_walkthrough",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "例1.34设 $a=1028, b=34$, 则 $a=bq+r, 0 \\leqslant r<b$, 其中 $q=\\lfloor1028/34 \\rfloor=30, r=1028-\\lfloor1028/34 \\rfloor \\cdot 34=1028-30 \\cdot 34=8$. $\\blacktriangleleft$例1.35设 $a=-380, b=75$, 则 $a=bq+r, 0 \\leqslant r<b$, 其中 $q=\\lfloor -380/75 \\rfloor=-6, r=-380-\\lfloor -380/75 \\rfloor \\cdot 75=-380-(-6)75=70$. $\\blacktriangleleft$我们可以使用等式(1.4)来证明关于最大整数函数的一个有用的性质."
+      "raw_md": "例1.34设 $a=1028, b=34$, 则 $a=bq+r, 0 \\leqslant r<b$, 其中 $q=\\lfloor1028/34 \\rfloor=30, r=1028-\\lfloor1028/34 \\rfloor \\cdot 34=1028-30 \\cdot 34=8$. $\\blacktriangleleft$"
     },
     {
-      "item_label": "例1.36",
+      "item_label": "例1.35",
       "ordinal_in_container": 3,
       "item_type": "example",
       "source_line_start": 621,
-      "source_line_end": 622,
-      "candidate_stem_md": "证明: 如果 $n$ 是正整数, 则当 $x$ 为实数时 $\\lfloorx/n \\rfloor = \\lfloor \\lfloorx \\rfloor /n \\rfloor$. 为了证明这个等式, 假定 $\\lfloorx \\rfloor =m$. 由带余除法, 我们有整数 $q$ 和 $r$ 使得 $m=nq+r$, 其中 $0 \\leqslant r \\leqslant n-1$. 根据方程 (1.4), 我们有 $q=\\lfloor \\lfloorx \\rfloor /n \\rfloor$. 因为 $\\lfloorx \\rfloor \\leqslant x < \\lfloorx \\rfloor +1$, 从而 $x=\\lfloorx \\rfloor +\\varepsilon$, 其中 $0 \\leqslant \\varepsilon <1$. 我们看到 $\\lfloorx/n \\rfloor = \\lfloor (\\lfloorx \\rfloor +\\varepsilon)/n \\rfloor = \\lfloor (m+\\varepsilon)/n \\rfloor = \\lfloor ((nq+r)+\\varepsilon)/n \\rfloor = \\lfloorq+(r+\\varepsilon)/n \\rfloor$. 因为 $0 \\leqslant \\varepsilon <1$, 我们有 $0 \\leqslant r+\\varepsilon < (n-1)+1=n$. 因此 $\\lfloorx/n \\rfloor = \\lfloorq \\rfloor$. $\\blacktriangleleft$给定一个正整数 $d$, 我们可以根据整数被 $d$ 除的余数把它们分类. 例如, 当 $d=2$ 时, 我们从带余除法中看到任意整数被2除所得的余数或为0, 或为1. 这引出了下面一些常见术语的定义.定义如果 $n$ 被2除的余数为0, 则对某个整数 $k, n=2k$, 我们称 $n$ 为偶数, 而如果 $n$ 被2除的余数为1, 则对某个整数 $k$, 有 $n=2k+1$, 我们称 $n$ 为奇数.类似地, 当 $d=4$ 时, 我们从带余除法中看到当整数 $n$ 被4除时, 余数为0, 1, 2或者3. 因此, 每个整数都形如 $4k, 4k+1, 4k+2$ 或 $4k+3$, 其中 $k$ 为正整数.我们将在第4章继续讨论这个问题.",
+      "source_line_end": 621,
+      "candidate_stem_md": "设 $a=-380, b=75$, 则 $a=bq+r, 0 \\leqslant r<b$, 其中 $q=\\lfloor -380/75 \\rfloor=-6, r=-380-\\lfloor -380/75 \\rfloor \\cdot 75=-380-(-6)75=70$. $\\blacktriangleleft$",
       "candidate_solution_md": "",
       "candidate_solution_kind": "example_walkthrough",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "例1.36证明: 如果 $n$ 是正整数, 则当 $x$ 为实数时 $\\lfloorx/n \\rfloor = \\lfloor \\lfloorx \\rfloor /n \\rfloor$. 为了证明这个等式, 假定 $\\lfloorx \\rfloor =m$. 由带余除法, 我们有整数 $q$ 和 $r$ 使得 $m=nq+r$, 其中 $0 \\leqslant r \\leqslant n-1$. 根据方程 (1.4), 我们有 $q=\\lfloor \\lfloorx \\rfloor /n \\rfloor$. 因为 $\\lfloorx \\rfloor \\leqslant x < \\lfloorx \\rfloor +1$, 从而 $x=\\lfloorx \\rfloor +\\varepsilon$, 其中 $0 \\leqslant \\varepsilon <1$. 我们看到 $\\lfloorx/n \\rfloor = \\lfloor (\\lfloorx \\rfloor +\\varepsilon)/n \\rfloor = \\lfloor (m+\\varepsilon)/n \\rfloor = \\lfloor ((nq+r)+\\varepsilon)/n \\rfloor = \\lfloorq+(r+\\varepsilon)/n \\rfloor$. 因为 $0 \\leqslant \\varepsilon <1$, 我们有 $0 \\leqslant r+\\varepsilon < (n-1)+1=n$. 因此 $\\lfloorx/n \\rfloor = \\lfloorq \\rfloor$. $\\blacktriangleleft$给定一个正整数 $d$, 我们可以根据整数被 $d$ 除的余数把它们分类. 例如, 当 $d=2$ 时, 我们从带余除法中看到任意整数被2除所得的余数或为0, 或为1. 这引出了下面一些常见术语的定义.定义如果 $n$ 被2除的余数为0, 则对某个整数 $k, n=2k$, 我们称 $n$ 为偶数, 而如果 $n$ 被2除的余数为1, 则对某个整数 $k$, 有 $n=2k+1$, 我们称 $n$ 为奇数.类似地, 当 $d=4$ 时, 我们从带余除法中看到当整数 $n$ 被4除时, 余数为0, 1, 2或者3. 因此, 每个整数都形如 $4k, 4k+1, 4k+2$ 或 $4k+3$, 其中 $k$ 为正整数.我们将在第4章继续讨论这个问题."
+      "raw_md": "例1.35设 $a=-380, b=75$, 则 $a=bq+r, 0 \\leqslant r<b$, 其中 $q=\\lfloor -380/75 \\rfloor=-6, r=-380-\\lfloor -380/75 \\rfloor \\cdot 75=-380-(-6)75=70$. $\\blacktriangleleft$"
+    },
+    {
+      "item_label": "例1.36",
+      "ordinal_in_container": 4,
+      "item_type": "example",
+      "source_line_start": 621,
+      "source_line_end": 621,
+      "candidate_stem_md": "证明: 如果 $n$ 是正整数, 则当 $x$ 为实数时 $\\lfloorx/n \\rfloor = \\lfloor \\lfloorx \\rfloor /n \\rfloor$. 为了证明这个等式, 假定 $\\lfloorx \\rfloor =m$. 由带余除法, 我们有整数 $q$ 和 $r$ 使得 $m=nq+r$, 其中 $0 \\leqslant r \\leqslant n-1$. 根据方程 (1.4), 我们有 $q=\\lfloor \\lfloorx \\rfloor /n \\rfloor$. 因为 $\\lfloorx \\rfloor \\leqslant x < \\lfloorx \\rfloor +1$, 从而 $x=\\lfloorx \\rfloor +\\varepsilon$, 其中 $0 \\leqslant \\varepsilon <1$. 我们看到 $\\lfloorx/n \\rfloor = \\lfloor (\\lfloorx \\rfloor +\\varepsilon)/n \\rfloor = \\lfloor (m+\\varepsilon)/n \\rfloor = \\lfloor ((nq+r)+\\varepsilon)/n \\rfloor = \\lfloorq+(r+\\varepsilon)/n \\rfloor$. 因为 $0 \\leqslant \\varepsilon <1$, 我们有 $0 \\leqslant r+\\varepsilon < (n-1)+1=n$. 因此 $\\lfloorx/n \\rfloor = \\lfloorq \\rfloor$. $\\blacktriangleleft$",
+      "candidate_solution_md": "",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例1.36证明: 如果 $n$ 是正整数, 则当 $x$ 为实数时 $\\lfloorx/n \\rfloor = \\lfloor \\lfloorx \\rfloor /n \\rfloor$. 为了证明这个等式, 假定 $\\lfloorx \\rfloor =m$. 由带余除法, 我们有整数 $q$ 和 $r$ 使得 $m=nq+r$, 其中 $0 \\leqslant r \\leqslant n-1$. 根据方程 (1.4), 我们有 $q=\\lfloor \\lfloorx \\rfloor /n \\rfloor$. 因为 $\\lfloorx \\rfloor \\leqslant x < \\lfloorx \\rfloor +1$, 从而 $x=\\lfloorx \\rfloor +\\varepsilon$, 其中 $0 \\leqslant \\varepsilon <1$. 我们看到 $\\lfloorx/n \\rfloor = \\lfloor (\\lfloorx \\rfloor +\\varepsilon)/n \\rfloor = \\lfloor (m+\\varepsilon)/n \\rfloor = \\lfloor ((nq+r)+\\varepsilon)/n \\rfloor = \\lfloorq+(r+\\varepsilon)/n \\rfloor$. 因为 $0 \\leqslant \\varepsilon <1$, 我们有 $0 \\leqslant r+\\varepsilon < (n-1)+1=n$. 因此 $\\lfloorx/n \\rfloor = \\lfloorq \\rfloor$. $\\blacktriangleleft$"
     }
   ],
   "constraints": [

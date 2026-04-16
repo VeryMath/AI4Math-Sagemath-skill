@@ -5,7 +5,21 @@
     "primitive_root_absent",
     "all_primitive_roots",
     "primitive_root_certificate",
-    "discrete_log"
+    "discrete_log",
+    "negated_primitive_root_prime_mod4_claim",
+    "minus_one_square_root_prime_mod4_claim",
+    "product_of_primitive_roots_prime_claim",
+    "order_product_lcm_claim",
+    "order_product_coprime_claim",
+    "order_power_division_claim",
+    "full_order_implies_prime_claim",
+    "primitive_root_criterion_prime_claim",
+    "fermat_order_bound_claim",
+    "fermat_prime_divisor_order_claim",
+    "fermat_prime_divisor_congruence_claim",
+    "safe_prime_shifted_square_primitive_root_claim",
+    "primitive_root_quadratic_unity_characterization_claim",
+    "odd_unit_decomposition_mod_2k_claim"
   ],
   "cases": [
     {
@@ -93,6 +107,162 @@
         "base": 3,
         "target": 13,
         "exponent": 4
+      }
+    },
+    {
+      "case_id": "negated_primitive_root_prime_mod4_claim",
+      "input": {
+        "mode": "negated_primitive_root_prime_mod4_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "negated_primitive_root_prime_mod4_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "minus_one_square_root_prime_mod4_claim",
+      "input": {
+        "mode": "minus_one_square_root_prime_mod4_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "minus_one_square_root_prime_mod4_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "product_of_primitive_roots_prime_claim",
+      "input": {
+        "mode": "product_of_primitive_roots_prime_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "product_of_primitive_roots_prime_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "order_product_lcm_claim",
+      "input": {
+        "mode": "order_product_lcm_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "order_product_lcm_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "order_product_coprime_claim",
+      "input": {
+        "mode": "order_product_coprime_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "order_product_coprime_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "order_power_division_claim",
+      "input": {
+        "mode": "order_power_division_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "order_power_division_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "full_order_implies_prime_claim",
+      "input": {
+        "mode": "full_order_implies_prime_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "full_order_implies_prime_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "primitive_root_criterion_prime_claim",
+      "input": {
+        "mode": "primitive_root_criterion_prime_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "primitive_root_criterion_prime_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "fermat_order_bound_claim",
+      "input": {
+        "mode": "fermat_order_bound_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "fermat_order_bound_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "fermat_prime_divisor_order_claim",
+      "input": {
+        "mode": "fermat_prime_divisor_order_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "fermat_prime_divisor_order_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "fermat_prime_divisor_congruence_claim",
+      "input": {
+        "mode": "fermat_prime_divisor_congruence_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "fermat_prime_divisor_congruence_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "primitive_root_quadratic_unity_characterization_claim",
+      "input": {
+        "mode": "primitive_root_quadratic_unity_characterization_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "primitive_root_quadratic_unity_characterization_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "odd_unit_decomposition_mod_2k_claim",
+      "input": {
+        "mode": "odd_unit_decomposition_mod_2k_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "odd_unit_decomposition_mod_2k_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
       }
     }
   ]

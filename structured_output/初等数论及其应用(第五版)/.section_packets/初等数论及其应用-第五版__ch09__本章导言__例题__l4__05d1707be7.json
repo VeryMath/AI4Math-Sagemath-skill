@@ -28,28 +28,42 @@
       "ordinal_in_container": 2,
       "item_type": "example",
       "source_line_start": 45,
-      "source_line_end": 49,
-      "candidate_stem_md": "用定理9.1和例9.1来确定 $x=10$ 和 $x=15$ 是否是方程 $2^x \\equiv1 \\pmod7$ 的解. 由例9.1知 $\\text{ord}_72 = 3$. 因为3不整除10,但3整除15,由定理9.1知 $x=10$ 不是 $2^x \\equiv1 \\pmod7$ 的解,但是 $x=15$ 是这个同余式的解. $\\blacktriangleleft$从定理9.1可以得到下面的结论:推论9.",
-      "candidate_solution_md": "1.1如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么 $\\text{ord}_na \\mid \\phi(n)$.证明因为 $(a, n) = 1$,由欧拉定理得\n$$a^{\\phi(n)} \\equiv1 \\pmodn.$$\n应用定理9.1便得 $\\text{ord}_na \\mid \\phi(n)$. $\\blacksquare$当计算阶时,可以利用推论9.1.1作为一种简便方法. 下面的例子示范了相应的步骤.",
+      "source_line_end": 45,
+      "candidate_stem_md": "用定理9.1和例9.1来确定 $x=10$ 和 $x=15$ 是否是方程 $2^x \\equiv1 \\pmod7$ 的解. 由例9.1知 $\\text{ord}_72 = 3$. 因为3不整除10,但3整除15,由定理9.1知 $x=10$ 不是 $2^x \\equiv1 \\pmod7$ 的解,但是 $x=15$ 是这个同余式的解. $\\blacktriangleleft$",
+      "candidate_solution_md": "",
       "candidate_solution_kind": "example_walkthrough",
-      "candidate_flags": [],
-      "raw_md": "例9.2用定理9.1和例9.1来确定 $x=10$ 和 $x=15$ 是否是方程 $2^x \\equiv1 \\pmod7$ 的解. 由例9.1知 $\\text{ord}_72 = 3$. 因为3不整除10,但3整除15,由定理9.1知 $x=10$ 不是 $2^x \\equiv1 \\pmod7$ 的解,但是 $x=15$ 是这个同余式的解. $\\blacktriangleleft$从定理9.1可以得到下面的结论:推论9.\n1.1如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么 $\\text{ord}_na \\mid \\phi(n)$.证明因为 $(a, n) = 1$,由欧拉定理得\n\n$$a^{\\phi(n)} \\equiv1 \\pmodn.$$\n\n应用定理9.1便得 $\\text{ord}_na \\mid \\phi(n)$. $\\blacksquare$当计算阶时,可以利用推论9.1.1作为一种简便方法. 下面的例子示范了相应的步骤."
+      "candidate_flags": [
+        "missing_solution_text"
+      ],
+      "raw_md": "例9.2用定理9.1和例9.1来确定 $x=10$ 和 $x=15$ 是否是方程 $2^x \\equiv1 \\pmod7$ 的解. 由例9.1知 $\\text{ord}_72 = 3$. 因为3不整除10,但3整除15,由定理9.1知 $x=10$ 不是 $2^x \\equiv1 \\pmod7$ 的解,但是 $x=15$ 是这个同余式的解. $\\blacktriangleleft$"
     },
     {
       "item_label": "例9.3",
       "ordinal_in_container": 3,
       "item_type": "example",
       "source_line_start": 49,
-      "source_line_end": 73,
+      "source_line_end": 53,
       "candidate_stem_md": "为了找到7模9的次数,首先注意到有 $\\phi(9) = 6$. 因为6的正因子只有1, 2, 3和6,由推论9.1.1知它们是 $\\text{ord}_97$ 所有可能的取值. 又因为",
-      "candidate_solution_md": "$$7^1 \\equiv7 \\pmod9, 7^2 \\equiv4 \\pmod9, 7^3 \\equiv1 \\pmod9.$$\n故 $\\text{ord}_97 = 3$. $\\blacktriangleleft$例9.4为了找到5模17的阶,首先有 $\\phi(17) = 16$. 因为16的因子只有1, 2, 4, 8和16,由推论9.1.1知它们是 $\\text{ord}_{17} 5$ 所有可能的值. 又因为\n$$5^1 \\equiv5 \\pmod{17}, 5^2 \\equiv8 \\pmod{17}, 5^4 \\equiv13 \\pmod{17},$$\n5^8 \\equiv16 \\pmod{17}, 5^{16} \\equiv1 \\pmod{17}.$$故 $\\text{ord}_{17} 5 = 16$. $\\blacktriangleleft$下面的定理在后面的讨论中将会非常重要.定理9.2如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么 $a^i \\equiva^j \\pmodn$,当且仅当 $i \\equivj \\pmod{\\text{ord}_na}$,其中 $i$ 和 $j$ 是非负整数.证明假设 $i \\equivj \\pmod{\\text{ord}_na}$ 且 $0 \\leqslant j \\leqslant i$. 则有 $i = j + k \\cdot \\text{ord}_na$,其中 $k$ 是一个正整数. 因\n原根\n此有\n$$a^i = a^{j+k \\cdot \\text{ord}_na} = a^j (a^{\\text{ord}_na})^k \\equiva^j (\\text{mod } n),$$\n这是因为 $a^{\\text{ord}_na} \\equiv1 (\\text{mod } n)$.反过来,假设 $a^i \\equiva^j (\\text{mod } n)$ 且 $i \\geqslant j$. 由 $(a, n) = 1$, 知 $(a^j, n) = 1$. 因此根据推论4.4.1, 同余式\n$$a^i \\equiva^ja^{i-j} \\equiva^j (\\text{mod } n)$$\n约去 $a^j$, 得\n$$a^{i-j} \\equiv1 (\\text{mod } n).$$\n由定理9.1得, $\\text{ord}_na$ 整除 $i-j$, 或者等价地有 $i \\equivj (\\text{mod } \\text{ord}_na)$下面的例子是定理9.2的应用.",
+      "candidate_solution_md": "$$7^1 \\equiv7 \\pmod9, 7^2 \\equiv4 \\pmod9, 7^3 \\equiv1 \\pmod9.$$\n故 $\\text{ord}_97 = 3$. $\\blacktriangleleft$",
       "candidate_solution_kind": "example_walkthrough",
       "candidate_flags": [],
-      "raw_md": "例9.3为了找到7模9的次数,首先注意到有 $\\phi(9) = 6$. 因为6的正因子只有1, 2, 3和6,由推论9.1.1知它们是 $\\text{ord}_97$ 所有可能的取值. 又因为\n\n$$7^1 \\equiv7 \\pmod9, 7^2 \\equiv4 \\pmod9, 7^3 \\equiv1 \\pmod9.$$\n\n故 $\\text{ord}_97 = 3$. $\\blacktriangleleft$例9.4为了找到5模17的阶,首先有 $\\phi(17) = 16$. 因为16的因子只有1, 2, 4, 8和16,由推论9.1.1知它们是 $\\text{ord}_{17} 5$ 所有可能的值. 又因为\n\n$$5^1 \\equiv5 \\pmod{17}, 5^2 \\equiv8 \\pmod{17}, 5^4 \\equiv13 \\pmod{17},$$\n\n5^8 \\equiv16 \\pmod{17}, 5^{16} \\equiv1 \\pmod{17}.$$故 $\\text{ord}_{17} 5 = 16$. $\\blacktriangleleft$下面的定理在后面的讨论中将会非常重要.定理9.2如果 $a$ 和 $n$ 是互素的整数且 $n > 0$,那么 $a^i \\equiva^j \\pmodn$,当且仅当 $i \\equivj \\pmod{\\text{ord}_na}$,其中 $i$ 和 $j$ 是非负整数.证明假设 $i \\equivj \\pmod{\\text{ord}_na}$ 且 $0 \\leqslant j \\leqslant i$. 则有 $i = j + k \\cdot \\text{ord}_na$,其中 $k$ 是一个正整数. 因\n\n原根\n\n此有\n\n$$a^i = a^{j+k \\cdot \\text{ord}_na} = a^j (a^{\\text{ord}_na})^k \\equiva^j (\\text{mod } n),$$\n\n这是因为 $a^{\\text{ord}_na} \\equiv1 (\\text{mod } n)$.反过来,假设 $a^i \\equiva^j (\\text{mod } n)$ 且 $i \\geqslant j$. 由 $(a, n) = 1$, 知 $(a^j, n) = 1$. 因此根据推论4.4.1, 同余式\n\n$$a^i \\equiva^ja^{i-j} \\equiva^j (\\text{mod } n)$$\n\n约去 $a^j$, 得\n\n$$a^{i-j} \\equiv1 (\\text{mod } n).$$\n\n由定理9.1得, $\\text{ord}_na$ 整除 $i-j$, 或者等价地有 $i \\equivj (\\text{mod } \\text{ord}_na)$下面的例子是定理9.2的应用."
+      "raw_md": "例9.3为了找到7模9的次数,首先注意到有 $\\phi(9) = 6$. 因为6的正因子只有1, 2, 3和6,由推论9.1.1知它们是 $\\text{ord}_97$ 所有可能的取值. 又因为\n\n$$7^1 \\equiv7 \\pmod9, 7^2 \\equiv4 \\pmod9, 7^3 \\equiv1 \\pmod9.$$\n\n故 $\\text{ord}_97 = 3$. $\\blacktriangleleft$"
+    },
+    {
+      "item_label": "例9.4",
+      "ordinal_in_container": 4,
+      "item_type": "example",
+      "source_line_start": 53,
+      "source_line_end": 57,
+      "candidate_stem_md": "为了找到5模17的阶,首先有 $\\phi(17) = 16$. 因为16的因子只有1, 2, 4, 8和16,由推论9.1.1知它们是 $\\text{ord}_{17} 5$ 所有可能的值. 又因为",
+      "candidate_solution_md": "$$5^1 \\equiv5 \\pmod{17}, 5^2 \\equiv8 \\pmod{17}, 5^4 \\equiv13 \\pmod{17},$$\n5^8 \\equiv16 \\pmod{17}, 5^{16} \\equiv1 \\pmod{17}.$$故 $\\text{ord}_{17} 5 = 16$. $\\blacktriangleleft$",
+      "candidate_solution_kind": "example_walkthrough",
+      "candidate_flags": [],
+      "raw_md": "例9.4为了找到5模17的阶,首先有 $\\phi(17) = 16$. 因为16的因子只有1, 2, 4, 8和16,由推论9.1.1知它们是 $\\text{ord}_{17} 5$ 所有可能的值. 又因为\n\n$$5^1 \\equiv5 \\pmod{17}, 5^2 \\equiv8 \\pmod{17}, 5^4 \\equiv13 \\pmod{17},$$\n\n5^8 \\equiv16 \\pmod{17}, 5^{16} \\equiv1 \\pmod{17}.$$故 $\\text{ord}_{17} 5 = 16$. $\\blacktriangleleft$"
     },
     {
       "item_label": "例9.5",
-      "ordinal_in_container": 4,
+      "ordinal_in_container": 5,
       "item_type": "example",
       "source_line_start": 73,
       "source_line_end": 75,
@@ -61,7 +75,7 @@
     },
     {
       "item_label": "例9.6",
-      "ordinal_in_container": 5,
+      "ordinal_in_container": 6,
       "item_type": "example",
       "source_line_start": 75,
       "source_line_end": 78,
@@ -73,7 +87,7 @@
     },
     {
       "item_label": "例9.7",
-      "ordinal_in_container": 6,
+      "ordinal_in_container": 7,
       "item_type": "example",
       "source_line_start": 93,
       "source_line_end": 96,
@@ -85,7 +99,7 @@
     },
     {
       "item_label": "例9.8",
-      "ordinal_in_container": 7,
+      "ordinal_in_container": 8,
       "item_type": "example",
       "source_line_start": 117,
       "source_line_end": 132,
@@ -97,7 +111,7 @@
     },
     {
       "item_label": "例9.9",
-      "ordinal_in_container": 8,
+      "ordinal_in_container": 9,
       "item_type": "example",
       "source_line_start": 135,
       "source_line_end": 136,

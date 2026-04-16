@@ -1,0 +1,63 @@
+{
+  "coverage": [
+    "weekday_1900_01_01",
+    "friday_13_in_2020",
+    "leap_years_1_to_10000"
+  ],
+  "cases": [
+    {
+      "case_id": "weekday_1900_01_01",
+      "input": {
+        "mode": "weekday_of_date",
+        "year": 1900,
+        "month": 1,
+        "day": 1
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "weekday_of_date",
+        "year": 1900,
+        "month": 1,
+        "day": 1,
+        "calendar_system": "gregorian",
+        "weekday": "Monday"
+      }
+    },
+    {
+      "case_id": "friday_13_in_2020",
+      "input": {
+        "mode": "friday_13_count",
+        "year": 2020
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "friday_13_count",
+        "year": 2020,
+        "day_of_month": 13,
+        "weekday": "Friday",
+        "calendar_system": "gregorian",
+        "count": 2,
+        "months": [
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "case_id": "leap_years_1_to_10000",
+      "input": {
+        "mode": "leap_year_count",
+        "start_year": 1,
+        "end_year": 10000
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "leap_year_count",
+        "start_year": 1,
+        "end_year": 10000,
+        "calendar_system": "gregorian",
+        "leap_year_count": 2425
+      }
+    }
+  ]
+}

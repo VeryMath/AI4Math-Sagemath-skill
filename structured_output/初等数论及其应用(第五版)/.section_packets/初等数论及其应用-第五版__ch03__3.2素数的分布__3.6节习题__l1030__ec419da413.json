@@ -366,28 +366,14 @@
       "ordinal_in_container": 26,
       "item_type": "exercise",
       "source_line_start": 1089,
-      "source_line_end": 1089,
-      "candidate_stem_md": "用费马因子分解法分解 $kn$,其中 $k$ 是一个较小的正整数,有时比用这个方法分解 $n$ 还简单. 证明用费马因子分解法分解 $901$,且分解 $3 \\cdot 901 = 2703$ 比分解 $901$ 更简单.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "24. 用费马因子分解法分解 $kn$,其中 $k$ 是一个较小的正整数,有时比用这个方法分解 $n$ 还简单. 证明用费马因子分解法分解 $901$,且分解 $3 \\cdot 901 = 2703$ 比分解 $901$ 更简单."
-    },
-    {
-      "item_label": "3",
-      "ordinal_in_container": 27,
-      "item_type": "exercise",
-      "source_line_start": 1089,
       "source_line_end": 1090,
-      "candidate_stem_md": "6节计算和程序设计练习",
+      "candidate_stem_md": "用费马因子分解法分解 $kn$,其中 $k$ 是一个较小的正整数,有时比用这个方法分解 $n$ 还简单. 证明用费马因子分解法分解 $901$,且分解 $3 \\cdot 901 = 2703$ 比分解 $901$ 更简单.\n3.6节计算和程序设计练习",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "3.6节计算和程序设计练习"
+      "raw_md": "24. 用费马因子分解法分解 $kn$,其中 $k$ 是一个较小的正整数,有时比用这个方法分解 $n$ 还简单. 证明用费马因子分解法分解 $901$,且分解 $3 \\cdot 901 = 2703$ 比分解 $901$ 更简单.\n3.6节计算和程序设计练习"
     }
   ],
   "constraints": [

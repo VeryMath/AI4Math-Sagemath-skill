@@ -24,6 +24,7 @@ metadata:
 - The prompt asks for the first terms of a pseudo-random sequence.
 - The prompt asks for the period length of a recurrence-based generator.
 
+
 ## Tool contract
 
 Invoke:
@@ -40,6 +41,12 @@ Invoke:
 ## Expected output
 
 - Top-level output fields: `status`, `mode`, `sequence`, `period`, `diagnostics`, `reason`
+
+## Response requirements
+
+- Successful responses must give the final answer first, then include a runnable SageMath code block using the `sage` info string.
+- The SageMath code must use the concrete inputs from the problem and reproduce the same answer surfaced in the response.
+- Do not give prose-only reasoning or a bare conclusion without SageMath code.
 
 Canonical reject reasons:
 

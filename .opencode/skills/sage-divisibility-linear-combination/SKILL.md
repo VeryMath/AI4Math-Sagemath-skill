@@ -1,6 +1,6 @@
 ---
 name: sage-divisibility-linear-combination
-description: Check divisibility claims and produce linear-combination witnesses for exact number theory tasks.
+description: Check divisibility claims and decide whether a target lies in the Z-span of two generators, returning one witness pair rather than a full Diophantine solution family.
 compatibility: opencode
 metadata:
   category: tool_contract
@@ -25,6 +25,12 @@ metadata:
 - The prompt asks whether a target can be written as an integer linear combination.
 - The task needs a machine-checkable witness instead of a prose proof.
 
+## Do not use
+
+- Do not use this family when the prompt asks for the full integer solution family of `ax + by = c`; that belongs to `sage-linear-diophantine`.
+- Do not use this family when the prompt asks specifically for a gcd / Bezout certificate with target `gcd(a, b)`; that belongs to `sage-gcd-bezout`.
+
+
 ## Tool contract
 
 Invoke:
@@ -41,6 +47,12 @@ Invoke:
 
 - Top-level output fields: `status`, `mode`, `is_divisible`, `quotient`, `has_witness`, `witness`, `gcd`, `target_check`, `diagnostics`, `reason`
 
+## Response requirements
+
+- Successful responses must give the final answer first, then include a runnable SageMath code block using the `sage` info string.
+- The SageMath code must use the concrete inputs from the problem and reproduce the same answer surfaced in the response.
+- Do not give prose-only reasoning or a bare conclusion without SageMath code.
+
 Canonical reject reasons:
 
 - `invalid_mode`
@@ -48,6 +60,10 @@ Canonical reject reasons:
 - `invalid_linear_combination`
 
 ## Benchmark-aligned example
+
+Natural-language routing cue:
+
+- 判断 11 是否能表示成 2 和 5 的整数线性组合，并返回 `mode = "linear_combination"` 的 witness；不要改成线性丢番图通解。
 
 Input:
 

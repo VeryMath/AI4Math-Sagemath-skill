@@ -1,0 +1,142 @@
+{
+  "coverage": [
+    "lambda_of_15",
+    "lambda_table_below_10",
+    "integers_with_lambda_4",
+    "power_equivalence_mod14"
+  ],
+  "cases": [
+    {
+      "case_id": "lambda_of_15",
+      "input": {
+        "mode": "lambda_value",
+        "n": 15
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "lambda_value",
+        "n": 15,
+        "lambda_value": 4
+      }
+    },
+    {
+      "case_id": "lambda_table_below_10",
+      "input": {
+        "mode": "lambda_table_below",
+        "limit": 10
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "lambda_table_below",
+        "limit": 10,
+        "values": [
+          {
+            "n": 1,
+            "lambda": 1
+          },
+          {
+            "n": 2,
+            "lambda": 1
+          },
+          {
+            "n": 3,
+            "lambda": 2
+          },
+          {
+            "n": 4,
+            "lambda": 2
+          },
+          {
+            "n": 5,
+            "lambda": 4
+          },
+          {
+            "n": 6,
+            "lambda": 2
+          },
+          {
+            "n": 7,
+            "lambda": 6
+          },
+          {
+            "n": 8,
+            "lambda": 2
+          },
+          {
+            "n": 9,
+            "lambda": 6
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "integers_with_lambda_4",
+      "input": {
+        "mode": "integers_with_lambda",
+        "target_lambda": 4
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "integers_with_lambda",
+        "target_lambda": 4,
+        "integers": [
+          5,
+          10,
+          15,
+          16,
+          20,
+          30,
+          40,
+          48,
+          60,
+          80,
+          120,
+          240
+        ]
+      }
+    },
+    {
+      "case_id": "power_equivalence_mod14",
+      "input": {
+        "mode": "power_equivalence",
+        "a": 3,
+        "modulus": 14,
+        "pairs": [
+          [
+            5,
+            11
+          ],
+          [
+            9,
+            20
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "power_equivalence",
+        "a": 3,
+        "modulus": 14,
+        "lambda": 6,
+        "checks": [
+          {
+            "left_exponent": 5,
+            "right_exponent": 11,
+            "left_residue": 5,
+            "right_residue": 5,
+            "same_residue": true,
+            "same_exponent_class_mod_lambda": true
+          },
+          {
+            "left_exponent": 9,
+            "right_exponent": 20,
+            "left_residue": 13,
+            "right_residue": 9,
+            "same_residue": false,
+            "same_exponent_class_mod_lambda": false
+          }
+        ]
+      }
+    }
+  ]
+}

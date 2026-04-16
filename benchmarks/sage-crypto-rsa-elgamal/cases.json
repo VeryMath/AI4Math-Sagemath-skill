@@ -2,8 +2,11 @@
   "coverage": [
     "rsa_encrypt",
     "rsa_decrypt",
+    "rsa_text_encrypt",
+    "rabin_text_encrypt",
     "elgamal_encrypt",
-    "elgamal_decrypt"
+    "elgamal_decrypt",
+    "rsa_common_modulus_attack_claim"
   ],
   "cases": [
     {
@@ -32,6 +35,47 @@
         "status": "ok",
         "mode": "rsa_decrypt",
         "plaintext": 12
+      }
+    },
+    {
+      "case_id": "rsa_text_encrypt_bestwishes",
+      "input": {
+        "mode": "rsa_text_encrypt",
+        "plaintext": "BESTWISHES",
+        "e": 3,
+        "n": 2669
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rsa_text_encrypt",
+        "ciphertext": "12151224147100230116",
+        "plaintext_blocks": [
+          "0104",
+          "1819",
+          "2208",
+          "1807",
+          "0418"
+        ]
+      }
+    },
+    {
+      "case_id": "rabin_text_encrypt_sellnow",
+      "input": {
+        "mode": "rabin_text_encrypt",
+        "plaintext": "SELLNOW",
+        "offset": 5,
+        "n": 2573
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rabin_text_encrypt",
+        "ciphertext": "0872226315372392",
+        "plaintext_blocks": [
+          "1804",
+          "1111",
+          "1314",
+          "2223"
+        ]
       }
     },
     {
@@ -66,6 +110,18 @@
         "status": "ok",
         "mode": "elgamal_decrypt",
         "plaintext": 11
+      }
+    },
+    {
+      "case_id": "rsa_common_modulus_attack_claim",
+      "input": {
+        "mode": "rsa_common_modulus_attack_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rsa_common_modulus_attack_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
       }
     }
   ]

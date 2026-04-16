@@ -30,32 +30,18 @@
       "ordinal_in_container": 2,
       "item_type": "programming",
       "source_line_start": 405,
-      "source_line_end": 405,
-      "candidate_stem_md": "对一个给定的 $n$,给出阶为 $n$ 的费瑞级数.",
-      "candidate_solution_md": "",
-      "candidate_solution_kind": "solution",
-      "candidate_flags": [
-        "missing_solution_text"
-      ],
-      "raw_md": "2. 对一个给定的 $n$,给出阶为 $n$ 的费瑞级数."
-    },
-    {
-      "item_label": "3",
-      "ordinal_in_container": 3,
-      "item_type": "programming",
-      "source_line_start": 405,
       "source_line_end": 409,
-      "candidate_stem_md": "4欧几里得算法\n\n我们将建立一套系统的方法或者说是算法来求两个正整数的最大公因子. 这个方法被称为欧几里得算法 (Euclideanalgorithm). 它是根据古希腊数学家欧几里得命名的,这个方法被记载在他的《几何原本》中. (这个用来求最大公因子的相同的方法也被6世纪印度数学家Aryabhata记载,他称这个方法为粉碎机算法 (thepulverizer).)\n\n在讨论这个算法之前,我们先用一个例子大体给出这个算法的用法. 求30和72的最大公因子. 我们先做带余除法有 $72 = 30 \\cdot 2 + 12$,并用定理3.7得到 $(30,",
+      "candidate_stem_md": "对一个给定的 $n$,给出阶为 $n$ 的费瑞级数.\n3.4欧几里得算法\n\n我们将建立一套系统的方法或者说是算法来求两个正整数的最大公因子. 这个方法被称为欧几里得算法 (Euclideanalgorithm). 它是根据古希腊数学家欧几里得命名的,这个方法被记载在他的《几何原本》中. (这个用来求最大公因子的相同的方法也被6世纪印度数学家Aryabhata记载,他称这个方法为粉碎机算法 (thepulverizer).)\n\n在讨论这个算法之前,我们先用一个例子大体给出这个算法的用法. 求30和72的最大公因子. 我们先做带余除法有 $72 = 30 \\cdot 2 + 12$,并用定理3.7得到 $(30,",
       "candidate_solution_md": "",
       "candidate_solution_kind": "solution",
       "candidate_flags": [
         "missing_solution_text"
       ],
-      "raw_md": "3.4欧几里得算法\n\n我们将建立一套系统的方法或者说是算法来求两个正整数的最大公因子. 这个方法被称为欧几里得算法 (Euclideanalgorithm). 它是根据古希腊数学家欧几里得命名的,这个方法被记载在他的《几何原本》中. (这个用来求最大公因子的相同的方法也被6世纪印度数学家Aryabhata记载,他称这个方法为粉碎机算法 (thepulverizer).)\n\n在讨论这个算法之前,我们先用一个例子大体给出这个算法的用法. 求30和72的最大公因子. 我们先做带余除法有 $72 = 30 \\cdot 2 + 12$,并用定理3.7得到 $(30,"
+      "raw_md": "2. 对一个给定的 $n$,给出阶为 $n$ 的费瑞级数.\n3.4欧几里得算法\n\n我们将建立一套系统的方法或者说是算法来求两个正整数的最大公因子. 这个方法被称为欧几里得算法 (Euclideanalgorithm). 它是根据古希腊数学家欧几里得命名的,这个方法被记载在他的《几何原本》中. (这个用来求最大公因子的相同的方法也被6世纪印度数学家Aryabhata记载,他称这个方法为粉碎机算法 (thepulverizer).)\n\n在讨论这个算法之前,我们先用一个例子大体给出这个算法的用法. 求30和72的最大公因子. 我们先做带余除法有 $72 = 30 \\cdot 2 + 12$,并用定理3.7得到 $(30,"
     },
     {
       "item_label": "72",
-      "ordinal_in_container": 4,
+      "ordinal_in_container": 3,
       "item_type": "programming",
       "source_line_start": 409,
       "source_line_end": 409,
@@ -69,7 +55,7 @@
     },
     {
       "item_label": "30",
-      "ordinal_in_container": 5,
+      "ordinal_in_container": 4,
       "item_type": "programming",
       "source_line_start": 409,
       "source_line_end": 409,
@@ -83,7 +69,7 @@
     },
     {
       "item_label": "30",
-      "ordinal_in_container": 6,
+      "ordinal_in_container": 5,
       "item_type": "programming",
       "source_line_start": 409,
       "source_line_end": 409,
@@ -97,7 +83,7 @@
     },
     {
       "item_label": "12",
-      "ordinal_in_container": 7,
+      "ordinal_in_container": 6,
       "item_type": "programming",
       "source_line_start": 409,
       "source_line_end": 409,
@@ -111,7 +97,7 @@
     },
     {
       "item_label": "6",
-      "ordinal_in_container": 8,
+      "ordinal_in_container": 7,
       "item_type": "programming",
       "source_line_start": 409,
       "source_line_end": 409,
@@ -125,7 +111,7 @@
     },
     {
       "item_label": "0",
-      "ordinal_in_container": 9,
+      "ordinal_in_container": 8,
       "item_type": "programming",
       "source_line_start": 409,
       "source_line_end": 409,
@@ -139,7 +125,7 @@
     },
     {
       "item_label": "30",
-      "ordinal_in_container": 10,
+      "ordinal_in_container": 9,
       "item_type": "programming",
       "source_line_start": 409,
       "source_line_end": 433,
@@ -151,7 +137,7 @@
     },
     {
       "item_label": "1",
-      "ordinal_in_container": 11,
+      "ordinal_in_container": 10,
       "item_type": "programming",
       "source_line_start": 433,
       "source_line_end": 433,
@@ -165,7 +151,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 12,
+      "ordinal_in_container": 11,
       "item_type": "programming",
       "source_line_start": 433,
       "source_line_end": 433,
@@ -179,7 +165,7 @@
     },
     {
       "item_label": "3",
-      "ordinal_in_container": 13,
+      "ordinal_in_container": 12,
       "item_type": "programming",
       "source_line_start": 433,
       "source_line_end": 433,
@@ -193,7 +179,7 @@
     },
     {
       "item_label": "0",
-      "ordinal_in_container": 14,
+      "ordinal_in_container": 13,
       "item_type": "programming",
       "source_line_start": 433,
       "source_line_end": 447,
@@ -207,7 +193,7 @@
     },
     {
       "item_label": "198",
-      "ordinal_in_container": 15,
+      "ordinal_in_container": 14,
       "item_type": "programming",
       "source_line_start": 447,
       "source_line_end": 477,
@@ -219,7 +205,7 @@
     },
     {
       "item_label": "1870",
-      "ordinal_in_container": 16,
+      "ordinal_in_container": 15,
       "item_type": "programming",
       "source_line_start": 477,
       "source_line_end": 497,
@@ -233,7 +219,7 @@
     },
     {
       "item_label": "198",
-      "ordinal_in_container": 17,
+      "ordinal_in_container": 16,
       "item_type": "programming",
       "source_line_start": 497,
       "source_line_end": 507,
@@ -247,7 +233,7 @@
     },
     {
       "item_label": "54",
-      "ordinal_in_container": 18,
+      "ordinal_in_container": 17,
       "item_type": "programming",
       "source_line_start": 507,
       "source_line_end": 515,
@@ -261,7 +247,7 @@
     },
     {
       "item_label": "198",
-      "ordinal_in_container": 19,
+      "ordinal_in_container": 18,
       "item_type": "programming",
       "source_line_start": 515,
       "source_line_end": 565,
@@ -273,7 +259,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 20,
+      "ordinal_in_container": 19,
       "item_type": "programming",
       "source_line_start": 565,
       "source_line_end": 569,
@@ -287,7 +273,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 21,
+      "ordinal_in_container": 20,
       "item_type": "programming",
       "source_line_start": 569,
       "source_line_end": 569,
@@ -301,7 +287,7 @@
     },
     {
       "item_label": "2",
-      "ordinal_in_container": 22,
+      "ordinal_in_container": 21,
       "item_type": "programming",
       "source_line_start": 569,
       "source_line_end": 585,
@@ -315,7 +301,7 @@
     },
     {
       "item_label": "198",
-      "ordinal_in_container": 23,
+      "ordinal_in_container": 22,
       "item_type": "programming",
       "source_line_start": 585,
       "source_line_end": 591,
@@ -329,7 +315,7 @@
     },
     {
       "item_label": "3",
-      "ordinal_in_container": 24,
+      "ordinal_in_container": 23,
       "item_type": "programming",
       "source_line_start": 591,
       "source_line_end": 595,
@@ -343,7 +329,7 @@
     },
     {
       "item_label": "198",
-      "ordinal_in_container": 25,
+      "ordinal_in_container": 24,
       "item_type": "programming",
       "source_line_start": 595,
       "source_line_end": 601,
@@ -357,7 +343,7 @@
     },
     {
       "item_label": "198",
-      "ordinal_in_container": 26,
+      "ordinal_in_container": 25,
       "item_type": "programming",
       "source_line_start": 601,
       "source_line_end": 602,

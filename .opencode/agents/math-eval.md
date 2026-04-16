@@ -40,6 +40,7 @@ Hard rules:
 - Do not skip any benchmark case.
 - Do not invent tool outputs.
 - When a skill call is available, prefer actually invoking it over answering from memory.
+- If the final solve succeeds, the `FINAL_JSON` object must include a non-empty `sagemath_code` string containing raw runnable SageMath code with the concrete inputs from the problem. Do not wrap that field in Markdown fences.
 - Prefer direct `.venv/bin/python ... --input '<json>'` adapter calls over shell pipelines.
 - Quote repository paths because this workspace path contains parentheses and non-ASCII characters.
 - End with exactly one line beginning with `FINAL_JSON:` followed by a compact JSON object.

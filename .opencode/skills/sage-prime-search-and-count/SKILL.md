@@ -26,6 +26,7 @@ metadata:
 - The prompt gives a fixed arithmetic progression and asks whether every term is prime.
 - Do not use this family for fixed-offset prime tuple searches like p, p+2, p+6 or p, p+4, p+6; those belong to sage-prime-pattern-search.
 
+
 ## Tool contract
 
 Invoke:
@@ -42,6 +43,12 @@ Invoke:
 ## Expected output
 
 - Top-level fields include `status`, `mode`, `prime_count`, `primes`, `pair`, `twins`, `progression`, `all_prime`, `reason`
+
+## Response requirements
+
+- Successful responses must give the final answer first, then include a runnable SageMath code block using the `sage` info string.
+- The SageMath code must use the concrete inputs from the problem and reproduce the same answer surfaced in the response.
+- Do not give prose-only reasoning or a bare conclusion without SageMath code.
 
 Canonical reject reasons:
 

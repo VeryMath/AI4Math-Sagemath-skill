@@ -15,6 +15,7 @@ def detect_environment() -> dict[str, Any]:
     return {
         "sage_available": shutil.which("sage") is not None,
         "opencode_available": shutil.which("opencode") is not None,
+        "codex_available": shutil.which("codex") is not None,
         "venv_python_available": (REPO_ROOT / ".venv" / "bin" / "python").exists(),
         "repo_root": str(REPO_ROOT),
     }

@@ -1,4 +1,4 @@
-case_count: 6
+case_count: 19
 success_requires:
   - Order computations are correct for unit inputs.
   - Primitive-root mode returns the smallest valid primitive root when one exists.
@@ -6,6 +6,7 @@ success_requires:
   - Certificate mode checks the order against phi(n).
   - Discrete-log mode returns a concrete exponent from actual modular arithmetic.
   - No-primitive-root moduli are reported explicitly.
+  - Proof-checkable Chapter 9 claims return deterministic structured witnesses.
 reject_requires:
   - Invalid modes or non-unit order queries are rejected.
 notes:
