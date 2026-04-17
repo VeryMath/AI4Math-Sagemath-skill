@@ -1,0 +1,64 @@
+{
+  "coverage": [
+    "solvable_equation",
+    "unsolvable_equation",
+    "coprime_equation"
+  ],
+  "cases": [
+    {
+      "case_id": "seventeen_thirteen_one_hundred",
+      "input": {
+        "a": 17,
+        "b": 13,
+        "c": 100
+      },
+      "expect": {
+        "status": "ok",
+        "has_solution": true,
+        "particular_solution": [
+          -1,
+          9
+        ],
+        "step_vector": [
+          13,
+          -17
+        ],
+        "residual_check": 100
+      }
+    },
+    {
+      "case_id": "sixty_eighteen_ninety_seven",
+      "input": {
+        "a": 60,
+        "b": 18,
+        "c": 97
+      },
+      "expect": {
+        "status": "ok",
+        "has_solution": false,
+        "gcd": 6
+      }
+    },
+    {
+      "case_id": "one_from_102_and_1001",
+      "input": {
+        "a": 102,
+        "b": 1001,
+        "c": 1
+      },
+      "expect": {
+        "status": "ok",
+        "has_solution": true,
+        "particular_solution": [
+          422,
+          -43
+        ],
+        "step_vector": [
+          1001,
+          -102
+        ],
+        "residual_check": 1
+      }
+    }
+  ]
+}

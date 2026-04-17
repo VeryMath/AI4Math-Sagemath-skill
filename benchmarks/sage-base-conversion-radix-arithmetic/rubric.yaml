@@ -1,0 +1,8 @@
+case_count: 3
+success_requires:
+- Base conversions are exact and stable.
+- Arithmetic mode returns both radix and decimal surfaces.
+reject_requires:
+- Malformed radix payloads are rejected.
+notes:
+- The coverage runner uses `batch_convert` for multi-part items.

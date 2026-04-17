@@ -1,0 +1,13 @@
+case_count: 19
+success_requires:
+  - Order computations are correct for unit inputs.
+  - Primitive-root mode returns the smallest valid primitive root when one exists.
+  - Exhaustive primitive-root mode lists every incongruent primitive root exactly once.
+  - Certificate mode checks the order against phi(n).
+  - Discrete-log mode returns a concrete exponent from actual modular arithmetic.
+  - No-primitive-root moduli are reported explicitly.
+  - Proof-checkable Chapter 9 claims return deterministic structured witnesses.
+reject_requires:
+  - Invalid modes or non-unit order queries are rejected.
+notes:
+  - The benchmark covers both existential and exhaustive Chapter 9 styles.

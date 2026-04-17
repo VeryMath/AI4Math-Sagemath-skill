@@ -1,0 +1,109 @@
+{
+  "coverage": [
+    "pell_x2_minus_2y2",
+    "conic_x2_plus_2y2_bound20",
+    "pell_square_d"
+  ],
+  "cases": [
+    {
+      "case_id": "pell_x2_minus_2y2",
+      "input": {
+        "mode": "pell_minimal",
+        "d": 2
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "pell_minimal",
+        "d": 2,
+        "minimal_solution": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "case_id": "conic_x2_plus_2y2_bound20",
+      "input": {
+        "mode": "conic_search",
+        "d": 2,
+        "bound": 20
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "conic_search",
+        "d": 2,
+        "bound": 20,
+        "solutions": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            3,
+            6,
+            9
+          ],
+          [
+            7,
+            4,
+            9
+          ],
+          [
+            7,
+            6,
+            11
+          ],
+          [
+            4,
+            8,
+            12
+          ],
+          [
+            5,
+            10,
+            15
+          ],
+          [
+            1,
+            12,
+            17
+          ],
+          [
+            6,
+            12,
+            18
+          ],
+          [
+            14,
+            8,
+            18
+          ],
+          [
+            17,
+            6,
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "pell_square_d",
+      "input": {
+        "mode": "pell_minimal",
+        "d": 4
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "pell_minimal",
+        "d": 4,
+        "minimal_solution": null
+      }
+    }
+  ]
+}

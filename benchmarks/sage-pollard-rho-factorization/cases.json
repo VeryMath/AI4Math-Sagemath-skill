@@ -1,0 +1,90 @@
+{
+  "coverage": [
+    "rho_factor_8051",
+    "rho_factorization_133",
+    "rho_seed_compare_1387"
+  ],
+  "cases": [
+    {
+      "case_id": "rho_factor_8051",
+      "input": {
+        "mode": "rho_single_factor",
+        "n": 8051,
+        "seed": 2,
+        "coefficients": [
+          1,
+          0,
+          1
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rho_single_factor",
+        "n": 8051,
+        "factor_found": true,
+        "factor": 97
+      }
+    },
+    {
+      "case_id": "rho_factorization_133",
+      "input": {
+        "mode": "rho_full_factorization",
+        "n": 133,
+        "seed": 2,
+        "coefficients": [
+          1,
+          0,
+          1
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rho_full_factorization",
+        "n": 133,
+        "prime_factors": [
+          7,
+          19
+        ],
+        "factor_count": 2
+      }
+    },
+    {
+      "case_id": "rho_seed_compare_1387",
+      "input": {
+        "mode": "rho_seed_comparison",
+        "n": 1387,
+        "configurations": [
+          {
+            "seed": 2,
+            "coefficients": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 3,
+            "coefficients": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2,
+            "coefficients": [
+              1,
+              0,
+              -1
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rho_seed_comparison",
+        "n": 1387
+      }
+    }
+  ]
+}

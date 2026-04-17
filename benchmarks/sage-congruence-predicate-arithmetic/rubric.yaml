@@ -1,0 +1,8 @@
+case_count: 3
+success_requires:
+- Pairwise predicates are evaluated exactly.
+- The returned modulus list is complete and sorted.
+reject_requires:
+- Malformed congruence payloads are rejected.
+notes:
+- The coverage runner uses this family for multi-part true/false congruence exercises.

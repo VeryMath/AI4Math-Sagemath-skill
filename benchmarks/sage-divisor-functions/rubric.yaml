@@ -1,0 +1,8 @@
+case_count: 3
+success_requires:
+- Both divisor functions match the prime-factorization formulas.
+- Outputs remain exact integers without heuristic approximation.
+reject_requires:
+- Non-positive integers are rejected.
+notes:
+- The family focuses on computational Chapter 7 tasks, not theorem proving.

@@ -1,0 +1,10 @@
+case_count: 5
+success_requires:
+- Gaussian inverse, linear-congruence, and CRT exact modes return stable representatives
+  and checks.
+- Claim modes emit structured witness dictionaries rather than prose.
+reject_requires:
+- Malformed Gaussian-congruence payloads are rejected.
+notes:
+- This family intentionally owns the Chapter 14 congruence cluster so the arithmetic
+  family can stay focused on divisibility and Euclidean steps.

@@ -1,0 +1,128 @@
+{
+  "coverage": [
+    "rsa_encrypt",
+    "rsa_decrypt",
+    "rsa_text_encrypt",
+    "rabin_text_encrypt",
+    "elgamal_encrypt",
+    "elgamal_decrypt",
+    "rsa_common_modulus_attack_claim"
+  ],
+  "cases": [
+    {
+      "case_id": "rsa_encrypt_12",
+      "input": {
+        "mode": "rsa_encrypt",
+        "message": 12,
+        "e": 3,
+        "n": 55
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rsa_encrypt",
+        "ciphertext": 23
+      }
+    },
+    {
+      "case_id": "rsa_decrypt_23",
+      "input": {
+        "mode": "rsa_decrypt",
+        "ciphertext": 23,
+        "d": 27,
+        "n": 55
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rsa_decrypt",
+        "plaintext": 12
+      }
+    },
+    {
+      "case_id": "rsa_text_encrypt_bestwishes",
+      "input": {
+        "mode": "rsa_text_encrypt",
+        "plaintext": "BESTWISHES",
+        "e": 3,
+        "n": 2669
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rsa_text_encrypt",
+        "ciphertext": "12151224147100230116",
+        "plaintext_blocks": [
+          "0104",
+          "1819",
+          "2208",
+          "1807",
+          "0418"
+        ]
+      }
+    },
+    {
+      "case_id": "rabin_text_encrypt_sellnow",
+      "input": {
+        "mode": "rabin_text_encrypt",
+        "plaintext": "SELLNOW",
+        "offset": 5,
+        "n": 2573
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rabin_text_encrypt",
+        "ciphertext": "0872226315372392",
+        "plaintext_blocks": [
+          "1804",
+          "1111",
+          "1314",
+          "2223"
+        ]
+      }
+    },
+    {
+      "case_id": "elgamal_encrypt_11",
+      "input": {
+        "mode": "elgamal_encrypt",
+        "message": 11,
+        "prime": 23,
+        "generator": 5,
+        "public_component": 8,
+        "k": 7
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "elgamal_encrypt",
+        "cipherpair": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "case_id": "elgamal_decrypt_17_17",
+      "input": {
+        "mode": "elgamal_decrypt",
+        "gamma": 17,
+        "delta": 17,
+        "prime": 23,
+        "private_key": 6
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "elgamal_decrypt",
+        "plaintext": 11
+      }
+    },
+    {
+      "case_id": "rsa_common_modulus_attack_claim",
+      "input": {
+        "mode": "rsa_common_modulus_attack_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "rsa_common_modulus_attack_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    }
+  ]
+}

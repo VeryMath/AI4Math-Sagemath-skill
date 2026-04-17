@@ -1,0 +1,154 @@
+{
+  "coverage": [
+    "gaussian_inverse_1_plus_2i",
+    "gaussian_linear_congruence_5x_eq_2_minus_3i_mod_11",
+    "gaussian_crt_two_moduli",
+    "gaussian_inverse_existence_claim",
+    "gaussian_crt_statement_claim"
+  ],
+  "cases": [
+    {
+      "case_id": "gaussian_inverse_1_plus_2i",
+      "input": {
+        "mode": "inverse",
+        "alpha": [
+          1,
+          2
+        ],
+        "modulus": [
+          2,
+          3
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "inverse",
+        "has_inverse": true,
+        "inverse": [
+          0,
+          -2
+        ],
+        "check_product": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "gaussian_linear_congruence_5x_eq_2_minus_3i_mod_11",
+      "input": {
+        "mode": "solve_linear_congruence",
+        "alpha": [
+          5,
+          0
+        ],
+        "beta": [
+          2,
+          -3
+        ],
+        "modulus": [
+          11,
+          0
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "solve_linear_congruence",
+        "has_solution": true,
+        "inverse": [
+          -2,
+          0
+        ],
+        "solution": [
+          -4,
+          -5
+        ]
+      }
+    },
+    {
+      "case_id": "gaussian_crt_two_moduli",
+      "input": {
+        "mode": "crt_system",
+        "congruences": [
+          {
+            "residue": [
+              2,
+              0
+            ],
+            "modulus": [
+              2,
+              3
+            ]
+          },
+          {
+            "residue": [
+              3,
+              0
+            ],
+            "modulus": [
+              1,
+              4
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "crt_system",
+        "has_solution": true,
+        "solution": [
+          1,
+          -8
+        ],
+        "checks": [
+          {
+            "residue": [
+              2,
+              0
+            ],
+            "modulus": [
+              2,
+              3
+            ],
+            "satisfied": true
+          },
+          {
+            "residue": [
+              3,
+              0
+            ],
+            "modulus": [
+              1,
+              4
+            ],
+            "satisfied": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "gaussian_inverse_existence_claim",
+      "input": {
+        "mode": "inverse_definition_existence"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "inverse_definition_existence",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    },
+    {
+      "case_id": "gaussian_crt_statement_claim",
+      "input": {
+        "mode": "crt_statement_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "crt_statement_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    }
+  ]
+}

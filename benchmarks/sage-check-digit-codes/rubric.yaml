@@ -1,0 +1,8 @@
+case_count: 4
+success_requires:
+- Parity, ISBN, and UPC outputs are exact and deterministic.
+- ISBN repair and missing-digit modes produce a unique valid completion when one exists.
+reject_requires:
+- Malformed checksum payloads are rejected.
+notes:
+- The family is intentionally finite and avoids free-form code-design prompts.
