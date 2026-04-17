@@ -1,0 +1,102 @@
+{
+  "coverage": [
+    "factorial_16_mod_19",
+    "factorial_5_factorial_25_mod_31",
+    "product_residue_mod_11"
+  ],
+  "cases": [
+    {
+      "case_id": "factorial_16_mod_19",
+      "input": {
+        "mode": "factorial_residue",
+        "modulus": 19,
+        "terms": [
+          {
+            "kind": "factorial",
+            "value": 16
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "factorial_residue",
+        "modulus": 19,
+        "residue": 9
+      }
+    },
+    {
+      "case_id": "factorial_5_factorial_25_mod_31",
+      "input": {
+        "mode": "factorial_residue",
+        "modulus": 31,
+        "terms": [
+          {
+            "kind": "factorial",
+            "value": 5
+          },
+          {
+            "kind": "factorial",
+            "value": 25
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "factorial_residue",
+        "modulus": 31,
+        "residue": 1
+      }
+    },
+    {
+      "case_id": "product_residue_mod_11",
+      "input": {
+        "mode": "factorial_residue",
+        "modulus": 11,
+        "terms": [
+          {
+            "kind": "integer",
+            "value": 7
+          },
+          {
+            "kind": "integer",
+            "value": 8
+          },
+          {
+            "kind": "integer",
+            "value": 9
+          },
+          {
+            "kind": "integer",
+            "value": 15
+          },
+          {
+            "kind": "integer",
+            "value": 16
+          },
+          {
+            "kind": "integer",
+            "value": 17
+          },
+          {
+            "kind": "integer",
+            "value": 23
+          },
+          {
+            "kind": "integer",
+            "value": 24
+          },
+          {
+            "kind": "integer",
+            "value": 25
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "factorial_residue",
+        "modulus": 11,
+        "residue": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+case_count: 3
+success_requires:
+- Prime tuple search respects the offset pattern exactly.
+- Composite block search returns the first valid block.
+reject_requires:
+- Malformed prime-pattern payloads are rejected.
+notes:
+- This family is search-based but fully deterministic.

@@ -1,0 +1,11 @@
+case_count: 7
+success_requires:
+- RSA mode returns exact numeric block arithmetic.
+- RSA/Rabin text modes preserve the textbook block structure exactly.
+- ElGamal mode returns stable cipherpairs and exact plaintext recovery.
+- Proof-checkable RSA narrative modes emit stable witness objects.
+reject_requires:
+- Malformed numeric crypto payloads are rejected.
+notes:
+- This batch family now admits the most standard RSA narrative attacks, but still
+  excludes open-ended protocol design.

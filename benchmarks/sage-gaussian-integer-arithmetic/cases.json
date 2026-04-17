@@ -1,0 +1,122 @@
+{
+  "coverage": [
+    "gaussian_simplify_2plusi",
+    "gaussian_divides_2_minus_i_into_13_plus_i",
+    "gaussian_lattice_4_plus_3i"
+  ],
+  "cases": [
+    {
+      "case_id": "gaussian_simplify_2plusi",
+      "input": {
+        "mode": "simplify",
+        "expressions": [
+          {
+            "factors": [
+              {
+                "real": 2,
+                "imag": 1,
+                "exponent": 2
+              },
+              {
+                "real": 3,
+                "imag": 1,
+                "exponent": 1
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "simplify",
+        "expressions": [
+          {
+            "input": [
+              [
+                2,
+                1,
+                2
+              ],
+              [
+                3,
+                1,
+                1
+              ]
+            ],
+            "value": [
+              5,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "gaussian_divides_2_minus_i_into_13_plus_i",
+      "input": {
+        "mode": "divisibility_cases",
+        "cases": [
+          {
+            "alpha": [
+              2,
+              -1
+            ],
+            "beta": [
+              13,
+              1
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "divisibility_cases",
+        "cases": [
+          {
+            "alpha": [
+              2,
+              -1
+            ],
+            "beta": [
+              13,
+              1
+            ],
+            "divides": true,
+            "quotient": [
+              5,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "gaussian_lattice_4_plus_3i",
+      "input": {
+        "mode": "divisible_lattice",
+        "alpha": [
+          4,
+          3
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "divisible_lattice",
+        "alpha": [
+          4,
+          3
+        ],
+        "basis": [
+          [
+            4,
+            -3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    }
+  ]
+}

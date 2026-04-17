@@ -1,0 +1,10 @@
+case_count: 5
+success_requires:
+- Matrix products are reduced entrywise modulo m.
+- Explicit linear-system prompts return the exact full solution set.
+- Involution checks emit witness-style proof fields.
+reject_requires:
+- Malformed or non-invertible matrix payloads are rejected deterministically.
+notes:
+- This family is the Chapter 4 matrix / linear-system lane and should not absorb CRT
+  prompts.

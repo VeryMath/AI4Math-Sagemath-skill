@@ -1,0 +1,9 @@
+case_count: 3
+success_requires:
+- Divisibility mode returns the exact quotient when divisibility holds.
+- Linear-combination mode returns a stable witness and checks it arithmetically.
+reject_requires:
+- Invalid divisors or malformed witness payloads are rejected.
+notes:
+- This family converts divisibility and witness questions into machine-checkable integer
+  arithmetic.

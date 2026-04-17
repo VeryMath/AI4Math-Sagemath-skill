@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+opencode.jsonc
+.opencode/opencode.jsonc
+node_modules
+package.json
+package-lock.json
+bun.lock
+.gitignore
+assets/

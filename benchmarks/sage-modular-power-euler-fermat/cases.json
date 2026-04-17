@@ -1,0 +1,52 @@
+{
+  "coverage": [
+    "large_mod_residue",
+    "decimal_last_digit",
+    "invalid_modulus"
+  ],
+  "cases": [
+    {
+      "case_id": "pow_3_100000_mod_35",
+      "input": {
+        "mode": "pow_residue",
+        "base": 3,
+        "exponent": 100000,
+        "modulus": 35
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "pow_residue",
+        "residue": 11,
+        "modulus": 35
+      }
+    },
+    {
+      "case_id": "last_decimal_digit_7_pow_1000",
+      "input": {
+        "mode": "radix_last_digit",
+        "base": 7,
+        "exponent": 1000,
+        "radix": 10
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "radix_last_digit",
+        "residue": 1,
+        "radix": 10
+      }
+    },
+    {
+      "case_id": "invalid_modulus",
+      "input": {
+        "mode": "pow_residue",
+        "base": 2,
+        "exponent": 10,
+        "modulus": 0
+      },
+      "expect": {
+        "status": "reject",
+        "reason": "invalid_modulus"
+      }
+    }
+  ]
+}

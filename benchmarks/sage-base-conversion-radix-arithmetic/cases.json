@@ -1,0 +1,55 @@
+{
+  "coverage": [
+    "convert_1999_to_base7",
+    "convert_6105_base7_to_10",
+    "binary_addition"
+  ],
+  "cases": [
+    {
+      "case_id": "convert_1999_to_base7",
+      "input": {
+        "mode": "convert",
+        "value": "1999",
+        "source_base": 10,
+        "target_base": 7
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "convert",
+        "converted_value": "5554",
+        "decimal_value": 1999
+      }
+    },
+    {
+      "case_id": "convert_6105_base7_to_10",
+      "input": {
+        "mode": "convert",
+        "value": "6105",
+        "source_base": 7,
+        "target_base": 10
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "convert",
+        "converted_value": "2112",
+        "decimal_value": 2112
+      }
+    },
+    {
+      "case_id": "binary_addition",
+      "input": {
+        "mode": "arithmetic",
+        "base": 2,
+        "lhs": "1011",
+        "rhs": "111",
+        "operator": "+"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "arithmetic",
+        "result": "10010",
+        "decimal_result": 18
+      }
+    }
+  ]
+}

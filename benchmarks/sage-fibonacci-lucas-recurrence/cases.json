@@ -1,0 +1,102 @@
+{
+  "coverage": [
+    "fib_values_10_13_15",
+    "lucas_first_12",
+    "fib_even_sum_n4",
+    "fib_prefix_identity"
+  ],
+  "cases": [
+    {
+      "case_id": "fib_values_10_13_15",
+      "input": {
+        "mode": "fibonacci_list",
+        "indices": [
+          10,
+          13,
+          15
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "fibonacci_list",
+        "indices": [
+          10,
+          13,
+          15
+        ],
+        "values": [
+          {
+            "n": 10,
+            "value": 55
+          },
+          {
+            "n": 13,
+            "value": 233
+          },
+          {
+            "n": 15,
+            "value": 610
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "lucas_first_12",
+      "input": {
+        "mode": "lucas_list",
+        "count": 12
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "lucas_list",
+        "count": 12,
+        "sequence": [
+          1,
+          3,
+          4,
+          7,
+          11,
+          18,
+          29,
+          47,
+          76,
+          123,
+          199,
+          322
+        ]
+      }
+    },
+    {
+      "case_id": "fib_even_sum_n4",
+      "input": {
+        "mode": "recurrence_sum",
+        "sequence": "fibonacci",
+        "variant": "even_prefix",
+        "n": 4
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "recurrence_sum",
+        "sequence": "fibonacci",
+        "variant": "even_prefix",
+        "n": 4,
+        "sum_value": 33,
+        "closed_form_value": 33
+      }
+    },
+    {
+      "case_id": "fib_prefix_identity",
+      "input": {
+        "mode": "identity_check",
+        "variant": "fib_prefix_sum"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "identity_check",
+        "variant": "fib_prefix_sum",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    }
+  ]
+}

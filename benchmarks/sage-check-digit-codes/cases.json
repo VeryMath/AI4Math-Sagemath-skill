@@ -1,0 +1,81 @@
+{
+  "coverage": [
+    "isbn_validate_0_394_38049_5",
+    "parity_check_two_bitstrings",
+    "isbn_missing_last_digit",
+    "upc_check_digit_38137002918"
+  ],
+  "cases": [
+    {
+      "case_id": "isbn_validate_0_394_38049_5",
+      "input": {
+        "mode": "isbn_validate",
+        "code": "0-394-38049-5"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "isbn_validate",
+        "code": "0394380495",
+        "provided_check_digit": "5",
+        "expected_check_digit": "5",
+        "is_valid": true
+      }
+    },
+    {
+      "case_id": "parity_check_two_bitstrings",
+      "input": {
+        "mode": "parity_error_check",
+        "bitstrings": [
+          "1101111",
+          "11001000"
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "parity_error_check",
+        "results": [
+          {
+            "bitstring": "1101111",
+            "bit_sum": 6,
+            "parity_ok": true,
+            "error_detected": false
+          },
+          {
+            "bitstring": "11001000",
+            "bit_sum": 3,
+            "parity_ok": false,
+            "error_detected": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "isbn_missing_last_digit",
+      "input": {
+        "mode": "isbn_missing_digit",
+        "code": "0-201-06561-?"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "isbn_missing_digit",
+        "missing_index": 10,
+        "missing_digit": "4",
+        "completed_code": "0201065614"
+      }
+    },
+    {
+      "case_id": "upc_check_digit_38137002918",
+      "input": {
+        "mode": "upc_check_digit",
+        "prefix": "38137002918"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "upc_check_digit",
+        "prefix": "38137002918",
+        "check_digit": 2,
+        "complete_code": "381370029182"
+      }
+    }
+  ]
+}

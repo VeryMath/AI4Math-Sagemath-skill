@@ -1,2 +1,2 @@
 # sagemath-skill
-Teach LLM-agents to use SageMath.
+To be completed...

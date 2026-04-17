@@ -1,0 +1,181 @@
+{
+  "coverage": [
+    "quadratic_x2_x_1_mod7_roots",
+    "quadratic_x2_plus_2_mod5_roots",
+    "lagrange_value_mod11",
+    "threshold_shares_mod47",
+    "threshold_recover_mod47",
+    "fermat_root_count_claim"
+  ],
+  "cases": [
+    {
+      "case_id": "quadratic_x2_x_1_mod7_roots",
+      "input": {
+        "mode": "roots_mod",
+        "coefficients": [
+          1,
+          1,
+          1
+        ],
+        "modulus": 7
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "roots_mod",
+        "modulus": 7,
+        "root_count": 2,
+        "roots": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "case_id": "quadratic_x2_plus_2_mod5_roots",
+      "input": {
+        "mode": "roots_mod",
+        "coefficients": [
+          1,
+          0,
+          2
+        ],
+        "modulus": 5
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "roots_mod",
+        "modulus": 5,
+        "root_count": 0,
+        "roots": []
+      }
+    },
+    {
+      "case_id": "lagrange_value_mod11",
+      "input": {
+        "mode": "lagrange_interpolation_value",
+        "points": [
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "x": 5,
+        "modulus": 11
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "lagrange_interpolation_value",
+        "modulus": 11,
+        "value": 10
+      }
+    },
+    {
+      "case_id": "threshold_shares_mod47",
+      "input": {
+        "mode": "threshold_secret_shares",
+        "coefficients": [
+          4,
+          1,
+          31,
+          33
+        ],
+        "modulus": 47,
+        "x_values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "threshold_secret_shares",
+        "modulus": 47,
+        "shares": [
+          [
+            1,
+            22
+          ],
+          [
+            2,
+            37
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            38
+          ],
+          [
+            7,
+            26
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "threshold_recover_mod47",
+      "input": {
+        "mode": "threshold_secret_recover",
+        "modulus": 47,
+        "points": [
+          [
+            1,
+            22
+          ],
+          [
+            2,
+            37
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "threshold_secret_recover",
+        "modulus": 47,
+        "secret": 33
+      }
+    },
+    {
+      "case_id": "fermat_root_count_claim",
+      "input": {
+        "mode": "fermat_root_count_claim"
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "fermat_root_count_claim",
+        "obligations_satisfied": true,
+        "counterexample_found": false
+      }
+    }
+  ]
+}

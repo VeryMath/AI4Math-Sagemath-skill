@@ -1,0 +1,88 @@
+{
+  "coverage": [
+    "lcg_sequence_period",
+    "middle_square_prefix",
+    "fibonacci_mod_prefix"
+  ],
+  "cases": [
+    {
+      "case_id": "lcg_5_2_mod_19",
+      "input": {
+        "mode": "lcg",
+        "a": 5,
+        "c": 2,
+        "modulus": 19,
+        "seed": 6,
+        "terms": 10
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "lcg",
+        "sequence": [
+          13,
+          10,
+          14,
+          15,
+          1,
+          7,
+          18,
+          16,
+          6,
+          13
+        ],
+        "period": 9
+      }
+    },
+    {
+      "case_id": "middle_square_69",
+      "input": {
+        "mode": "middle_square",
+        "seed": 69,
+        "width": 2,
+        "terms": 10
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "middle_square",
+        "sequence": [
+          76,
+          77,
+          92,
+          46,
+          11,
+          12,
+          14,
+          19,
+          36,
+          29
+        ],
+        "period": null
+      }
+    },
+    {
+      "case_id": "fibonacci_mod_31",
+      "input": {
+        "mode": "fibonacci_mod",
+        "modulus": 31,
+        "x0": 1,
+        "x1": 24,
+        "terms": 8
+      },
+      "expect": {
+        "status": "ok",
+        "mode": "fibonacci_mod",
+        "sequence": [
+          25,
+          18,
+          12,
+          30,
+          11,
+          10,
+          21,
+          0
+        ],
+        "period": null
+      }
+    }
+  ]
+}
