@@ -1,0 +1,227 @@
+Valuations on polynomial rings based on \(\phi\)-adic expansions¶
+
+This file implements a base class for discrete valuations on polynomial rings,
+defined by a \(\phi\)-adic expansion.
+
+AUTHORS:
+
+Julian Rüth (2013-04-15): initial version
+
+EXAMPLES:
+
+The
+Gaussvaluation
+is a simple example of a valuation that relies on
+\(\phi\)-adic expansions:
+
+Sage
+
+sage:R.<x>=QQ[]sage:v=GaussValuation(R,QQ.valuation(2))
+
+Python
+
+>>>fromsage.allimport*>>>R=QQ['x'];(x,)=R._first_ngens(1)>>>v=GaussValuation(R,QQ.valuation(Integer(2)))
+
+In this case, \(\phi = x\), so the expansion simply lists the coefficients of the
+polynomial:
+
+Sage
+
+sage:f=x^2+2*x+2sage:list(v.coefficients(f))[2, 2, 1]
+
+Python
+
+>>>fromsage.allimport*>>>f=x**Integer(2)+Integer(2)*x+Integer(2)>>>list(v.coefficients(f))[2, 2, 1]
+
+Often only the first few coefficients are necessary in computations, so for
+performance reasons, coefficients are computed lazily:
+
+Sage
+
+sage:v.coefficients(f)<generator object ...coefficients at 0x...>
+
+Python
+
+>>>fromsage.allimport*>>>v.coefficients(f)<generator object ...coefficients at 0x...>
+
+Another example of a
+DevelopingValuation
+is an
+augmentedvaluation
+:
+
+Sage
+
+sage:w=v.augmentation(x^2+x+1,3)
+
+Python
+
+>>>fromsage.allimport*>>>w=v.augmentation(x**Integer(2)+x+Integer(1),Integer(3))
+
+Here, the expansion lists the remainders of repeated division by \(x^2 + x + 1\):
+
+Sage
+
+sage:list(w.coefficients(f))[x + 1, 1]
+
+Python
+
+>>>fromsage.allimport*>>>list(w.coefficients(f))[x + 1, 1]
+
+classsage.rings.valuation.developing_valuation.DevelopingValuation(parent, phi)[source]¶
+
+Bases:
+DiscretePseudoValuation
+
+Abstract base class for a discrete valuation of polynomials defined over
+the polynomial ring
+domain
+by the \(\phi\)-adic development.
+
+EXAMPLES:
+
+Sage
+
+sage:R.<x>=QQ[]sage:v=GaussValuation(R,QQ.valuation(7))
+
+Python
+
+>>>fromsage.allimport*>>>R=QQ['x'];(x,)=R._first_ngens(1)>>>v=GaussValuation(R,QQ.valuation(Integer(7)))
+
+coefficients(f)[source]¶
+
+Return the \(\phi\)-adic expansion of
+f
+.
+
+INPUT:
+
+f
+– a monic polynomial in the domain of this valuation
+
+OUTPUT:
+
+An iterator \(f_0, f_1, \dots, f_n\) of polynomials in the domain of this
+valuation such that \(f=\sum_i f_i\phi^i\)
+
+EXAMPLES:
+
+Sage
+
+sage:R=Qp(2,5)sage:S.<x>=R[]sage:v=GaussValuation(S)sage:f=x^2+2*x+3sage:list(v.coefficients(f))# note that these constants are in the polynomial ring[1 + 2 + O(2^5), 2 + O(2^6), 1 + O(2^5)]sage:v=v.augmentation(x^2+x+1,1)sage:list(v.coefficients(f))[(1 + O(2^5))*x + 2 + O(2^5), 1 + O(2^5)]
+
+Python
+
+>>>fromsage.allimport*>>>R=Qp(Integer(2),Integer(5))>>>S=R['x'];(x,)=S._first_ngens(1)>>>v=GaussValuation(S)>>>f=x**Integer(2)+Integer(2)*x+Integer(3)>>>list(v.coefficients(f))# note that these constants are in the polynomial ring[1 + 2 + O(2^5), 2 + O(2^6), 1 + O(2^5)]>>>v=v.augmentation(x**Integer(2)+x+Integer(1),Integer(1))>>>list(v.coefficients(f))[(1 + O(2^5))*x + 2 + O(2^5), 1 + O(2^5)]
+
+effective_degree(f, valuations=None)[source]¶
+
+Return the effective degree of
+f
+with respect to this valuation.
+
+The effective degree of \(f\) is the largest \(i\) such that the valuation
+of \(f\) and the valuation of \(f_i\phi^i\) in the development \(f=\sum_j
+f_j\phi^j\) coincide (see [Mac1936II] p.497.)
+
+INPUT:
+
+f
+– a nonzero polynomial in the domain of this valuation
+
+EXAMPLES:
+
+Sage
+
+sage:R=Zp(2,5)sage:S.<x>=R[]sage:v=GaussValuation(S)sage:v.effective_degree(x)1sage:v.effective_degree(2*x+1)0
+
+Python
+
+>>>fromsage.allimport*>>>R=Zp(Integer(2),Integer(5))>>>S=R['x'];(x,)=S._first_ngens(1)>>>v=GaussValuation(S)>>>v.effective_degree(x)1>>>v.effective_degree(Integer(2)*x+Integer(1))0
+
+newton_polygon(f, valuations=None)[source]¶
+
+Return the Newton polygon of the \(\phi\)-adic development of
+f
+.
+
+INPUT:
+
+f
+– a polynomial in the domain of this valuation
+
+EXAMPLES:
+
+Sage
+
+sage:R=Qp(2,5)sage:S.<x>=R[]sage:v=GaussValuation(S)sage:f=x^2+2*x+3sage:v.newton_polygon(f)# needs sage.geometry.polyhedronFinite Newton polygon with 2 vertices: (0, 0), (2, 0)sage:v=v.augmentation(x^2+x+1,1)sage:v.newton_polygon(f)# needs sage.geometry.polyhedronFinite Newton polygon with 2 vertices: (0, 0), (1, 1)sage:v.newton_polygon(f*v.phi()^3)# needs sage.geometry.polyhedronFinite Newton polygon with 2 vertices: (3, 3), (4, 4)
+
+Python
+
+>>>fromsage.allimport*>>>R=Qp(Integer(2),Integer(5))>>>S=R['x'];(x,)=S._first_ngens(1)>>>v=GaussValuation(S)>>>f=x**Integer(2)+Integer(2)*x+Integer(3)>>>v.newton_polygon(f)# needs sage.geometry.polyhedronFinite Newton polygon with 2 vertices: (0, 0), (2, 0)>>>v=v.augmentation(x**Integer(2)+x+Integer(1),Integer(1))>>>v.newton_polygon(f)# needs sage.geometry.polyhedronFinite Newton polygon with 2 vertices: (0, 0), (1, 1)>>>v.newton_polygon(f*v.phi()**Integer(3))# needs sage.geometry.polyhedronFinite Newton polygon with 2 vertices: (3, 3), (4, 4)
+
+phi()[source]¶
+
+Return the polynomial \(\phi\), the key polynomial of this valuation.
+
+EXAMPLES:
+
+Sage
+
+sage:R=Zp(2,5)sage:S.<x>=R[]# needs sage.libs.ntlsage:v=GaussValuation(S)# needs sage.libs.ntlsage:v.phi()# needs sage.libs.ntl(1 + O(2^5))*x
+
+Python
+
+>>>fromsage.allimport*>>>R=Zp(Integer(2),Integer(5))>>>S=R['x'];(x,)=S._first_ngens(1)# needs sage.libs.ntl>>>v=GaussValuation(S)# needs sage.libs.ntl>>>v.phi()# needs sage.libs.ntl(1 + O(2^5))*x
+
+Use
+
+augmentation_chain()
+
+to obtain the sequence of key polynomials of an
+
+InductiveValuation
+:
+
+Sage
+
+sage:R.<x>=QQ[]sage:v=GaussValuation(R,QQ.valuation(2))sage:v=v.augmentation(x,1)sage:v=v.augmentation(x^2+2*x+4,3)sage:v[ Gauss valuation induced by 2-adic valuation, v(x) = 1, v(x^2 + 2*x + 4) = 3 ]sage:[w.phi()forwinv.augmentation_chain()[:-1]][x^2 + 2*x + 4, x]
+
+Python
+
+>>>fromsage.allimport*>>>R=QQ['x'];(x,)=R._first_ngens(1)>>>v=GaussValuation(R,QQ.valuation(Integer(2)))>>>v=v.augmentation(x,Integer(1))>>>v=v.augmentation(x**Integer(2)+Integer(2)*x+Integer(4),Integer(3))>>>v[ Gauss valuation induced by 2-adic valuation, v(x) = 1, v(x^2 + 2*x + 4) = 3 ]>>>[w.phi()forwinv.augmentation_chain()[:-Integer(1)]][x^2 + 2*x + 4, x]
+
+A similar approach can be used to obtain the key polynomials and their
+corresponding valuations:
+
+Sage
+
+sage:[(w.phi(),w.mu())forwinv.augmentation_chain()[:-1]][(x^2 + 2*x + 4, 3), (x, 1)]
+
+Python
+
+>>>fromsage.allimport*>>>[(w.phi(),w.mu())forwinv.augmentation_chain()[:-Integer(1)]][(x^2 + 2*x + 4, 3), (x, 1)]
+
+valuations(f)[source]¶
+
+Return the valuations of the \(f_i\phi^i\) in the expansion \(f=\sum f_i\phi^i\).
+
+INPUT:
+
+f
+– a polynomial in the domain of this valuation
+
+OUTPUT:
+
+A list, each entry a rational numbers or infinity, the valuations of
+\(f_0, f_1\phi, \dots\)
+
+EXAMPLES:
+
+Sage
+
+sage:R=Qp(2,5)sage:S.<x>=R[]sage:v=GaussValuation(S,R.valuation())sage:f=x^2+2*x+16sage:list(v.valuations(f))[4, 1, 0]
+
+Python
+
+>>>fromsage.allimport*>>>R=Qp(Integer(2),Integer(5))>>>S=R['x'];(x,)=S._first_ngens(1)>>>v=GaussValuation(S,R.valuation())>>>f=x**Integer(2)+Integer(2)*x+Integer(16)>>>list(v.valuations(f))[4, 1, 0]

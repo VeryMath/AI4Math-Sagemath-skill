@@ -1,0 +1,183 @@
+Principal ideal domains¶
+
+classsage.categories.principal_ideal_domains.PrincipalIdealDomains[source]¶
+
+Bases:
+Category_singleton
+
+The category of (constructive) principal ideal domains.
+
+By constructive, we mean that a single generator can be
+constructively found for any ideal given by a finite set of
+generators. Note that this constructive definition only implies
+that finitely generated ideals are principal. It is not clear what
+we would mean by an infinitely generated ideal.
+
+EXAMPLES:
+
+Sage
+
+sage:PrincipalIdealDomains()Category of principal ideal domainssage:PrincipalIdealDomains().super_categories()[Category of unique factorization domains]
+
+Python
+
+>>>fromsage.allimport*>>>PrincipalIdealDomains()Category of principal ideal domains>>>PrincipalIdealDomains().super_categories()[Category of unique factorization domains]
+
+See also Wikipedia article Principal_ideal_domain
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+class_group()[source]¶
+
+Return the trivial group, since the class group of a PID is trivial.
+
+EXAMPLES:
+
+Sage
+
+sage:QQ.class_group()# needs sage.groupsTrivial Abelian group
+
+Python
+
+>>>fromsage.allimport*>>>QQ.class_group()# needs sage.groupsTrivial Abelian group
+
+content(x, y, coerce=True)[source]¶
+
+Return the content of \(x\) and \(y\).
+
+This is the unique element \(c\) of
+
+self
+such that \(x/c\) and \(y/c\)
+are coprime and integral.
+
+EXAMPLES:
+
+Sage
+
+sage:QQ.content(ZZ(42),ZZ(48));type(QQ.content(ZZ(42),ZZ(48)))6<class 'sage.rings.rational.Rational'>sage:QQ.content(1/2,1/3)1/6sage:factor(1/2);factor(1/3);factor(1/6)2^-13^-12^-1 * 3^-1sage:a=(2*3)/(7*11);b=(13*17)/(19*23)sage:factor(a);factor(b);factor(QQ.content(a,b))2 * 3 * 7^-1 * 11^-113 * 17 * 19^-1 * 23^-17^-1 * 11^-1 * 19^-1 * 23^-1
+
+Python
+
+>>>fromsage.allimport*>>>QQ.content(ZZ(Integer(42)),ZZ(Integer(48)));type(QQ.content(ZZ(Integer(42)),ZZ(Integer(48))))6<class 'sage.rings.rational.Rational'>>>>QQ.content(Integer(1)/Integer(2),Integer(1)/Integer(3))1/6>>>factor(Integer(1)/Integer(2));factor(Integer(1)/Integer(3));factor(Integer(1)/Integer(6))2^-13^-12^-1 * 3^-1>>>a=(Integer(2)*Integer(3))/(Integer(7)*Integer(11));b=(Integer(13)*Integer(17))/(Integer(19)*Integer(23))>>>factor(a);factor(b);factor(QQ.content(a,b))2 * 3 * 7^-1 * 11^-113 * 17 * 19^-1 * 23^-17^-1 * 11^-1 * 19^-1 * 23^-1
+
+Note the changes to the second entry:
+
+Sage
+
+sage:c=(2*3)/(7*11);d=(13*17)/(7*19*23)sage:factor(c);factor(d);factor(QQ.content(c,d))2 * 3 * 7^-1 * 11^-17^-1 * 13 * 17 * 19^-1 * 23^-17^-1 * 11^-1 * 19^-1 * 23^-1sage:e=(2*3)/(7*11);f=(13*17)/(7^3*19*23)sage:factor(e);factor(f);factor(QQ.content(e,f))2 * 3 * 7^-1 * 11^-17^-3 * 13 * 17 * 19^-1 * 23^-17^-3 * 11^-1 * 19^-1 * 23^-1
+
+Python
+
+>>>fromsage.allimport*>>>c=(Integer(2)*Integer(3))/(Integer(7)*Integer(11));d=(Integer(13)*Integer(17))/(Integer(7)*Integer(19)*Integer(23))>>>factor(c);factor(d);factor(QQ.content(c,d))2 * 3 * 7^-1 * 11^-17^-1 * 13 * 17 * 19^-1 * 23^-17^-1 * 11^-1 * 19^-1 * 23^-1>>>e=(Integer(2)*Integer(3))/(Integer(7)*Integer(11));f=(Integer(13)*Integer(17))/(Integer(7)**Integer(3)*Integer(19)*Integer(23))>>>factor(e);factor(f);factor(QQ.content(e,f))2 * 3 * 7^-1 * 11^-17^-3 * 13 * 17 * 19^-1 * 23^-17^-3 * 11^-1 * 19^-1 * 23^-1
+
+gcd(x, y, coerce=True)[source]¶
+
+Return the greatest common divisor of
+x
+and
+y
+, as elements
+of
+self
+.
+
+EXAMPLES:
+
+The integers are a principal ideal domain and hence a GCD domain:
+
+Sage
+
+sage:ZZ.gcd(42,48)6sage:42.factor();48.factor()2 * 3 * 72^4 * 3sage:ZZ.gcd(2^4*7^2*11,2^3*11*13)88sage:88.factor()2^3 * 11
+
+Python
+
+>>>fromsage.allimport*>>>ZZ.gcd(Integer(42),Integer(48))6>>>Integer(42).factor();Integer(48).factor()2 * 3 * 72^4 * 3>>>ZZ.gcd(Integer(2)**Integer(4)*Integer(7)**Integer(2)*Integer(11),Integer(2)**Integer(3)*Integer(11)*Integer(13))88>>>Integer(88).factor()2^3 * 11
+
+In a field, any nonzero element is a GCD of any nonempty set
+of nonzero elements. In previous versions, Sage used to return
+1 in the case of the rational field. However, since Issue #10771,
+the rational field is considered as the
+fraction field of the integer ring. For the fraction field
+of an integral domain that provides both GCD and LCM, it is
+possible to pick a GCD that is compatible with the GCD of the
+base ring:
+
+Sage
+
+sage:QQ.gcd(ZZ(42),ZZ(48));type(QQ.gcd(ZZ(42),ZZ(48)))6<class 'sage.rings.rational.Rational'>sage:QQ.gcd(1/2,1/3)1/6
+
+Python
+
+>>>fromsage.allimport*>>>QQ.gcd(ZZ(Integer(42)),ZZ(Integer(48)));type(QQ.gcd(ZZ(Integer(42)),ZZ(Integer(48))))6<class 'sage.rings.rational.Rational'>>>>QQ.gcd(Integer(1)/Integer(2),Integer(1)/Integer(3))1/6
+
+Polynomial rings over fields are GCD domains as well. Here is a simple
+example over the ring of polynomials over the rationals as well as
+over an extension ring. Note that
+gcd
+requires x and y to be
+coercible:
+
+Sage
+
+sage:# needs sage.rings.number_fieldsage:R.<x>=PolynomialRing(QQ)sage:S.<a>=NumberField(x^2-2,'a')sage:f=(x-a)*(x+a);g=(x-a)*(x^2-2)sage:print(f);print(g)x^2 - 2x^3 - a*x^2 - 2*x + 2*asage:finRTruesage:ginRFalsesage:R.gcd(f,g)Traceback (most recent call last):...TypeError: Unable to coerce 2*a to a rationalsage:R.base_extend(S).gcd(f,g)x^2 - 2sage:R.base_extend(S).gcd(f,(x-a)*(x^2-3))x - a
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.number_field>>>R=PolynomialRing(QQ,names=('x',));(x,)=R._first_ngens(1)>>>S=NumberField(x**Integer(2)-Integer(2),'a',names=('a',));(a,)=S._first_ngens(1)>>>f=(x-a)*(x+a);g=(x-a)*(x**Integer(2)-Integer(2))>>>print(f);print(g)x^2 - 2x^3 - a*x^2 - 2*x + 2*a>>>finRTrue>>>ginRFalse>>>R.gcd(f,g)Traceback (most recent call last):...TypeError: Unable to coerce 2*a to a rational>>>R.base_extend(S).gcd(f,g)x^2 - 2>>>R.base_extend(S).gcd(f,(x-a)*(x**Integer(2)-Integer(3)))x - a
+
+is_noetherian()[source]¶
+
+Every principal ideal domain is Noetherian, so we return
+True
+.
+
+EXAMPLES:
+
+Sage
+
+sage:Zp(5).is_noetherian()# needs sage.rings.padicsTrue
+
+Python
+
+>>>fromsage.allimport*>>>Zp(Integer(5)).is_noetherian()# needs sage.rings.padicsTrue
+
+additional_structure()[source]¶
+
+Return
+None
+.
+
+Indeed, the category of principal ideal domains defines no
+additional structure: a ring morphism between two principal
+ideal domains is a principal ideal domain morphism.
+
+EXAMPLES:
+
+Sage
+
+sage:PrincipalIdealDomains().additional_structure()
+
+Python
+
+>>>fromsage.allimport*>>>PrincipalIdealDomains().additional_structure()
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:PrincipalIdealDomains().super_categories()[Category of unique factorization domains]
+
+Python
+
+>>>fromsage.allimport*>>>PrincipalIdealDomains().super_categories()[Category of unique factorization domains]

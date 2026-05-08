@@ -1,0 +1,22 @@
+Debug options for the
+sage.structure
+modules¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.structure.debug_optionsimportdebugsage:debug.unique_parent_warningsFalsesage:debug.refine_category_hash_checkTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.debug_optionsimportdebug>>>debug.unique_parent_warningsFalse>>>debug.refine_category_hash_checkTrue
+
+classsage.structure.debug_options.DebugOptions_class¶
+
+Bases:
+object
+
+refine_category_hash_check[source]¶
+
+unique_parent_warnings[source]¶

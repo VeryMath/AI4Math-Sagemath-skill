@@ -1,0 +1,336 @@
+{
+  "name": "sagemath-skill-composite-20",
+  "purpose": "Composite SageMath benchmark cases that require combining multiple SageMath domains or APIs rather than calling one isolated function.",
+  "expected_execution": "Each case should call sagemath-skill, search the relevant reference domains, read the matched API documentation, compose SageMath code, and run it with sagemath_runner.py when feasible.",
+  "cases": [
+    {
+      "id": "sage-composite-001-graph-spectrum",
+      "title": "Petersen graph spectrum via graph constructors and linear algebra",
+      "domains": ["graphs", "matrices", "polynomial_rings"],
+      "requirement": "Construct the Petersen graph, form its adjacency matrix, compute the characteristic polynomial, factor it, and list eigenvalue multiplicities.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["PetersenGraph adjacency_matrix characteristic polynomial eigenvalues", "matrix charpoly eigenvalues"],
+        "expected_reference_paths": [
+          "references/api/graphs/graphs/generators/smallgraphs.txt",
+          "references/api/graphs/graphs/graph.txt",
+          "references/api/matrices/matrix/matrix2.txt"
+        ],
+        "expected_tools": ["graphs.PetersenGraph", "Graph.adjacency_matrix", "Matrix.charpoly", "Matrix.eigenvalues"]
+      },
+      "expected_experiment_result": "The characteristic polynomial should factor as (x - 3)*(x + 2)^4*(x - 1)^5. Eigenvalues should be 3 with multiplicity 1, 1 with multiplicity 5, and -2 with multiplicity 4."
+    },
+    {
+      "id": "sage-composite-002-number-field-prime-splitting",
+      "title": "Prime splitting in Q(sqrt(5))",
+      "domains": ["number_fields", "rings", "polynomial_rings"],
+      "requirement": "Construct K = QQ(sqrt(5)), factor the ideal (11), and report the norms of the prime ideals above 11.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["NumberField ideal factor norm", "number field ideal factorization"],
+        "expected_reference_paths": [
+          "references/api/number_fields/rings/number_field/number_field.txt",
+          "references/api/number_fields/rings/number_field/number_field_ideal.txt"
+        ],
+        "expected_tools": ["NumberField", "K.ideal", "ideal.factor", "ideal.norm"]
+      },
+      "expected_experiment_result": "The ideal (11) should split into two prime ideals, each of norm 11."
+    },
+    {
+      "id": "sage-composite-003-finite-field-polynomial-roots",
+      "title": "Roots of an irreducible polynomial over GF(16)",
+      "domains": ["finite_rings", "polynomial_rings", "rings_standard"],
+      "requirement": "Over GF(2), take f(x)=x^4+x+1. Factor f over GF(2), extend to GF(16), and find all roots of f in GF(16).",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["GF finite field constructor polynomial roots", "polynomial factor finite field roots"],
+        "expected_reference_paths": [
+          "references/api/finite_rings/rings/finite_rings/finite_field_constructor.txt",
+          "references/api/polynomial_rings/rings/polynomial/polynomial_element.txt"
+        ],
+        "expected_tools": ["GF", "PolynomialRing", "polynomial.factor", "change_ring", "finite field iteration"]
+      },
+      "expected_experiment_result": "f is irreducible over GF(2). In GF(16) it should have four roots; each root has minimal polynomial x^4 + x + 1 over GF(2)."
+    },
+    {
+      "id": "sage-composite-004-elliptic-curve-finite-field",
+      "title": "Finite-field elliptic curve group and Frobenius trace",
+      "domains": ["arithmetic_curves", "finite_rings", "groups"],
+      "requirement": "Construct E: y^2 = x^3 + x + 1 over GF(7), compute #E(GF(7)), the Frobenius trace, and the abelian group structure.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["elliptic curve finite field cardinality trace Frobenius", "elliptic curve abelian group finite field"],
+        "expected_reference_paths": [
+          "references/api/arithmetic_curves/schemes/elliptic_curves/ell_finite_field.txt",
+          "references/api/arithmetic_curves/schemes/elliptic_curves/cardinality.txt"
+        ],
+        "expected_tools": ["EllipticCurve", "GF", "cardinality", "trace_of_frobenius", "abelian_group"]
+      },
+      "expected_experiment_result": "#E(GF(7)) should be 5, the Frobenius trace should be 3, and the group should be cyclic of order 5."
+    },
+    {
+      "id": "sage-composite-005-modular-form-hecke-qexp",
+      "title": "Cusp forms, q-expansions, and Hecke matrix",
+      "domains": ["modfrm", "arithgroup", "matrices"],
+      "requirement": "Construct S_2(Gamma0(11)), compute its dimension, a q-expansion basis to precision 8, and the Hecke matrix T_2.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["CuspForms Gamma0 q_expansion_basis hecke_matrix", "modular forms Hecke operator matrix"],
+        "expected_reference_paths": [
+          "references/api/modfrm/modular/modform/constructor.txt",
+          "references/api/modfrm/modular/modform/space.txt",
+          "references/api/arithgroup/modular/arithgroup/congroup_gamma0.txt"
+        ],
+        "expected_tools": ["CuspForms", "Gamma0", "q_expansion_basis", "hecke_matrix"]
+      },
+      "expected_experiment_result": "The space should have dimension 1. A basis begins q - 2*q^2 - q^3 + 2*q^4 + q^5 + 2*q^6 - 2*q^7 + O(q^8). The T_2 matrix should be [-2]."
+    },
+    {
+      "id": "sage-composite-006-groebner-quotient-dimension",
+      "title": "Groebner basis and quotient-vector-space dimension",
+      "domains": ["polynomial_rings", "rings", "modules"],
+      "requirement": "In QQ[x,y] with lex order, form I=<x^2+y^2-1, x-y>. Compute a Groebner basis, the quotient vector-space dimension, and the normal form of x^2.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["multivariate polynomial ideal groebner basis vector space dimension reduce", "quotient ring polynomial ideal normal form"],
+        "expected_reference_paths": [
+          "references/api/polynomial_rings/rings/polynomial/multi_polynomial_ideal.txt",
+          "references/api/polynomial_rings/rings/polynomial/multi_polynomial_ideal_libsingular.txt"
+        ],
+        "expected_tools": ["PolynomialRing", "ideal", "groebner_basis", "vector_space_dimension", "reduce"]
+      },
+      "expected_experiment_result": "A Groebner basis should be [x - y, y^2 - 1/2]. The quotient dimension should be 2, and x^2 should reduce to 1/2."
+    },
+    {
+      "id": "sage-composite-007-graphic-matroid-spanning-trees",
+      "title": "Graphic matroid bases versus spanning trees",
+      "domains": ["graphs", "matroids", "combinat"],
+      "requirement": "Construct K4 as a graph, construct its graphic matroid, compute the matroid rank and number of bases, and compare that number with the spanning tree count of K4.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["graphic matroid graph bases rank", "CompleteGraph spanning_trees_count"],
+        "expected_reference_paths": [
+          "references/api/matroids/matroids/constructor.txt",
+          "references/api/matroids/matroids/graphic_matroid.txt",
+          "references/api/graphs/graphs/graph.txt"
+        ],
+        "expected_tools": ["graphs.CompleteGraph", "Matroid", "rank", "bases", "spanning_trees_count"]
+      },
+      "expected_experiment_result": "The graphic matroid of K4 should have rank 3 and 16 bases. K4 should also have 16 spanning trees."
+    },
+    {
+      "id": "sage-composite-008-hamming-code-dual",
+      "title": "Hamming code and its dual",
+      "domains": ["coding", "finite_rings", "matrices"],
+      "requirement": "Construct the binary Hamming code with r=3. Report its length, dimension, minimum distance, then compute the dual code and report its dimension, minimum distance, and generator-matrix rank.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["HammingCode dual_code minimum_distance generator_matrix rank", "linear code finite field dual"],
+        "expected_reference_paths": [
+          "references/api/coding/coding/hamming_code.txt",
+          "references/api/coding/coding/linear_code.txt"
+        ],
+        "expected_tools": ["codes.HammingCode", "dual_code", "minimum_distance", "generator_matrix", "rank"]
+      },
+      "expected_experiment_result": "The Hamming code should be [7,4,3]. Its dual should have length 7, dimension 3, minimum distance 4, and generator-matrix rank 3."
+    },
+    {
+      "id": "sage-composite-009-symmetric-functions",
+      "title": "Symmetric function basis conversion",
+      "domains": ["combinat", "algebras", "partitions"],
+      "requirement": "Use symmetric functions over QQ. Multiply h[2]*h[1] in the complete homogeneous basis and convert the result to the Schur basis.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["SymmetricFunctions complete homogeneous Schur basis multiply", "symmetric functions basis conversion"],
+        "expected_reference_paths": [
+          "references/api/combinat/combinat/sf/sf.txt",
+          "references/api/combinat/combinat/sf/homogeneous.txt",
+          "references/api/combinat/combinat/sf/schur.txt"
+        ],
+        "expected_tools": ["SymmetricFunctions", "h basis", "s basis", "basis coercion"]
+      },
+      "expected_experiment_result": "The Schur expansion of h[2]*h[1] should be s[3] + s[2,1]."
+    },
+    {
+      "id": "sage-composite-010-padic-hensel-roots",
+      "title": "p-adic roots of x^2 - 2 over Q_7",
+      "domains": ["padics", "polynomial_rings", "rings"],
+      "requirement": "Construct Qp(7) at precision 20, solve x^2 - 2 = 0 over Qp(7), and report the two root residue classes modulo 7.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["Qp polynomial roots p-adic", "p-adic field roots polynomial"],
+        "expected_reference_paths": [
+          "references/api/padics/rings/padics/factory.txt",
+          "references/api/polynomial_rings/rings/polynomial/polynomial_element.txt"
+        ],
+        "expected_tools": ["Qp", "PolynomialRing", "roots", "p-adic precision"]
+      },
+      "expected_experiment_result": "There should be two 7-adic roots. Their residues modulo 7 should be 3 and 4, since 3^2 and 4^2 are both congruent to 2 modulo 7."
+    },
+    {
+      "id": "sage-composite-011-power-series-calculus",
+      "title": "Power-series truncation and differentiation",
+      "domains": ["power_series", "calculus", "rings"],
+      "requirement": "In QQ[[t]], compute the truncation of exp(t) through t^5 and differentiate it.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["PowerSeriesRing exp truncate derivative", "power series derivative"],
+        "expected_reference_paths": [
+          "references/api/power_series/rings/power_series_ring.txt",
+          "references/api/power_series/rings/power_series_poly.txt"
+        ],
+        "expected_tools": ["PowerSeriesRing", "exp", "truncate", "derivative"]
+      },
+      "expected_experiment_result": "The truncation should be 1 + t + 1/2*t^2 + 1/6*t^3 + 1/24*t^4 + 1/120*t^5. Its derivative should be 1 + t + 1/2*t^2 + 1/6*t^3 + 1/24*t^4."
+    },
+    {
+      "id": "sage-composite-012-symbolic-hessian-eigenvalues",
+      "title": "Symbolic Hessian and matrix eigenvalues",
+      "domains": ["calculus", "matrices", "rings_standard"],
+      "requirement": "For f(x,y)=x^2+x*y+3*y^2, compute the symbolic Hessian matrix and its exact eigenvalues.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["symbolic derivative Hessian matrix eigenvalues", "matrix eigenvalues symbolic"],
+        "expected_reference_paths": [
+          "references/api/calculus/symbolic/expression.txt",
+          "references/api/calculus/calculus/calculus.txt",
+          "references/api/matrices/matrix/matrix2.txt"
+        ],
+        "expected_tools": ["var", "diff", "matrix", "eigenvalues"]
+      },
+      "expected_experiment_result": "The Hessian should be [[2,1],[1,6]]. Its eigenvalues should be 4 - sqrt(5) and 4 + sqrt(5), so the quadratic form is positive definite."
+    },
+    {
+      "id": "sage-composite-013-quaternion-norm-relations",
+      "title": "Quaternion algebra relations and reduced norm",
+      "domains": ["quat_algebras", "algebras", "rings_standard"],
+      "requirement": "Construct the quaternion algebra (-1,-1) over QQ. For q=1+i+j+k, compute the reduced norm and verify i^2=j^2=-1 and i*j=-j*i.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["QuaternionAlgebra reduced_norm generators relations", "quaternion algebra multiplication"],
+        "expected_reference_paths": [
+          "references/api/quat_algebras/algebras/quatalg/quaternion_algebra.txt",
+          "references/api/quat_algebras/index.txt"
+        ],
+        "expected_tools": ["QuaternionAlgebra", "gens", "reduced_norm", "multiplication"]
+      },
+      "expected_experiment_result": "The reduced norm of 1+i+j+k should be 4. The identities i^2=-1, j^2=-1, and i*j=-j*i should all hold."
+    },
+    {
+      "id": "sage-composite-014-polyhedron-lattice-points",
+      "title": "Polyhedron volume and integral points",
+      "domains": ["discrete_geometry", "geometry", "combinat"],
+      "requirement": "Construct the triangle with vertices (0,0), (2,0), (0,2). Compute its dimension, area/volume, and all integral points.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["Polyhedron vertices volume integral_points", "polyhedron integral points count"],
+        "expected_reference_paths": [
+          "references/api/discrete_geometry/geometry/polyhedron/constructor.txt",
+          "references/api/discrete_geometry/geometry/polyhedron/base.txt",
+          "references/api/discrete_geometry/geometry/integral_points.txt"
+        ],
+        "expected_tools": ["Polyhedron", "dim", "volume", "integral_points", "integral_points_count"]
+      },
+      "expected_experiment_result": "The triangle should be 2-dimensional, have area/volume 2, and have 6 integral points: (0,0), (0,1), (0,2), (1,0), (1,1), (2,0)."
+    },
+    {
+      "id": "sage-composite-015-graph-automorphism-group",
+      "title": "Cycle graph automorphism group",
+      "domains": ["graphs", "groups"],
+      "requirement": "Construct C5, compute its automorphism group, report the group order, and verify it is isomorphic to the dihedral group of order 10.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["CycleGraph automorphism_group DihedralGroup is_isomorphic", "graph automorphism group"],
+        "expected_reference_paths": [
+          "references/api/graphs/graphs/generators/basic.txt",
+          "references/api/graphs/graphs/graph.txt",
+          "references/api/groups/groups/perm_gps/permgroup.txt"
+        ],
+        "expected_tools": ["graphs.CycleGraph", "Graph.automorphism_group", "DihedralGroup", "is_isomorphic"]
+      },
+      "expected_experiment_result": "Aut(C5) should have order 10 and be isomorphic to DihedralGroup(5)."
+    },
+    {
+      "id": "sage-composite-016-function-field-derivative",
+      "title": "Function field derivative and factorization",
+      "domains": ["function_fields", "calculus", "polynomial_rings"],
+      "requirement": "In the rational function field QQ(t), define f=(t^2-1)/(t^2+1). Compute f' and factor the numerator and denominator of f'.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["FunctionField derivative numerator denominator factor", "rational function derivative function field"],
+        "expected_reference_paths": [
+          "references/api/function_fields/rings/function_field/constructor.txt",
+          "references/api/function_fields/rings/function_field/function_field.txt"
+        ],
+        "expected_tools": ["FunctionField", "derivative", "numerator", "denominator", "factor"]
+      },
+      "expected_experiment_result": "f' should be 4*t/(t^2+1)^2. The numerator should factor as 4*t and the denominator as (t^2+1)^2."
+    },
+    {
+      "id": "sage-composite-017-binomial-distribution-exact",
+      "title": "Exact binomial distribution moments",
+      "domains": ["probability", "stats", "combinat", "rings_standard"],
+      "requirement": "For X~Binomial(n=5,p=1/3), compute exact probabilities using binomial coefficients, verify they sum to 1, then compute the exact mean and variance.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["binomial probability exact mean variance", "binomial coefficient rational probabilities"],
+        "expected_reference_paths": [
+          "references/api/probability/probability/probability_distribution.txt",
+          "references/api/stats/stats/basic_stats.txt",
+          "references/api/combinat/combinat/combinat.txt"
+        ],
+        "expected_tools": ["binomial", "QQ", "sum", "exact rational arithmetic"]
+      },
+      "expected_experiment_result": "The probabilities should sum to 1. The exact mean should be 5/3 and the exact variance should be 10/9."
+    },
+    {
+      "id": "sage-composite-018-simplicial-circle-homology",
+      "title": "Simplicial circle homology and Euler characteristic",
+      "domains": ["topology", "homology", "combinat"],
+      "requirement": "Construct the simplicial complex with edges (0,1), (1,2), and (2,0). Compute its homology and Euler characteristic.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["SimplicialComplex homology Euler characteristic circle", "simplicial complex homology"],
+        "expected_reference_paths": [
+          "references/api/topology/topology/simplicial_complex.txt",
+          "references/api/homology/homology/homology_group.txt"
+        ],
+        "expected_tools": ["SimplicialComplex", "homology", "euler_characteristic"]
+      },
+      "expected_experiment_result": "The complex is a circle. Sage's default homology output should show reduced H_0 as 0 and H_1 as Z; the Euler characteristic should be 0."
+    },
+    {
+      "id": "sage-composite-019-sbox-differential-linearity",
+      "title": "S-box permutation and cryptographic scores",
+      "domains": ["cryptography", "finite_rings", "matrices"],
+      "requirement": "Construct the S-box [0,1,3,2], verify it is a permutation, and compute its differential uniformity and linearity.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["SBox differential_uniformity linearity permutation", "cryptographic S-box properties"],
+        "expected_reference_paths": [
+          "references/api/cryptography/crypto/sbox.txt",
+          "references/api/cryptography/crypto/sboxes.txt"
+        ],
+        "expected_tools": ["SBox", "is_permutation", "differential_uniformity", "linearity"]
+      },
+      "expected_experiment_result": "The S-box should be a permutation. Its differential uniformity should be 4 and its linearity should be 4."
+    },
+    {
+      "id": "sage-composite-020-logic-sat-truth-table",
+      "title": "Logic formula and SAT unsatisfiability",
+      "domains": ["logic", "sat", "combinat"],
+      "requirement": "Build the propositional formula (a OR b) AND (NOT a OR c) AND (NOT b OR c) AND (NOT c). Check satisfiability and produce its truth table.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_queries": ["propcalc formula satisfiable truth table", "symbolic logic SAT truth table"],
+        "expected_reference_paths": [
+          "references/api/logic/logic/logic.txt",
+          "references/api/logic/logic/logicparser.txt",
+          "references/api/sat/index.txt"
+        ],
+        "expected_tools": ["sage.logic.propcalc.formula", "is_satisfiable", "truthtable"]
+      },
+      "expected_experiment_result": "The formula should be unsatisfiable. All rows in the truth table should evaluate to False."
+    }
+  ]
+}

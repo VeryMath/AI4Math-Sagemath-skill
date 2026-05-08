@@ -1,0 +1,184 @@
+Objects¶
+
+classsage.categories.objects.Objects[source]¶
+
+Bases:
+Category_singleton
+
+The category of all objects
+the basic category
+
+EXAMPLES:
+
+Sage
+
+sage:Objects()Category of objectssage:Objects().super_categories()[]
+
+Python
+
+>>>fromsage.allimport*>>>Objects()Category of objects>>>Objects().super_categories()[]
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+Methods for all category objects
+
+classSubcategoryMethods[source]¶
+
+Bases:
+object
+
+Endsets()[source]¶
+
+Return the category of endsets between objects of this category.
+
+EXAMPLES:
+
+Sage
+
+sage:Sets().Endsets()Category of endsets of setssage:Rings().Endsets()Category of endsets of unital magmas and additive unital additive magmas
+
+Python
+
+>>>fromsage.allimport*>>>Sets().Endsets()Category of endsets of sets>>>Rings().Endsets()Category of endsets of unital magmas and additive unital additive magmas
+
+See also
+
+Homsets()
+
+Homsets()[source]¶
+
+Return the category of homsets between objects of this category.
+
+EXAMPLES:
+
+Sage
+
+sage:Sets().Homsets()Category of homsets of setssage:Rings().Homsets()Category of homsets of unital magmas and additive unital additive magmas
+
+Python
+
+>>>fromsage.allimport*>>>Sets().Homsets()Category of homsets of sets>>>Rings().Homsets()Category of homsets of unital magmas and additive unital additive magmas
+
+Note
+
+Background
+
+Information, code, documentation, and tests about the
+category of homsets of a category
+Cs
+should go in
+the nested class
+Cs.Homsets
+. They will then be
+made available to homsets of any subcategory of
+
+Cs
+.
+
+Assume, for example, that homsets of
+Cs
+are
+Cs
+
+themselves. This information can be implemented in the
+method
+Cs.Homsets.extra_super_categories
+to make
+
+Cs.Homsets()
+a subcategory of
+Cs()
+.
+
+Methods about the homsets themselves should go in the
+nested class
+Cs.Homsets.ParentMethods
+.
+
+Methods about the morphisms can go in the nested class
+
+Cs.Homsets.ElementMethods
+. However it’s generally
+preferable to put them in the nested class
+
+Cs.MorphimMethods
+; indeed they will then apply to
+morphisms of all subcategories of
+Cs
+, and not only
+full subcategories.
+
+See also
+
+FunctorialConstruction
+
+Todo
+
+Design a mechanism to specify that an axiom is
+compatible with taking subsets. Examples:
+
+Finite
+,
+Associative
+,
+Commutative
+(when
+meaningful), but not
+Infinite
+nor
+Unital
+.
+
+Design a mechanism to specify that, when \(B\) is a
+subcategory of \(A\), a \(B\)-homset is a subset of the
+corresponding \(A\) homset. And use it to recover all
+the relevant axioms from homsets in super categories.
+
+For instances of redundant code due to this missing
+feature, see:
+
+AdditiveMonoids.Homsets.extra_super_categories()
+
+HomsetsCategory.extra_super_categories()
+
+(slightly different nature)
+
+plus plenty of spots where this is not implemented.
+
+additional_structure()[source]¶
+
+Return
+None
+.
+
+Indeed, by convention, the category of objects defines no
+additional structure.
+
+See also
+
+Category.additional_structure()
+
+EXAMPLES:
+
+Sage
+
+sage:Objects().additional_structure()
+
+Python
+
+>>>fromsage.allimport*>>>Objects().additional_structure()
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:Objects().super_categories()[]
+
+Python
+
+>>>fromsage.allimport*>>>Objects().super_categories()[]

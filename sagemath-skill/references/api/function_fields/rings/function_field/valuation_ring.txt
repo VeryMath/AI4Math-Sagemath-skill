@@ -1,0 +1,114 @@
+Valuation rings of function fields¶
+
+A valuation ring of a function field is associated with a place of the
+function field. The valuation ring consists of all elements of the function
+field that have nonnegative valuation at the place.
+
+EXAMPLES:
+
+Sage
+
+sage:K.<x>=FunctionField(GF(2));_.<Y>=K[]sage:L.<y>=K.extension(Y^2+Y+x+1/x)sage:p=L.places_finite()[0]sage:pPlace (x, x*y)sage:R=p.valuation_ring()sage:RValuation ring at Place (x, x*y)sage:R.place()==pTrue
+
+Python
+
+>>>fromsage.allimport*>>>K=FunctionField(GF(Integer(2)),names=('x',));(x,)=K._first_ngens(1);_=K['Y'];(Y,)=_._first_ngens(1)>>>L=K.extension(Y**Integer(2)+Y+x+Integer(1)/x,names=('y',));(y,)=L._first_ngens(1)>>>p=L.places_finite()[Integer(0)]>>>pPlace (x, x*y)>>>R=p.valuation_ring()>>>RValuation ring at Place (x, x*y)>>>R.place()==pTrue
+
+Thus any nonzero element or its inverse of the function field lies in the
+valuation ring, as shown in the following example:
+
+Sage
+
+sage:f=y/(1+y)sage:finRTruesage:fnotinRFalsesage:f.valuation(p)0
+
+Python
+
+>>>fromsage.allimport*>>>f=y/(Integer(1)+y)>>>finRTrue>>>fnotinRFalse>>>f.valuation(p)0
+
+The residue field at the place is defined as the quotient ring of the valuation
+ring modulo its unique maximal ideal. The method
+residue_field()
+of the
+valuation ring returns an extension field of the constant base field, isomorphic
+to the residue field, along with lifting and evaluation homomorphisms:
+
+Sage
+
+sage:k,phi,psi=R.residue_field()sage:kFinite Field of size 2sage:phiRing morphism: From: Finite Field of size 2 To: Valuation ring at Place (x, x*y)sage:psiRing morphism: From: Valuation ring at Place (x, x*y) To: Finite Field of size 2sage:psi(f)inkTrue
+
+Python
+
+>>>fromsage.allimport*>>>k,phi,psi=R.residue_field()>>>kFinite Field of size 2>>>phiRing morphism: From: Finite Field of size 2 To: Valuation ring at Place (x, x*y)>>>psiRing morphism: From: Valuation ring at Place (x, x*y) To: Finite Field of size 2>>>psi(f)inkTrue
+
+AUTHORS:
+
+Kwankyu Lee (2017-04-30): initial version
+
+classsage.rings.function_field.valuation_ring.FunctionFieldValuationRing(field, place, category=None)[source]¶
+
+Bases:
+UniqueRepresentation
+,
+Parent
+
+Base class for valuation rings of function fields.
+
+INPUT:
+
+field
+– function field
+
+place
+– place of the function field
+
+EXAMPLES:
+
+Sage
+
+sage:K.<x>=FunctionField(GF(2));_.<Y>=K[]sage:L.<y>=K.extension(Y^2+Y+x+1/x)sage:p=L.places_finite()[0]sage:p.valuation_ring()Valuation ring at Place (x, x*y)
+
+Python
+
+>>>fromsage.allimport*>>>K=FunctionField(GF(Integer(2)),names=('x',));(x,)=K._first_ngens(1);_=K['Y'];(Y,)=_._first_ngens(1)>>>L=K.extension(Y**Integer(2)+Y+x+Integer(1)/x,names=('y',));(y,)=L._first_ngens(1)>>>p=L.places_finite()[Integer(0)]>>>p.valuation_ring()Valuation ring at Place (x, x*y)
+
+place()[source]¶
+
+Return the place associated with the valuation ring.
+
+EXAMPLES:
+
+Sage
+
+sage:K.<x>=FunctionField(GF(2));_.<Y>=K[]sage:L.<y>=K.extension(Y^2+Y+x+1/x)sage:p=L.places_finite()[0]sage:R=p.valuation_ring()sage:p==R.place()True
+
+Python
+
+>>>fromsage.allimport*>>>K=FunctionField(GF(Integer(2)),names=('x',));(x,)=K._first_ngens(1);_=K['Y'];(Y,)=_._first_ngens(1)>>>L=K.extension(Y**Integer(2)+Y+x+Integer(1)/x,names=('y',));(y,)=L._first_ngens(1)>>>p=L.places_finite()[Integer(0)]>>>R=p.valuation_ring()>>>p==R.place()True
+
+residue_field(name=None)[source]¶
+
+Return the residue field of the valuation ring together with
+the maps from and to it.
+
+INPUT:
+
+name
+– string; name of the generator of the field
+
+OUTPUT:
+
+a field isomorphic to the residue field
+
+a ring homomorphism from the valuation ring to the field
+
+a ring homomorphism from the field to the valuation ring
+
+EXAMPLES:
+
+Sage
+
+sage:K.<x>=FunctionField(GF(2));_.<Y>=K[]sage:L.<y>=K.extension(Y^2+Y+x+1/x)sage:p=L.places_finite()[0]sage:R=p.valuation_ring()sage:k,fr_k,to_k=R.residue_field()sage:kFinite Field of size 2sage:fr_kRing morphism: From: Finite Field of size 2 To: Valuation ring at Place (x, x*y)sage:to_kRing morphism: From: Valuation ring at Place (x, x*y) To: Finite Field of size 2sage:to_k(1/y)0sage:to_k(y/(1+y))1
+
+Python
+
+>>>fromsage.allimport*>>>K=FunctionField(GF(Integer(2)),names=('x',));(x,)=K._first_ngens(1);_=K['Y'];(Y,)=_._first_ngens(1)>>>L=K.extension(Y**Integer(2)+Y+x+Integer(1)/x,names=('y',));(y,)=L._first_ngens(1)>>>p=L.places_finite()[Integer(0)]>>>R=p.valuation_ring()>>>k,fr_k,to_k=R.residue_field()>>>kFinite Field of size 2>>>fr_kRing morphism: From: Finite Field of size 2 To: Valuation ring at Place (x, x*y)>>>to_kRing morphism: From: Valuation ring at Place (x, x*y) To: Finite Field of size 2>>>to_k(Integer(1)/y)0>>>to_k(y/(Integer(1)+y))1

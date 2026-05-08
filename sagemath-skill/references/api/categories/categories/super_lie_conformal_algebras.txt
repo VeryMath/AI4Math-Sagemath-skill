@@ -1,0 +1,109 @@
+Super Lie Conformal Algebras¶
+
+AUTHORS:
+
+Reimundo Heluani (2019-10-05): Initial implementation.
+
+classsage.categories.super_lie_conformal_algebras.SuperLieConformalAlgebras(base_category)[source]¶
+
+Bases:
+SuperModulesCategory
+
+The category of super Lie conformal algebras.
+
+EXAMPLES:
+
+Sage
+
+sage:LieConformalAlgebras(AA).Super()# needs sage.rings.number_fieldCategory of super Lie conformal algebras over Algebraic Real Field
+
+Python
+
+>>>fromsage.allimport*>>>LieConformalAlgebras(AA).Super()# needs sage.rings.number_fieldCategory of super Lie conformal algebras over Algebraic Real Field
+
+Notice that we can force to have a purely even super Lie
+conformal algebra:
+
+Sage
+
+sage:bosondict={('a','a'):{1:{('K',0):1}}}sage:R=LieConformalAlgebra(QQ,bosondict,names=('a',),# needs sage.combinat sage.modules....:central_elements=('K',),super=True)sage:[g.is_even_odd()forginR.gens()]# needs sage.combinat sage.modules[0, 0]
+
+Python
+
+>>>fromsage.allimport*>>>bosondict={('a','a'):{Integer(1):{('K',Integer(0)):Integer(1)}}}>>>R=LieConformalAlgebra(QQ,bosondict,names=('a',),# needs sage.combinat sage.modules...central_elements=('K',),super=True)>>>[g.is_even_odd()forginR.gens()]# needs sage.combinat sage.modules[0, 0]
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+is_even_odd()[source]¶
+
+Return
+0
+if this element is even and
+1
+if it is
+odd.
+
+EXAMPLES:
+
+Sage
+
+sage:R=lie_conformal_algebras.NeveuSchwarz(QQ)# needs sage.combinat sage.modulessage:R.inject_variables()# needs sage.combinat sage.modulesDefining L, G, Csage:G.is_even_odd()# needs sage.combinat sage.modules1
+
+Python
+
+>>>fromsage.allimport*>>>R=lie_conformal_algebras.NeveuSchwarz(QQ)# needs sage.combinat sage.modules>>>R.inject_variables()# needs sage.combinat sage.modulesDefining L, G, C>>>G.is_even_odd()# needs sage.combinat sage.modules1
+
+classGraded(base_category)[source]¶
+
+Bases:
+GradedModulesCategory
+
+The category of H-graded super Lie conformal algebras.
+
+EXAMPLES:
+
+Sage
+
+sage:LieConformalAlgebras(AA).Super().Graded()# needs sage.rings.number_fieldCategory of H-graded super Lie conformal algebras over Algebraic Real Field
+
+Python
+
+>>>fromsage.allimport*>>>LieConformalAlgebras(AA).Super().Graded()# needs sage.rings.number_fieldCategory of H-graded super Lie conformal algebras over Algebraic Real Field
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+example()[source]¶
+
+An example parent in this category.
+
+EXAMPLES:
+
+Sage
+
+sage:LieConformalAlgebras(QQ).Super().example()# needs sage.combinat sage.modulesThe Neveu-Schwarz super Lie conformal algebra over Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>LieConformalAlgebras(QQ).Super().example()# needs sage.combinat sage.modulesThe Neveu-Schwarz super Lie conformal algebra over Rational Field
+
+extra_super_categories()[source]¶
+
+The extra super categories of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:LieConformalAlgebras(QQ).Super().super_categories()[Category of super modules over Rational Field, Category of Lambda bracket algebras over Rational Field]
+
+Python
+
+>>>fromsage.allimport*>>>LieConformalAlgebras(QQ).Super().super_categories()[Category of super modules over Rational Field, Category of Lambda bracket algebras over Rational Field]

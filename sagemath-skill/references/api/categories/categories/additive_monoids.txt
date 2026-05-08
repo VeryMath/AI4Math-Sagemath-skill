@@ -1,0 +1,94 @@
+Additive monoids¶
+
+classsage.categories.additive_monoids.AdditiveMonoids(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+The category of additive monoids.
+
+An additive monoid is a unital
+additivesemigroup
+, that
+is a set endowed with a binary operation \(+\) which is associative
+and admits a zero (see Wikipedia article Monoid).
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.additive_monoidsimportAdditiveMonoidssage:C=AdditiveMonoids();CCategory of additive monoidssage:C.super_categories()[Category of additive unital additive magmas, Category of additive semigroups]sage:sorted(C.axioms())['AdditiveAssociative', 'AdditiveUnital']sage:fromsage.categories.additive_semigroupsimportAdditiveSemigroupssage:CisAdditiveSemigroups().AdditiveUnital()True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.additive_monoidsimportAdditiveMonoids>>>C=AdditiveMonoids();CCategory of additive monoids>>>C.super_categories()[Category of additive unital additive magmas, Category of additive semigroups]>>>sorted(C.axioms())['AdditiveAssociative', 'AdditiveUnital']>>>fromsage.categories.additive_semigroupsimportAdditiveSemigroups>>>CisAdditiveSemigroups().AdditiveUnital()True
+
+AdditiveCommutative[source]¶
+
+alias of
+CommutativeAdditiveMonoids
+
+AdditiveInverse[source]¶
+
+alias of
+AdditiveGroups
+
+classHomsets(category, *args)[source]¶
+
+Bases:
+HomsetsCategory
+
+extra_super_categories()[source]¶
+
+Implement the fact that a homset between two monoids is
+associative.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.additive_monoidsimportAdditiveMonoidssage:AdditiveMonoids().Homsets().extra_super_categories()[Category of additive semigroups]sage:AdditiveMonoids().Homsets().super_categories()[Category of homsets of additive unital additive magmas, Category of additive monoids]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.additive_monoidsimportAdditiveMonoids>>>AdditiveMonoids().Homsets().extra_super_categories()[Category of additive semigroups]>>>AdditiveMonoids().Homsets().super_categories()[Category of homsets of additive unital additive magmas, Category of additive monoids]
+
+Todo
+
+This could be deduced from
+
+AdditiveSemigroups.Homsets.extra_super_categories()
+.
+See comment in
+Objects.SubcategoryMethods.Homsets()
+.
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+sum(args)[source]¶
+
+Return the sum of the elements in
+args
+, as an element
+of
+self
+.
+
+INPUT:
+
+args
+– list (or iterable) of elements of
+self
+
+EXAMPLES:
+
+Sage
+
+sage:S=CommutativeAdditiveMonoids().example()sage:(a,b,c,d)=S.additive_semigroup_generators()sage:S.sum((a,b,a,c,a,b))3*a + 2*b + csage:S.sum(())0sage:S.sum(()).parent()==STrue
+
+Python
+
+>>>fromsage.allimport*>>>S=CommutativeAdditiveMonoids().example()>>>(a,b,c,d)=S.additive_semigroup_generators()>>>S.sum((a,b,a,c,a,b))3*a + 2*b + c>>>S.sum(())0>>>S.sum(()).parent()==STrue

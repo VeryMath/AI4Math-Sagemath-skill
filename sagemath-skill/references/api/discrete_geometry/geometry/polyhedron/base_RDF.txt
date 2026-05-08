@@ -1,0 +1,12 @@
+Base class for polyhedra over
+RDF
+¶
+
+classsage.geometry.polyhedron.base_RDF.Polyhedron_RDF(parent, Vrep, Hrep, Vrep_minimal=None, Hrep_minimal=None, pref_rep=None, mutable=False, **kwds)[source]¶
+
+Bases:
+Polyhedron_base
+
+Base class for polyhedra over
+RDF
+.

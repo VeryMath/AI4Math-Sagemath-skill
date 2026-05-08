@@ -1,0 +1,114 @@
+Graded Hopf algebras with basis¶
+
+classsage.categories.graded_hopf_algebras_with_basis.GradedHopfAlgebrasWithBasis(base_category)[source]¶
+
+Bases:
+GradedModulesCategory
+
+The category of graded Hopf algebras with a distinguished basis.
+
+EXAMPLES:
+
+Sage
+
+sage:C=GradedHopfAlgebrasWithBasis(ZZ);CCategory of graded Hopf algebras with basis over Integer Ringsage:C.super_categories()[Category of filtered Hopf algebras with basis over Integer Ring, Category of graded algebras with basis over Integer Ring, Category of graded coalgebras with basis over Integer Ring]sage:CisHopfAlgebras(ZZ).WithBasis().Graded()Truesage:CisHopfAlgebras(ZZ).Graded().WithBasis()False
+
+Python
+
+>>>fromsage.allimport*>>>C=GradedHopfAlgebrasWithBasis(ZZ);CCategory of graded Hopf algebras with basis over Integer Ring>>>C.super_categories()[Category of filtered Hopf algebras with basis over Integer Ring, Category of graded algebras with basis over Integer Ring, Category of graded coalgebras with basis over Integer Ring]>>>CisHopfAlgebras(ZZ).WithBasis().Graded()True>>>CisHopfAlgebras(ZZ).Graded().WithBasis()False
+
+classConnected(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_over_base_ring
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+antipode_on_basis(index)[source]¶
+
+The antipode on the basis element indexed by
+index
+.
+
+INPUT:
+
+index
+– an element of the index set
+
+For a graded connected Hopf algebra, we can define
+an antipode recursively by
+
+\[S(x) := -\sum_{x^L \neq x} S(x^L) \times x^R\]
+
+when \(|x| > 0\), and by \(S(x) = x\) when \(|x| = 0\).
+
+counit_on_basis(i)[source]¶
+
+The default counit of a graded connected Hopf algebra.
+
+INPUT:
+
+i
+– an element of the index set
+
+OUTPUT: an element of the base ring
+
+\[\begin{split}c(i) := \begin{cases}
+1 & \hbox{if $i$ indexes the $1$ of the algebra}\\
+0 & \hbox{otherwise}.
+\end{cases}\end{split}\]
+
+EXAMPLES:
+
+Sage
+
+sage:H=GradedHopfAlgebrasWithBasis(QQ).Connected().example()# needs sage.modulessage:H.monomial(4).counit()# indirect doctest # needs sage.modules0sage:H.monomial(0).counit()# indirect doctest # needs sage.modules1
+
+Python
+
+>>>fromsage.allimport*>>>H=GradedHopfAlgebrasWithBasis(QQ).Connected().example()# needs sage.modules>>>H.monomial(Integer(4)).counit()# indirect doctest # needs sage.modules0>>>H.monomial(Integer(0)).counit()# indirect doctest # needs sage.modules1
+
+example()[source]¶
+
+Return an example of a graded connected Hopf algebra with
+a distinguished basis.
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+classWithRealizations(category, *args)[source]¶
+
+Bases:
+WithRealizationsCategory
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:GradedHopfAlgebrasWithBasis(QQ).WithRealizations().super_categories()[Join of Category of Hopf algebras over Rational Field and Category of graded algebras over Rational Field and Category of graded coalgebras over Rational Field]
+
+Python
+
+>>>fromsage.allimport*>>>GradedHopfAlgebrasWithBasis(QQ).WithRealizations().super_categories()[Join of Category of Hopf algebras over Rational Field and Category of graded algebras over Rational Field and Category of graded coalgebras over Rational Field]
+
+example()[source]¶
+
+Return an example of a graded Hopf algebra with
+a distinguished basis.

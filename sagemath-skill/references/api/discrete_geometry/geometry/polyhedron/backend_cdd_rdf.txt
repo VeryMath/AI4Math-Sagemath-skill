@@ -1,0 +1,37 @@
+The cdd backend for polyhedral computations, floating point version¶
+
+classsage.geometry.polyhedron.backend_cdd_rdf.Polyhedron_RDF_cdd(parent, Vrep, Hrep, **kwds)[source]¶
+
+Bases:
+Polyhedron_cdd
+,
+Polyhedron_RDF
+
+Polyhedra over RDF with cdd.
+
+INPUT:
+
+ambient_dim
+– integer; the dimension of the ambient space
+
+Vrep
+– list
+[vertices,rays,lines]
+or
+None
+
+Hrep
+– list
+[ieqs,eqns]
+or
+None
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:parent=Polyhedra(RDF,2,backend='cdd')sage:fromsage.geometry.polyhedron.backend_cdd_rdfimportPolyhedron_RDF_cddsage:Polyhedron_RDF_cdd(parent,[[(1,0),(0,1),(0,0)],[],[]],None,verbose=False)A 2-dimensional polyhedron in RDF^2 defined as the convex hull of 3 vertices
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>parent=Polyhedra(RDF,Integer(2),backend='cdd')>>>fromsage.geometry.polyhedron.backend_cdd_rdfimportPolyhedron_RDF_cdd>>>Polyhedron_RDF_cdd(parent,[[(Integer(1),Integer(0)),(Integer(0),Integer(1)),(Integer(0),Integer(0))],[],[]],None,verbose=False)A 2-dimensional polyhedron in RDF^2 defined as the convex hull of 3 vertices

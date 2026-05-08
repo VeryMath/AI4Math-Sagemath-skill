@@ -1,0 +1,51 @@
+Finitely generated magmas¶
+
+classsage.categories.finitely_generated_magmas.FinitelyGeneratedMagmas(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+The category of finitely generated (multiplicative) magmas.
+
+See
+Magmas.SubcategoryMethods.FinitelyGeneratedAsMagma()
+for
+details.
+
+EXAMPLES:
+
+Sage
+
+sage:C=Magmas().FinitelyGeneratedAsMagma();CCategory of finitely generated magmassage:C.super_categories()[Category of magmas]sage:sorted(C.axioms())['FinitelyGeneratedAsMagma']
+
+Python
+
+>>>fromsage.allimport*>>>C=Magmas().FinitelyGeneratedAsMagma();CCategory of finitely generated magmas>>>C.super_categories()[Category of magmas]>>>sorted(C.axioms())['FinitelyGeneratedAsMagma']
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+magma_generators()[source]¶
+
+Return distinguished magma generators for
+self
+.
+
+OUTPUT: a finite family
+
+This method should be implemented by all
+
+finitelygeneratedmagmas
+.
+
+EXAMPLES:
+
+Sage
+
+sage:S=FiniteSemigroups().example()sage:S.magma_generators()Family ('a', 'b', 'c', 'd')
+
+Python
+
+>>>fromsage.allimport*>>>S=FiniteSemigroups().example()>>>S.magma_generators()Family ('a', 'b', 'c', 'd')

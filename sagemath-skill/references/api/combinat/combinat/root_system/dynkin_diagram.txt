@@ -1,0 +1,430 @@
+Dynkin diagrams¶
+
+AUTHORS:
+
+Travis Scrimshaw (2012-04-22): Nicolas M. Thiery moved Cartan matrix creation
+to here and I cached results for speed.
+
+Travis Scrimshaw (2013-06-11): Changed inputs of Dynkin diagrams to handle
+other Dynkin diagrams and graphs. Implemented remaining Cartan type methods.
+
+Christian Stump, Travis Scrimshaw (2013-04-11): Added Cartan matrix as
+possible input for Dynkin diagrams.
+
+sage.combinat.root_system.dynkin_diagram.DynkinDiagram(*args, **kwds)[source]¶
+
+Return the Dynkin diagram corresponding to the input.
+
+INPUT:
+
+The input can be one of the following:
+
+empty to obtain an empty Dynkin diagram
+
+a Cartan type
+
+a Cartan matrix
+
+a Cartan matrix and an indexing set
+
+One can also input an indexing set by passing a tuple using the optional
+argument
+index_set
+.
+
+The edge multiplicities are encoded as edge labels. For the corresponding
+Cartan matrices, this uses the convention in Hong and Kang, Kac,
+Fulton and Harris, and crystals. This is the opposite convention
+in Bourbaki and Wikipedia’s Dynkin diagram (Wikipedia article Dynkin_diagram).
+That is for \(i \neq j\):
+
+i <--k-- j <==> a_ij = -k <==> -scalar(coroot[i], root[j]) = k <==> multiple arrows point from the longer root to the shorter one
+
+For example, in type \(C_2\), we have:
+
+Sage
+
+sage:C2=DynkinDiagram(['C',2]);C2O=<=O1 2C2sage:C2.cartan_matrix()[ 2 -2][-1 2]
+
+Python
+
+>>>fromsage.allimport*>>>C2=DynkinDiagram(['C',Integer(2)]);C2O=<=O1 2C2>>>C2.cartan_matrix()[ 2 -2][-1 2]
+
+However Bourbaki would have the Cartan matrix as:
+
+\[\begin{split}\begin{bmatrix}
+2 & -1 \\
+-2 & 2
+\end{bmatrix}.\end{split}\]
+
+EXAMPLES:
+
+Sage
+
+sage:DynkinDiagram(['A',4])O---O---O---O1 2 3 4A4sage:DynkinDiagram(['A',1],['A',1])O1O2A1xA1sage:R=RootSystem("A2xB2xF4")sage:DynkinDiagram(R)O---O1 2O=>=O3 4O---O=>=O---O5 6 7 8A2xB2xF4sage:R=RootSystem("A2xB2xF4")sage:CM=R.cartan_matrix();CM[ 2 -1| 0 0| 0 0 0 0][-1 2| 0 0| 0 0 0 0][-----+-----+-----------][ 0 0| 2 -1| 0 0 0 0][ 0 0|-2 2| 0 0 0 0][-----+-----+-----------][ 0 0| 0 0| 2 -1 0 0][ 0 0| 0 0|-1 2 -1 0][ 0 0| 0 0| 0 -2 2 -1][ 0 0| 0 0| 0 0 -1 2]sage:DD=DynkinDiagram(CM);DDO---O1 2O=>=O3 4O---O=>=O---O5 6 7 8A2xB2xF4sage:DD.cartan_matrix()[ 2 -1 0 0 0 0 0 0][-1 2 0 0 0 0 0 0][ 0 0 2 -1 0 0 0 0][ 0 0 -2 2 0 0 0 0][ 0 0 0 0 2 -1 0 0][ 0 0 0 0 -1 2 -1 0][ 0 0 0 0 0 -2 2 -1][ 0 0 0 0 0 0 -1 2]
+
+Python
+
+>>>fromsage.allimport*>>>DynkinDiagram(['A',Integer(4)])O---O---O---O1 2 3 4A4>>>DynkinDiagram(['A',Integer(1)],['A',Integer(1)])O1O2A1xA1>>>R=RootSystem("A2xB2xF4")>>>DynkinDiagram(R)O---O1 2O=>=O3 4O---O=>=O---O5 6 7 8A2xB2xF4>>>R=RootSystem("A2xB2xF4")>>>CM=R.cartan_matrix();CM[ 2 -1| 0 0| 0 0 0 0][-1 2| 0 0| 0 0 0 0][-----+-----+-----------][ 0 0| 2 -1| 0 0 0 0][ 0 0|-2 2| 0 0 0 0][-----+-----+-----------][ 0 0| 0 0| 2 -1 0 0][ 0 0| 0 0|-1 2 -1 0][ 0 0| 0 0| 0 -2 2 -1][ 0 0| 0 0| 0 0 -1 2]>>>DD=DynkinDiagram(CM);DDO---O1 2O=>=O3 4O---O=>=O---O5 6 7 8A2xB2xF4>>>DD.cartan_matrix()[ 2 -1 0 0 0 0 0 0][-1 2 0 0 0 0 0 0][ 0 0 2 -1 0 0 0 0][ 0 0 -2 2 0 0 0 0][ 0 0 0 0 2 -1 0 0][ 0 0 0 0 -1 2 -1 0][ 0 0 0 0 0 -2 2 -1][ 0 0 0 0 0 0 -1 2]
+
+We can also create Dynkin diagrams from arbitrary Cartan matrices:
+
+Sage
+
+sage:C=CartanMatrix([[2,-3],[-4,2]])sage:DynkinDiagram(C)Dynkin diagram of rank 2sage:C.index_set()(0, 1)sage:CI=CartanMatrix([[2,-3],[-4,2]],[3,5])sage:DI=DynkinDiagram(CI)sage:DI.index_set()(3, 5)sage:CII=CartanMatrix([[2,-3],[-4,2]])sage:DII=DynkinDiagram(CII,('y','x'))sage:DII.index_set()('x', 'y')
+
+Python
+
+>>>fromsage.allimport*>>>C=CartanMatrix([[Integer(2),-Integer(3)],[-Integer(4),Integer(2)]])>>>DynkinDiagram(C)Dynkin diagram of rank 2>>>C.index_set()(0, 1)>>>CI=CartanMatrix([[Integer(2),-Integer(3)],[-Integer(4),Integer(2)]],[Integer(3),Integer(5)])>>>DI=DynkinDiagram(CI)>>>DI.index_set()(3, 5)>>>CII=CartanMatrix([[Integer(2),-Integer(3)],[-Integer(4),Integer(2)]])>>>DII=DynkinDiagram(CII,('y','x'))>>>DII.index_set()('x', 'y')
+
+See also
+
+CartanType()
+for a general discussion on Cartan
+types and in particular node labeling conventions.
+
+classsage.combinat.root_system.dynkin_diagram.DynkinDiagram_class(t=None, index_set=None, odd_isotropic_roots=[], **options)[source]¶
+
+Bases:
+DiGraph
+,
+CartanType_abstract
+
+A Dynkin diagram.
+
+See also
+
+DynkinDiagram()
+
+INPUT:
+
+t
+– a Cartan type, Cartan matrix, or
+None
+
+EXAMPLES:
+
+Sage
+
+sage:DynkinDiagram(['A',3])O---O---O1 2 3A3sage:C=CartanMatrix([[2,-3],[-4,2]])sage:DynkinDiagram(C)Dynkin diagram of rank 2sage:C.dynkin_diagram().cartan_matrix()==CTrue
+
+Python
+
+>>>fromsage.allimport*>>>DynkinDiagram(['A',Integer(3)])O---O---O1 2 3A3>>>C=CartanMatrix([[Integer(2),-Integer(3)],[-Integer(4),Integer(2)]])>>>DynkinDiagram(C)Dynkin diagram of rank 2>>>C.dynkin_diagram().cartan_matrix()==CTrue
+
+add_edge(i, j, label=1)[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.combinat.root_system.dynkin_diagramimportDynkinDiagram_classsage:d=DynkinDiagram_class(CartanType(['A',3]))sage:sorted(d.edges(sort=True))[]sage:d.add_edge(2,3)sage:sorted(d.edges(sort=True))[(2, 3, 1), (3, 2, 1)]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.combinat.root_system.dynkin_diagramimportDynkinDiagram_class>>>d=DynkinDiagram_class(CartanType(['A',Integer(3)]))>>>sorted(d.edges(sort=True))[]>>>d.add_edge(Integer(2),Integer(3))>>>sorted(d.edges(sort=True))[(2, 3, 1), (3, 2, 1)]
+
+statican_instance()[source]¶
+
+Return an example of Dynkin diagram.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.combinat.root_system.dynkin_diagramimportDynkinDiagram_classsage:g=DynkinDiagram_class.an_instance()sage:gDynkin diagram of rank 3sage:g.cartan_matrix()[ 2 -1 -1][-2 2 -1][-1 -1 2]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.combinat.root_system.dynkin_diagramimportDynkinDiagram_class>>>g=DynkinDiagram_class.an_instance()>>>gDynkin diagram of rank 3>>>g.cartan_matrix()[ 2 -1 -1][-2 2 -1][-1 -1 2]
+
+cartan_matrix()[source]¶
+
+Return the Cartan matrix for this Dynkin diagram.
+
+EXAMPLES:
+
+Sage
+
+sage:DynkinDiagram(['C',3]).cartan_matrix()[ 2 -1 0][-1 2 -2][ 0 -1 2]
+
+Python
+
+>>>fromsage.allimport*>>>DynkinDiagram(['C',Integer(3)]).cartan_matrix()[ 2 -1 0][-1 2 -2][ 0 -1 2]
+
+cartan_type()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:DynkinDiagram("A2","B2","F4").cartan_type()A2xB2xF4
+
+Python
+
+>>>fromsage.allimport*>>>DynkinDiagram("A2","B2","F4").cartan_type()A2xB2xF4
+
+column(j)[source]¶
+
+Return the \(j\)-th column \((a_{i,j})_i\) of the
+Cartan matrix corresponding to this Dynkin diagram, as a container
+(or iterator) of tuples \((i, a_{i,j})\).
+
+EXAMPLES:
+
+Sage
+
+sage:g=DynkinDiagram(["B",4])sage:[(i,a)for(i,a)ing.column(3)][(3, 2), (2, -1), (4, -2)]
+
+Python
+
+>>>fromsage.allimport*>>>g=DynkinDiagram(["B",Integer(4)])>>>[(i,a)for(i,a)ing.column(Integer(3))][(3, 2), (2, -1), (4, -2)]
+
+coxeter_diagram()[source]¶
+
+Construct the Coxeter diagram of
+self
+.
+
+See also
+
+CartanType_abstract.coxeter_diagram()
+
+EXAMPLES:
+
+Sage
+
+sage:cm=CartanMatrix([[2,-5,0],[-2,2,-1],[0,-1,2]])sage:D=cm.dynkin_diagram()sage:G=D.coxeter_diagram();GGraph on 3 verticessage:G.edges(sort=True)[(0, 1, +Infinity), (1, 2, 3)]sage:ct=CartanType([['A',2,2],['B',3]])sage:ct.coxeter_diagram()Graph on 5 verticessage:ct.dynkin_diagram().coxeter_diagram()==ct.coxeter_diagram()True
+
+Python
+
+>>>fromsage.allimport*>>>cm=CartanMatrix([[Integer(2),-Integer(5),Integer(0)],[-Integer(2),Integer(2),-Integer(1)],[Integer(0),-Integer(1),Integer(2)]])>>>D=cm.dynkin_diagram()>>>G=D.coxeter_diagram();GGraph on 3 vertices>>>G.edges(sort=True)[(0, 1, +Infinity), (1, 2, 3)]>>>ct=CartanType([['A',Integer(2),Integer(2)],['B',Integer(3)]])>>>ct.coxeter_diagram()Graph on 5 vertices>>>ct.dynkin_diagram().coxeter_diagram()==ct.coxeter_diagram()True
+
+dual()[source]¶
+
+Return the dual Dynkin diagram, obtained by reversing all edges.
+
+EXAMPLES:
+
+Sage
+
+sage:D=DynkinDiagram(['C',3])sage:D.edges(sort=True)[(1, 2, 1), (2, 1, 1), (2, 3, 1), (3, 2, 2)]sage:D.dual()O---O=>=O1 2 3B3sage:D.dual().edges(sort=True)[(1, 2, 1), (2, 1, 1), (2, 3, 2), (3, 2, 1)]sage:D.dual()==DynkinDiagram(['B',3])True
+
+Python
+
+>>>fromsage.allimport*>>>D=DynkinDiagram(['C',Integer(3)])>>>D.edges(sort=True)[(1, 2, 1), (2, 1, 1), (2, 3, 1), (3, 2, 2)]>>>D.dual()O---O=>=O1 2 3B3>>>D.dual().edges(sort=True)[(1, 2, 1), (2, 1, 1), (2, 3, 2), (3, 2, 1)]>>>D.dual()==DynkinDiagram(['B',Integer(3)])True
+
+dynkin_diagram()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:DynkinDiagram(['C',3]).dynkin_diagram()O---O=<=O1 2 3C3
+
+Python
+
+>>>fromsage.allimport*>>>DynkinDiagram(['C',Integer(3)]).dynkin_diagram()O---O=<=O1 2 3C3
+
+index_set()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:DynkinDiagram(['C',3]).index_set()(1, 2, 3)sage:DynkinDiagram("A2","B2","F4").index_set()(1, 2, 3, 4, 5, 6, 7, 8)
+
+Python
+
+>>>fromsage.allimport*>>>DynkinDiagram(['C',Integer(3)]).index_set()(1, 2, 3)>>>DynkinDiagram("A2","B2","F4").index_set()(1, 2, 3, 4, 5, 6, 7, 8)
+
+is_affine()[source]¶
+
+Check if
+self
+corresponds to an affine root system.
+
+EXAMPLES:
+
+Sage
+
+sage:CartanType(['F',4]).dynkin_diagram().is_affine()Falsesage:D=DynkinDiagram(CartanMatrix([[2,-4],[-3,2]]))sage:D.is_affine()False
+
+Python
+
+>>>fromsage.allimport*>>>CartanType(['F',Integer(4)]).dynkin_diagram().is_affine()False>>>D=DynkinDiagram(CartanMatrix([[Integer(2),-Integer(4)],[-Integer(3),Integer(2)]]))>>>D.is_affine()False
+
+is_crystallographic()[source]¶
+
+Implement
+CartanType_abstract.is_crystallographic()
+.
+
+A Dynkin diagram always corresponds to a crystallographic root system.
+
+EXAMPLES:
+
+Sage
+
+sage:CartanType(['F',4]).dynkin_diagram().is_crystallographic()True
+
+Python
+
+>>>fromsage.allimport*>>>CartanType(['F',Integer(4)]).dynkin_diagram().is_crystallographic()True
+
+is_finite()[source]¶
+
+Check if
+self
+corresponds to a finite root system.
+
+EXAMPLES:
+
+Sage
+
+sage:CartanType(['F',4]).dynkin_diagram().is_finite()Truesage:D=DynkinDiagram(CartanMatrix([[2,-4],[-3,2]]))sage:D.is_finite()False
+
+Python
+
+>>>fromsage.allimport*>>>CartanType(['F',Integer(4)]).dynkin_diagram().is_finite()True>>>D=DynkinDiagram(CartanMatrix([[Integer(2),-Integer(4)],[-Integer(3),Integer(2)]]))>>>D.is_finite()False
+
+is_irreducible()[source]¶
+
+Check if
+self
+corresponds to an irreducible root system.
+
+EXAMPLES:
+
+Sage
+
+sage:CartanType(['F',4]).dynkin_diagram().is_irreducible()Truesage:CM=CartanMatrix([[2,-6],[-4,2]])sage:CM.dynkin_diagram().is_irreducible()Truesage:CartanType("A2xB3").dynkin_diagram().is_irreducible()Falsesage:CM=CartanMatrix([[2,-6,0],[-4,2,0],[0,0,2]])sage:CM.dynkin_diagram().is_irreducible()False
+
+Python
+
+>>>fromsage.allimport*>>>CartanType(['F',Integer(4)]).dynkin_diagram().is_irreducible()True>>>CM=CartanMatrix([[Integer(2),-Integer(6)],[-Integer(4),Integer(2)]])>>>CM.dynkin_diagram().is_irreducible()True>>>CartanType("A2xB3").dynkin_diagram().is_irreducible()False>>>CM=CartanMatrix([[Integer(2),-Integer(6),Integer(0)],[-Integer(4),Integer(2),Integer(0)],[Integer(0),Integer(0),Integer(2)]])>>>CM.dynkin_diagram().is_irreducible()False
+
+odd_isotropic_roots()[source]¶
+
+Return the odd isotropic roots of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:g=DynkinDiagram(['A',4])sage:g.odd_isotropic_roots()()sage:g=DynkinDiagram(['A',[4,3]])sage:g.odd_isotropic_roots()(0,)
+
+Python
+
+>>>fromsage.allimport*>>>g=DynkinDiagram(['A',Integer(4)])>>>g.odd_isotropic_roots()()>>>g=DynkinDiagram(['A',[Integer(4),Integer(3)]])>>>g.odd_isotropic_roots()(0,)
+
+rank()[source]¶
+
+Return the index set for this Dynkin diagram.
+
+EXAMPLES:
+
+Sage
+
+sage:DynkinDiagram(['C',3]).rank()3sage:DynkinDiagram("A2","B2","F4").rank()8
+
+Python
+
+>>>fromsage.allimport*>>>DynkinDiagram(['C',Integer(3)]).rank()3>>>DynkinDiagram("A2","B2","F4").rank()8
+
+relabel(*args, **kwds)[source]¶
+
+Return the relabelled Dynkin diagram of
+self
+.
+
+INPUT: see
+relabel()
+
+There is one difference: the default value for
+inplace
+is
+
+False
+instead of
+True
+.
+
+EXAMPLES:
+
+Sage
+
+sage:D=DynkinDiagram(['C',3])sage:D.relabel({1:0,2:4,3:1})O---O=<=O0 4 1C3 relabelled by {1: 0, 2: 4, 3: 1}sage:DO---O=<=O1 2 3C3sage:_=D.relabel({1:0,2:4,3:1},inplace=True)sage:DO---O=<=O0 4 1C3 relabelled by {1: 0, 2: 4, 3: 1}sage:D=DynkinDiagram(['A',[1,2]])sage:Dp=D.relabel({-1:4,0:-3,1:3,2:2})sage:DpO---X---O---O4 -3 3 2A1|2 relabelled by {-1: 4, 0: -3, 1: 3, 2: 2}sage:Dp.odd_isotropic_roots()(-3,)sage:D=DynkinDiagram(['D',5])sage:G,perm=D.relabel(range(5),return_map=True)sage:G O 4 | |O---O---O---O0 1 2 3D5 relabelled by {1: 0, 2: 1, 3: 2, 4: 3, 5: 4}sage:perm{1: 0, 2: 1, 3: 2, 4: 3, 5: 4}sage:perm=D.relabel(range(5),return_map=True,inplace=True)sage:D O 4 | |O---O---O---O0 1 2 3D5 relabelled by {1: 0, 2: 1, 3: 2, 4: 3, 5: 4}sage:perm{1: 0, 2: 1, 3: 2, 4: 3, 5: 4}
+
+Python
+
+>>>fromsage.allimport*>>>D=DynkinDiagram(['C',Integer(3)])>>>D.relabel({Integer(1):Integer(0),Integer(2):Integer(4),Integer(3):Integer(1)})O---O=<=O0 4 1C3 relabelled by {1: 0, 2: 4, 3: 1}>>>DO---O=<=O1 2 3C3>>>_=D.relabel({Integer(1):Integer(0),Integer(2):Integer(4),Integer(3):Integer(1)},inplace=True)>>>DO---O=<=O0 4 1C3 relabelled by {1: 0, 2: 4, 3: 1}>>>D=DynkinDiagram(['A',[Integer(1),Integer(2)]])>>>Dp=D.relabel({-Integer(1):Integer(4),Integer(0):-Integer(3),Integer(1):Integer(3),Integer(2):Integer(2)})>>>DpO---X---O---O4 -3 3 2A1|2 relabelled by {-1: 4, 0: -3, 1: 3, 2: 2}>>>Dp.odd_isotropic_roots()(-3,)>>>D=DynkinDiagram(['D',Integer(5)])>>>G,perm=D.relabel(range(Integer(5)),return_map=True)>>>G O 4 | |O---O---O---O0 1 2 3D5 relabelled by {1: 0, 2: 1, 3: 2, 4: 3, 5: 4}>>>perm{1: 0, 2: 1, 3: 2, 4: 3, 5: 4}>>>perm=D.relabel(range(Integer(5)),return_map=True,inplace=True)>>>D O 4 | |O---O---O---O0 1 2 3D5 relabelled by {1: 0, 2: 1, 3: 2, 4: 3, 5: 4}>>>perm{1: 0, 2: 1, 3: 2, 4: 3, 5: 4}
+
+row(i)[source]¶
+
+Return the \(i\)-th row \((a_{i,j})_j\) of the
+Cartan matrix corresponding to this Dynkin diagram, as a container
+(or iterator) of tuples \((j, a_{i,j})\).
+
+EXAMPLES:
+
+Sage
+
+sage:g=DynkinDiagram(["C",4])sage:[(i,a)for(i,a)ing.row(3)][(3, 2), (2, -1), (4, -2)]
+
+Python
+
+>>>fromsage.allimport*>>>g=DynkinDiagram(["C",Integer(4)])>>>[(i,a)for(i,a)ing.row(Integer(3))][(3, 2), (2, -1), (4, -2)]
+
+subtype(index_set)[source]¶
+
+Return a subtype of
+self
+given by
+index_set
+.
+
+A subtype can be considered the Dynkin diagram induced from
+the Dynkin diagram of
+self
+by
+index_set
+.
+
+EXAMPLES:
+
+Sage
+
+sage:D=DynkinDiagram(['A',6,2]);DO=<=O---O=<=O0 1 2 3BC3~sage:D.subtype([1,2,3])Dynkin diagram of rank 3
+
+Python
+
+>>>fromsage.allimport*>>>D=DynkinDiagram(['A',Integer(6),Integer(2)]);DO=<=O---O=<=O0 1 2 3BC3~>>>D.subtype([Integer(1),Integer(2),Integer(3)])Dynkin diagram of rank 3
+
+symmetrizer()[source]¶
+
+Return the symmetrizer of the corresponding Cartan matrix.
+
+EXAMPLES:
+
+Sage
+
+sage:d=DynkinDiagram()sage:d.add_edge(1,2,3)sage:d.add_edge(2,3)sage:d.add_edge(3,4,3)sage:d.symmetrizer()Finite family {1: 9, 2: 3, 3: 3, 4: 1}
+
+Python
+
+>>>fromsage.allimport*>>>d=DynkinDiagram()>>>d.add_edge(Integer(1),Integer(2),Integer(3))>>>d.add_edge(Integer(2),Integer(3))>>>d.add_edge(Integer(3),Integer(4),Integer(3))>>>d.symmetrizer()Finite family {1: 9, 2: 3, 3: 3, 4: 1}
+
+sage.combinat.root_system.dynkin_diagram.precheck(t, letter=None, length=None, affine=None, n_ge=None, n=None)[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.combinat.root_system.dynkin_diagramimportprechecksage:ct=CartanType(['A',4])sage:precheck(ct,letter='C')Traceback (most recent call last):...ValueError: t[0] must be = 'C'sage:precheck(ct,affine=1)Traceback (most recent call last):...ValueError: t[2] must be = 1sage:precheck(ct,length=3)Traceback (most recent call last):...ValueError: len(t) must be = 3sage:precheck(ct,n=3)Traceback (most recent call last):...ValueError: t[1] must be = 3sage:precheck(ct,n_ge=5)Traceback (most recent call last):...ValueError: t[1] must be >= 5
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.combinat.root_system.dynkin_diagramimportprecheck>>>ct=CartanType(['A',Integer(4)])>>>precheck(ct,letter='C')Traceback (most recent call last):...ValueError: t[0] must be = 'C'>>>precheck(ct,affine=Integer(1))Traceback (most recent call last):...ValueError: t[2] must be = 1>>>precheck(ct,length=Integer(3))Traceback (most recent call last):...ValueError: len(t) must be = 3>>>precheck(ct,n=Integer(3))Traceback (most recent call last):...ValueError: t[1] must be = 3>>>precheck(ct,n_ge=Integer(5))Traceback (most recent call last):...ValueError: t[1] must be >= 5

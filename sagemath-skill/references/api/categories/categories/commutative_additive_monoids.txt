@@ -1,0 +1,26 @@
+Commutative additive monoids¶
+
+classsage.categories.commutative_additive_monoids.CommutativeAdditiveMonoids(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+The category of commutative additive monoids, that is abelian
+additive semigroups with a unit
+
+EXAMPLES:
+
+Sage
+
+sage:C=CommutativeAdditiveMonoids();CCategory of commutative additive monoidssage:C.super_categories()[Category of additive monoids, Category of commutative additive semigroups]sage:sorted(C.axioms())['AdditiveAssociative', 'AdditiveCommutative', 'AdditiveUnital']sage:CisAdditiveMagmas().AdditiveAssociative().AdditiveCommutative().AdditiveUnital()True
+
+Python
+
+>>>fromsage.allimport*>>>C=CommutativeAdditiveMonoids();CCategory of commutative additive monoids>>>C.super_categories()[Category of additive monoids, Category of commutative additive semigroups]>>>sorted(C.axioms())['AdditiveAssociative', 'AdditiveCommutative', 'AdditiveUnital']>>>CisAdditiveMagmas().AdditiveAssociative().AdditiveCommutative().AdditiveUnital()True
+
+Note
+
+This category is currently empty and only serves as a place
+holder to make
+C.example()
+work.

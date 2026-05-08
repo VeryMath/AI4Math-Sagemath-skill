@@ -1,0 +1,199 @@
+Conjugacy Classes Of The Symmetric Group¶
+
+AUTHORS:
+
+Vincent Delecroix, Travis Scrimshaw (2014-11-23)
+
+classsage.groups.perm_gps.symgp_conjugacy_class.PermutationsConjugacyClass(P, part)[source]¶
+
+Bases:
+SymmetricGroupConjugacyClassMixin
+,
+ConjugacyClass
+
+A conjugacy class of the permutations of \(n\).
+
+INPUT:
+
+P
+– the permutations of \(n\)
+
+part
+– a partition or an element of
+P
+
+set()[source]¶
+
+The set of all elements in the conjugacy class
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:G=Permutations(3)sage:g=G([2,1,3])sage:C=G.conjugacy_class(g)# needs sage.combinatsage:S=[[1,3,2],[2,1,3],[3,2,1]]sage:C.set()==Set(G(x)forxinS)# needs sage.combinatTrue
+
+Python
+
+>>>fromsage.allimport*>>>G=Permutations(Integer(3))>>>g=G([Integer(2),Integer(1),Integer(3)])>>>C=G.conjugacy_class(g)# needs sage.combinat>>>S=[[Integer(1),Integer(3),Integer(2)],[Integer(2),Integer(1),Integer(3)],[Integer(3),Integer(2),Integer(1)]]>>>C.set()==Set(G(x)forxinS)# needs sage.combinatTrue
+
+classsage.groups.perm_gps.symgp_conjugacy_class.SymmetricGroupConjugacyClass(group, part)[source]¶
+
+Bases:
+SymmetricGroupConjugacyClassMixin
+,
+ConjugacyClassGAP
+
+A conjugacy class of the symmetric group.
+
+INPUT:
+
+group
+– the symmetric group
+
+part
+– a partition or an element of
+group
+
+set()[source]¶
+
+The set of all elements in the conjugacy class
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:G=SymmetricGroup(3)sage:g=G((1,2))sage:C=G.conjugacy_class(g)# needs sage.combinatsage:S=[(2,3),(1,2),(1,3)]sage:C.set()==Set(G(x)forxinS)# needs sage.combinatTrue
+
+Python
+
+>>>fromsage.allimport*>>>G=SymmetricGroup(Integer(3))>>>g=G((Integer(1),Integer(2)))>>>C=G.conjugacy_class(g)# needs sage.combinat>>>S=[(Integer(2),Integer(3)),(Integer(1),Integer(2)),(Integer(1),Integer(3))]>>>C.set()==Set(G(x)forxinS)# needs sage.combinatTrue
+
+classsage.groups.perm_gps.symgp_conjugacy_class.SymmetricGroupConjugacyClassMixin(domain, part)[source]¶
+
+Bases:
+object
+
+Mixin class which contains methods for conjugacy classes of
+the symmetric group.
+
+partition()[source]¶
+
+Return the partition of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:G=SymmetricGroup(5)sage:g=G([(1,2),(3,4,5)])sage:C=G.conjugacy_class(g)# needs sage.combinat
+
+Python
+
+>>>fromsage.allimport*>>>G=SymmetricGroup(Integer(5))>>>g=G([(Integer(1),Integer(2)),(Integer(3),Integer(4),Integer(5))])>>>C=G.conjugacy_class(g)# needs sage.combinat
+
+sage.groups.perm_gps.symgp_conjugacy_class.conjugacy_class_iterator(part, S=None)[source]¶
+
+Return an iterator over the conjugacy class associated to
+the partition
+part
+.
+
+The elements are given as a list of tuples, each tuple being a cycle.
+
+INPUT:
+
+part
+– partition
+
+S
+– (default: \(\{ 1, 2, \ldots, n \}\), where \(n\)
+is the size of
+part
+) a set
+
+OUTPUT: an iterator over the conjugacy class consisting of all
+permutations of the set
+S
+whose cycle type is
+part
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.perm_gps.symgp_conjugacy_classimportconjugacy_class_iterator# needs sage.combinatsage:forpinconjugacy_class_iterator([2,2]):print(p)# needs sage.combinat[(1, 2), (3, 4)][(1, 4), (2, 3)][(1, 3), (2, 4)]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.perm_gps.symgp_conjugacy_classimportconjugacy_class_iterator# needs sage.combinat>>>forpinconjugacy_class_iterator([Integer(2),Integer(2)]):print(p)# needs sage.combinat[(1, 2), (3, 4)][(1, 4), (2, 3)][(1, 3), (2, 4)]
+
+In order to get permutations, one just has to wrap:
+
+Sage
+
+sage:S=SymmetricGroup(5)sage:forpinconjugacy_class_iterator([3,2]):print(S(p))# needs sage.combinat(1,3)(2,4,5)(1,3)(2,5,4)(1,2)(3,4,5)(1,2)(3,5,4)...(1,4)(2,3,5)(1,4)(2,5,3)
+
+Python
+
+>>>fromsage.allimport*>>>S=SymmetricGroup(Integer(5))>>>forpinconjugacy_class_iterator([Integer(3),Integer(2)]):print(S(p))# needs sage.combinat(1,3)(2,4,5)(1,3)(2,5,4)(1,2)(3,4,5)(1,2)(3,5,4)...(1,4)(2,3,5)(1,4)(2,5,3)
+
+Check that the number of elements is the number of elements in
+the conjugacy class:
+
+Sage
+
+sage:s=lambdap:sum(1for_inconjugacy_class_iterator(p))sage:all(s(p)==p.conjugacy_class_size()forpinPartitions(5))# needs sage.combinatTrue
+
+Python
+
+>>>fromsage.allimport*>>>s=lambdap:sum(Integer(1)for_inconjugacy_class_iterator(p))>>>all(s(p)==p.conjugacy_class_size()forpinPartitions(Integer(5)))# needs sage.combinatTrue
+
+It is also possible to specify any underlying set:
+
+Sage
+
+sage:it=conjugacy_class_iterator([2,2,2],'abcdef')# needs sage.combinatsage:sorted(flatten(next(it)))# needs sage.combinat['a', 'b', 'c', 'd', 'e', 'f']sage:all(len(x)==2forxinnext(it))# needs sage.combinatTrue
+
+Python
+
+>>>fromsage.allimport*>>>it=conjugacy_class_iterator([Integer(2),Integer(2),Integer(2)],'abcdef')# needs sage.combinat>>>sorted(flatten(next(it)))# needs sage.combinat['a', 'b', 'c', 'd', 'e', 'f']>>>all(len(x)==Integer(2)forxinnext(it))# needs sage.combinatTrue
+
+sage.groups.perm_gps.symgp_conjugacy_class.default_representative(part, G)[source]¶
+
+Construct the default representative for the conjugacy class of
+cycle type
+part
+of a symmetric group
+G
+.
+
+Let \(\lambda\) be a partition of \(n\). We pick a representative by
+
+\[(1, 2, \ldots, \lambda_1)
+(\lambda_1 + 1, \ldots, \lambda_1 + \lambda_2)
+(\lambda_1 + \lambda_2 + \cdots + \lambda_{\ell-1}, \ldots, n),\]
+
+where \(\ell\) is the length (or number of parts) of \(\lambda\).
+
+INPUT:
+
+part
+– partition
+
+G
+– a symmetric group
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.perm_gps.symgp_conjugacy_classimportdefault_representative# needs sage.combinatsage:S=SymmetricGroup(4)sage:forpinPartitions(4):# needs sage.combinat....:print(default_representative(p,S))(1,2,3,4)(1,2,3)(1,2)(3,4)(1,2)()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.perm_gps.symgp_conjugacy_classimportdefault_representative# needs sage.combinat>>>S=SymmetricGroup(Integer(4))>>>forpinPartitions(Integer(4)):# needs sage.combinat...print(default_representative(p,S))(1,2,3,4)(1,2,3)(1,2)(3,4)(1,2)()

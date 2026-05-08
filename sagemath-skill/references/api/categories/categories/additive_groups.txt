@@ -1,0 +1,81 @@
+Additive groups¶
+
+classsage.categories.additive_groups.AdditiveGroups(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+The category of additive groups.
+
+An additive group is a set with an internal binary operation \(+\) which
+is associative, admits a zero, and where every element can be negated.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.additive_groupsimportAdditiveGroupssage:fromsage.categories.additive_monoidsimportAdditiveMonoidssage:AdditiveGroups()Category of additive groupssage:AdditiveGroups().super_categories()[Category of additive inverse additive unital additive magmas, Category of additive monoids]sage:AdditiveGroups().all_super_categories()[Category of additive groups, Category of additive inverse additive unital additive magmas, Category of additive monoids, Category of additive unital additive magmas, Category of additive semigroups, Category of additive magmas, Category of sets, Category of sets with partial maps, Category of objects]sage:AdditiveGroups().axioms()frozenset({'AdditiveAssociative', 'AdditiveInverse', 'AdditiveUnital'})sage:AdditiveGroups()isAdditiveMonoids().AdditiveInverse()True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.additive_groupsimportAdditiveGroups>>>fromsage.categories.additive_monoidsimportAdditiveMonoids>>>AdditiveGroups()Category of additive groups>>>AdditiveGroups().super_categories()[Category of additive inverse additive unital additive magmas, Category of additive monoids]>>>AdditiveGroups().all_super_categories()[Category of additive groups, Category of additive inverse additive unital additive magmas, Category of additive monoids, Category of additive unital additive magmas, Category of additive semigroups, Category of additive magmas, Category of sets, Category of sets with partial maps, Category of objects]>>>AdditiveGroups().axioms()frozenset({'AdditiveAssociative', 'AdditiveInverse', 'AdditiveUnital'})>>>AdditiveGroups()isAdditiveMonoids().AdditiveInverse()True
+
+AdditiveCommutative[source]¶
+
+alias of
+CommutativeAdditiveGroups
+
+classAlgebras(category, *args)[source]¶
+
+Bases:
+AlgebrasCategory
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+group()[source]¶
+
+Return the underlying group of the group algebra.
+
+EXAMPLES:
+
+Sage
+
+sage:GroupAlgebras(QQ).example(GL(3,GF(11))).group()# needs sage.groups sage.modulesGeneral Linear Group of degree 3 over Finite Field of size 11sage:SymmetricGroup(10).algebra(QQ).group()# needs sage.combinat sage.groups sage.modulesSymmetric group of order 10! as a permutation group
+
+Python
+
+>>>fromsage.allimport*>>>GroupAlgebras(QQ).example(GL(Integer(3),GF(Integer(11)))).group()# needs sage.groups sage.modulesGeneral Linear Group of degree 3 over Finite Field of size 11>>>SymmetricGroup(Integer(10)).algebra(QQ).group()# needs sage.combinat sage.groups sage.modulesSymmetric group of order 10! as a permutation group
+
+classFinite(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+classAlgebras(category, *args)[source]¶
+
+Bases:
+AlgebrasCategory
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+extra_super_categories()[source]¶
+
+Implement Maschke’s theorem.
+
+In characteristic 0 all finite group algebras are semisimple.
+
+EXAMPLES:
+
+Sage
+
+sage:FiniteGroups().Algebras(QQ).is_subcategory(Algebras(QQ).Semisimple())Truesage:FiniteGroups().Algebras(FiniteField(7)).is_subcategory(Algebras(FiniteField(7)).Semisimple())Falsesage:FiniteGroups().Algebras(ZZ).is_subcategory(Algebras(ZZ).Semisimple())Falsesage:FiniteGroups().Algebras(Fields()).is_subcategory(Algebras(Fields()).Semisimple())Falsesage:Cat=CommutativeAdditiveGroups().Finite()sage:Cat.Algebras(QQ).is_subcategory(Algebras(QQ).Semisimple())Truesage:Cat.Algebras(GF(7)).is_subcategory(Algebras(GF(7)).Semisimple())Falsesage:Cat.Algebras(ZZ).is_subcategory(Algebras(ZZ).Semisimple())Falsesage:Cat.Algebras(Fields()).is_subcategory(Algebras(Fields()).Semisimple())False
+
+Python
+
+>>>fromsage.allimport*>>>FiniteGroups().Algebras(QQ).is_subcategory(Algebras(QQ).Semisimple())True>>>FiniteGroups().Algebras(FiniteField(Integer(7))).is_subcategory(Algebras(FiniteField(Integer(7))).Semisimple())False>>>FiniteGroups().Algebras(ZZ).is_subcategory(Algebras(ZZ).Semisimple())False>>>FiniteGroups().Algebras(Fields()).is_subcategory(Algebras(Fields()).Semisimple())False>>>Cat=CommutativeAdditiveGroups().Finite()>>>Cat.Algebras(QQ).is_subcategory(Algebras(QQ).Semisimple())True>>>Cat.Algebras(GF(Integer(7))).is_subcategory(Algebras(GF(Integer(7))).Semisimple())False>>>Cat.Algebras(ZZ).is_subcategory(Algebras(ZZ).Semisimple())False>>>Cat.Algebras(Fields()).is_subcategory(Algebras(Fields()).Semisimple())False

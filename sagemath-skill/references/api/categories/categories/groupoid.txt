@@ -1,0 +1,52 @@
+Groupoid¶
+
+classsage.categories.groupoid.Groupoid(G=None)[source]¶
+
+Bases:
+CategoryWithParameters
+
+The category of groupoids, for a set (usually a group) \(G\).
+
+FIXME:
+
+Groupoid or Groupoids ?
+
+definition and link with Wikipedia article Groupoid
+
+Should Groupoid inherit from Category_over_base?
+
+EXAMPLES:
+
+Sage
+
+sage:Groupoid(DihedralGroup(3))Groupoid with underlying set Dihedral group of order 6 as a permutation group
+
+Python
+
+>>>fromsage.allimport*>>>Groupoid(DihedralGroup(Integer(3)))Groupoid with underlying set Dihedral group of order 6 as a permutation group
+
+classmethodan_instance()[source]¶
+
+Return an instance of this class.
+
+EXAMPLES:
+
+Sage
+
+sage:Groupoid.an_instance()# indirect doctestGroupoid with underlying set Symmetric group of order 8! as a permutation group
+
+Python
+
+>>>fromsage.allimport*>>>Groupoid.an_instance()# indirect doctestGroupoid with underlying set Symmetric group of order 8! as a permutation group
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:Groupoid(DihedralGroup(3)).super_categories()[Category of sets]
+
+Python
+
+>>>fromsage.allimport*>>>Groupoid(DihedralGroup(Integer(3))).super_categories()[Category of sets]

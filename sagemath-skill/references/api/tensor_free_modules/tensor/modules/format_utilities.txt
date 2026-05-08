@@ -1,0 +1,217 @@
+Formatting utilities¶
+
+This module defines helper functions that are not class methods.
+
+AUTHORS:
+
+Eric Gourgoulhon, Michal Bejger (2014-2015): initial version
+
+Joris Vankerschaver (2010): for the function
+is_atomic()
+
+Michael Jung (2020): extended usage of
+is_atomic()
+
+classsage.tensor.modules.format_utilities.FormattedExpansion(txt=None, latex=None)[source]¶
+
+Bases:
+SageObject
+
+Helper class for displaying tensor expansions.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.tensor.modules.format_utilitiesimportFormattedExpansionsage:f=FormattedExpansion('v',r'\tilde v')sage:fvsage:latex(f)\tilde vsage:f=FormattedExpansion('x/2',r'\frac{x}{2}')sage:fx/2sage:latex(f)\frac{x}{2}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.tensor.modules.format_utilitiesimportFormattedExpansion>>>f=FormattedExpansion('v',r'\tilde v')>>>fv>>>latex(f)\tilde v>>>f=FormattedExpansion('x/2',r'\frac{x}{2}')>>>fx/2>>>latex(f)\frac{x}{2}
+
+sage.tensor.modules.format_utilities.format_mul_latex(name1, operator, name2)[source]¶
+
+Helper function for LaTeX names of results of multiplication or tensor
+product.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.tensor.modules.format_utilitiesimportformat_mul_latexsage:format_mul_latex('a','*','b')'a*b'sage:format_mul_latex('a+b','*','c')'\\left(a+b\\right)*c'sage:format_mul_latex('a','*','b+c')'a*\\left(b+c\\right)'sage:format_mul_latex('a+b','*','c+d')'\\left(a+b\\right)*\\left(c+d\\right)'sage:format_mul_latex(None,'*','b')sage:format_mul_latex('a','*',None)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.tensor.modules.format_utilitiesimportformat_mul_latex>>>format_mul_latex('a','*','b')'a*b'>>>format_mul_latex('a+b','*','c')'\\left(a+b\\right)*c'>>>format_mul_latex('a','*','b+c')'a*\\left(b+c\\right)'>>>format_mul_latex('a+b','*','c+d')'\\left(a+b\\right)*\\left(c+d\\right)'>>>format_mul_latex(None,'*','b')>>>format_mul_latex('a','*',None)
+
+sage.tensor.modules.format_utilities.format_mul_txt(name1, operator, name2)[source]¶
+
+Helper function for text-formatted names of results of multiplication or
+tensor product.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.tensor.modules.format_utilitiesimportformat_mul_txtsage:format_mul_txt('a','*','b')'a*b'sage:format_mul_txt('a+b','*','c')'(a+b)*c'sage:format_mul_txt('a','*','b+c')'a*(b+c)'sage:format_mul_txt('a+b','*','c+d')'(a+b)*(c+d)'sage:format_mul_txt(None,'*','b')sage:format_mul_txt('a','*',None)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.tensor.modules.format_utilitiesimportformat_mul_txt>>>format_mul_txt('a','*','b')'a*b'>>>format_mul_txt('a+b','*','c')'(a+b)*c'>>>format_mul_txt('a','*','b+c')'a*(b+c)'>>>format_mul_txt('a+b','*','c+d')'(a+b)*(c+d)'>>>format_mul_txt(None,'*','b')>>>format_mul_txt('a','*',None)
+
+sage.tensor.modules.format_utilities.format_unop_latex(operator, name)[source]¶
+
+Helper function for LaTeX names of results of unary operator.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.tensor.modules.format_utilitiesimportformat_unop_latexsage:format_unop_latex('-','a')'-a'sage:format_unop_latex('-','a+b')'-\\left(a+b\\right)'sage:format_unop_latex('-','(a+b)')'-(a+b)'sage:format_unop_latex('-',None)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.tensor.modules.format_utilitiesimportformat_unop_latex>>>format_unop_latex('-','a')'-a'>>>format_unop_latex('-','a+b')'-\\left(a+b\\right)'>>>format_unop_latex('-','(a+b)')'-(a+b)'>>>format_unop_latex('-',None)
+
+sage.tensor.modules.format_utilities.format_unop_txt(operator, name)[source]¶
+
+Helper function for text-formatted names of results of unary operator.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.tensor.modules.format_utilitiesimportformat_unop_txtsage:format_unop_txt('-','a')'-a'sage:format_unop_txt('-','a+b')'-(a+b)'sage:format_unop_txt('-','(a+b)')'-(a+b)'sage:format_unop_txt('-',None)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.tensor.modules.format_utilitiesimportformat_unop_txt>>>format_unop_txt('-','a')'-a'>>>format_unop_txt('-','a+b')'-(a+b)'>>>format_unop_txt('-','(a+b)')'-(a+b)'>>>format_unop_txt('-',None)
+
+sage.tensor.modules.format_utilities.is_atomic(expr, sep=['+','-'])[source]¶
+
+Helper function to check whether some LaTeX expression is atomic.
+
+Adapted from method
+
+_is_atomic()
+
+of class
+
+DifferentialFormFormatter
+
+written by Joris Vankerschaver (2010) and modified by Michael Jung (2020).
+
+INPUT:
+
+expr
+– string representing the expression (e.g. LaTeX string)
+
+sep
+– (default:
+['+','-']
+) a list of strings representing the
+operations (e.g. LaTeX strings)
+
+OUTPUT:
+
+True
+if the operations are enclosed in parentheses and
+
+False
+otherwise.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.tensor.modules.format_utilitiesimportis_atomicsage:is_atomic("2*x")Truesage:is_atomic("2+x")Falsesage:is_atomic("(2+x)")True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.tensor.modules.format_utilitiesimportis_atomic>>>is_atomic("2*x")True>>>is_atomic("2+x")False>>>is_atomic("(2+x)")True
+
+Moreover the separator can be changed:
+
+Sage
+
+sage:is_atomic("a*b",sep=['*'])Falsesage:is_atomic("(a*b)",sep=['*'])Truesage:is_atomic("a mod b",sep=['mod'])Falsesage:is_atomic("(a mod b)",sep=['mod'])True
+
+Python
+
+>>>fromsage.allimport*>>>is_atomic("a*b",sep=['*'])False>>>is_atomic("(a*b)",sep=['*'])True>>>is_atomic("a mod b",sep=['mod'])False>>>is_atomic("(a mod b)",sep=['mod'])True
+
+sage.tensor.modules.format_utilities.is_atomic_wedge_latex(expression)[source]¶
+
+Helper function to check whether LaTeX-formatted expression is atomic in
+terms of wedge products.
+
+Adapted from method
+
+_is_atomic()
+
+of class
+
+DifferentialFormFormatter
+
+written by Joris Vankerschaver (2010) and modified by Michael Jung (2020).
+
+INPUT:
+
+expression
+– string representing the LaTeX expression
+
+OUTPUT:
+
+True
+if wedge products are enclosed in parentheses and
+
+False
+otherwise.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.tensor.modules.format_utilitiesimportis_atomic_wedge_latexsage:is_atomic_wedge_latex(r"a")Truesage:is_atomic_wedge_latex(r"a\wedge b")Falsesage:is_atomic_wedge_latex(r"(a\wedge b)")Truesage:is_atomic_wedge_latex(r"(a\wedge b)\wedge c")Falsesage:is_atomic_wedge_latex(r"((a\wedge b)\wedge c)")Truesage:is_atomic_wedge_latex(r"(a\wedge b\wedge c)")Truesage:is_atomic_wedge_latex(r"\omega\wedge\theta")Falsesage:is_atomic_wedge_latex(r"(\omega\wedge\theta)")Truesage:is_atomic_wedge_latex(r"\omega\wedge(\theta+a)")False
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.tensor.modules.format_utilitiesimportis_atomic_wedge_latex>>>is_atomic_wedge_latex(r"a")True>>>is_atomic_wedge_latex(r"a\wedge b")False>>>is_atomic_wedge_latex(r"(a\wedge b)")True>>>is_atomic_wedge_latex(r"(a\wedge b)\wedge c")False>>>is_atomic_wedge_latex(r"((a\wedge b)\wedge c)")True>>>is_atomic_wedge_latex(r"(a\wedge b\wedge c)")True>>>is_atomic_wedge_latex(r"\omega\wedge\theta")False>>>is_atomic_wedge_latex(r"(\omega\wedge\theta)")True>>>is_atomic_wedge_latex(r"\omega\wedge(\theta+a)")False
+
+sage.tensor.modules.format_utilities.is_atomic_wedge_txt(expression)[source]¶
+
+Helper function to check whether some text-formatted expression is atomic
+in terms of wedge products.
+
+Adapted from method
+
+_is_atomic()
+
+of class
+
+DifferentialFormFormatter
+
+written by Joris Vankerschaver (2010) and modified by Michael Jung (2020).
+
+INPUT:
+
+expression
+– string representing the text-formatted expression
+
+OUTPUT:
+
+True
+if wedge products are enclosed in parentheses and
+
+False
+otherwise.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.tensor.modules.format_utilitiesimportis_atomic_wedge_txtsage:is_atomic_wedge_txt("a")Truesage:is_atomic_wedge_txt(r"a∧b")Falsesage:is_atomic_wedge_txt(r"(a∧b)")Truesage:is_atomic_wedge_txt(r"(a∧b)∧c")Falsesage:is_atomic_wedge_txt(r"(a∧b∧c)")True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.tensor.modules.format_utilitiesimportis_atomic_wedge_txt>>>is_atomic_wedge_txt("a")True>>>is_atomic_wedge_txt(r"a∧b")False>>>is_atomic_wedge_txt(r"(a∧b)")True>>>is_atomic_wedge_txt(r"(a∧b)∧c")False>>>is_atomic_wedge_txt(r"(a∧b∧c)")True

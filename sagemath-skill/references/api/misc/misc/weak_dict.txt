@@ -1,0 +1,490 @@
+Fast and safe weak value dictionary¶
+
+AUTHORS:
+
+Simon King (2013-10)
+
+Nils Bruin (2013-10)
+
+Julian Rueth (2014-03-16): improved handling of unhashable objects
+
+Python’s
+weakref
+module provides
+
+WeakValueDictionary
+. This behaves similar to a dictionary,
+but it does not prevent its values from garbage collection. Hence, it stores
+the values by weak references with callback functions: The callback function
+deletes a key-value pair from the dictionary, as soon as the value becomes
+subject to garbage collection.
+
+However, a problem arises if hash and comparison of the key depend on the
+value that is being garbage collected:
+
+Sage
+
+sage:importweakrefsage:classVals():passsage:classKeys:....:def__init__(self,val):....:self.val=weakref.ref(val)....:def__hash__(self):....:returnhash(self.val())....:def__eq__(self,other):....:returnself.val()==other.val()....:def__ne__(self,other):....:returnself.val()!=other.val()sage:ValList=[Vals()for_inrange(10)]sage:D=weakref.WeakValueDictionary()sage:forvinValList:....:D[Keys(v)]=vsage:len(D)10sage:delValList,vsage:len(D)>1True
+
+Python
+
+>>>fromsage.allimport*>>>importweakref>>>classVals():pass>>>classKeys:...def__init__(self,val):...self.val=weakref.ref(val)...def__hash__(self):...returnhash(self.val())...def__eq__(self,other):...returnself.val()==other.val()...def__ne__(self,other):...returnself.val()!=other.val()>>>ValList=[Vals()for_inrange(Integer(10))]>>>D=weakref.WeakValueDictionary()>>>forvinValList:...D[Keys(v)]=v>>>len(D)10>>>delValList,v>>>len(D)>Integer(1)True
+
+Hence, the defunct items have not been removed from the dictionary.
+
+Therefore, Sage provides an alternative implementation
+
+sage.misc.weak_dict.WeakValueDictionary
+, using a callback that
+removes the defunct item not based on hash and equality check of the key (this
+is what fails in the example above), but based on comparison by identity. This
+is possible, since references with callback function are distinct even if they
+point to the same object. Hence, even if the same object
+O
+occurs as value
+for several keys, each reference to
+O
+corresponds to a unique key. We see
+no error messages, and the items get correctly removed:
+
+Sage
+
+sage:ValList=[Vals()for_inrange(10)]sage:importsage.misc.weak_dictsage:D=sage.misc.weak_dict.WeakValueDictionary()sage:forvinValList:....:D[Keys(v)]=vsage:len(D)10sage:delValListsage:len(D)1sage:delvsage:len(D)0
+
+Python
+
+>>>fromsage.allimport*>>>ValList=[Vals()for_inrange(Integer(10))]>>>importsage.misc.weak_dict>>>D=sage.misc.weak_dict.WeakValueDictionary()>>>forvinValList:...D[Keys(v)]=v>>>len(D)10>>>delValList>>>len(D)1>>>delv>>>len(D)0
+
+Another problem arises when iterating over the items of a dictionary: If
+garbage collection occurs during iteration, then the content of the dictionary
+changes, and the iteration breaks for
+weakref.WeakValueDictionary
+:
+
+Sage
+
+sage:classCycle:....:def__init__(self):....:self.selfref=selfsage:C=[Cycle()forninrange(10)]sage:D=weakref.WeakValueDictionary(enumerate(C))sage:importgcsage:gc.disable()sage:delC[:5]sage:len(D)10
+
+Python
+
+>>>fromsage.allimport*>>>classCycle:...def__init__(self):...self.selfref=self>>>C=[Cycle()forninrange(Integer(10))]>>>D=weakref.WeakValueDictionary(enumerate(C))>>>importgc>>>gc.disable()>>>delC[:Integer(5)]>>>len(D)10
+
+With
+WeakValueDictionary
+, the behaviour is
+safer. Note that iteration over a WeakValueDictionary is non-deterministic,
+since the lifetime of values (and hence the presence of keys) in the dictionary
+may depend on when garbage collection occurs. The method implemented here
+will at least postpone dictionary mutations due to garbage collection callbacks.
+This means that as long as there is at least one iterator active on a dictionary,
+none of its keys will be deallocated (which could have side-effects).
+Which entries are returned is of course still dependent on when garbage
+collection occurs. Note that when a key gets returned as “present” in the
+dictionary, there is no guarantee one can actually retrieve its value: it may
+have been garbage collected in the mean time.
+
+The variant
+CachedWeakValueDictionary
+
+additionally adds strong references to the most recently added values.
+This ensures that values will not be immediately deleted after adding
+them to the dictionary. This is mostly useful to implement cached
+functions.
+
+Note that Sage’s weak value dictionary is actually an instance of
+
+dict
+, in contrast to
+weakref
+’s weak value dictionary:
+
+Sage
+
+sage:issubclass(weakref.WeakValueDictionary,dict)Falsesage:issubclass(sage.misc.weak_dict.WeakValueDictionary,dict)True
+
+Python
+
+>>>fromsage.allimport*>>>issubclass(weakref.WeakValueDictionary,dict)False>>>issubclass(sage.misc.weak_dict.WeakValueDictionary,dict)True
+
+See Issue #13394 for a discussion of some of the design considerations.
+
+classsage.misc.weak_dict.CachedWeakValueDictionary[source]¶
+
+Bases:
+WeakValueDictionary
+
+This class extends
+WeakValueDictionary
+with a strong cache
+to the most recently added values. It is meant to solve the case
+where significant performance losses can occur if a value is deleted
+too early, but where keeping a value alive too long does not hurt
+much. This is typically the case with cached functions.
+
+EXAMPLES:
+
+We illustrate the difference between
+WeakValueDictionary
+
+and
+CachedWeakValueDictionary
+. An item is removed from a
+
+WeakValueDictionary
+as soon as there are no references to
+it:
+
+Sage
+
+sage:fromsage.misc.weak_dictimportWeakValueDictionarysage:D=WeakValueDictionary()sage:classTest():passsage:tmp=Test()sage:D[0]=tmpsage:0inDTruesage:deltmpsage:0inDFalse
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.weak_dictimportWeakValueDictionary>>>D=WeakValueDictionary()>>>classTest():pass>>>tmp=Test()>>>D[Integer(0)]=tmp>>>Integer(0)inDTrue>>>deltmp>>>Integer(0)inDFalse
+
+So, if you have a cached function repeatedly creating the same
+temporary object and deleting it (in a helper function called from
+a loop for example), this caching will not help at all. With
+
+CachedWeakValueDictionary
+, the most recently added values
+are not deleted. After adding enough new values, the item is removed
+anyway:
+
+Sage
+
+sage:fromsage.misc.weak_dictimportCachedWeakValueDictionarysage:D=CachedWeakValueDictionary(cache=4)sage:classTest():passsage:tmp=Test()sage:D[0]=tmpsage:0inDTruesage:deltmpsage:0inDTruesage:foriinrange(5):....:D[1]=Test()....:print(0inD)TrueTrueTrueFalseFalse
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.weak_dictimportCachedWeakValueDictionary>>>D=CachedWeakValueDictionary(cache=Integer(4))>>>classTest():pass>>>tmp=Test()>>>D[Integer(0)]=tmp>>>Integer(0)inDTrue>>>deltmp>>>Integer(0)inDTrue>>>foriinrange(Integer(5)):...D[Integer(1)]=Test()...print(Integer(0)inD)TrueTrueTrueFalseFalse
+
+classsage.misc.weak_dict.WeakValueDictEraser[source]¶
+
+Bases:
+object
+
+Erases items from a
+sage.misc.weak_dict.WeakValueDictionary
+when
+a weak reference becomes invalid.
+
+This is of internal use only. Instances of this class will be passed as a
+callback function when creating a weak reference.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.weak_dictimportWeakValueDictionarysage:v=frozenset([1])sage:D=WeakValueDictionary({1:v})sage:len(D)1sage:delvsage:len(D)0
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.weak_dictimportWeakValueDictionary>>>v=frozenset([Integer(1)])>>>D=WeakValueDictionary({Integer(1):v})>>>len(D)1>>>delv>>>len(D)0
+
+AUTHOR:
+
+Nils Bruin (2013-11)
+
+classsage.misc.weak_dict.WeakValueDictionary[source]¶
+
+Bases:
+dict
+
+IMPLEMENTATION:
+
+The
+WeakValueDictionary
+inherits from
+dict
+. In its
+implementation, it stores weakrefs to the actual values under the keys.
+All access routines are wrapped to transparently place and remove these
+weakrefs.
+
+NOTE:
+
+In contrast to
+weakref.WeakValueDictionary
+in Python’s
+
+weakref
+module, the callback does not need to assume that the
+dictionary key is a valid Python object when it is called. There is no
+need to compute the hash or compare the dictionary keys. This is why
+the example below would not work with
+
+weakref.WeakValueDictionary
+, but does work with
+
+sage.misc.weak_dict.WeakValueDictionary
+.
+
+EXAMPLES:
+
+Sage
+
+sage:importweakrefsage:classVals():passsage:classKeys:....:def__init__(self,val):....:self.val=weakref.ref(val)....:def__hash__(self):....:returnhash(self.val())....:def__eq__(self,other):....:returnself.val()==other.val()....:def__ne__(self,other):....:returnself.val()!=other.val()sage:ValList=[Vals()for_inrange(10)]sage:importsage.misc.weak_dictsage:D=sage.misc.weak_dict.WeakValueDictionary()sage:forvinValList:....:D[Keys(v)]=vsage:len(D)10sage:delValListsage:len(D)1sage:delvsage:len(D)0
+
+Python
+
+>>>fromsage.allimport*>>>importweakref>>>classVals():pass>>>classKeys:...def__init__(self,val):...self.val=weakref.ref(val)...def__hash__(self):...returnhash(self.val())...def__eq__(self,other):...returnself.val()==other.val()...def__ne__(self,other):...returnself.val()!=other.val()>>>ValList=[Vals()for_inrange(Integer(10))]>>>importsage.misc.weak_dict>>>D=sage.misc.weak_dict.WeakValueDictionary()>>>forvinValList:...D[Keys(v)]=v>>>len(D)10>>>delValList>>>len(D)1>>>delv>>>len(D)0
+
+get(k, d=None)[source]¶
+
+Return the stored value for a key, or a default value for unknown keys.
+
+The default value defaults to
+None
+.
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.misc.weak_dictsage:# needs sage.libs.parisage:L=[GF(p)forpinprime_range(10^3)]sage:D=sage.misc.weak_dict.WeakValueDictionary(enumerate(L))sage:100inDTruesage:200inDFalsesage:D.get(100,"not found")Finite Field of size 547sage:D.get(200,"not found")'not found'sage:D.get(200)isNoneTrue
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.weak_dict>>># needs sage.libs.pari>>>L=[GF(p)forpinprime_range(Integer(10)**Integer(3))]>>>D=sage.misc.weak_dict.WeakValueDictionary(enumerate(L))>>>Integer(100)inDTrue>>>Integer(200)inDFalse>>>D.get(Integer(100),"not found")Finite Field of size 547>>>D.get(Integer(200),"not found")'not found'>>>D.get(Integer(200))isNoneTrue
+
+items()[source]¶
+
+Iterate over the items of this dictionary.
+
+Warning
+
+Iteration is unsafe, if the length of the dictionary changes
+during the iteration! This can also happen by garbage collection.
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.misc.weak_dictsage:classVals:....:def__init__(self,n):....:self.n=n....:def__repr__(self):....:return"<%s>"%self.n....:def__lt__(self,other):....:returnself.n<other.n....:def__eq__(self,other):....:returnself.n==other.n....:def__ne__(self,other):....:returnself.val()!=other.val()sage:classKeys():....:def__init__(self,n):....:self.n=n....:def__hash__(self):....:ifself.n%2:....:returnint(5)....:returnint(3)....:def__repr__(self):....:return"[%s]"%self.n....:def__lt__(self,other):....:returnself.n<other.n....:def__eq__(self,other):....:returnself.n==other.n....:def__ne__(self,other):....:returnself.val()!=other.val()sage:L=[(Keys(n),Vals(n))forninrange(10)]sage:D=sage.misc.weak_dict.WeakValueDictionary(L)
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.weak_dict>>>classVals:...def__init__(self,n):...self.n=n...def__repr__(self):...return"<%s>"%self.n...def__lt__(self,other):...returnself.n<other.n...def__eq__(self,other):...returnself.n==other.n...def__ne__(self,other):...returnself.val()!=other.val()>>>classKeys():...def__init__(self,n):...self.n=n...def__hash__(self):...ifself.n%Integer(2):...returnint(Integer(5))...returnint(Integer(3))...def__repr__(self):...return"[%s]"%self.n...def__lt__(self,other):...returnself.n<other.n...def__eq__(self,other):...returnself.n==other.n...def__ne__(self,other):...returnself.val()!=other.val()>>>L=[(Keys(n),Vals(n))forninrange(Integer(10))]>>>D=sage.misc.weak_dict.WeakValueDictionary(L)
+
+We remove one dictionary item directly. Another item is removed by
+means of garbage collection. By consequence, there remain eight
+items in the dictionary:
+
+Sage
+
+sage:delD[Keys(2)]sage:delL[5]sage:fork,vinsorted(D.items()):....:print("{}{}".format(k,v))[0] <0>[1] <1>[3] <3>[4] <4>[6] <6>[7] <7>[8] <8>[9] <9>
+
+Python
+
+>>>fromsage.allimport*>>>delD[Keys(Integer(2))]>>>delL[Integer(5)]>>>fork,vinsorted(D.items()):...print("{}{}".format(k,v))[0] <0>[1] <1>[3] <3>[4] <4>[6] <6>[7] <7>[8] <8>[9] <9>
+
+items_list()[source]¶
+
+The key-value pairs of this dictionary.
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.misc.weak_dictsage:classVals:....:def__init__(self,n):....:self.n=n....:def__repr__(self):....:return"<%s>"%self.n....:def__lt__(self,other):....:returnself.n<other.n....:def__eq__(self,other):....:returnself.n==other.n....:def__ne__(self,other):....:returnself.val()!=other.val()sage:classKeys():....:def__init__(self,n):....:self.n=n....:def__hash__(self):....:ifself.n%2:....:returnint(5)....:returnint(3)....:def__repr__(self):....:return"[%s]"%self.n....:def__lt__(self,other):....:returnself.n<other.n....:def__eq__(self,other):....:returnself.n==other.n....:def__ne__(self,other):....:returnself.val()!=other.val()sage:L=[(Keys(n),Vals(n))forninrange(10)]sage:D=sage.misc.weak_dict.WeakValueDictionary(L)
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.weak_dict>>>classVals:...def__init__(self,n):...self.n=n...def__repr__(self):...return"<%s>"%self.n...def__lt__(self,other):...returnself.n<other.n...def__eq__(self,other):...returnself.n==other.n...def__ne__(self,other):...returnself.val()!=other.val()>>>classKeys():...def__init__(self,n):...self.n=n...def__hash__(self):...ifself.n%Integer(2):...returnint(Integer(5))...returnint(Integer(3))...def__repr__(self):...return"[%s]"%self.n...def__lt__(self,other):...returnself.n<other.n...def__eq__(self,other):...returnself.n==other.n...def__ne__(self,other):...returnself.val()!=other.val()>>>L=[(Keys(n),Vals(n))forninrange(Integer(10))]>>>D=sage.misc.weak_dict.WeakValueDictionary(L)
+
+We remove one dictionary item directly. Another item is removed by
+means of garbage collection. By consequence, there remain eight
+items in the dictionary:
+
+Sage
+
+sage:delD[Keys(2)]sage:delL[5]sage:sorted(D.items())[([0], <0>), ([1], <1>), ([3], <3>), ([4], <4>), ([6], <6>), ([7], <7>), ([8], <8>), ([9], <9>)]
+
+Python
+
+>>>fromsage.allimport*>>>delD[Keys(Integer(2))]>>>delL[Integer(5)]>>>sorted(D.items())[([0], <0>), ([1], <1>), ([3], <3>), ([4], <4>), ([6], <6>), ([7], <7>), ([8], <8>), ([9], <9>)]
+
+keys()[source]¶
+
+The list of keys.
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.misc.weak_dictsage:classVals():passsage:L=[Vals()for_inrange(10)]sage:D=sage.misc.weak_dict.WeakValueDictionary(enumerate(L))sage:delL[4]
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.weak_dict>>>classVals():pass>>>L=[Vals()for_inrange(Integer(10))]>>>D=sage.misc.weak_dict.WeakValueDictionary(enumerate(L))>>>delL[Integer(4)]
+
+One item got deleted from the list
+L
+and hence the corresponding
+item in the dictionary got deleted as well. Therefore, the
+corresponding key 4 is missing in the list of keys:
+
+Sage
+
+sage:sorted(D.keys())[0, 1, 2, 3, 5, 6, 7, 8, 9]
+
+Python
+
+>>>fromsage.allimport*>>>sorted(D.keys())[0, 1, 2, 3, 5, 6, 7, 8, 9]
+
+pop(k)[source]¶
+
+Return the value for a given key, and delete it from the dictionary.
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.misc.weak_dictsage:# needs sage.libs.parisage:L=[GF(p)forpinprime_range(10^3)]sage:D=sage.misc.weak_dict.WeakValueDictionary(enumerate(L))sage:20inDTruesage:D.pop(20)Finite Field of size 73sage:20inDFalsesage:D.pop(20)Traceback (most recent call last):...KeyError: 20
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.weak_dict>>># needs sage.libs.pari>>>L=[GF(p)forpinprime_range(Integer(10)**Integer(3))]>>>D=sage.misc.weak_dict.WeakValueDictionary(enumerate(L))>>>Integer(20)inDTrue>>>D.pop(Integer(20))Finite Field of size 73>>>Integer(20)inDFalse>>>D.pop(Integer(20))Traceback (most recent call last):...KeyError: 20
+
+popitem()[source]¶
+
+Return and delete some item from the dictionary.
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.misc.weak_dictsage:D=sage.misc.weak_dict.WeakValueDictionary()sage:D[1]=ZZ
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.weak_dict>>>D=sage.misc.weak_dict.WeakValueDictionary()>>>D[Integer(1)]=ZZ
+
+The dictionary only contains a single item, hence, it is clear which
+one will be returned:
+
+Sage
+
+sage:D.popitem()(1, Integer Ring)
+
+Python
+
+>>>fromsage.allimport*>>>D.popitem()(1, Integer Ring)
+
+Now, the dictionary is empty, and hence the next attempt to pop an
+item will fail with a
+KeyError
+:
+
+Sage
+
+sage:D.popitem()Traceback (most recent call last):...KeyError: 'popitem(): weak value dictionary is empty'
+
+Python
+
+>>>fromsage.allimport*>>>D.popitem()Traceback (most recent call last):...KeyError: 'popitem(): weak value dictionary is empty'
+
+setdefault(k, default=None)[source]¶
+
+Return the stored value for a given key; return and store a default
+value if no previous value is stored.
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.misc.weak_dictsage:# needs sage.libs.parisage:L=[(p,GF(p))forpinprime_range(10)]sage:D=sage.misc.weak_dict.WeakValueDictionary(L)sage:len(D)4
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.weak_dict>>># needs sage.libs.pari>>>L=[(p,GF(p))forpinprime_range(Integer(10))]>>>D=sage.misc.weak_dict.WeakValueDictionary(L)>>>len(D)4
+
+The value for an existing key is returned and not overridden:
+
+Sage
+
+sage:# needs sage.libs.parisage:D.setdefault(5,ZZ)Finite Field of size 5sage:D[5]Finite Field of size 5
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.libs.pari>>>D.setdefault(Integer(5),ZZ)Finite Field of size 5>>>D[Integer(5)]Finite Field of size 5
+
+For a non-existing key, the default value is stored and returned:
+
+Sage
+
+sage:# needs sage.libs.parisage:4inDFalsesage:D.setdefault(4,ZZ)Integer Ringsage:4inDTruesage:D[4]Integer Ringsage:len(D)5
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.libs.pari>>>Integer(4)inDFalse>>>D.setdefault(Integer(4),ZZ)Integer Ring>>>Integer(4)inDTrue>>>D[Integer(4)]Integer Ring>>>len(D)5
+
+values()[source]¶
+
+Iterate over the values of this dictionary.
+
+Warning
+
+Iteration is unsafe, if the length of the dictionary changes
+during the iteration! This can also happen by garbage collection.
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.misc.weak_dictsage:classVals:....:def__init__(self,n):....:self.n=n....:def__repr__(self):....:return"<%s>"%self.n....:def__lt__(self,other):....:returnself.n<other.n....:def__eq__(self,other):....:returnself.n==other.n....:def__ne__(self,other):....:returnself.val()!=other.val()sage:L=[Vals(n)forninrange(10)]sage:D=sage.misc.weak_dict.WeakValueDictionary(enumerate(L))
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.weak_dict>>>classVals:...def__init__(self,n):...self.n=n...def__repr__(self):...return"<%s>"%self.n...def__lt__(self,other):...returnself.n<other.n...def__eq__(self,other):...returnself.n==other.n...def__ne__(self,other):...returnself.val()!=other.val()>>>L=[Vals(n)forninrange(Integer(10))]>>>D=sage.misc.weak_dict.WeakValueDictionary(enumerate(L))
+
+We delete one item from
+D
+and we delete one item from the list
+
+L
+. The latter implies that the corresponding item from
+D
+gets
+deleted as well. Hence, there remain eight values:
+
+Sage
+
+sage:delD[2]sage:delL[5]sage:forvinsorted(D.values()):....:print(v)<0><1><3><4><6><7><8><9>
+
+Python
+
+>>>fromsage.allimport*>>>delD[Integer(2)]>>>delL[Integer(5)]>>>forvinsorted(D.values()):...print(v)<0><1><3><4><6><7><8><9>
+
+values_list()[source]¶
+
+Return the list of values.
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.misc.weak_dictsage:classVals:....:def__init__(self,n):....:self.n=n....:def__repr__(self):....:return"<%s>"%self.n....:def__lt__(self,other):....:returnself.n<other.n....:def__eq__(self,other):....:returnself.n==other.n....:def__ne__(self,other):....:returnself.val()!=other.val()sage:L=[Vals(n)forninrange(10)]sage:D=sage.misc.weak_dict.WeakValueDictionary(enumerate(L))
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.weak_dict>>>classVals:...def__init__(self,n):...self.n=n...def__repr__(self):...return"<%s>"%self.n...def__lt__(self,other):...returnself.n<other.n...def__eq__(self,other):...returnself.n==other.n...def__ne__(self,other):...returnself.val()!=other.val()>>>L=[Vals(n)forninrange(Integer(10))]>>>D=sage.misc.weak_dict.WeakValueDictionary(enumerate(L))
+
+We delete one item from
+D
+and we delete one item from the list
+
+L
+. The latter implies that the corresponding item from
+D
+gets
+deleted as well. Hence, there remain eight values:
+
+Sage
+
+sage:delD[2]sage:delL[5]sage:sorted(D.values_list())[<0>, <1>, <3>, <4>, <6>, <7>, <8>, <9>]
+
+Python
+
+>>>fromsage.allimport*>>>delD[Integer(2)]>>>delL[Integer(5)]>>>sorted(D.values_list())[<0>, <1>, <3>, <4>, <6>, <7>, <8>, <9>]

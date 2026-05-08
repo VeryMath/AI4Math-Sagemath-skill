@@ -1,0 +1,37 @@
+Generic implementation of powering¶
+
+This implements powering of arbitrary objects using a
+square-and-multiply algorithm.
+
+sage.arith.power.generic_power(a, n)[source]¶
+
+Return \(a^n\).
+
+If \(n\) is negative, return \((1/a)^{-n}\).
+
+INPUT:
+
+a
+– any object supporting multiplication
+(and division if n < 0)
+
+n
+– any integer (in the duck typing sense)
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.arith.powerimportgeneric_powersage:generic_power(int(12),int(0))1sage:generic_power(int(0),int(100))0sage:generic_power(Integer(10),Integer(0))1sage:generic_power(Integer(0),Integer(23))0sage:sum([generic_power(2,i)foriinrange(17)])#test all 4-bit combinations131071sage:F=Zmod(5)sage:a=generic_power(F(2),5);a2sage:a.parent()isFTruesage:a=generic_power(F(1),2)sage:a.parent()isFTruesage:generic_power(int(5),0)1sage:generic_power(2,5/4)Traceback (most recent call last):...NotImplementedError: non-integral exponents not supported
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.arith.powerimportgeneric_power>>>generic_power(int(Integer(12)),int(Integer(0)))1>>>generic_power(int(Integer(0)),int(Integer(100)))0>>>generic_power(Integer(Integer(10)),Integer(Integer(0)))1>>>generic_power(Integer(Integer(0)),Integer(Integer(23)))0>>>sum([generic_power(Integer(2),i)foriinrange(Integer(17))])#test all 4-bit combinations131071>>>F=Zmod(Integer(5))>>>a=generic_power(F(Integer(2)),Integer(5));a2>>>a.parent()isFTrue>>>a=generic_power(F(Integer(1)),Integer(2))>>>a.parent()isFTrue>>>generic_power(int(Integer(5)),Integer(0))1>>>generic_power(Integer(2),Integer(5)/Integer(4))Traceback (most recent call last):...NotImplementedError: non-integral exponents not supported
+
+Sage
+
+sage:classSymbolicMul(str):....:def__mul__(self,other):....:s="({}*{})".format(self,other)....:returntype(self)(s)sage:x=SymbolicMul("x")sage:print(generic_power(x,7))(((x*x)*(x*x))*((x*x)*x))
+
+Python
+
+>>>fromsage.allimport*>>>classSymbolicMul(str):...def__mul__(self,other):...s="({}*{})".format(self,other)...returntype(self)(s)>>>x=SymbolicMul("x")>>>print(generic_power(x,Integer(7)))(((x*x)*(x*x))*((x*x)*x))

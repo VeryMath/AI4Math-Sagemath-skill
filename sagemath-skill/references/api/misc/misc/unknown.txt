@@ -1,0 +1,146 @@
+The Unknown truth value¶
+
+The
+Unknown
+object is used in Sage in several places as return value
+in addition to
+True
+and
+False
+, in order to signal uncertainty
+about or inability to compute the result.
+Unknown
+can be identified
+using
+is
+, or by catching
+UnknownError
+from a boolean operation.
+
+Warning
+
+Calling
+bool()
+with
+Unknown
+as argument will throw an
+
+UnknownError
+. This also means that in the following cases,
+
+and
+,
+not
+, and
+or
+fail or return a somewhat wrong value:
+
+Sage
+
+sage:notUnknown# should return UnknownTraceback (most recent call last):...UnknownError: Unknown does not evaluate in boolean contextsage:UnknownandFalse# should return FalseTraceback (most recent call last):...UnknownError: Unknown does not evaluate in boolean contextsage:UnknownorFalse# should return UnknownTraceback (most recent call last):...UnknownError: Unknown does not evaluate in boolean context
+
+Python
+
+>>>fromsage.allimport*>>>notUnknown# should return UnknownTraceback (most recent call last):...UnknownError: Unknown does not evaluate in boolean context>>>UnknownandFalse# should return FalseTraceback (most recent call last):...UnknownError: Unknown does not evaluate in boolean context>>>UnknownorFalse# should return UnknownTraceback (most recent call last):...UnknownError: Unknown does not evaluate in boolean context
+
+EXAMPLES:
+
+Sage
+
+sage:deffunc(n):....:ifn>0:....:returnTrue....:elifn<0:....:returnFalse....:else:....:returnUnknown
+
+Python
+
+>>>fromsage.allimport*>>>deffunc(n):...ifn>Integer(0):...returnTrue...elifn<Integer(0):...returnFalse...else:...returnUnknown
+
+Using direct identification:
+
+Sage
+
+sage:fornin[-3,0,12]:....:res=func(n)....:ifresisTrue:....:print("n={} is positive".format(n))....:elifresisFalse:....:print("n={} is negative".format(n))....:else:....:print("n={} is neither positive nor negative".format(n))n=-3 is negativen=0 is neither positive nor negativen=12 is positive
+
+Python
+
+>>>fromsage.allimport*>>>fornin[-Integer(3),Integer(0),Integer(12)]:...res=func(n)...ifresisTrue:...print("n={} is positive".format(n))...elifresisFalse:...print("n={} is negative".format(n))...else:...print("n={} is neither positive nor negative".format(n))n=-3 is negativen=0 is neither positive nor negativen=12 is positive
+
+Using
+UnknownError
+:
+
+Sage
+
+sage:fornin[-3,0,12]:....:try:....:iffunc(n):....:print("n={} is positive".format(n))....:else:....:print("n={} is negative".format(n))....:exceptUnknownError:....:print("n={} is neither positive nor negative".format(n))n=-3 is negativen=0 is neither positive nor negativen=12 is positive
+
+Python
+
+>>>fromsage.allimport*>>>fornin[-Integer(3),Integer(0),Integer(12)]:...try:...iffunc(n):...print("n={} is positive".format(n))...else:...print("n={} is negative".format(n))...exceptUnknownError:...print("n={} is neither positive nor negative".format(n))n=-3 is negativen=0 is neither positive nor negativen=12 is positive
+
+AUTHORS:
+
+Florent Hivert (2010): initial version.
+
+Ralf Stephan, Vincent Delecroix (2018-2020): redesign
+
+classsage.misc.unknown.UnknownClass[source]¶
+
+Bases:
+UniqueRepresentation
+
+The Unknown truth value.
+
+The
+Unknown
+object is used in Sage in several places as return value
+in addition to
+True
+and
+False
+, in order to signal uncertainty
+about or inability to compute the result.
+Unknown
+can be identified
+using
+is
+, or by catching
+UnknownError
+from a boolean
+operation.
+
+Warning
+
+Calling
+bool()
+with
+Unknown
+as argument will throw an
+
+UnknownError
+. This also means that applying
+and
+,
+not
+,
+and
+or
+to
+Unknown
+might fail.
+
+exceptionsage.misc.unknown.UnknownError[source]¶
+
+Bases:
+TypeError
+
+Raised whenever
+Unknown
+is used in a boolean operation.
+
+EXAMPLES:
+
+Sage
+
+sage:notUnknownTraceback (most recent call last):...UnknownError: Unknown does not evaluate in boolean context
+
+Python
+
+>>>fromsage.allimport*>>>notUnknownTraceback (most recent call last):...UnknownError: Unknown does not evaluate in boolean context

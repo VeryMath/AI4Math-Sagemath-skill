@@ -1,0 +1,2042 @@
+(Asymptotic) Growth Groups¶
+
+This module provides support for (asymptotic) growth groups.
+
+Such groups are equipped with a partial order: the elements can be
+seen as functions, and the behavior as their argument (or arguments)
+gets large (tend to \(\infty\)) is compared.
+
+Growth groups are used for the calculations done in the
+asymptotic ring. There, take a look at the
+informal definition, where
+examples of growth groups and elements are given as well.
+
+Description of Growth Groups¶
+
+Many growth groups can be described by a string, which can also be used to
+create them. For example, the string
+'x^QQ*log(x)^ZZ*QQ^y*y^QQ'
+
+represents a growth group with the following properties:
+
+It is a growth group in the two variables \(x\) and \(y\).
+
+Its elements are of the form
+
+\[x^r \cdot \log(x)^s \cdot a^y \cdot y^q\]
+
+for \(r\in\QQ\), \(s\in\ZZ\), \(a\in\QQ\) and \(q\in\QQ\).
+
+The order is with respect to \(x\to\infty\) and \(y\to\infty\) independently
+of each other.
+
+To compare such elements, they are split into parts belonging to
+only one variable. In the example above,
+
+\[x^{r_1} \cdot \log(x)^{s_1} \leq x^{r_2} \cdot \log(x)^{s_2}\]
+
+if \((r_1, s_1) \leq (r_2, s_2)\) lexicographically. This reflects the fact
+that elements \(x^r\) are larger than elements \(\log(x)^s\) as \(x\to\infty\).
+The factors belonging to the variable \(y\) are compared analogously.
+
+The results of these comparisons are then put together using the
+product order, i.e., \(\leq\) if each component
+satisfies \(\leq\).
+
+Each description string consists of ordered factors—yes, this means
+
+*
+is noncommutative—of strings describing “elementary” growth
+groups (see the examples below). As stated in the example above, these
+factors are split by their variable; factors with the same variable are
+grouped. Reading such factors from left to right determines the order:
+Comparing elements of two factors (growth groups) \(L\) and \(R\), then all
+elements of \(L\) are considered to be larger than each element of \(R\).
+
+Creating a Growth Group¶
+
+For many purposes the factory
+GrowthGroup
+(see
+
+GrowthGroupFactory
+) is the most convenient way to generate a
+growth group.
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroup
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup
+
+Here are some examples:
+
+Sage
+
+sage:GrowthGroup('z^ZZ')Growth Group z^ZZsage:M=GrowthGroup('z^QQ');MGrowth Group z^QQ
+
+Python
+
+>>>fromsage.allimport*>>>GrowthGroup('z^ZZ')Growth Group z^ZZ>>>M=GrowthGroup('z^QQ');MGrowth Group z^QQ
+
+Each of these two generated groups is a
+MonomialGrowthGroup
+,
+whose elements are powers of a fixed symbol (above
+'z'
+).
+For the order of the elements it is assumed that \(z\to\infty\).
+
+Note
+
+Growth groups where the variable tend to some value distinct from
+\(\infty\) are not yet implemented.
+
+To create elements of \(M\), a generator can be used:
+
+Sage
+
+sage:z=M.gen()sage:z^(3/5)z^(3/5)
+
+Python
+
+>>>fromsage.allimport*>>>z=M.gen()>>>z**(Integer(3)/Integer(5))z^(3/5)
+
+Strings can also be parsed:
+
+Sage
+
+sage:M('z^7')z^7
+
+Python
+
+>>>fromsage.allimport*>>>M('z^7')z^7
+
+Similarly, we can construct logarithmic factors by:
+
+Sage
+
+sage:GrowthGroup('log(z)^QQ')Growth Group log(z)^QQ
+
+Python
+
+>>>fromsage.allimport*>>>GrowthGroup('log(z)^QQ')Growth Group log(z)^QQ
+
+which again creates a
+
+MonomialGrowthGroup
+. An
+ExponentialGrowthGroup
+is generated in the same way. Our factory gives
+
+Sage
+
+sage:E=GrowthGroup('(QQ_+)^z');EGrowth Group QQ^z
+
+Python
+
+>>>fromsage.allimport*>>>E=GrowthGroup('(QQ_+)^z');EGrowth Group QQ^z
+
+and a typical element looks like this:
+
+Sage
+
+sage:E.an_element()(1/2)^z
+
+Python
+
+>>>fromsage.allimport*>>>E.an_element()(1/2)^z
+
+More complex groups are created in a similar fashion. For example
+
+Sage
+
+sage:C=GrowthGroup('(QQ_+)^z * z^QQ * log(z)^QQ');CGrowth Group QQ^z * z^QQ * log(z)^QQ
+
+Python
+
+>>>fromsage.allimport*>>>C=GrowthGroup('(QQ_+)^z * z^QQ * log(z)^QQ');CGrowth Group QQ^z * z^QQ * log(z)^QQ
+
+This contains elements of the form
+
+Sage
+
+sage:C.an_element()(1/2)^z*z^(1/2)*log(z)^(1/2)
+
+Python
+
+>>>fromsage.allimport*>>>C.an_element()(1/2)^z*z^(1/2)*log(z)^(1/2)
+
+The group \(C\) itself is a Cartesian product; to be precise a
+
+UnivariateProduct
+. We
+can see its factors:
+
+Sage
+
+sage:C.cartesian_factors()(Growth Group QQ^z, Growth Group z^QQ, Growth Group log(z)^QQ)
+
+Python
+
+>>>fromsage.allimport*>>>C.cartesian_factors()(Growth Group QQ^z, Growth Group z^QQ, Growth Group log(z)^QQ)
+
+Multivariate constructions are also possible:
+
+Sage
+
+sage:GrowthGroup('x^QQ * y^QQ')Growth Group x^QQ * y^QQ
+
+Python
+
+>>>fromsage.allimport*>>>GrowthGroup('x^QQ * y^QQ')Growth Group x^QQ * y^QQ
+
+This gives a
+
+MultivariateProduct
+.
+
+Both these Cartesian products are derived from the class
+
+GenericProduct
+. Moreover
+all growth groups have the abstract base class
+
+GenericGrowthGroup
+in common.
+
+Some Examples¶
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:G_x=GrowthGroup('x^ZZ');G_xGrowth Group x^ZZsage:G_xy=GrowthGroup('x^ZZ * y^ZZ');G_xyGrowth Group x^ZZ * y^ZZsage:G_xy.an_element()x*ysage:x=G_xy('x');y=G_xy('y')sage:x^2x^2sage:elem=x^21*y^21;elem^2x^42*y^42
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>G_x=GrowthGroup('x^ZZ');G_xGrowth Group x^ZZ>>>G_xy=GrowthGroup('x^ZZ * y^ZZ');G_xyGrowth Group x^ZZ * y^ZZ>>>G_xy.an_element()x*y>>>x=G_xy('x');y=G_xy('y')>>>x**Integer(2)x^2>>>elem=x**Integer(21)*y**Integer(21);elem**Integer(2)x^42*y^42
+
+A monomial growth group itself is totally ordered, all elements
+are comparable. However, this does not hold for Cartesian
+products:
+
+Sage
+
+sage:e1=x^2*y;e2=x*y^2sage:e1<=e2ore2<=e1False
+
+Python
+
+>>>fromsage.allimport*>>>e1=x**Integer(2)*y;e2=x*y**Integer(2)>>>e1<=e2ore2<=e1False
+
+In terms of uniqueness, we have the following behaviour:
+
+Sage
+
+sage:GrowthGroup('x^ZZ * y^ZZ')isGrowthGroup('y^ZZ * x^ZZ')True
+
+Python
+
+>>>fromsage.allimport*>>>GrowthGroup('x^ZZ * y^ZZ')isGrowthGroup('y^ZZ * x^ZZ')True
+
+The above is
+True
+since the order of the factors does not play a role here; they use different variables. But when using the same variable, it plays a role:
+
+Sage
+
+sage:GrowthGroup('x^ZZ * log(x)^ZZ')isGrowthGroup('log(x)^ZZ * x^ZZ')False
+
+Python
+
+>>>fromsage.allimport*>>>GrowthGroup('x^ZZ * log(x)^ZZ')isGrowthGroup('log(x)^ZZ * x^ZZ')False
+
+In this case the components are ordered lexicographically, which
+means that in the second growth group,
+log(x)
+is assumed to
+grow faster than
+x
+(which is nonsense, mathematically). See
+
+CartesianProduct
+
+for more details or see above
+for a more extensive description.
+
+Short notation also allows the construction of more complicated
+growth groups:
+
+Sage
+
+sage:G=GrowthGroup('(QQ_+)^x * x^ZZ * log(x)^QQ * y^QQ')sage:G.an_element()(1/2)^x*x*log(x)^(1/2)*y^(1/2)sage:x,y=var('x y')sage:G(2^x*log(x)*y^(1/2))*G(x^(-5)*5^x*y^(1/3))10^x*x^(-5)*log(x)*y^(5/6)
+
+Python
+
+>>>fromsage.allimport*>>>G=GrowthGroup('(QQ_+)^x * x^ZZ * log(x)^QQ * y^QQ')>>>G.an_element()(1/2)^x*x*log(x)^(1/2)*y^(1/2)>>>x,y=var('x y')>>>G(Integer(2)**x*log(x)*y**(Integer(1)/Integer(2)))*G(x**(-Integer(5))*Integer(5)**x*y**(Integer(1)/Integer(3)))10^x*x^(-5)*log(x)*y^(5/6)
+
+AUTHORS:
+
+Benjamin Hackl (2015)
+
+Daniel Krenn (2015)
+
+Clemens Heuberger (2016)
+
+ACKNOWLEDGEMENT:
+
+Benjamin Hackl, Clemens Heuberger and Daniel Krenn are supported by the
+Austrian Science Fund (FWF): P 24644-N26.
+
+Benjamin Hackl is supported by the Google Summer of Code 2015.
+
+Classes and Methods¶
+
+classsage.rings.asymptotic.growth_group.AbstractGrowthGroupFunctor(var, domain)[source]¶
+
+Bases:
+ConstructionFunctor
+
+A base class for the functors constructing growth groups.
+
+INPUT:
+
+var
+– string or list of strings (or anything else
+Variable
+
+accepts)
+
+domain
+– a category
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:GrowthGroup('z^QQ').construction()[0]# indirect doctestMonomialGrowthGroup[z]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>GrowthGroup('z^QQ').construction()[Integer(0)]# indirect doctestMonomialGrowthGroup[z]
+
+See also
+
+Asymptotic Ring,
+
+ExponentialGrowthGroupFunctor
+,
+
+MonomialGrowthGroupFunctor
+,
+
+sage.rings.asymptotic.asymptotic_ring.AsymptoticRingFunctor
+,
+
+sage.categories.pushout.ConstructionFunctor
+.
+
+merge(other)[source]¶
+
+Merge this functor with
+other
+of possible.
+
+INPUT:
+
+other
+– a functor
+
+OUTPUT: a functor or
+None
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:F=GrowthGroup('(QQ_+)^t').construction()[0]sage:G=GrowthGroup('t^QQ').construction()[0]sage:F.merge(F)ExponentialGrowthGroup[t]sage:F.merge(G)isNoneTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>F=GrowthGroup('(QQ_+)^t').construction()[Integer(0)]>>>G=GrowthGroup('t^QQ').construction()[Integer(0)]>>>F.merge(F)ExponentialGrowthGroup[t]>>>F.merge(G)isNoneTrue
+
+rank=13¶
+
+exceptionsage.rings.asymptotic.growth_group.DecreasingGrowthElementError(element, *args, **kwds)[source]¶
+
+Bases:
+ValueError
+
+A special ValueError
+which is raised when a growth element is less than one.
+
+INPUT:
+
+element
+– a
+GenericGrowthElement
+
+The remaining arguments are passed on to
+ValueError.
+
+classsage.rings.asymptotic.growth_group.ExponentialGrowthElement(parent, raw_element)[source]¶
+
+Bases:
+GenericGrowthElement
+
+An implementation of exponential growth elements.
+
+INPUT:
+
+parent
+– an
+ExponentialGrowthGroup
+
+raw_element
+– an element from the base ring of the parent
+
+This
+raw_element
+is the base of the created exponential
+growth element.
+
+An exponential growth element represents a term of the type
+\(\operatorname{base}^{\operatorname{variable}}\). The multiplication
+corresponds to the multiplication of the bases.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:P=GrowthGroup('(ZZ_+)^x')sage:e1=P(1);e11sage:e2=P(raw_element=2);e22^xsage:e1==e2Falsesage:P.le(e1,e2)Truesage:P.le(e1,P(1))andP.le(P(1),e2)True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>P=GrowthGroup('(ZZ_+)^x')>>>e1=P(Integer(1));e11>>>e2=P(raw_element=Integer(2));e22^x>>>e1==e2False>>>P.le(e1,e2)True>>>P.le(e1,P(Integer(1)))andP.le(P(Integer(1)),e2)True
+
+propertybase¶
+
+The base of this exponential growth element.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:P=GrowthGroup('(ZZ_+)^x')sage:P(42^x).base42
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>P=GrowthGroup('(ZZ_+)^x')>>>P(Integer(42)**x).base42
+
+classsage.rings.asymptotic.growth_group.ExponentialGrowthGroup(base, *args, **kwds)[source]¶
+
+Bases:
+GenericGrowthGroup
+
+A growth group dealing with expressions involving a fixed
+variable/symbol as the exponent.
+
+The elements
+ExponentialGrowthElement
+of this group
+represent exponential functions with bases from a fixed base
+ring; the group law is the multiplication.
+
+INPUT:
+
+base
+– one of SageMath’s parents, out of which the elements
+get their data (
+raw_element
+)
+
+As exponential expressions are represented by this group,
+the elements in
+base
+are the bases of these exponentials.
+
+var
+– an object
+
+The string representation of
+var
+acts as an exponent of the
+elements represented by this group.
+
+category
+– (default:
+None
+) the category of the newly
+created growth group. It has to be a subcategory of
+JoinofCategoryofgroupsandCategoryofposets
+. This is also the
+default category if
+None
+is specified.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportExponentialGrowthGroupsage:P=ExponentialGrowthGroup(QQ,'x');PGrowth Group QQ^x
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportExponentialGrowthGroup>>>P=ExponentialGrowthGroup(QQ,'x');PGrowth Group QQ^x
+
+See also
+
+GenericGrowthGroup
+
+DivisionRings¶
+
+alias of
+DivisionRings
+
+Element[source]¶
+
+alias of
+ExponentialGrowthElement
+
+Groups¶
+
+alias of
+Groups
+
+Magmas[source]¶
+
+alias of
+Magmas
+
+Posets[source]¶
+
+alias of
+Posets
+
+Sets[source]¶
+
+alias of
+Sets
+
+construction()[source]¶
+
+Return the construction of this growth group.
+
+OUTPUT:
+
+A pair whose first entry is an
+
+exponentialconstructionfunctor
+
+and its second entry the base.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:GrowthGroup('(QQ_+)^x').construction()(ExponentialGrowthGroup[x], Rational Field)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>GrowthGroup('(QQ_+)^x').construction()(ExponentialGrowthGroup[x], Rational Field)
+
+classmethodfactory(base, var, extend_by_non_growth_group=True, return_factors=False, **kwds)[source]¶
+
+Create an exponential growth group.
+
+This factory takes care of the splitting of the bases into their
+absolute values and arguments.
+
+INPUT:
+
+base
+,
+var
+, keywords – use in the initialization of the
+exponential growth group; see
+ExponentialGrowthGroup
+
+for details.
+
+extend_by_non_growth_group
+– boolean (default:
+True
+); if
+set, then the growth group consists of two parts, one part dealing
+with the absolute values of the bases and one for their arguments.
+
+return_factors
+– boolean (default:
+False
+); if set,
+then a tuple of the (cartesian) factors of this growth group
+is returned
+
+OUTPUT: a growth group or tuple of growth groups
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportExponentialGrowthGroupsage:ExponentialGrowthGroup.factory(QQ,'n')Growth Group QQ^n * Signs^n
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportExponentialGrowthGroup>>>ExponentialGrowthGroup.factory(QQ,'n')Growth Group QQ^n * Signs^n
+
+gens()[source]¶
+
+Return a tuple of all generators of this exponential growth
+group.
+
+OUTPUT: an empty tuple
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:E=GrowthGroup('(ZZ_+)^x')sage:E.gens()()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>E=GrowthGroup('(ZZ_+)^x')>>>E.gens()()
+
+non_growth_group()[source]¶
+
+Return a non-growth group
+(with an argument group, e.g. roots of unity, as base)
+compatible with this exponential growth group.
+
+OUTPUT: a group group
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:GrowthGroup('(QQ_+)^x').non_growth_group()Growth Group Signs^xsage:GrowthGroup('(RR_+)^x').non_growth_group()Growth Group Signs^xsage:GrowthGroup('(RIF_+)^x').non_growth_group()Growth Group Signs^xsage:GrowthGroup('(RBF_+)^x').non_growth_group()Growth Group Signs^xsage:GrowthGroup('(CC_+)^x').non_growth_group()Growth Group UU_RR^xsage:GrowthGroup('(CIF_+)^x').non_growth_group()Growth Group UU_RIF^xsage:GrowthGroup('(CBF_+)^x').non_growth_group()Growth Group UU_RBF^x
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>GrowthGroup('(QQ_+)^x').non_growth_group()Growth Group Signs^x>>>GrowthGroup('(RR_+)^x').non_growth_group()Growth Group Signs^x>>>GrowthGroup('(RIF_+)^x').non_growth_group()Growth Group Signs^x>>>GrowthGroup('(RBF_+)^x').non_growth_group()Growth Group Signs^x>>>GrowthGroup('(CC_+)^x').non_growth_group()Growth Group UU_RR^x>>>GrowthGroup('(CIF_+)^x').non_growth_group()Growth Group UU_RIF^x>>>GrowthGroup('(CBF_+)^x').non_growth_group()Growth Group UU_RBF^x
+
+some_elements()[source]¶
+
+Return some elements of this exponential growth group.
+
+See
+TestSuite
+for a typical use case.
+
+OUTPUT: an iterator
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:tuple(GrowthGroup('(QQ_+)^z').some_elements())((1/2)^z, 2^z, 1, 42^z, (2/3)^z, (3/2)^z, ...)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>tuple(GrowthGroup('(QQ_+)^z').some_elements())((1/2)^z, 2^z, 1, 42^z, (2/3)^z, (3/2)^z, ...)
+
+classsage.rings.asymptotic.growth_group.ExponentialGrowthGroupFunctor(var)[source]¶
+
+Bases:
+AbstractGrowthGroupFunctor
+
+A
+constructionfunctor
+
+for
+exponentialgrowthgroups
+.
+
+INPUT:
+
+var
+– string or list of strings (or anything else
+
+Variable
+accepts)
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroup,ExponentialGrowthGroupFunctorsage:GrowthGroup('(QQ_+)^z').construction()[0]ExponentialGrowthGroup[z]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup,ExponentialGrowthGroupFunctor>>>GrowthGroup('(QQ_+)^z').construction()[Integer(0)]ExponentialGrowthGroup[z]
+
+See also
+
+Asymptotic Ring,
+
+AbstractGrowthGroupFunctor
+,
+
+MonomialGrowthGroupFunctor
+,
+
+sage.rings.asymptotic.asymptotic_ring.AsymptoticRingFunctor
+,
+
+sage.categories.pushout.ConstructionFunctor
+.
+
+classsage.rings.asymptotic.growth_group.ExponentialNonGrowthElement(parent, raw_element)[source]¶
+
+Bases:
+GenericNonGrowthElement
+,
+ExponentialGrowthElement
+
+An element of
+ExponentialNonGrowthGroup
+.
+
+classsage.rings.asymptotic.growth_group.ExponentialNonGrowthGroup(base, *args, **kwds)[source]¶
+
+Bases:
+GenericNonGrowthGroup
+,
+ExponentialGrowthGroup
+
+A growth group whose base is an
+
+argumentgroup
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.misc_gps.argument_groupsimportRootsOfUnityGroupsage:fromsage.rings.asymptotic.growth_groupimportExponentialNonGrowthGroupsage:UU=ExponentialNonGrowthGroup(RootsOfUnityGroup(),'n')sage:UU(raw_element=-1)(-1)^n
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.misc_gps.argument_groupsimportRootsOfUnityGroup>>>fromsage.rings.asymptotic.growth_groupimportExponentialNonGrowthGroup>>>UU=ExponentialNonGrowthGroup(RootsOfUnityGroup(),'n')>>>UU(raw_element=-Integer(1))(-1)^n
+
+Element[source]¶
+
+alias of
+ExponentialNonGrowthElement
+
+construction()[source]¶
+
+Return the construction of this growth group.
+
+OUTPUT:
+
+A pair whose first entry is an
+
+ExponentialNonGrowthGroupFunctor
+
+and its second entry the base.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:GrowthGroup('UU^x').construction()(ExponentialNonGrowthGroup[x], Group of Roots of Unity)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>GrowthGroup('UU^x').construction()(ExponentialNonGrowthGroup[x], Group of Roots of Unity)
+
+classsage.rings.asymptotic.growth_group.ExponentialNonGrowthGroupFunctor(var)[source]¶
+
+Bases:
+ExponentialGrowthGroupFunctor
+
+A
+constructionfunctor
+
+for
+ExponentialNonGrowthGroup
+.
+
+classsage.rings.asymptotic.growth_group.GenericGrowthElement(parent, raw_element)[source]¶
+
+Bases:
+MultiplicativeGroupElement
+
+A basic implementation of a generic growth element.
+
+Growth elements form a group by multiplication, and (some of) the
+elements can be compared to each other, i.e., all elements form a
+poset.
+
+INPUT:
+
+parent
+– a
+GenericGrowthGroup
+
+raw_element
+– an element from the base of the parent
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimport(GenericGrowthGroup,....:GenericGrowthElement)sage:G=GenericGrowthGroup(ZZ)sage:g=GenericGrowthElement(G,42);gGenericGrowthElement(42)sage:g.parent()Growth Group Generic(ZZ)sage:G(raw_element=42)==gTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimport(GenericGrowthGroup,...GenericGrowthElement)>>>G=GenericGrowthGroup(ZZ)>>>g=GenericGrowthElement(G,Integer(42));gGenericGrowthElement(42)>>>g.parent()Growth Group Generic(ZZ)>>>G(raw_element=Integer(42))==gTrue
+
+factors()[source]¶
+
+Return the atomic factors of this growth element. An atomic factor
+cannot be split further.
+
+OUTPUT: a tuple of growth elements
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:G=GrowthGroup('x^ZZ')sage:G.an_element().factors()(x,)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>G=GrowthGroup('x^ZZ')>>>G.an_element().factors()(x,)
+
+is_lt_one()[source]¶
+
+Return whether this element is less than \(1\).
+
+OUTPUT: boolean
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:G=GrowthGroup('x^ZZ');x=G(x)sage:(x^42).is_lt_one()# indirect doctestFalsesage:(x^(-42)).is_lt_one()# indirect doctestTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>G=GrowthGroup('x^ZZ');x=G(x)>>>(x**Integer(42)).is_lt_one()# indirect doctestFalse>>>(x**(-Integer(42))).is_lt_one()# indirect doctestTrue
+
+log(base=None)[source]¶
+
+Return the logarithm of this element.
+
+INPUT:
+
+base
+– the base of the logarithm. If
+None
+
+(default value) is used, the natural logarithm is taken.
+
+OUTPUT: a growth element
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:G=GrowthGroup('x^ZZ * log(x)^ZZ')sage:x,=G.gens_monomial()sage:log(x)# indirect doctestlog(x)sage:log(x^5)# indirect doctestTraceback (most recent call last):...ArithmeticError: When calculating log(x^5) a factor 5 != 1 appeared,which is not contained in Growth Group x^ZZ * log(x)^ZZ.
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>G=GrowthGroup('x^ZZ * log(x)^ZZ')>>>x,=G.gens_monomial()>>>log(x)# indirect doctestlog(x)>>>log(x**Integer(5))# indirect doctestTraceback (most recent call last):...ArithmeticError: When calculating log(x^5) a factor 5 != 1 appeared,which is not contained in Growth Group x^ZZ * log(x)^ZZ.
+
+Sage
+
+sage:G=GrowthGroup('(QQ_+)^x * x^ZZ')sage:x,=G.gens_monomial()sage:el=x.rpow(2);el2^xsage:log(el)# indirect doctestTraceback (most recent call last):...ArithmeticError: When calculating log(2^x) a factor log(2) != 1appeared, which is not contained in Growth Group QQ^x * x^ZZ.sage:log(el,base=2)# indirect doctestx
+
+Python
+
+>>>fromsage.allimport*>>>G=GrowthGroup('(QQ_+)^x * x^ZZ')>>>x,=G.gens_monomial()>>>el=x.rpow(Integer(2));el2^x>>>log(el)# indirect doctestTraceback (most recent call last):...ArithmeticError: When calculating log(2^x) a factor log(2) != 1appeared, which is not contained in Growth Group QQ^x * x^ZZ.>>>log(el,base=Integer(2))# indirect doctestx
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGenericGrowthGroupsage:x=GenericGrowthGroup(ZZ).an_element()sage:log(x)# indirect doctestTraceback (most recent call last):...NotImplementedError: Cannot determine logarithmized factorization ofGenericGrowthElement(1) in abstract base class.
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGenericGrowthGroup>>>x=GenericGrowthGroup(ZZ).an_element()>>>log(x)# indirect doctestTraceback (most recent call last):...NotImplementedError: Cannot determine logarithmized factorization ofGenericGrowthElement(1) in abstract base class.
+
+Sage
+
+sage:x=GrowthGroup('x^ZZ').an_element()sage:log(x)# indirect doctestTraceback (most recent call last):...ArithmeticError: Cannot build log(x) since log(x) is not inGrowth Group x^ZZ.
+
+Python
+
+>>>fromsage.allimport*>>>x=GrowthGroup('x^ZZ').an_element()>>>log(x)# indirect doctestTraceback (most recent call last):...ArithmeticError: Cannot build log(x) since log(x) is not inGrowth Group x^ZZ.
+
+log_factor(base=None, locals=None)[source]¶
+
+Return the logarithm of the factorization of this
+element.
+
+INPUT:
+
+base
+– the base of the logarithm. If
+None
+
+(default value) is used, the natural logarithm is taken.
+
+locals
+– dictionary which may contain the following keys and values:
+
+'log'
+– value: a function. If not used, then the usual
+
+log
+is taken.
+
+OUTPUT:
+
+A tuple of pairs, where the first entry is a growth
+element and the second a multiplicative coefficient.
+
+ALGORITHM:
+
+This function factors the given element and calculates
+the logarithm of each of these factors.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:G=GrowthGroup('(QQ_+)^x * x^ZZ * log(x)^ZZ * y^ZZ * log(y)^ZZ')sage:x,y=G.gens_monomial()sage:(x*y).log_factor()# indirect doctest((log(x), 1), (log(y), 1))sage:(x^123).log_factor()# indirect doctest((log(x), 123),)sage:(G('2^x')*x^2).log_factor(base=2)# indirect doctest((x, 1), (log(x), 2/log(2)))
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>G=GrowthGroup('(QQ_+)^x * x^ZZ * log(x)^ZZ * y^ZZ * log(y)^ZZ')>>>x,y=G.gens_monomial()>>>(x*y).log_factor()# indirect doctest((log(x), 1), (log(y), 1))>>>(x**Integer(123)).log_factor()# indirect doctest((log(x), 123),)>>>(G('2^x')*x**Integer(2)).log_factor(base=Integer(2))# indirect doctest((x, 1), (log(x), 2/log(2)))
+
+Sage
+
+sage:G(1).log_factor()()
+
+Python
+
+>>>fromsage.allimport*>>>G(Integer(1)).log_factor()()
+
+Sage
+
+sage:log(x).log_factor()# indirect doctestTraceback (most recent call last):...ArithmeticError: Cannot build log(log(x)) since log(log(x)) isnot in Growth Group QQ^x * x^ZZ * log(x)^ZZ * y^ZZ * log(y)^ZZ.
+
+Python
+
+>>>fromsage.allimport*>>>log(x).log_factor()# indirect doctestTraceback (most recent call last):...ArithmeticError: Cannot build log(log(x)) since log(log(x)) isnot in Growth Group QQ^x * x^ZZ * log(x)^ZZ * y^ZZ * log(y)^ZZ.
+
+See also
+
+factors()
+,
+
+log()
+.
+
+rpow(base)[source]¶
+
+Calculate the power of
+base
+to this element.
+
+INPUT:
+
+base
+– an element
+
+OUTPUT: a growth element
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:G=GrowthGroup('(QQ_+)^x * x^ZZ')sage:x=G('x')sage:x.rpow(2)# indirect doctest2^xsage:x.rpow(1/2)# indirect doctest(1/2)^x
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>G=GrowthGroup('(QQ_+)^x * x^ZZ')>>>x=G('x')>>>x.rpow(Integer(2))# indirect doctest2^x>>>x.rpow(Integer(1)/Integer(2))# indirect doctest(1/2)^x
+
+Sage
+
+sage:x.rpow(0)# indirect doctestTraceback (most recent call last):...ValueError: 0 is not an allowed base for calculating the power to x.sage:(x^2).rpow(2)# indirect doctestTraceback (most recent call last):...ArithmeticError: Cannot construct 2^(x^2) in Growth Group QQ^x * x^ZZ> *previous* TypeError: unsupported operand parent(s) for *:'Growth Group QQ^x * x^ZZ' and 'Growth Group ZZ^(x^2)'
+
+Python
+
+>>>fromsage.allimport*>>>x.rpow(Integer(0))# indirect doctestTraceback (most recent call last):...ValueError: 0 is not an allowed base for calculating the power to x.>>>(x**Integer(2)).rpow(Integer(2))# indirect doctestTraceback (most recent call last):...ArithmeticError: Cannot construct 2^(x^2) in Growth Group QQ^x * x^ZZ> *previous* TypeError: unsupported operand parent(s) for *:'Growth Group QQ^x * x^ZZ' and 'Growth Group ZZ^(x^2)'
+
+Sage
+
+sage:G=GrowthGroup('QQ^(x*log(x)) * x^ZZ * log(x)^ZZ')sage:x=G('x')sage:(x*log(x)).rpow(2)# indirect doctest2^(x*log(x))
+
+Python
+
+>>>fromsage.allimport*>>>G=GrowthGroup('QQ^(x*log(x)) * x^ZZ * log(x)^ZZ')>>>x=G('x')>>>(x*log(x)).rpow(Integer(2))# indirect doctest2^(x*log(x))
+
+Sage
+
+sage:n=GrowthGroup('(QQ_+)^n * n^QQ')('n')sage:n.rpow(2)2^nsage:_.parent()Growth Group QQ^n * n^QQ
+
+Python
+
+>>>fromsage.allimport*>>>n=GrowthGroup('(QQ_+)^n * n^QQ')('n')>>>n.rpow(Integer(2))2^n>>>_.parent()Growth Group QQ^n * n^QQ
+
+Sage
+
+sage:n=GrowthGroup('QQ^n * n^QQ')('n')sage:n.rpow(-2)2^n*(-1)^n
+
+Python
+
+>>>fromsage.allimport*>>>n=GrowthGroup('QQ^n * n^QQ')('n')>>>n.rpow(-Integer(2))2^n*(-1)^n
+
+variable_names()[source]¶
+
+Return the names of the variables of this growth element.
+
+OUTPUT: a tuple of strings
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:G=GrowthGroup('m^QQ')sage:G('m^2').variable_names()('m',)sage:G('m^0').variable_names()()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>G=GrowthGroup('m^QQ')>>>G('m^2').variable_names()('m',)>>>G('m^0').variable_names()()
+
+Sage
+
+sage:G=GrowthGroup('QQ^m')sage:G('2^m').variable_names()('m',)sage:G('1^m').variable_names()()
+
+Python
+
+>>>fromsage.allimport*>>>G=GrowthGroup('QQ^m')>>>G('2^m').variable_names()('m',)>>>G('1^m').variable_names()()
+
+classsage.rings.asymptotic.growth_group.GenericGrowthGroup(base, var, category)[source]¶
+
+Bases:
+UniqueRepresentation
+,
+Parent
+,
+WithLocals
+
+A basic implementation for growth groups.
+
+INPUT:
+
+base
+– one of SageMath’s parents, out of which the elements
+get their data (
+raw_element
+)
+
+category
+– (default:
+None
+) the category of the newly
+created growth group. It has to be a subcategory of
+JoinofCategoryofgroupsandCategoryofposets
+. This is also the
+default category if
+None
+is specified.
+
+ignore_variables
+– (default:
+None
+) a tuple (or other
+iterable) of strings. The specified names are not considered as
+variables.
+
+Note
+
+This class should be derived for concrete implementations.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGenericGrowthGroupsage:G=GenericGrowthGroup(ZZ);GGrowth Group Generic(ZZ)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGenericGrowthGroup>>>G=GenericGrowthGroup(ZZ);GGrowth Group Generic(ZZ)
+
+See also
+
+MonomialGrowthGroup
+,
+
+ExponentialGrowthGroup
+
+AdditiveMagmas[source]¶
+
+alias of
+AdditiveMagmas
+
+CartesianProduct=<sage.rings.asymptotic.growth_group_cartesian.CartesianProductFactoryobject>[source]¶
+
+Element[source]¶
+
+alias of
+GenericGrowthElement
+
+Magmas[source]¶
+
+alias of
+Magmas
+
+Posets[source]¶
+
+alias of
+Posets
+
+Sets[source]¶
+
+alias of
+Sets
+
+extended_by_non_growth_group()[source]¶
+
+Extend to a cartesian product of this growth group
+and a suitable non growth group.
+
+OUTPUT: a group group
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:GrowthGroup('(QQ_+)^x').extended_by_non_growth_group()Growth Group QQ^x * Signs^xsage:GrowthGroup('(RR_+)^x').extended_by_non_growth_group()Growth Group RR^x * Signs^xsage:GrowthGroup('(RIF_+)^x').extended_by_non_growth_group()Growth Group RIF^x * Signs^xsage:GrowthGroup('(RBF_+)^x').extended_by_non_growth_group()Growth Group RBF^x * Signs^xsage:GrowthGroup('(CC_+)^x').extended_by_non_growth_group()Growth Group CC^x * UU_RR^xsage:GrowthGroup('(CIF_+)^x').extended_by_non_growth_group()Growth Group CIF^x * UU_RIF^xsage:GrowthGroup('(CBF_+)^x').extended_by_non_growth_group()Growth Group CBF^x * UU_RBF^x
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>GrowthGroup('(QQ_+)^x').extended_by_non_growth_group()Growth Group QQ^x * Signs^x>>>GrowthGroup('(RR_+)^x').extended_by_non_growth_group()Growth Group RR^x * Signs^x>>>GrowthGroup('(RIF_+)^x').extended_by_non_growth_group()Growth Group RIF^x * Signs^x>>>GrowthGroup('(RBF_+)^x').extended_by_non_growth_group()Growth Group RBF^x * Signs^x>>>GrowthGroup('(CC_+)^x').extended_by_non_growth_group()Growth Group CC^x * UU_RR^x>>>GrowthGroup('(CIF_+)^x').extended_by_non_growth_group()Growth Group CIF^x * UU_RIF^x>>>GrowthGroup('(CBF_+)^x').extended_by_non_growth_group()Growth Group CBF^x * UU_RBF^x
+
+gen(n=0)[source]¶
+
+Return the \(n\)-th generator (as a group) of this growth group.
+
+INPUT:
+
+n
+– (default: \(0\))
+
+OUTPUT: a
+MonomialGrowthElement
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:P=GrowthGroup('x^ZZ')sage:P.gen()x
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>P=GrowthGroup('x^ZZ')>>>P.gen()x
+
+Sage
+
+sage:P=GrowthGroup('(QQ_+)^x')sage:P.gen()Traceback (most recent call last):...IndexError: tuple index out of range
+
+Python
+
+>>>fromsage.allimport*>>>P=GrowthGroup('(QQ_+)^x')>>>P.gen()Traceback (most recent call last):...IndexError: tuple index out of range
+
+gens()[source]¶
+
+Return a tuple of all generators of this growth group.
+
+OUTPUT: a tuple whose entries are growth elements
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:P=GrowthGroup('x^ZZ')sage:P.gens()(x,)sage:GrowthGroup('log(x)^ZZ').gens()(log(x),)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>P=GrowthGroup('x^ZZ')>>>P.gens()(x,)>>>GrowthGroup('log(x)^ZZ').gens()(log(x),)
+
+gens_monomial()[source]¶
+
+Return a tuple containing monomial generators of this growth
+group.
+
+OUTPUT: an empty tuple
+
+Note
+
+A generator is called monomial generator if the variable
+of the underlying growth group is a valid identifier. For
+example,
+x^ZZ
+has
+x
+as a monomial generator,
+while
+log(x)^ZZ
+or
+icecream(x)^ZZ
+do not have
+monomial generators.
+
+is_compatible(other)[source]¶
+
+Return whether this growth group is compatible with
+other
+meaning
+that both are of the same type and have the same variables, but
+maybe a different base.
+
+INPUT:
+
+other
+– a growth group
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportExponentialGrowthGroup,ExponentialNonGrowthGroupsage:fromsage.groups.misc_gps.argument_groupsimportRootsOfUnityGroupsage:EQ=ExponentialGrowthGroup(QQ,'n')sage:EZ=ExponentialGrowthGroup(ZZ,'n')sage:UU=ExponentialNonGrowthGroup(RootsOfUnityGroup(),'n')sage:forain(EQ,EZ,UU):....:forbin(EQ,EZ,UU):....:print('{} is {}compatible with {}'.format(....:a,''ifa.is_compatible(b)else'not ',b))Growth Group QQ^n is compatible with Growth Group QQ^nGrowth Group QQ^n is compatible with Growth Group ZZ^nGrowth Group QQ^n is compatible with Growth Group UU^nGrowth Group ZZ^n is compatible with Growth Group QQ^nGrowth Group ZZ^n is compatible with Growth Group ZZ^nGrowth Group ZZ^n is compatible with Growth Group UU^nGrowth Group UU^n is not compatible with Growth Group QQ^nGrowth Group UU^n is not compatible with Growth Group ZZ^nGrowth Group UU^n is compatible with Growth Group UU^n
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportExponentialGrowthGroup,ExponentialNonGrowthGroup>>>fromsage.groups.misc_gps.argument_groupsimportRootsOfUnityGroup>>>EQ=ExponentialGrowthGroup(QQ,'n')>>>EZ=ExponentialGrowthGroup(ZZ,'n')>>>UU=ExponentialNonGrowthGroup(RootsOfUnityGroup(),'n')>>>forain(EQ,EZ,UU):...forbin(EQ,EZ,UU):...print('{} is {}compatible with {}'.format(...a,''ifa.is_compatible(b)else'not ',b))Growth Group QQ^n is compatible with Growth Group QQ^nGrowth Group QQ^n is compatible with Growth Group ZZ^nGrowth Group QQ^n is compatible with Growth Group UU^nGrowth Group ZZ^n is compatible with Growth Group QQ^nGrowth Group ZZ^n is compatible with Growth Group ZZ^nGrowth Group ZZ^n is compatible with Growth Group UU^nGrowth Group UU^n is not compatible with Growth Group QQ^nGrowth Group UU^n is not compatible with Growth Group ZZ^nGrowth Group UU^n is compatible with Growth Group UU^n
+
+le(left, right)[source]¶
+
+Return whether the growth of
+left
+is at most (less than or
+equal to) the growth of
+right
+.
+
+INPUT:
+
+left
+– an element
+
+right
+– an element
+
+OUTPUT: boolean
+
+Note
+
+This function uses the coercion model to find a common
+parent for the two operands.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:G=GrowthGroup('x^ZZ')sage:x=G.gen()sage:G.le(x,x^2)Truesage:G.le(x^2,x)Falsesage:G.le(x^0,1)True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>G=GrowthGroup('x^ZZ')>>>x=G.gen()>>>G.le(x,x**Integer(2))True>>>G.le(x**Integer(2),x)False>>>G.le(x**Integer(0),Integer(1))True
+
+ngens()[source]¶
+
+Return the number of generators (as a group) of this growth group.
+
+OUTPUT: a Python integer
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:P=GrowthGroup('x^ZZ')sage:P.ngens()1sage:GrowthGroup('log(x)^ZZ').ngens()1
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>P=GrowthGroup('x^ZZ')>>>P.ngens()1>>>GrowthGroup('log(x)^ZZ').ngens()1
+
+Sage
+
+sage:P=GrowthGroup('(QQ_+)^x')sage:P.ngens()0
+
+Python
+
+>>>fromsage.allimport*>>>P=GrowthGroup('(QQ_+)^x')>>>P.ngens()0
+
+non_growth_group()[source]¶
+
+Return a non-growth group compatible with this growth group.
+
+OUTPUT: a group group
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGenericGrowthGroupsage:GenericGrowthGroup(ZZ,'n').non_growth_group()Traceback (most recent call last):...NotImplementedError: only implemented in concrete realizations
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGenericGrowthGroup>>>GenericGrowthGroup(ZZ,'n').non_growth_group()Traceback (most recent call last):...NotImplementedError: only implemented in concrete realizations
+
+some_elements()[source]¶
+
+Return some elements of this growth group.
+
+See
+TestSuite
+for a typical use case.
+
+OUTPUT: an iterator
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:tuple(GrowthGroup('z^ZZ').some_elements())(1, z, z^(-1), z^2, z^(-2), z^3, z^(-3), z^4, z^(-4), z^5, z^(-5), ...)sage:tuple(GrowthGroup('z^QQ').some_elements())(z^(1/2), z^(-1/2), z^2, z^(-2), 1, z, z^(-1), z^42, z^(2/3), z^(-2/3), z^(3/2), z^(-3/2), z^(4/5), z^(-4/5), z^(5/4), z^(-5/4), ...)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>tuple(GrowthGroup('z^ZZ').some_elements())(1, z, z^(-1), z^2, z^(-2), z^3, z^(-3), z^4, z^(-4), z^5, z^(-5), ...)>>>tuple(GrowthGroup('z^QQ').some_elements())(z^(1/2), z^(-1/2), z^2, z^(-2), 1, z, z^(-1), z^42, z^(2/3), z^(-2/3), z^(3/2), z^(-3/2), z^(4/5), z^(-4/5), z^(5/4), z^(-5/4), ...)
+
+variable_names()[source]¶
+
+Return the names of the variables of this growth group.
+
+OUTPUT: a tuple of strings
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGenericGrowthGroupsage:GenericGrowthGroup(ZZ).variable_names()()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGenericGrowthGroup>>>GenericGrowthGroup(ZZ).variable_names()()
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:GrowthGroup('x^ZZ').variable_names()('x',)sage:GrowthGroup('log(x)^ZZ').variable_names()('x',)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>GrowthGroup('x^ZZ').variable_names()('x',)>>>GrowthGroup('log(x)^ZZ').variable_names()('x',)
+
+Sage
+
+sage:GrowthGroup('(QQ_+)^x').variable_names()('x',)sage:GrowthGroup('(QQ_+)^(x*log(x))').variable_names()('x',)
+
+Python
+
+>>>fromsage.allimport*>>>GrowthGroup('(QQ_+)^x').variable_names()('x',)>>>GrowthGroup('(QQ_+)^(x*log(x))').variable_names()('x',)
+
+classsage.rings.asymptotic.growth_group.GenericNonGrowthElement(parent, raw_element)[source]¶
+
+Bases:
+GenericGrowthElement
+
+An element of
+GenericNonGrowthGroup
+.
+
+classsage.rings.asymptotic.growth_group.GenericNonGrowthGroup(base, var, category)[source]¶
+
+Bases:
+GenericGrowthGroup
+
+A (abstract) growth group whose elements are all of the same growth \(1\).
+
+See
+ExponentialNonGrowthGroup
+for a concrete
+realization.
+
+sage.rings.asymptotic.growth_group.GrowthGroup=<sage.rings.asymptotic.growth_group.GrowthGroupFactoryobject>[source]¶
+
+A factory for growth groups.
+This is an instance of
+GrowthGroupFactory
+whose documentation
+provides more details.
+
+classsage.rings.asymptotic.growth_group.GrowthGroupFactor(cls, base, var, extend_by_non_growth_group)¶
+
+Bases:
+tuple
+
+base¶
+
+Alias for field number 1
+
+cls¶
+
+Alias for field number 0
+
+extend_by_non_growth_group¶
+
+Alias for field number 3
+
+var¶
+
+Alias for field number 2
+
+classsage.rings.asymptotic.growth_group.GrowthGroupFactory[source]¶
+
+Bases:
+UniqueFactory
+
+A factory creating asymptotic growth groups.
+
+INPUT:
+
+specification
+– string
+
+keyword arguments are passed on to the growth group
+constructor.
+If the keyword
+ignore_variables
+is not specified, then
+
+ignore_variables=('e',)
+(to ignore
+e
+as a variable name)
+is used.
+
+OUTPUT: an asymptotic growth group
+
+Note
+
+An instance of this factory is available as
+GrowthGroup
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:GrowthGroup('x^ZZ')Growth Group x^ZZsage:GrowthGroup('log(x)^QQ')Growth Group log(x)^QQ
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>GrowthGroup('x^ZZ')Growth Group x^ZZ>>>GrowthGroup('log(x)^QQ')Growth Group log(x)^QQ
+
+This factory can also be used to construct Cartesian products
+of growth groups:
+
+Sage
+
+sage:GrowthGroup('x^ZZ * y^ZZ')Growth Group x^ZZ * y^ZZsage:GrowthGroup('x^ZZ * log(x)^ZZ')Growth Group x^ZZ * log(x)^ZZsage:GrowthGroup('x^ZZ * log(x)^ZZ * y^QQ')Growth Group x^ZZ * log(x)^ZZ * y^QQsage:GrowthGroup('(QQ_+)^x * x^ZZ * y^QQ * (QQ_+)^z')Growth Group QQ^x * x^ZZ * y^QQ * QQ^zsage:GrowthGroup('QQ^x * x^ZZ * y^QQ * QQ^z')Growth Group QQ^x * x^ZZ * Signs^x * y^QQ * QQ^z * Signs^zsage:GrowthGroup('exp(x)^ZZ * x^ZZ')Growth Group exp(x)^ZZ * x^ZZsage:GrowthGroup('(e^x)^ZZ * x^ZZ')Growth Group (e^x)^ZZ * x^ZZ
+
+Python
+
+>>>fromsage.allimport*>>>GrowthGroup('x^ZZ * y^ZZ')Growth Group x^ZZ * y^ZZ>>>GrowthGroup('x^ZZ * log(x)^ZZ')Growth Group x^ZZ * log(x)^ZZ>>>GrowthGroup('x^ZZ * log(x)^ZZ * y^QQ')Growth Group x^ZZ * log(x)^ZZ * y^QQ>>>GrowthGroup('(QQ_+)^x * x^ZZ * y^QQ * (QQ_+)^z')Growth Group QQ^x * x^ZZ * y^QQ * QQ^z>>>GrowthGroup('QQ^x * x^ZZ * y^QQ * QQ^z')Growth Group QQ^x * x^ZZ * Signs^x * y^QQ * QQ^z * Signs^z>>>GrowthGroup('exp(x)^ZZ * x^ZZ')Growth Group exp(x)^ZZ * x^ZZ>>>GrowthGroup('(e^x)^ZZ * x^ZZ')Growth Group (e^x)^ZZ * x^ZZ
+
+Sage
+
+sage:GrowthGroup('QQ^n * n^ZZ')Growth Group QQ^n * n^ZZ * Signs^nsage:GrowthGroup('(QQ_+)^n * n^ZZ * UU^n')Growth Group QQ^n * n^ZZ * UU^nsage:GrowthGroup('(QQ_+)^n * n^ZZ')Growth Group QQ^n * n^ZZ
+
+Python
+
+>>>fromsage.allimport*>>>GrowthGroup('QQ^n * n^ZZ')Growth Group QQ^n * n^ZZ * Signs^n>>>GrowthGroup('(QQ_+)^n * n^ZZ * UU^n')Growth Group QQ^n * n^ZZ * UU^n>>>GrowthGroup('(QQ_+)^n * n^ZZ')Growth Group QQ^n * n^ZZ
+
+Sage
+
+sage:GrowthGroup('n^(ZZ)')Growth Group n^ZZsage:GrowthGroup('n^(ZZ[I])')Growth Group n^ZZ * n^(ZZ*I)sage:GrowthGroup('n^(I*ZZ)')Growth Group n^(ZZ*I)sage:GrowthGroup('n^(ZZ*I)')Growth Group n^(ZZ*I)
+
+Python
+
+>>>fromsage.allimport*>>>GrowthGroup('n^(ZZ)')Growth Group n^ZZ>>>GrowthGroup('n^(ZZ[I])')Growth Group n^ZZ * n^(ZZ*I)>>>GrowthGroup('n^(I*ZZ)')Growth Group n^(ZZ*I)>>>GrowthGroup('n^(ZZ*I)')Growth Group n^(ZZ*I)
+
+create_key_and_extra_args(specification, **kwds)[source]¶
+
+Given the arguments and keyword, create a key that uniquely
+determines this object.
+
+create_object(version, factors, **kwds)[source]¶
+
+Create an object from the given arguments.
+
+classsage.rings.asymptotic.growth_group.MonomialGrowthElement(parent, raw_element)[source]¶
+
+Bases:
+GenericGrowthElement
+
+An implementation of monomial growth elements.
+
+INPUT:
+
+parent
+– a
+MonomialGrowthGroup
+
+raw_element
+– an element from the base ring of the parent
+
+This
+raw_element
+is the exponent of the created monomial
+growth element.
+
+A monomial growth element represents a term of the type
+\(\operatorname{variable}^{\operatorname{exponent}}\). The multiplication
+corresponds to the addition of the exponents.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportMonomialGrowthGroupsage:P=MonomialGrowthGroup(ZZ,'x')sage:e1=P(1);e11sage:e2=P(raw_element=2);e2x^2sage:e1==e2Falsesage:P.le(e1,e2)Truesage:P.le(e1,P.gen())andP.le(P.gen(),e2)True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportMonomialGrowthGroup>>>P=MonomialGrowthGroup(ZZ,'x')>>>e1=P(Integer(1));e11>>>e2=P(raw_element=Integer(2));e2x^2>>>e1==e2False>>>P.le(e1,e2)True>>>P.le(e1,P.gen())andP.le(P.gen(),e2)True
+
+propertyexponent¶
+
+The exponent of this growth element.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:P=GrowthGroup('x^ZZ')sage:P(x^42).exponent42
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>P=GrowthGroup('x^ZZ')>>>P(x**Integer(42)).exponent42
+
+classsage.rings.asymptotic.growth_group.MonomialGrowthGroup(base, var, category)[source]¶
+
+Bases:
+GenericGrowthGroup
+
+A growth group dealing with powers of a fixed object/symbol.
+
+The elements
+MonomialGrowthElement
+of this group represent powers
+of a fixed base; the group law is the multiplication, which corresponds
+to the addition of the exponents of the monomials.
+
+INPUT:
+
+base
+– one of SageMath’s parents, out of which the elements
+get their data (
+raw_element
+)
+
+As monomials are represented by this group, the elements in
+
+base
+are the exponents of these monomials.
+
+var
+– an object
+
+The string representation of
+var
+acts as a base of the
+monomials represented by this group.
+
+category
+– (default:
+None
+) the category of the newly
+created growth group. It has to be a subcategory of
+JoinofCategoryofgroupsandCategoryofposets
+. This is also the
+default category if
+None
+is specified.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportMonomialGrowthGroupsage:P=MonomialGrowthGroup(ZZ,'x');PGrowth Group x^ZZsage:MonomialGrowthGroup(ZZ,log(SR.var('y')))Growth Group log(y)^ZZ
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportMonomialGrowthGroup>>>P=MonomialGrowthGroup(ZZ,'x');PGrowth Group x^ZZ>>>MonomialGrowthGroup(ZZ,log(SR.var('y')))Growth Group log(y)^ZZ
+
+See also
+
+GenericGrowthGroup
+
+AdditiveMagmas[source]¶
+
+alias of
+AdditiveMagmas
+
+Element[source]¶
+
+alias of
+MonomialGrowthElement
+
+Magmas[source]¶
+
+alias of
+Magmas
+
+Posets[source]¶
+
+alias of
+Posets
+
+Sets[source]¶
+
+alias of
+Sets
+
+construction()[source]¶
+
+Return the construction of this growth group.
+
+OUTPUT:
+
+A pair whose first entry is a
+
+monomialconstructionfunctor
+
+and its second entry the base.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:GrowthGroup('x^ZZ').construction()(MonomialGrowthGroup[x], Integer Ring)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>GrowthGroup('x^ZZ').construction()(MonomialGrowthGroup[x], Integer Ring)
+
+classmethodfactory(base, var, extend_by_non_growth_group=False, return_factors=False, **kwds)[source]¶
+
+Create a monomial growth group.
+
+INPUT:
+
+base
+,
+var
+, keywords – use in the initialization of the
+exponential growth group; see
+MonomialGrowthGroup
+
+for details.
+
+extend_by_non_growth_group
+– boolean (default:
+False
+); if
+set, then the growth group consists of two parts, one part dealing
+with the absolute values of the bases and one for their arguments.
+
+return_factors
+– boolean (default:
+False
+); if set,
+then a tuple of the (cartesian) factors of this growth group
+is returned
+
+OUTPUT: a growth group or tuple of growth groups
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportMonomialGrowthGroupsage:fromsage.groups.misc_gps.imaginary_groupsimportImaginaryGroupsage:MonomialGrowthGroup.factory(ZZ,'n')Growth Group n^ZZsage:MonomialGrowthGroup.factory(ImaginaryGroup(ZZ),'n')Growth Group n^(ZZ*I)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportMonomialGrowthGroup>>>fromsage.groups.misc_gps.imaginary_groupsimportImaginaryGroup>>>MonomialGrowthGroup.factory(ZZ,'n')Growth Group n^ZZ>>>MonomialGrowthGroup.factory(ImaginaryGroup(ZZ),'n')Growth Group n^(ZZ*I)
+
+gens_logarithmic()[source]¶
+
+Return a tuple containing logarithmic generators of this growth
+group.
+
+OUTPUT: a tuple containing elements of this growth group
+
+Note
+
+A generator is called logarithmic generator if the variable
+of the underlying growth group is the logarithm of a valid
+identifier. For
+example,
+x^ZZ
+has no logarithmic generator,
+while
+log(x)^ZZ
+has
+log(x)
+as
+logarithmic generator.
+
+gens_monomial()[source]¶
+
+Return a tuple containing monomial generators of this growth
+group.
+
+OUTPUT: a tuple containing elements of this growth group
+
+Note
+
+A generator is called monomial generator if the variable
+of the underlying growth group is a valid identifier. For
+example,
+x^ZZ
+has
+x
+as a monomial generator,
+while
+log(x)^ZZ
+or
+icecream(x)^ZZ
+do not have
+monomial generators.
+
+non_growth_group()[source]¶
+
+Return a non-growth group
+(with an imaginary group as base)
+compatible with this monomial growth group.
+
+OUTPUT: a group group
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:GrowthGroup('n^ZZ').non_growth_group()Growth Group n^(ZZ*I)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>GrowthGroup('n^ZZ').non_growth_group()Growth Group n^(ZZ*I)
+
+classsage.rings.asymptotic.growth_group.MonomialGrowthGroupFunctor(var)[source]¶
+
+Bases:
+AbstractGrowthGroupFunctor
+
+A
+constructionfunctor
+
+for
+monomialgrowthgroups
+.
+
+INPUT:
+
+var
+– string or list of strings (or anything else
+
+Variable
+accepts)
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroup,MonomialGrowthGroupFunctorsage:GrowthGroup('z^QQ').construction()[0]MonomialGrowthGroup[z]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup,MonomialGrowthGroupFunctor>>>GrowthGroup('z^QQ').construction()[Integer(0)]MonomialGrowthGroup[z]
+
+See also
+
+Asymptotic Ring,
+
+AbstractGrowthGroupFunctor
+,
+
+ExponentialGrowthGroupFunctor
+,
+
+sage.rings.asymptotic.asymptotic_ring.AsymptoticRingFunctor
+,
+
+sage.categories.pushout.ConstructionFunctor
+.
+
+classsage.rings.asymptotic.growth_group.MonomialNonGrowthElement(parent, raw_element)[source]¶
+
+Bases:
+GenericNonGrowthElement
+,
+MonomialGrowthElement
+
+An element of
+MonomialNonGrowthGroup
+.
+
+classsage.rings.asymptotic.growth_group.MonomialNonGrowthGroup(base, var, category)[source]¶
+
+Bases:
+GenericNonGrowthGroup
+,
+MonomialGrowthGroup
+
+A growth group whose base is an
+
+imaginarygroup
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.misc_gps.imaginary_groupsimportImaginaryGroupsage:fromsage.rings.asymptotic.growth_groupimportMonomialNonGrowthGroupsage:J=MonomialNonGrowthGroup(ImaginaryGroup(ZZ),'n')sage:J.an_element()n^I
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.misc_gps.imaginary_groupsimportImaginaryGroup>>>fromsage.rings.asymptotic.growth_groupimportMonomialNonGrowthGroup>>>J=MonomialNonGrowthGroup(ImaginaryGroup(ZZ),'n')>>>J.an_element()n^I
+
+Element[source]¶
+
+alias of
+MonomialNonGrowthElement
+
+construction()[source]¶
+
+Return the construction of this growth group.
+
+OUTPUT:
+
+A pair whose first entry is an
+
+MonomialNonGrowthGroupFunctor
+
+and its second entry the base.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportGrowthGroupsage:GrowthGroup('x^(QQ*I)').construction()(MonomialNonGrowthGroup[x], Imaginary Group over Rational Field)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportGrowthGroup>>>GrowthGroup('x^(QQ*I)').construction()(MonomialNonGrowthGroup[x], Imaginary Group over Rational Field)
+
+classsage.rings.asymptotic.growth_group.MonomialNonGrowthGroupFunctor(var)[source]¶
+
+Bases:
+MonomialGrowthGroupFunctor
+
+A
+constructionfunctor
+
+for
+MonomialNonGrowthGroup
+.
+
+classsage.rings.asymptotic.growth_group.PartialConversionElement(growth_group, raw_element)[source]¶
+
+Bases:
+SageObject
+
+A not converted element of a growth group.
+
+INPUT:
+
+growth_group
+– a group group
+
+raw_element
+– an object
+
+A
+PartialConversionElement
+is an element
+growth_group(raw_element)
+
+which usually appears in conjunction with
+PartialConversionValueError
+.
+In this case, it was to possible to create that element, although
+the conversion went partially well in the sense that a
+raw_element
+
+(e.g. an exponent for
+MonomialGrowthElement
+or a base for
+
+ExponentialGrowthElement
+) could be extracted.
+
+Its main purpose is to carry data used during the creation of
+elements of
+
+cartesianproductsofgrowthgroups
+.
+
+is_compatible(other)[source]¶
+
+Wrapper to
+GenericGrowthGroup.is_compatible()
+.
+
+split()[source]¶
+
+Split the contained
+raw_element
+according to the growth group’s
+
+GrowthGroup._split_raw_element_()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportExponentialGrowthGroup,PartialConversionValueErrorsage:E=ExponentialGrowthGroup(ZZ,'x')sage:try:....:E((-2)^x)....:exceptPartialConversionValueErrorase:....:e.element.split()(2^x, element with parameter -1 (<class 'int'>) in Growth Group ZZ^x)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportExponentialGrowthGroup,PartialConversionValueError>>>E=ExponentialGrowthGroup(ZZ,'x')>>>try:...E((-Integer(2))**x)...exceptPartialConversionValueErrorase:...e.element.split()(2^x, element with parameter -1 (<class 'int'>) in Growth Group ZZ^x)
+
+exceptionsage.rings.asymptotic.growth_group.PartialConversionValueError(element, *args, **kwds)[source]¶
+
+Bases:
+ValueError
+
+A special ValueError
+which is raised when (partial) conversion fails.
+
+INPUT:
+
+element
+– a
+PartialConversionElement
+
+The remaining argument passed on to
+ValueError.
+
+classsage.rings.asymptotic.growth_group.Variable(var, repr=None, latex_name=None, ignore=None)[source]¶
+
+Bases:
+CachedRepresentation
+,
+SageObject
+
+A class managing the variable of a growth group.
+
+INPUT:
+
+var
+– an object whose representation string is used as the
+variable. It has to be a valid Python identifier.
+var
+can
+also be a tuple (or other iterable) of such objects.
+
+repr
+– (default:
+None
+) if specified, then this string
+will be displayed instead of
+var
+. Use this to get
+e.g.
+log(x)^ZZ
+:
+var
+is then used to specify the variable \(x\).
+
+latex_name
+– (default:
+None
+) if specified, then this string
+will be used as LaTeX-representation of
+var
+
+ignore
+– (default:
+None
+) a tuple (or other iterable)
+of strings which are not variables
+
+staticextract_variable_names(s)[source]¶
+
+Determine the name of the variable for the given string.
+
+INPUT:
+
+s
+– string
+
+OUTPUT: a tuple of strings
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportVariablesage:Variable.extract_variable_names('')()sage:Variable.extract_variable_names('x')('x',)sage:Variable.extract_variable_names('exp(x)')('x',)sage:Variable.extract_variable_names('sin(cos(ln(x)))')('x',)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportVariable>>>Variable.extract_variable_names('')()>>>Variable.extract_variable_names('x')('x',)>>>Variable.extract_variable_names('exp(x)')('x',)>>>Variable.extract_variable_names('sin(cos(ln(x)))')('x',)
+
+Sage
+
+sage:Variable.extract_variable_names('log(77w)')('w',)sage:Variable.extract_variable_names('log(x')Traceback (most recent call last):...TypeError: Bad function call: log(x !!!sage:Variable.extract_variable_names('x)')Traceback (most recent call last):...TypeError: Malformed expression: x) !!!sage:Variable.extract_variable_names('log)x(')Traceback (most recent call last):...TypeError: Malformed expression: log) !!! x(sage:Variable.extract_variable_names('log(x)+y')('x', 'y')sage:Variable.extract_variable_names('icecream(summer)')('summer',)
+
+Python
+
+>>>fromsage.allimport*>>>Variable.extract_variable_names('log(77w)')('w',)>>>Variable.extract_variable_names('log(x')Traceback (most recent call last):...TypeError: Bad function call: log(x !!!>>>Variable.extract_variable_names('x)')Traceback (most recent call last):...TypeError: Malformed expression: x) !!!>>>Variable.extract_variable_names('log)x(')Traceback (most recent call last):...TypeError: Malformed expression: log) !!! x(>>>Variable.extract_variable_names('log(x)+y')('x', 'y')>>>Variable.extract_variable_names('icecream(summer)')('summer',)
+
+Sage
+
+sage:Variable.extract_variable_names('a + b')('a', 'b')sage:Variable.extract_variable_names('a+b')('a', 'b')sage:Variable.extract_variable_names('a +b')('a', 'b')sage:Variable.extract_variable_names('+a')('a',)sage:Variable.extract_variable_names('a+')Traceback (most recent call last):...TypeError: Malformed expression: a+ !!!sage:Variable.extract_variable_names('b!')('b',)sage:Variable.extract_variable_names('-a')('a',)sage:Variable.extract_variable_names('a*b')('a', 'b')sage:Variable.extract_variable_names('2^q')('q',)sage:Variable.extract_variable_names('77')()
+
+Python
+
+>>>fromsage.allimport*>>>Variable.extract_variable_names('a + b')('a', 'b')>>>Variable.extract_variable_names('a+b')('a', 'b')>>>Variable.extract_variable_names('a +b')('a', 'b')>>>Variable.extract_variable_names('+a')('a',)>>>Variable.extract_variable_names('a+')Traceback (most recent call last):...TypeError: Malformed expression: a+ !!!>>>Variable.extract_variable_names('b!')('b',)>>>Variable.extract_variable_names('-a')('a',)>>>Variable.extract_variable_names('a*b')('a', 'b')>>>Variable.extract_variable_names('2^q')('q',)>>>Variable.extract_variable_names('77')()
+
+Sage
+
+sage:Variable.extract_variable_names('a + (b + c) + d')('a', 'b', 'c', 'd')
+
+Python
+
+>>>fromsage.allimport*>>>Variable.extract_variable_names('a + (b + c) + d')('a', 'b', 'c', 'd')
+
+is_monomial()[source]¶
+
+Return whether this is a monomial variable.
+
+OUTPUT: boolean
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportVariablesage:Variable('x').is_monomial()Truesage:Variable('log(x)').is_monomial()False
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportVariable>>>Variable('x').is_monomial()True>>>Variable('log(x)').is_monomial()False
+
+variable_names()[source]¶
+
+Return the names of the variables.
+
+OUTPUT: a tuple of strings
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.asymptotic.growth_groupimportVariablesage:Variable('x').variable_names()('x',)sage:Variable('log(x)').variable_names()('x',)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.asymptotic.growth_groupimportVariable>>>Variable('x').variable_names()('x',)>>>Variable('log(x)').variable_names()('x',)

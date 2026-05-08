@@ -1,0 +1,1613 @@
+Cached Functions and Methods¶
+
+EXAMPLES:
+
+By Issue #11115, cached functions and methods are now also
+available in Cython code. The following examples cover various ways
+of usage.
+
+Python functions:
+
+Sage
+
+sage:@cached_function....:deftest_pfunc(x):....:'''....: Some documentation....: '''....:return-xsage:test_pfunc(5)istest_pfunc(5)True
+
+Python
+
+>>>fromsage.allimport*>>>@cached_function...deftest_pfunc(x):...'''... Some documentation... '''...return-x>>>test_pfunc(Integer(5))istest_pfunc(Integer(5))True
+
+In some cases, one would only want to keep the result in cache as long
+as there is any other reference to the result. By Issue #12215, this is
+enabled for
+UniqueRepresentation
+,
+which is used to create unique parents: If an algebraic structure, such
+as a finite field, is only temporarily used, then it will not stay in
+cache forever. That behaviour is implemented using
+weak_cached_function
+,
+that behaves the same as
+cached_function
+, except that it uses a
+
+CachedWeakValueDictionary
+for storing the results.
+
+Cython cdef functions do not allow arbitrary decorators.
+However, one can wrap a Cython function and turn it into
+a cached function, by Issue #11115. We need to provide
+the name that the wrapped method or function should have,
+since otherwise the name of the original function would
+be used:
+
+Sage
+
+sage:# needs sage.misc.cythonsage:cython('''cpdef test_funct(x): return -x''')sage:wrapped_funct=cached_function(test_funct,name='wrapped_funct')sage:wrapped_functCached version of <cyfunction test_funct at ...>sage:wrapped_funct.__name__'wrapped_funct'sage:wrapped_funct(5)-5sage:wrapped_funct(5)iswrapped_funct(5)True
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.misc.cython>>>cython('''cpdef test_funct(x): return -x''')>>>wrapped_funct=cached_function(test_funct,name='wrapped_funct')>>>wrapped_functCached version of <cyfunction test_funct at ...>>>>wrapped_funct.__name__'wrapped_funct'>>>wrapped_funct(Integer(5))-5>>>wrapped_funct(Integer(5))iswrapped_funct(Integer(5))True
+
+We can proceed similarly for cached methods of Cython classes,
+provided that they allow attribute assignment or have a public
+attribute
+_cached_methods
+of type
+<dict>
+. Since
+Issue #11115, this is the case for all classes inheriting from
+
+Parent
+. See below for a more explicit
+example. By Issue #12951, cached methods of extension classes can
+be defined by simply using the decorator. However, an indirect
+approach is still needed for cpdef methods:
+
+Sage
+
+sage:# needs sage.misc.cythonsage:cython_code=['cpdef test_meth(self, x):',....:' "some doc for a wrapped cython method"',....:' return -x',....:'from sage.misc.cachefunc import cached_method',....:'from sage.structure.parent cimport Parent',....:'cdef class MyClass(Parent):',....:' @cached_method',....:' def direct_method(self, x):',....:' "Some doc for direct method"',....:' return 2*x',....:' wrapped_method = cached_method(test_meth,name="wrapped_method")']sage:cython(os.linesep.join(cython_code))sage:O=MyClass()sage:O.direct_methodCached version of <cyfunction MyClass.direct_method at ...>sage:O.wrapped_methodCached version of <cyfunction test_meth at ...>sage:O.wrapped_method.__name__'wrapped_method'sage:O.wrapped_method(5)-5sage:O.wrapped_method(5)isO.wrapped_method(5)Truesage:O.direct_method(5)10sage:O.direct_method(5)isO.direct_method(5)True
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.misc.cython>>>cython_code=['cpdef test_meth(self, x):',...' "some doc for a wrapped cython method"',...' return -x',...'from sage.misc.cachefunc import cached_method',...'from sage.structure.parent cimport Parent',...'cdef class MyClass(Parent):',...' @cached_method',...' def direct_method(self, x):',...' "Some doc for direct method"',...' return 2*x',...' wrapped_method = cached_method(test_meth,name="wrapped_method")']>>>cython(os.linesep.join(cython_code))>>>O=MyClass()>>>O.direct_methodCached version of <cyfunction MyClass.direct_method at ...>>>>O.wrapped_methodCached version of <cyfunction test_meth at ...>>>>O.wrapped_method.__name__'wrapped_method'>>>O.wrapped_method(Integer(5))-5>>>O.wrapped_method(Integer(5))isO.wrapped_method(Integer(5))True>>>O.direct_method(Integer(5))10>>>O.direct_method(Integer(5))isO.direct_method(Integer(5))True
+
+By Issue #11115, even if a parent does not allow attribute
+assignment, it can inherit a cached method from the parent class of a
+category (previously, the cache would have been broken):
+
+Sage
+
+sage:cython_code=["from sage.misc.cachefunc import cached_method",....:"from sage.misc.cachefunc import cached_in_parent_method",....:"from sage.categories.category import Category",....:"from sage.categories.objects import Objects",....:"class MyCategory(Category):",....:" @cached_method",....:" def super_categories(self):",....:" return [Objects()]",....:" class ElementMethods:",....:" @cached_method",....:" def element_cache_test(self):",....:" return -self",....:" @cached_in_parent_method",....:" def element_via_parent_test(self):",....:" return -self",....:" class ParentMethods:",....:" @cached_method",....:" def one(self):",....:" return self.element_class(self,1)",....:" @cached_method",....:" def invert(self, x):",....:" return -x"]sage:cython('\n'.join(cython_code))# needs sage.misc.cythonsage:C=MyCategory()# needs sage.misc.cython
+
+Python
+
+>>>fromsage.allimport*>>>cython_code=["from sage.misc.cachefunc import cached_method",..."from sage.misc.cachefunc import cached_in_parent_method",..."from sage.categories.category import Category",..."from sage.categories.objects import Objects",..."class MyCategory(Category):",..." @cached_method",..." def super_categories(self):",..." return [Objects()]",..." class ElementMethods:",..." @cached_method",..." def element_cache_test(self):",..." return -self",..." @cached_in_parent_method",..." def element_via_parent_test(self):",..." return -self",..." class ParentMethods:",..." @cached_method",..." def one(self):",..." return self.element_class(self,1)",..." @cached_method",..." def invert(self, x):",..." return -x"]>>>cython('\n'.join(cython_code))# needs sage.misc.cython>>>C=MyCategory()# needs sage.misc.cython
+
+In order to keep the memory footprint of elements small, it was
+decided to not support the same freedom of using cached methods
+for elements: If an instance of a class derived from
+
+Element
+does not allow attribute
+assignment, then a cached method inherited from the category of
+its parent will break, as in the class
+MyBrokenElement
+below.
+
+However, there is a class
+ElementWithCachedMethod
+
+that has generally a slower attribute access, but fully supports
+cached methods. We remark, however, that cached methods are
+much faster if attribute access works. So, we expect that
+
+ElementWithCachedMethod
+will
+hardly be used.
+
+Sage
+
+sage:# needs sage.misc.cythonsage:cython_code=["from sage.structure.element cimport Element, ElementWithCachedMethod","from cpython.object cimport PyObject_RichCompare",....:"cdef class MyBrokenElement(Element):",....:" cdef public object x",....:" def __init__(self, P, x):",....:" self.x=x",....:" Element.__init__(self,P)",....:" def __neg__(self):",....:" return MyBrokenElement(self.parent(),-self.x)",....:" def _repr_(self):",....:" return '<%s>'%self.x",....:" def __hash__(self):",....:" return hash(self.x)",....:" cpdef _richcmp_(left, right, int op):",....:" return PyObject_RichCompare(left.x, right.x, op)",....:" def raw_test(self):",....:" return -self",....:"cdef class MyElement(ElementWithCachedMethod):",....:" cdef public object x",....:" def __init__(self, P, x):",....:" self.x=x",....:" ElementWithCachedMethod.__init__(self,P)",....:" def __neg__(self):",....:" return MyElement(self.parent(),-self.x)",....:" def _repr_(self):",....:" return '<%s>'%self.x",....:" def __hash__(self):",....:" return hash(self.x)",....:" cpdef _richcmp_(left, right, int op):",....:" return PyObject_RichCompare(left.x, right.x, op)",....:" def raw_test(self):",....:" return -self",....:"from sage.structure.parent cimport Parent",....:"cdef class MyParent(Parent):",....:" Element = MyElement"]sage:cython('\n'.join(cython_code))sage:P=MyParent(category=C)sage:ebroken=MyBrokenElement(P,5)sage:e=MyElement(P,5)
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.misc.cython>>>cython_code=["from sage.structure.element cimport Element, ElementWithCachedMethod","from cpython.object cimport PyObject_RichCompare",..."cdef class MyBrokenElement(Element):",..." cdef public object x",..." def __init__(self, P, x):",..." self.x=x",..." Element.__init__(self,P)",..." def __neg__(self):",..." return MyBrokenElement(self.parent(),-self.x)",..." def _repr_(self):",..." return '<%s>'%self.x",..." def __hash__(self):",..." return hash(self.x)",..." cpdef _richcmp_(left, right, int op):",..." return PyObject_RichCompare(left.x, right.x, op)",..." def raw_test(self):",..." return -self",..."cdef class MyElement(ElementWithCachedMethod):",..." cdef public object x",..." def __init__(self, P, x):",..." self.x=x",..." ElementWithCachedMethod.__init__(self,P)",..." def __neg__(self):",..." return MyElement(self.parent(),-self.x)",..." def _repr_(self):",..." return '<%s>'%self.x",..." def __hash__(self):",..." return hash(self.x)",..." cpdef _richcmp_(left, right, int op):",..." return PyObject_RichCompare(left.x, right.x, op)",..." def raw_test(self):",..." return -self",..."from sage.structure.parent cimport Parent",..."cdef class MyParent(Parent):",..." Element = MyElement"]>>>cython('\n'.join(cython_code))>>>P=MyParent(category=C)>>>ebroken=MyBrokenElement(P,Integer(5))>>>e=MyElement(P,Integer(5))
+
+The cached methods inherited by the parent works:
+
+Sage
+
+sage:# needs sage.misc.cythonsage:P.one()<1>sage:P.one()isP.one()Truesage:P.invert(e)<-5>sage:P.invert(e)isP.invert(e)True
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.misc.cython>>>P.one()<1>>>>P.one()isP.one()True>>>P.invert(e)<-5>>>>P.invert(e)isP.invert(e)True
+
+The cached methods inherited by
+MyElement
+works:
+
+Sage
+
+sage:# needs sage.misc.cythonsage:e.element_cache_test()<-5>sage:e.element_cache_test()ise.element_cache_test()Truesage:e.element_via_parent_test()<-5>sage:e.element_via_parent_test()ise.element_via_parent_test()True
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.misc.cython>>>e.element_cache_test()<-5>>>>e.element_cache_test()ise.element_cache_test()True>>>e.element_via_parent_test()<-5>>>>e.element_via_parent_test()ise.element_via_parent_test()True
+
+The other element class can only inherit a
+cached_in_parent_method
+, since
+the cache is stored in the parent. In fact, equal elements share the cache,
+even if they are of different types:
+
+Sage
+
+sage:e==ebroken# needs sage.misc.cythonTruesage:type(e)==type(ebroken)# needs sage.misc.cythonFalsesage:ebroken.element_via_parent_test()ise.element_via_parent_test()# needs sage.misc.cythonTrue
+
+Python
+
+>>>fromsage.allimport*>>>e==ebroken# needs sage.misc.cythonTrue>>>type(e)==type(ebroken)# needs sage.misc.cythonFalse>>>ebroken.element_via_parent_test()ise.element_via_parent_test()# needs sage.misc.cythonTrue
+
+However, the cache of the other inherited method breaks, although the method
+as such works:
+
+Sage
+
+sage:ebroken.element_cache_test()# needs sage.misc.cython<-5>sage:ebroken.element_cache_test()isebroken.element_cache_test()# needs sage.misc.cythonFalse
+
+Python
+
+>>>fromsage.allimport*>>>ebroken.element_cache_test()# needs sage.misc.cython<-5>>>>ebroken.element_cache_test()isebroken.element_cache_test()# needs sage.misc.cythonFalse
+
+The cache can be emptied:
+
+Sage
+
+sage:# needs sage.misc.cythonsage:a=test_pfunc(5)sage:test_pfunc.clear_cache()sage:aistest_pfunc(5)Falsesage:a=P.one()sage:P.one.clear_cache()sage:aisP.one()False
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.misc.cython>>>a=test_pfunc(Integer(5))>>>test_pfunc.clear_cache()>>>aistest_pfunc(Integer(5))False>>>a=P.one()>>>P.one.clear_cache()>>>aisP.one()False
+
+Since
+e
+and
+ebroken
+share the cache, when we empty it for one element
+it is empty for the other as well:
+
+Sage
+
+sage:b=ebroken.element_via_parent_test()# needs sage.misc.cythonsage:e.element_via_parent_test.clear_cache()# needs sage.misc.cythonsage:bisebroken.element_via_parent_test()# needs sage.misc.cythonFalse
+
+Python
+
+>>>fromsage.allimport*>>>b=ebroken.element_via_parent_test()# needs sage.misc.cython>>>e.element_via_parent_test.clear_cache()# needs sage.misc.cython>>>bisebroken.element_via_parent_test()# needs sage.misc.cythonFalse
+
+Introspection works:
+
+Sage
+
+sage:# needs sage.misc.cythonsage:fromsage.misc.edit_moduleimportfile_and_linesage:fromsage.misc.sageinspectimportsage_getdoc,sage_getfile,sage_getsourcesage:print(sage_getdoc(test_pfunc)) Some documentationsage:print(sage_getdoc(O.wrapped_method))some doc for a wrapped cython methodsage:print(sage_getdoc(O.direct_method))Some doc for direct methodsage:print(sage_getsource(O.wrapped_method))cpdef test_meth(self, x): "some doc for a wrapped cython method" return -xsage:print(sage_getsource(O.direct_method))@cached_methoddef direct_method(self, x): "Some doc for direct method" return 2*x
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.misc.cython>>>fromsage.misc.edit_moduleimportfile_and_line>>>fromsage.misc.sageinspectimportsage_getdoc,sage_getfile,sage_getsource>>>print(sage_getdoc(test_pfunc)) Some documentation>>>print(sage_getdoc(O.wrapped_method))some doc for a wrapped cython method<BLANKLINE>>>>print(sage_getdoc(O.direct_method))Some doc for direct method<BLANKLINE>>>>print(sage_getsource(O.wrapped_method))cpdef test_meth(self, x): "some doc for a wrapped cython method" return -x>>>print(sage_getsource(O.direct_method))@cached_methoddef direct_method(self, x): "Some doc for direct method" return 2*x
+
+It is a very common special case to cache a method that has no
+arguments. In that special case, the time needed to access the cache
+can be drastically reduced by using a special implementation. The
+cached method decorator automatically determines which implementation
+ought to be chosen. A typical example is
+
+sage.rings.polynomial.multi_polynomial_ideal.MPolynomialIdeal.gens()
+
+(no arguments) versus
+
+sage.rings.polynomial.multi_polynomial_ideal.MPolynomialIdeal.groebner_basis()
+
+(several arguments):
+
+Sage
+
+sage:P.<a,b,c,d>=QQ[]sage:I=P*[a,b]sage:I.gens()[a, b]sage:I.gens()isI.gens()Truesage:I.groebner_basis()# needs sage.libs.singular[a, b]sage:I.groebner_basis()isI.groebner_basis()# needs sage.libs.singularTruesage:type(I.gens)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>sage:type(I.groebner_basis)<class 'sage.misc.cachefunc.CachedMethodCaller'>
+
+Python
+
+>>>fromsage.allimport*>>>P=QQ['a, b, c, d'];(a,b,c,d,)=P._first_ngens(4)>>>I=P*[a,b]>>>I.gens()[a, b]>>>I.gens()isI.gens()True>>>I.groebner_basis()# needs sage.libs.singular[a, b]>>>I.groebner_basis()isI.groebner_basis()# needs sage.libs.singularTrue>>>type(I.gens)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>>>>type(I.groebner_basis)<class 'sage.misc.cachefunc.CachedMethodCaller'>
+
+By Issue #12951, the cached_method decorator is also supported on non-c(p)def
+methods of extension classes, as long as they either support attribute assignment
+or have a public attribute of type
+<dict>
+called
+_cached_methods
+. The
+latter is easy:
+
+Sage
+
+sage:# needs sage.misc.cythonsage:cython_code=[....:"from sage.misc.cachefunc import cached_method",....:"cdef class MyClass:",....:" cdef public dict _cached_methods",....:" @cached_method",....:" def f(self, a, b):",....:" return a*b"]sage:cython(os.linesep.join(cython_code))sage:P=MyClass()sage:P.f(2,3)6sage:P.f(2,3)isP.f(2,3)True
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.misc.cython>>>cython_code=[..."from sage.misc.cachefunc import cached_method",..."cdef class MyClass:",..." cdef public dict _cached_methods",..." @cached_method",..." def f(self, a, b):",..." return a*b"]>>>cython(os.linesep.join(cython_code))>>>P=MyClass()>>>P.f(Integer(2),Integer(3))6>>>P.f(Integer(2),Integer(3))isP.f(Integer(2),Integer(3))True
+
+Providing attribute access is a bit more tricky, since it is needed that
+an attribute inherited by the instance from its class can be overridden
+on the instance. That is why providing a
+__getattr__
+would not be
+enough in the following example:
+
+Sage
+
+sage:# needs sage.misc.cythonsage:cython_code=[....:"from sage.misc.cachefunc import cached_method",....:"cdef class MyOtherClass:",....:" cdef dict D",....:" def __init__(self):",....:" self.D = {}",....:" def __setattr__(self, n, v):",....:" self.D[n] = v",....:" def __getattribute__(self, n):",....:" try:",....:" return self.D[n]",....:" except KeyError:",....:" pass",....:" return getattr(type(self),n).__get__(self)",....:" @cached_method",....:" def f(self, a, b):",....:" return a+b"]sage:cython(os.linesep.join(cython_code))sage:Q=MyOtherClass()sage:Q.f(2,3)5sage:Q.f(2,3)isQ.f(2,3)True
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.misc.cython>>>cython_code=[..."from sage.misc.cachefunc import cached_method",..."cdef class MyOtherClass:",..." cdef dict D",..." def __init__(self):",..." self.D = {}",..." def __setattr__(self, n, v):",..." self.D[n] = v",..." def __getattribute__(self, n):",..." try:",..." return self.D[n]",..." except KeyError:",..." pass",..." return getattr(type(self),n).__get__(self)",..." @cached_method",..." def f(self, a, b):",..." return a+b"]>>>cython(os.linesep.join(cython_code))>>>Q=MyOtherClass()>>>Q.f(Integer(2),Integer(3))5>>>Q.f(Integer(2),Integer(3))isQ.f(Integer(2),Integer(3))True
+
+Note that supporting attribute access is somehow faster than the
+easier method:
+
+Sage
+
+sage:timeit("a = P.f(2,3)")# random # needs sage.misc.cython625 loops, best of 3: 1.3 µs per loopsage:timeit("a = Q.f(2,3)")# random # needs sage.misc.cython625 loops, best of 3: 931 ns per loop
+
+Python
+
+>>>fromsage.allimport*>>>timeit("a = P.f(2,3)")# random # needs sage.misc.cython625 loops, best of 3: 1.3 µs per loop>>>timeit("a = Q.f(2,3)")# random # needs sage.misc.cython625 loops, best of 3: 931 ns per loop
+
+Some immutable objects (such as \(p\)-adic numbers) cannot implement a
+reasonable hash function because their
+==
+operator has been
+modified to return
+True
+for objects which might behave differently
+in some computations:
+
+Sage
+
+sage:# needs sage.rings.padicssage:K.<a>=Qq(9)sage:b=a.add_bigoh(1)sage:c=a+3sage:ba + O(3)sage:ca + 3 + O(3^20)sage:b==cTruesage:b==aTruesage:c==aFalse
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.padics>>>K=Qq(Integer(9),names=('a',));(a,)=K._first_ngens(1)>>>b=a.add_bigoh(Integer(1))>>>c=a+Integer(3)>>>ba + O(3)>>>ca + 3 + O(3^20)>>>b==cTrue>>>b==aTrue>>>c==aFalse
+
+If such objects defined a non-trivial hash function, this would break
+caching in many places. However, such objects should still be usable
+in caches. This can be achieved by defining an appropriate method
+
+_cache_key
+:
+
+Sage
+
+sage:# needs sage.rings.padicssage:hash(b)Traceback (most recent call last):...TypeError: unhashable type: 'sage.rings.padics.qadic_flint_CR.qAdicCappedRelativeElement'sage:fromsage.misc.cachefuncimportcached_methodsage:@cached_method....:deff(x):returnx==asage:f(b)Truesage:f(c)# if b and c were hashable, this would return TrueFalsesage:b._cache_key()(..., ((0, 1),), 0, 1)sage:c._cache_key()(..., ((0, 1), (1,)), 0, 20)
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.padics>>>hash(b)Traceback (most recent call last):...TypeError: unhashable type: 'sage.rings.padics.qadic_flint_CR.qAdicCappedRelativeElement'>>>fromsage.misc.cachefuncimportcached_method>>>@cached_method...deff(x):returnx==a>>>f(b)True>>>f(c)# if b and c were hashable, this would return TrueFalse>>>b._cache_key()(..., ((0, 1),), 0, 1)>>>c._cache_key()(..., ((0, 1), (1,)), 0, 20)
+
+Note
+
+This attribute will only be accessed if the object itself
+is not hashable.
+
+An implementation must make sure that for elements
+a
+and
+b
+,
+if
+a!=b
+, then also
+a._cache_key()!=b._cache_key()
+.
+In practice this means that the
+_cache_key
+should always include
+the parent as its first argument:
+
+Sage
+
+sage:S.<a>=Qq(4)# needs sage.rings.padicssage:d=a.add_bigoh(1)# needs sage.rings.padicssage:b._cache_key()==d._cache_key()# this would be True if the parents were not includedFalse
+
+Python
+
+>>>fromsage.allimport*>>>S=Qq(Integer(4),names=('a',));(a,)=S._first_ngens(1)# needs sage.rings.padics>>>d=a.add_bigoh(Integer(1))# needs sage.rings.padics>>>b._cache_key()==d._cache_key()# this would be True if the parents were not includedFalse
+
+Note that shallow copy of mutable objects may behave unexpectedly:
+
+Sage
+
+sage:classFoo:....:@cached_method....:deff(self):....:returnself.xsage:fromcopyimportcopy,deepcopysage:a=Foo()sage:a.x=1sage:a.f()1sage:b=copy(a)sage:b.x=2sage:b.f()# incorrect!1sage:b.fisa.f# this is the problemTruesage:b=deepcopy(a)sage:b.x=2sage:b.f()# correct2sage:b.fisa.fFalse
+
+Python
+
+>>>fromsage.allimport*>>>classFoo:...@cached_method...deff(self):...returnself.x>>>fromcopyimportcopy,deepcopy>>>a=Foo()>>>a.x=Integer(1)>>>a.f()1>>>b=copy(a)>>>b.x=Integer(2)>>>b.f()# incorrect!1>>>b.fisa.f# this is the problemTrue>>>b=deepcopy(a)>>>b.x=Integer(2)>>>b.f()# correct2>>>b.fisa.fFalse
+
+AUTHORS:
+
+William Stein: initial version, (inspired by conversation with Justin Walker)
+
+Mike Hansen: added doctests and made it work with class methods
+
+Willem Jan Palenstijn: added
+CachedMethodCaller
+for binding cached methods to
+instances
+
+Tom Boothby: added
+DiskCachedFunction
+
+Simon King: improved performance, more doctests, cython version,
+
+CachedMethodCallerNoArgs
+, weak cached function, cached special methods
+
+Julian Rueth (2014-03-19, 2014-05-09, 2014-05-12): added
+key
+parameter, allow caching
+for unhashable elements, added
+do_pickle
+parameter
+
+Kwankyu Lee (2025-10): added
+is_pickled_with_cache
+method
+
+classsage.misc.cachefunc.CacheDict¶
+
+Bases:
+dict
+
+classsage.misc.cachefunc.CachedFunction[source]¶
+
+Bases:
+object
+
+Create a cached version of a function, which only recomputes
+values it hasn’t already computed. Synonyme:
+cached_function
+
+INPUT:
+
+f
+– a function
+
+name
+– (optional string) name that the cached version
+of
+f
+should be provided with
+
+key
+– (optional callable) takes the input and returns a
+key for the cache, typically one would use this to normalize input
+
+do_pickle
+– (optional boolean) whether or not the contents of the
+cache should be included when pickling this function; the default is not
+to include them.
+
+If
+f
+is a function, do either
+g=CachedFunction(f)
+
+or
+g=cached_function(f)
+to make a cached version of
+f
+,
+or put
+@cached_function
+right before the definition of
+f
+
+(i.e., use Python decorators):
+
+@cached_functiondef f(...): ....
+
+The inputs to the function must be hashable or they must define
+
+sage.structure.sage_object.SageObject._cache_key()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:@cached_function....:defmul(x,y=2):....:returnx*ysage:mul(3)6
+
+Python
+
+>>>fromsage.allimport*>>>@cached_function...defmul(x,y=Integer(2)):...returnx*y>>>mul(Integer(3))6
+
+We demonstrate that the result is cached, and that, moreover,
+the cache takes into account the various ways of providing
+default arguments:
+
+Sage
+
+sage:mul(3)ismul(3,2)Truesage:mul(3,y=2)ismul(3,2)True
+
+Python
+
+>>>fromsage.allimport*>>>mul(Integer(3))ismul(Integer(3),Integer(2))True>>>mul(Integer(3),y=Integer(2))ismul(Integer(3),Integer(2))True
+
+The user can clear the cache:
+
+Sage
+
+sage:a=mul(4)sage:mul.clear_cache()sage:aismul(4)False
+
+Python
+
+>>>fromsage.allimport*>>>a=mul(Integer(4))>>>mul.clear_cache()>>>aismul(Integer(4))False
+
+It is also possible to explicitly override the cache with
+a different value:
+
+Sage
+
+sage:mul.set_cache('foo',5)sage:mul(5,2)'foo'
+
+Python
+
+>>>fromsage.allimport*>>>mul.set_cache('foo',Integer(5))>>>mul(Integer(5),Integer(2))'foo'
+
+The parameter
+key
+can be used to ignore parameters for
+caching. In this example we ignore the parameter
+algorithm
+:
+
+Sage
+
+sage:@cached_function(key=lambdax,y,algorithm:(x,y))....:defmul(x,y,algorithm='default'):....:returnx*ysage:mul(1,1,algorithm='default')ismul(1,1,algorithm='algorithm')ismul(1,1)ismul(1,1,'default')True
+
+Python
+
+>>>fromsage.allimport*>>>@cached_function(key=lambdax,y,algorithm:(x,y))...defmul(x,y,algorithm='default'):...returnx*y>>>mul(Integer(1),Integer(1),algorithm='default')ismul(Integer(1),Integer(1),algorithm='algorithm')ismul(Integer(1),Integer(1))ismul(Integer(1),Integer(1),'default')True
+
+cache[source]¶
+
+cached(*args, **kwds)[source]¶
+
+Return the result from the cache if available. If the value is
+not cached, raise
+KeyError
+.
+
+EXAMPLES:
+
+Sage
+
+sage:@cached_function....:deff(x):....:returnxsage:f.cached(5)Traceback (most recent call last):...KeyError: ((5,), ())sage:f(5)5sage:f.cached(5)5
+
+Python
+
+>>>fromsage.allimport*>>>@cached_function...deff(x):...returnx>>>f.cached(Integer(5))Traceback (most recent call last):...KeyError: ((5,), ())>>>f(Integer(5))5>>>f.cached(Integer(5))5
+
+clear_cache()[source]¶
+
+Clear the cache dictionary.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.combinatsage:g=CachedFunction(number_of_partitions)sage:a=g(5)# needs sage.libs.flintsage:g.cache# needs sage.libs.flint{((5, 'default'), ()): 7}sage:g.clear_cache()sage:g.cache{}
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.combinat>>>g=CachedFunction(number_of_partitions)>>>a=g(Integer(5))# needs sage.libs.flint>>>g.cache# needs sage.libs.flint{((5, 'default'), ()): 7}>>>g.clear_cache()>>>g.cache{}
+
+f[source]¶
+
+get_key(*args, **kwds)[source]¶
+
+Return the key in the cache to be used when
+args
+
+and
+kwds
+are passed in as parameters.
+
+EXAMPLES:
+
+Sage
+
+sage:@cached_function....:deffoo(x):....:returnx^2sage:foo(2)4sage:foo.get_key(2)((2,), ())sage:foo.get_key(x=3)((3,), ())
+
+Python
+
+>>>fromsage.allimport*>>>@cached_function...deffoo(x):...returnx**Integer(2)>>>foo(Integer(2))4>>>foo.get_key(Integer(2))((2,), ())>>>foo.get_key(x=Integer(3))((3,), ())
+
+Examples for cached methods:
+
+Sage
+
+sage:classFoo:....:def__init__(self,x):....:self._x=x....:@cached_method....:deff(self,y,z=0):....:returnself._x*y+zsage:a=Foo(2)sage:z=a.f(37)sage:k=a.f.get_key(37);k((37, 0), ())sage:a.f.cache[k]iszTrue
+
+Python
+
+>>>fromsage.allimport*>>>classFoo:...def__init__(self,x):...self._x=x...@cached_method...deff(self,y,z=Integer(0)):...returnself._x*y+z>>>a=Foo(Integer(2))>>>z=a.f(Integer(37))>>>k=a.f.get_key(Integer(37));k((37, 0), ())>>>a.f.cache[k]iszTrue
+
+Note that the method does not test whether there are
+too many arguments, or wrong argument names:
+
+Sage
+
+sage:a.f.get_key(1,2,3,x=4,y=5,z=6)((1, 2, 3), (('x', 4), ('y', 5), ('z', 6)))
+
+Python
+
+>>>fromsage.allimport*>>>a.f.get_key(Integer(1),Integer(2),Integer(3),x=Integer(4),y=Integer(5),z=Integer(6))((1, 2, 3), (('x', 4), ('y', 5), ('z', 6)))
+
+It does, however, take into account the different
+ways of providing named arguments, possibly with a
+default value:
+
+Sage
+
+sage:a.f.get_key(5)((5, 0), ())sage:a.f.get_key(y=5)((5, 0), ())sage:a.f.get_key(5,0)((5, 0), ())sage:a.f.get_key(5,z=0)((5, 0), ())sage:a.f.get_key(y=5,z=0)((5, 0), ())
+
+Python
+
+>>>fromsage.allimport*>>>a.f.get_key(Integer(5))((5, 0), ())>>>a.f.get_key(y=Integer(5))((5, 0), ())>>>a.f.get_key(Integer(5),Integer(0))((5, 0), ())>>>a.f.get_key(Integer(5),z=Integer(0))((5, 0), ())>>>a.f.get_key(y=Integer(5),z=Integer(0))((5, 0), ())
+
+is_in_cache(*args, **kwds)[source]¶
+
+Check if the argument list is in the cache.
+
+EXAMPLES:
+
+Sage
+
+sage:classFoo:....:def__init__(self,x):....:self._x=x....:@cached_method....:deff(self,z,y=0):....:returnself._x*z+ysage:a=Foo(2)sage:a.f.is_in_cache(3)Falsesage:a.f(3)6sage:a.f.is_in_cache(3,y=0)True
+
+Python
+
+>>>fromsage.allimport*>>>classFoo:...def__init__(self,x):...self._x=x...@cached_method...deff(self,z,y=Integer(0)):...returnself._x*z+y>>>a=Foo(Integer(2))>>>a.f.is_in_cache(Integer(3))False>>>a.f(Integer(3))6>>>a.f.is_in_cache(Integer(3),y=Integer(0))True
+
+is_pickled_with_cache()[source]¶
+
+Return
+True
+if this cached function is pickled with the cache.
+
+EXAMPLES:
+
+Sage
+
+sage:@cached_function....:deff(x):....:returnx....:sage:f.is_pickled_with_cache()Falsesage:@cached_function(do_pickle=True)....:deff(x):....:returnx....:sage:f.is_pickled_with_cache()True
+
+Python
+
+>>>fromsage.allimport*>>>@cached_function...deff(x):...returnx....:>>>f.is_pickled_with_cache()False>>>@cached_function(do_pickle=True)...deff(x):...returnx....:>>>f.is_pickled_with_cache()True
+
+precompute(arglist, num_processes=1)[source]¶
+
+Cache values for a number of inputs. Do the computation
+in parallel, and only bother to compute values that we
+haven’t already cached.
+
+INPUT:
+
+arglist
+– list (or iterables) of arguments for which
+the method shall be precomputed
+
+num_processes
+– number of processes used by
+
+parallel()
+
+EXAMPLES:
+
+Sage
+
+sage:@cached_function....:defoddprime_factors(n):....:l=[pforp,einfactor(n)ifp!=2]....:returnlen(l)sage:oddprime_factors.precompute(range(1,100),4)sage:oddprime_factors.cache[(25,),()]1
+
+Python
+
+>>>fromsage.allimport*>>>@cached_function...defoddprime_factors(n):...l=[pforp,einfactor(n)ifp!=Integer(2)]...returnlen(l)>>>oddprime_factors.precompute(range(Integer(1),Integer(100)),Integer(4))>>>oddprime_factors.cache[(Integer(25),),()]1
+
+set_cache(value, *args, **kwds)[source]¶
+
+Set the value for those args and keyword args
+Mind the unintuitive syntax (value first).
+Any idea on how to improve that welcome!
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.combinat sage.libs.flintsage:g=CachedFunction(number_of_partitions)sage:a=g(5)sage:g.cache{((5, 'default'), ()): 7}sage:g.set_cache(17,5)sage:g.cache{((5, 'default'), ()): 17}sage:g(5)17
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.combinat sage.libs.flint>>>g=CachedFunction(number_of_partitions)>>>a=g(Integer(5))>>>g.cache{((5, 'default'), ()): 7}>>>g.set_cache(Integer(17),Integer(5))>>>g.cache{((5, 'default'), ()): 17}>>>g(Integer(5))17
+
+classsage.misc.cachefunc.CachedInParentMethod[source]¶
+
+Bases:
+CachedMethod
+
+A decorator that creates a cached version of an instance
+method of a class.
+
+In contrast to
+CachedMethod
+,
+the cache dictionary is an attribute of the parent of
+the instance to which the method belongs.
+
+ASSUMPTION:
+
+This way of caching works only if
+
+the instances have a parent, and
+
+the instances are hashable (they are part of the cache key) or they
+define
+sage.structure.sage_object.SageObject._cache_key()
+
+NOTE:
+
+For proper behavior, the method must be a pure function (no side effects).
+If this decorator is used on a method, it will have identical output on
+equal elements. This is since the element is part of the hash key.
+Arguments to the method must be hashable or define
+
+sage.structure.sage_object.SageObject._cache_key()
+. The instance it
+is assigned to must be hashable.
+
+Examples can be found at
+cachefunc
+.
+
+classsage.misc.cachefunc.CachedMethod[source]¶
+
+Bases:
+object
+
+A decorator that creates a cached version of an instance
+method of a class.
+
+Note
+
+For proper behavior, the method must be a pure function (no side
+effects). Arguments to the method must be hashable or transformed into
+something hashable using
+key
+or they must define
+
+sage.structure.sage_object.SageObject._cache_key()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:classFoo():....:@cached_method....:deff(self,t,x=2):....:print('computing')....:returnt**xsage:a=Foo()
+
+Python
+
+>>>fromsage.allimport*>>>classFoo():...@cached_method...deff(self,t,x=Integer(2)):...print('computing')...returnt**x>>>a=Foo()
+
+The example shows that the actual computation
+takes place only once, and that the result is
+identical for equivalent input:
+
+Sage
+
+sage:res=a.f(3,2);rescomputing9sage:a.f(t=3,x=2)isresTruesage:a.f(3)isresTrue
+
+Python
+
+>>>fromsage.allimport*>>>res=a.f(Integer(3),Integer(2));rescomputing9>>>a.f(t=Integer(3),x=Integer(2))isresTrue>>>a.f(Integer(3))isresTrue
+
+Note, however, that accessing the attribute directly will call
+__get__()
+,
+and returns a
+CachedMethodCaller
+or
+CachedMethodCallerNoArgs
+.
+
+Sage
+
+sage:P.<a,b,c,d>=QQ[]sage:I=P*[a,b]sage:type(I.__class__.gens)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>sage:type(I.__class__.__dict__["gens"])<class 'sage.misc.cachefunc.CachedMethod'>
+
+Python
+
+>>>fromsage.allimport*>>>P=QQ['a, b, c, d'];(a,b,c,d,)=P._first_ngens(4)>>>I=P*[a,b]>>>type(I.__class__.gens)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>>>>type(I.__class__.__dict__["gens"])<class 'sage.misc.cachefunc.CachedMethod'>
+
+The parameter
+key
+can be used to pass a function which creates a
+custom cache key for inputs. In the following example, this parameter is
+used to ignore the
+algorithm
+keyword for caching:
+
+Sage
+
+sage:classA():....:def_f_normalize(self,x,algorithm):returnx....:@cached_method(key=_f_normalize)....:deff(self,x,algorithm='default'):returnxsage:a=A()sage:a.f(1,algorithm='default')isa.f(1)isa.f(1,algorithm='algorithm')True
+
+Python
+
+>>>fromsage.allimport*>>>classA():...def_f_normalize(self,x,algorithm):returnx...@cached_method(key=_f_normalize)...deff(self,x,algorithm='default'):returnx>>>a=A()>>>a.f(Integer(1),algorithm='default')isa.f(Integer(1))isa.f(Integer(1),algorithm='algorithm')True
+
+The parameter
+do_pickle
+can be used to enable pickling of the cache.
+Usually the cache is not stored when pickling:
+
+Sage
+
+sage:classA():....:@cached_method....:deff(self,x):returnNonesage:import__main__sage:__main__.A=Asage:a=A()sage:a.f(1)sage:len(a.f.cache)1sage:b=loads(dumps(a))sage:len(b.f.cache)0
+
+Python
+
+>>>fromsage.allimport*>>>classA():...@cached_method...deff(self,x):returnNone>>>import__main__>>>__main__.A=A>>>a=A()>>>a.f(Integer(1))>>>len(a.f.cache)1>>>b=loads(dumps(a))>>>len(b.f.cache)0
+
+When
+do_pickle
+is set, the pickle contains the contents of the cache:
+
+Sage
+
+sage:classA():....:@cached_method(do_pickle=True)....:deff(self,x):returnNonesage:__main__.A=Asage:a=A()sage:a.f(1)sage:len(a.f.cache)1sage:b=loads(dumps(a))sage:len(b.f.cache)1
+
+Python
+
+>>>fromsage.allimport*>>>classA():...@cached_method(do_pickle=True)...deff(self,x):returnNone>>>__main__.A=A>>>a=A()>>>a.f(Integer(1))>>>len(a.f.cache)1>>>b=loads(dumps(a))>>>len(b.f.cache)1
+
+Cached methods cannot be copied like usual methods, see Issue #12603.
+Copying them can lead to very surprising results:
+
+Sage
+
+sage:classA:....:@cached_method....:deff(self):....:return1sage:classB:....:g=A.f....:deff(self):....:return2sage:b=B()sage:b.f()2sage:b.g()1sage:b.f()1
+
+Python
+
+>>>fromsage.allimport*>>>classA:...@cached_method...deff(self):...returnInteger(1)>>>classB:...g=A.f...deff(self):...returnInteger(2)>>>b=B()>>>b.f()2>>>b.g()1>>>b.f()1
+
+classsage.misc.cachefunc.CachedMethodCaller[source]¶
+
+Bases:
+CachedFunction
+
+Utility class that is used by
+CachedMethod
+to bind a
+cached method to an instance.
+
+Note
+
+Since Issue #11115, there is a special implementation
+
+CachedMethodCallerNoArgs
+for methods that do not take
+arguments.
+
+EXAMPLES:
+
+Sage
+
+sage:classA:....:@cached_method....:defbar(self,x):....:returnx^2sage:a=A()sage:a.barCached version of <function ...bar at 0x...>sage:type(a.bar)<class 'sage.misc.cachefunc.CachedMethodCaller'>sage:a.bar(2)isa.bar(x=2)True
+
+Python
+
+>>>fromsage.allimport*>>>classA:...@cached_method...defbar(self,x):...returnx**Integer(2)>>>a=A()>>>a.barCached version of <function ...bar at 0x...>>>>type(a.bar)<class 'sage.misc.cachefunc.CachedMethodCaller'>>>>a.bar(Integer(2))isa.bar(x=Integer(2))True
+
+cached(*args, **kwds)[source]¶
+
+Return the result from the cache if available. If the value is
+not cached, raise
+KeyError
+.
+
+EXAMPLES:
+
+Sage
+
+sage:classCachedMethodTest():....:@cached_method....:deff(self,x):....:returnxsage:o=CachedMethodTest()sage:CachedMethodTest.f.cached(o,5)Traceback (most recent call last):...KeyError: ((5,), ())sage:o.f.cached(5)Traceback (most recent call last):...KeyError: ((5,), ())sage:o.f(5)5sage:CachedMethodTest.f.cached(o,5)5sage:o.f.cached(5)5
+
+Python
+
+>>>fromsage.allimport*>>>classCachedMethodTest():...@cached_method...deff(self,x):...returnx>>>o=CachedMethodTest()>>>CachedMethodTest.f.cached(o,Integer(5))Traceback (most recent call last):...KeyError: ((5,), ())>>>o.f.cached(Integer(5))Traceback (most recent call last):...KeyError: ((5,), ())>>>o.f(Integer(5))5>>>CachedMethodTest.f.cached(o,Integer(5))5>>>o.f.cached(Integer(5))5
+
+precompute(arglist, num_processes=1)[source]¶
+
+Cache values for a number of inputs. Do the computation
+in parallel, and only bother to compute values that we
+haven’t already cached.
+
+INPUT:
+
+arglist
+– list (or iterables) of arguments for which
+the method shall be precomputed
+
+num_processes
+– number of processes used by
+
+parallel()
+
+EXAMPLES:
+
+Sage
+
+sage:classFoo():....:@cached_method....:deff(self,i):....:returni^2sage:foo=Foo()sage:foo.f(3)9sage:foo.f(1)1sage:foo.f.precompute(range(2),2)sage:foo.f.cache=={((0,),()):0,((1,),()):1,((3,),()):9}True
+
+Python
+
+>>>fromsage.allimport*>>>classFoo():...@cached_method...deff(self,i):...returni**Integer(2)>>>foo=Foo()>>>foo.f(Integer(3))9>>>foo.f(Integer(1))1>>>foo.f.precompute(range(Integer(2)),Integer(2))>>>foo.f.cache=={((Integer(0),),()):Integer(0),((Integer(1),),()):Integer(1),((Integer(3),),()):Integer(9)}True
+
+classsage.misc.cachefunc.CachedMethodCallerNoArgs[source]¶
+
+Bases:
+CachedFunction
+
+Utility class that is used by
+CachedMethod
+to bind a
+cached method to an instance, in the case of a method that does
+not accept any arguments except
+self
+.
+
+Note
+
+The return value
+None
+would not be cached. So, if you have
+a method that does not accept arguments and may return
+None
+
+after a lengthy computation, then
+@cached_method
+should not
+be used.
+
+EXAMPLES:
+
+Sage
+
+sage:P.<a,b,c,d>=QQ[]sage:I=P*[a,b]sage:I.gensCached version of <function ...gens at 0x...>sage:type(I.gens)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>sage:I.gensisI.gensTruesage:I.gens()isI.gens()True
+
+Python
+
+>>>fromsage.allimport*>>>P=QQ['a, b, c, d'];(a,b,c,d,)=P._first_ngens(4)>>>I=P*[a,b]>>>I.gensCached version of <function ...gens at 0x...>>>>type(I.gens)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>>>>I.gensisI.gensTrue>>>I.gens()isI.gens()True
+
+AUTHOR:
+
+Simon King (2011-04)
+
+clear_cache()[source]¶
+
+Clear the cache dictionary.
+
+EXAMPLES:
+
+Sage
+
+sage:P.<a,b,c,d>=QQ[]sage:I=P*[a,b]sage:I.gens()[a, b]sage:I.gens.set_cache('bar')sage:I.gens()'bar'
+
+Python
+
+>>>fromsage.allimport*>>>P=QQ['a, b, c, d'];(a,b,c,d,)=P._first_ngens(4)>>>I=P*[a,b]>>>I.gens()[a, b]>>>I.gens.set_cache('bar')>>>I.gens()'bar'
+
+The cache can be emptied and thus the original value will
+be reconstructed:
+
+Sage
+
+sage:I.gens.clear_cache()sage:I.gens()[a, b]
+
+Python
+
+>>>fromsage.allimport*>>>I.gens.clear_cache()>>>I.gens()[a, b]
+
+is_in_cache()[source]¶
+
+Answers whether the return value is already in the cache.
+
+Note
+
+Recall that a cached method without arguments cannot cache
+the return value
+None
+.
+
+EXAMPLES:
+
+Sage
+
+sage:P.<x,y>=QQ[]sage:I=P*[x,y]sage:I.gens.is_in_cache()Falsesage:I.gens()[x, y]sage:I.gens.is_in_cache()True
+
+Python
+
+>>>fromsage.allimport*>>>P=QQ['x, y'];(x,y,)=P._first_ngens(2)>>>I=P*[x,y]>>>I.gens.is_in_cache()False>>>I.gens()[x, y]>>>I.gens.is_in_cache()True
+
+set_cache(value)[source]¶
+
+Override the cache with a specific value.
+
+Note
+
+None
+is not suitable for a cached value. It would be
+interpreted as an empty cache, forcing a new computation.
+
+EXAMPLES:
+
+Sage
+
+sage:P.<a,b,c,d>=QQ[]sage:I=P*[a,b]sage:I.gens()[a, b]sage:I.gens.set_cache('bar')sage:I.gens()'bar'
+
+Python
+
+>>>fromsage.allimport*>>>P=QQ['a, b, c, d'];(a,b,c,d,)=P._first_ngens(4)>>>I=P*[a,b]>>>I.gens()[a, b]>>>I.gens.set_cache('bar')>>>I.gens()'bar'
+
+The cache can be emptied and thus the original value will
+be reconstructed:
+
+Sage
+
+sage:I.gens.clear_cache()sage:I.gens()[a, b]
+
+Python
+
+>>>fromsage.allimport*>>>I.gens.clear_cache()>>>I.gens()[a, b]
+
+The attempt to assign
+None
+to the cache fails:
+
+Sage
+
+sage:I.gens.set_cache(None)sage:I.gens()[a, b]
+
+Python
+
+>>>fromsage.allimport*>>>I.gens.set_cache(None)>>>I.gens()[a, b]
+
+classsage.misc.cachefunc.CachedMethodPickle(inst, name, cache=None)[source]¶
+
+Bases:
+object
+
+This class helps to unpickle cached methods.
+
+Note
+
+Since Issue #8611, a cached method is an attribute
+of the instance (provided that it has a
+__dict__
+).
+Hence, when pickling the instance, it would be attempted
+to pickle that attribute as well, but this is a problem,
+since functions cannot be pickled, currently. Therefore,
+we replace the actual cached method by a place holder,
+that kills itself as soon as any attribute is requested.
+Then, the original cached attribute is reinstated. But the
+cached values are in fact saved (if
+do_pickle
+is set.)
+
+EXAMPLES:
+
+Sage
+
+sage:R.<x,y,z>=PolynomialRing(QQ,3)sage:I=R*(x^3+y^3+z^3,x^4-y^4)sage:I.groebner_basis()# needs sage.libs.singular[y^5*z^3 - 1/4*x^2*z^6 + 1/2*x*y*z^6 + 1/4*y^2*z^6, x^2*y*z^3 - x*y^2*z^3 + 2*y^3*z^3 + z^6, x*y^3 + y^4 + x*z^3, x^3 + y^3 + z^3]sage:I.groebner_basisCached version of <function ...groebner_basis at 0x...>
+
+Python
+
+>>>fromsage.allimport*>>>R=PolynomialRing(QQ,Integer(3),names=('x','y','z',));(x,y,z,)=R._first_ngens(3)>>>I=R*(x**Integer(3)+y**Integer(3)+z**Integer(3),x**Integer(4)-y**Integer(4))>>>I.groebner_basis()# needs sage.libs.singular[y^5*z^3 - 1/4*x^2*z^6 + 1/2*x*y*z^6 + 1/4*y^2*z^6, x^2*y*z^3 - x*y^2*z^3 + 2*y^3*z^3 + z^6, x*y^3 + y^4 + x*z^3, x^3 + y^3 + z^3]>>>I.groebner_basisCached version of <function ...groebner_basis at 0x...>
+
+We now pickle and unpickle the ideal. The cached method
+
+groebner_basis
+is replaced by a placeholder:
+
+Sage
+
+sage:J=loads(dumps(I))sage:J.groebner_basisPickle of the cached method "groebner_basis"
+
+Python
+
+>>>fromsage.allimport*>>>J=loads(dumps(I))>>>J.groebner_basisPickle of the cached method "groebner_basis"
+
+But as soon as any other attribute is requested from the
+placeholder, it replaces itself by the cached method, and
+the entries of the cache are actually preserved:
+
+Sage
+
+sage:J.groebner_basis.is_in_cache()# needs sage.libs.singularTruesage:J.groebner_basisCached version of <function ...groebner_basis at 0x...>sage:J.groebner_basis()==I.groebner_basis()# needs sage.libs.singularTrue
+
+Python
+
+>>>fromsage.allimport*>>>J.groebner_basis.is_in_cache()# needs sage.libs.singularTrue>>>J.groebner_basisCached version of <function ...groebner_basis at 0x...>>>>J.groebner_basis()==I.groebner_basis()# needs sage.libs.singularTrue
+
+AUTHOR:
+
+Simon King (2011-01)
+
+classsage.misc.cachefunc.CachedSpecialMethod[source]¶
+
+Bases:
+CachedMethod
+
+Cached version of special python methods.
+
+IMPLEMENTATION:
+
+For new style classes
+C
+, it is not possible to override a special
+method, such as
+__hash__
+, in the
+__dict__
+of an instance
+c
+of
+
+C
+, because Python will always use what is provided by the class, not
+by the instance to avoid metaclass confusion. See
+https://docs.python.org/3/reference/datamodel.html#special-method-lookup.
+
+By consequence, if
+__hash__
+would be wrapped by using
+
+CachedMethod
+, then
+hash(c)
+will access
+C.__hash__
+and bind
+it to
+c
+, which means that the
+__get__
+method of
+
+CachedMethod
+will be called. But there, we assume that Python has
+already inspected
+__dict__
+, and thus a
+CachedMethodCaller
+
+will be created over and over again.
+
+Here, the
+__get__
+method will explicitly access the
+__dict__
+, so that
+
+hash(c)
+will rely on a single
+CachedMethodCaller
+stored in
+the
+__dict__
+.
+
+EXAMPLES:
+
+Sage
+
+sage:classC:....:@cached_method....:def__hash__(self):....:print("compute hash")....:returnint(5)....:sage:c=C()sage:type(C.__hash__)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>
+
+Python
+
+>>>fromsage.allimport*>>>classC:...@cached_method...def__hash__(self):...print("compute hash")...returnint(Integer(5))....:>>>c=C()>>>type(C.__hash__)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>
+
+The hash is computed only once, subsequent calls will use the value from
+the cache. This was implemented in Issue #12601.
+
+Sage
+
+sage:hash(c)# indirect doctestcompute hash5sage:hash(c)5
+
+Python
+
+>>>fromsage.allimport*>>>hash(c)# indirect doctestcompute hash5>>>hash(c)5
+
+classsage.misc.cachefunc.DiskCachedFunction(f, dir, memory_cache=False, key=None)[source]¶
+
+Bases:
+CachedFunction
+
+Works similar to CachedFunction, but instead, we keep the
+cache on disk (optionally, we keep it in memory too).
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.cachefuncimportDiskCachedFunctionsage:dir=tmp_dir()sage:factor=DiskCachedFunction(factor,dir,memory_cache=True)sage:f=factor(2775);f3 * 5^2 * 37sage:fisfactor(2775)True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.cachefuncimportDiskCachedFunction>>>dir=tmp_dir()>>>factor=DiskCachedFunction(factor,dir,memory_cache=True)>>>f=factor(Integer(2775));f3 * 5^2 * 37>>>fisfactor(Integer(2775))True
+
+classsage.misc.cachefunc.FileCache(dir, prefix='', memory_cache=False)[source]¶
+
+Bases:
+object
+
+FileCache
+is a dictionary-like class which stores keys
+and values on disk. The keys take the form of a tuple
+(A,K)
+
+A
+– tuple of objects
+t
+where each
+t
+is an
+exact object which is uniquely identified by a short string
+
+K
+– tuple of tuples
+(s,v)
+where
+s
+is a valid
+variable name and
+v
+is an exact object which is uniquely
+identified by a short string with letters [a-zA-Z0-9-._]
+
+The primary use case is the
+DiskCachedFunction
+. If
+
+memory_cache==True
+, we maintain a cache of objects seen
+during this session in memory – but we don’t load them from
+disk until necessary. The keys and values are stored in a
+pair of files:
+
+prefix-argstring.key.sobj
+contains the
+key
+only,
+
+prefix-argstring.sobj
+contains the tuple
+(key,val)
+
+where
+self[key]==val
+.
+
+Note
+
+We assume that each
+FileCache
+lives in its own directory.
+Use extreme caution if you wish to break that assumption.
+
+clear()[source]¶
+
+Clear all key, value pairs from
+self
+and unlink the associated files
+from the file cache.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.cachefuncimportFileCachesage:dir=tmp_dir()sage:FC1=FileCache(dir,memory_cache=False,prefix='foo')sage:FC2=FileCache(dir,memory_cache=False,prefix='foo')sage:k1=((),(('a',1),))sage:t1=randint(0,1000)sage:k2=((),(('b',1),))sage:t2=randint(0,1000)sage:FC1[k1]=t1sage:FC2[k2]=t2sage:FC2.clear()sage:k1inFC1Falsesage:k2inFC1False
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.cachefuncimportFileCache>>>dir=tmp_dir()>>>FC1=FileCache(dir,memory_cache=False,prefix='foo')>>>FC2=FileCache(dir,memory_cache=False,prefix='foo')>>>k1=((),(('a',Integer(1)),))>>>t1=randint(Integer(0),Integer(1000))>>>k2=((),(('b',Integer(1)),))>>>t2=randint(Integer(0),Integer(1000))>>>FC1[k1]=t1>>>FC2[k2]=t2>>>FC2.clear()>>>k1inFC1False>>>k2inFC1False
+
+file_list()[source]¶
+
+Return the list of files corresponding to
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.cachefuncimportFileCachesage:dir=tmp_dir()sage:FC=FileCache(dir,memory_cache=True,prefix='t')sage:FC[((),())]=1sage:FC[((1,2),())]=2sage:FC[((1,),(('a',1),))]=3sage:forfinsorted(FC.file_list()):print(f[len(dir):])t-.key.sobjt-.sobjt-1_2.key.sobjt-1_2.sobjt-a-1.1.key.sobjt-a-1.1.sobj
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.cachefuncimportFileCache>>>dir=tmp_dir()>>>FC=FileCache(dir,memory_cache=True,prefix='t')>>>FC[((),())]=Integer(1)>>>FC[((Integer(1),Integer(2)),())]=Integer(2)>>>FC[((Integer(1),),(('a',Integer(1)),))]=Integer(3)>>>forfinsorted(FC.file_list()):print(f[len(dir):])t-.key.sobjt-.sobjt-1_2.key.sobjt-1_2.sobjt-a-1.1.key.sobjt-a-1.1.sobj
+
+items()[source]¶
+
+Return a list of tuples
+(k,v)
+where
+self[k]=v
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.cachefuncimportFileCachesage:dir=tmp_dir()sage:FC=FileCache(dir,memory_cache=False)sage:FC[((),())]=1sage:FC[((1,2),())]=2sage:FC[((1,),(('a',1),))]=3sage:I=FC.items()sage:I.sort();I[(((), ()), 1), (((1,), (('a', 1),)), 3), (((1, 2), ()), 2)]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.cachefuncimportFileCache>>>dir=tmp_dir()>>>FC=FileCache(dir,memory_cache=False)>>>FC[((),())]=Integer(1)>>>FC[((Integer(1),Integer(2)),())]=Integer(2)>>>FC[((Integer(1),),(('a',Integer(1)),))]=Integer(3)>>>I=FC.items()>>>I.sort();I[(((), ()), 1), (((1,), (('a', 1),)), 3), (((1, 2), ()), 2)]
+
+keys()[source]¶
+
+Return a list of keys
+k
+where
+self[k]
+is defined.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.cachefuncimportFileCachesage:dir=tmp_dir()sage:FC=FileCache(dir,memory_cache=False)sage:FC[((),())]=1sage:FC[((1,2),())]=2sage:FC[((1,),(('a',1),))]=3sage:K=FC.keys()sage:K.sort();K[((), ()), ((1,), (('a', 1),)), ((1, 2), ())]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.cachefuncimportFileCache>>>dir=tmp_dir()>>>FC=FileCache(dir,memory_cache=False)>>>FC[((),())]=Integer(1)>>>FC[((Integer(1),Integer(2)),())]=Integer(2)>>>FC[((Integer(1),),(('a',Integer(1)),))]=Integer(3)>>>K=FC.keys()>>>K.sort();K[((), ()), ((1,), (('a', 1),)), ((1, 2), ())]
+
+values()[source]¶
+
+Return a list of values that are stored in
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.cachefuncimportFileCachesage:dir=tmp_dir()sage:FC=FileCache(dir,memory_cache=False)sage:FC[((),())]=1sage:FC[((1,2),())]=2sage:FC[((1,),(('a',1),))]=3sage:FC[((),(('a',1),))]=4sage:v=FC.values()sage:v.sort();v[1, 2, 3, 4]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.cachefuncimportFileCache>>>dir=tmp_dir()>>>FC=FileCache(dir,memory_cache=False)>>>FC[((),())]=Integer(1)>>>FC[((Integer(1),Integer(2)),())]=Integer(2)>>>FC[((Integer(1),),(('a',Integer(1)),))]=Integer(3)>>>FC[((),(('a',Integer(1)),))]=Integer(4)>>>v=FC.values()>>>v.sort();v[1, 2, 3, 4]
+
+classsage.misc.cachefunc.GloballyCachedMethodCaller[source]¶
+
+Bases:
+CachedMethodCaller
+
+Implementation of cached methods in case that the cache is not
+stored in the instance, but in some global object. In particular,
+it is used to implement
+CachedInParentMethod
+.
+
+The only difference is that the instance is used as part of the
+key.
+
+classsage.misc.cachefunc.NonpicklingDict[source]¶
+
+Bases:
+dict
+
+A special dict which does not pickle its contents.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.cachefuncimportNonpicklingDictsage:d=NonpicklingDict()sage:d[0]=0sage:loads(dumps(d)){}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.cachefuncimportNonpicklingDict>>>d=NonpicklingDict()>>>d[Integer(0)]=Integer(0)>>>loads(dumps(d)){}
+
+classsage.misc.cachefunc.WeakCachedFunction[source]¶
+
+Bases:
+CachedFunction
+
+A version of
+CachedFunction
+using weak references on the
+values.
+
+If
+f
+is a function, do either
+g=weak_cached_function(f)
+to make
+a cached version of
+f
+, or put
+@weak_cached_function
+right before
+the definition of
+f
+(i.e., use Python decorators):
+
+@weak_cached_functiondef f(...): ...
+
+As an exception meant to improve performance, the most recently
+computed values are strongly referenced. The number of strongly
+cached values can be controlled by the
+cache
+keyword.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.cachefuncimportweak_cached_functionsage:classA:passsage:@weak_cached_function(cache=0)....:deff():....:print("doing a computation")....:returnA()sage:a=f()doing a computation
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.cachefuncimportweak_cached_function>>>classA:pass>>>@weak_cached_function(cache=Integer(0))...deff():...print("doing a computation")...returnA()>>>a=f()doing a computation
+
+The result is cached:
+
+Sage
+
+sage:b=f()sage:aisbTrue
+
+Python
+
+>>>fromsage.allimport*>>>b=f()>>>aisbTrue
+
+However, if there are no strong references left, the result is
+deleted, and thus a new computation takes place:
+
+Sage
+
+sage:delasage:delbsage:a=f()doing a computation
+
+Python
+
+>>>fromsage.allimport*>>>dela>>>delb>>>a=f()doing a computation
+
+Above, we used the
+cache=0
+keyword. With a larger value, the
+most recently computed values are cached anyway, even if they are
+not referenced:
+
+Sage
+
+sage:@weak_cached_function(cache=3)....:deff(x):....:print("doing a computation for x={}".format(x))....:returnA()sage:a=f(1);deladoing a computation for x=1sage:a=f(2),f(1);deladoing a computation for x=2sage:a=f(3),f(1);deladoing a computation for x=3sage:a=f(4),f(1);deladoing a computation for x=4doing a computation for x=1sage:a=f(5),f(1);deladoing a computation for x=5
+
+Python
+
+>>>fromsage.allimport*>>>@weak_cached_function(cache=Integer(3))...deff(x):...print("doing a computation for x={}".format(x))...returnA()>>>a=f(Integer(1));deladoing a computation for x=1>>>a=f(Integer(2)),f(Integer(1));deladoing a computation for x=2>>>a=f(Integer(3)),f(Integer(1));deladoing a computation for x=3>>>a=f(Integer(4)),f(Integer(1));deladoing a computation for x=4doing a computation for x=1>>>a=f(Integer(5)),f(Integer(1));deladoing a computation for x=5
+
+The parameter
+key
+can be used to ignore parameters for
+caching. In this example we ignore the parameter
+algorithm
+:
+
+Sage
+
+sage:@weak_cached_function(key=lambdax,algorithm:x)....:defmod_ring(x,algorithm='default'):....:returnIntegerModRing(x)sage:mod_ring(1,algorithm='default')ismod_ring(1,algorithm='algorithm')ismod_ring(1)ismod_ring(1,'default')True
+
+Python
+
+>>>fromsage.allimport*>>>@weak_cached_function(key=lambdax,algorithm:x)...defmod_ring(x,algorithm='default'):...returnIntegerModRing(x)>>>mod_ring(Integer(1),algorithm='default')ismod_ring(Integer(1),algorithm='algorithm')ismod_ring(Integer(1))ismod_ring(Integer(1),'default')True
+
+sage.misc.cachefunc.cache_key(o)[source]¶
+
+Helper function to return a hashable key for
+o
+which can be used for
+caching.
+
+This function is intended for objects which are not hashable such as
+\(p\)-adic numbers. The difference from calling an object’s
+_cache_key
+
+method directly, is that it also works for tuples and unpacks them
+recursively (if necessary, i.e., if they are not hashable).
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.cachefuncimportcache_keysage:K.<u>=Qq(9)# needs sage.rings.padicssage:a=K(1);a# needs sage.rings.padics1 + O(3^20)sage:cache_key(a)# needs sage.rings.padics(..., ((1,),), 0, 20)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.cachefuncimportcache_key>>>K=Qq(Integer(9),names=('u',));(u,)=K._first_ngens(1)# needs sage.rings.padics>>>a=K(Integer(1));a# needs sage.rings.padics1 + O(3^20)>>>cache_key(a)# needs sage.rings.padics(..., ((1,),), 0, 20)
+
+This function works if
+o
+is a tuple. In this case it unpacks its
+entries recursively:
+
+Sage
+
+sage:o=(1,2,(3,a))# needs sage.rings.padicssage:cache_key(o)# needs sage.rings.padics(1, 2, (3, (..., ((1,),), 0, 20)))
+
+Python
+
+>>>fromsage.allimport*>>>o=(Integer(1),Integer(2),(Integer(3),a))# needs sage.rings.padics>>>cache_key(o)# needs sage.rings.padics(1, 2, (3, (..., ((1,),), 0, 20)))
+
+Note that tuples are only partially unpacked if some of its entries are
+hashable:
+
+Sage
+
+sage:o=(1/2,a)# needs sage.rings.padicssage:cache_key(o)# needs sage.rings.padics(1/2, (..., ((1,),), 0, 20))
+
+Python
+
+>>>fromsage.allimport*>>>o=(Integer(1)/Integer(2),a)# needs sage.rings.padics>>>cache_key(o)# needs sage.rings.padics(1/2, (..., ((1,),), 0, 20))
+
+sage.misc.cachefunc.cached_function(self, *args, **kwds)[source]¶
+
+alias of
+CachedFunction()
+.
+
+sage.misc.cachefunc.cached_in_parent_method(self, inst, *args, **kwds)[source]¶
+
+alias of
+CachedInParentMethod()
+.
+
+sage.misc.cachefunc.cached_method(f, name=None, key=None, do_pickle=False)[source]¶
+
+A decorator for cached methods.
+
+EXAMPLES:
+
+In the following examples, one can see how a cached method works
+in application. Below, we demonstrate what is done behind the scenes:
+
+Sage
+
+sage:classC:....:@cached_method....:def__hash__(self):....:print("compute hash")....:returnint(5)....:@cached_method....:deff(self,x):....:print("computing cached method")....:returnx*2sage:c=C()sage:type(C.__hash__)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>sage:hash(c)compute hash5
+
+Python
+
+>>>fromsage.allimport*>>>classC:...@cached_method...def__hash__(self):...print("compute hash")...returnint(Integer(5))...@cached_method...deff(self,x):...print("computing cached method")...returnx*Integer(2)>>>c=C()>>>type(C.__hash__)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>>>>hash(c)compute hash5
+
+When calling a cached method for the second time with the same arguments,
+the value is gotten from the cache, so that a new computation is not
+needed:
+
+Sage
+
+sage:hash(c)5sage:c.f(4)computing cached method8sage:c.f(4)isc.f(4)True
+
+Python
+
+>>>fromsage.allimport*>>>hash(c)5>>>c.f(Integer(4))computing cached method8>>>c.f(Integer(4))isc.f(Integer(4))True
+
+Different instances have distinct caches:
+
+Sage
+
+sage:d=C()sage:d.f(4)isc.f(4)computing cached methodFalsesage:d.f.clear_cache()sage:c.f(4)8sage:d.f(4)computing cached method8
+
+Python
+
+>>>fromsage.allimport*>>>d=C()>>>d.f(Integer(4))isc.f(Integer(4))computing cached methodFalse>>>d.f.clear_cache()>>>c.f(Integer(4))8>>>d.f(Integer(4))computing cached method8
+
+Using cached methods for the hash and other special methods was
+implemented in Issue #12601, by means of
+CachedSpecialMethod
+. We
+show that it is used behind the scenes:
+
+Sage
+
+sage:cached_method(c.__hash__)<sage.misc.cachefunc.CachedSpecialMethod object at ...>sage:cached_method(c.f)<sage.misc.cachefunc.CachedMethod object at ...>
+
+Python
+
+>>>fromsage.allimport*>>>cached_method(c.__hash__)<sage.misc.cachefunc.CachedSpecialMethod object at ...>>>>cached_method(c.f)<sage.misc.cachefunc.CachedMethod object at ...>
+
+The parameter
+do_pickle
+can be used if the contents of the cache should be
+stored in a pickle of the cached method. This can be dangerous with special
+methods such as
+__hash__
+:
+
+Sage
+
+sage:classC:....:@cached_method(do_pickle=True)....:def__hash__(self):....:returnid(self)sage:import__main__sage:__main__.C=Csage:c=C()sage:hash(c)# random outputsage:d=loads(dumps(c))sage:hash(d)==hash(c)True
+
+Python
+
+>>>fromsage.allimport*>>>classC:...@cached_method(do_pickle=True)...def__hash__(self):...returnid(self)>>>import__main__>>>__main__.C=C>>>c=C()>>>hash(c)# random output>>>d=loads(dumps(c))>>>hash(d)==hash(c)True
+
+However, the contents of a method’s cache are not pickled unless
+do_pickle
+
+is set:
+
+Sage
+
+sage:classC:....:@cached_method....:def__hash__(self):....:returnid(self)sage:__main__.C=Csage:c=C()sage:hash(c)# random outputsage:d=loads(dumps(c))sage:hash(d)==hash(c)False
+
+Python
+
+>>>fromsage.allimport*>>>classC:...@cached_method...def__hash__(self):...returnid(self)>>>__main__.C=C>>>c=C()>>>hash(c)# random output>>>d=loads(dumps(c))>>>hash(d)==hash(c)False
+
+sage.misc.cachefunc.dict_key(o)[source]¶
+
+Return a key to cache object
+o
+in a dict.
+
+This is different from
+cache_key
+since the
+cache_key
+might
+get confused with the key of a hashable object. Therefore, such keys
+include
+unhashable_key
+which acts as a unique marker which is
+certainly not stored in the dictionary otherwise.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.cachefuncimportdict_keysage:dict_key(42)42sage:K.<u>=Qq(9)# needs sage.rings.padicssage:dict_key(u)# needs sage.rings.padics(<object object at ...>, (..., 20))
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.cachefuncimportdict_key>>>dict_key(Integer(42))42>>>K=Qq(Integer(9),names=('u',));(u,)=K._first_ngens(1)# needs sage.rings.padics>>>dict_key(u)# needs sage.rings.padics(<object object at ...>, (..., 20))
+
+classsage.misc.cachefunc.disk_cached_function(dir, memory_cache=False, key=None)[source]¶
+
+Bases:
+object
+
+Decorator for
+DiskCachedFunction
+.
+
+EXAMPLES:
+
+Sage
+
+sage:dir=tmp_dir()sage:@disk_cached_function(dir)....:deffoo(x):returnnext_prime(2^x)%xsage:x=foo(200);x# needs sage.libs.pari11sage:@disk_cached_function(dir)....:deffoo(x):return1/xsage:foo(200)# needs sage.libs.pari11sage:foo.clear_cache()sage:foo(200)1/200
+
+Python
+
+>>>fromsage.allimport*>>>dir=tmp_dir()>>>@disk_cached_function(dir)...deffoo(x):returnnext_prime(Integer(2)**x)%x>>>x=foo(Integer(200));x# needs sage.libs.pari11>>>@disk_cached_function(dir)...deffoo(x):returnInteger(1)/x>>>foo(Integer(200))# needs sage.libs.pari11>>>foo.clear_cache()>>>foo(Integer(200))1/200
+
+sage.misc.cachefunc.weak_cached_function(self, *args, **kwds)[source]¶
+
+alias of
+WeakCachedFunction()
+.

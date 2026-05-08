@@ -1,0 +1,20 @@
+J-trivial semigroups¶
+
+classsage.categories.j_trivial_semigroups.JTrivialSemigroups(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom
+
+extra_super_categories()[source]¶
+
+Implement the fact that a \(J\)-trivial semigroup is \(L\) and \(R\)-trivial.
+
+EXAMPLES:
+
+Sage
+
+sage:Semigroups().JTrivial().extra_super_categories()[Category of l trivial semigroups, Category of r trivial semigroups]
+
+Python
+
+>>>fromsage.allimport*>>>Semigroups().JTrivial().extra_super_categories()[Category of l trivial semigroups, Category of r trivial semigroups]

@@ -1,0 +1,80 @@
+Infinite Enumerated Sets¶
+
+AUTHORS:
+
+Florent Hivert (2009-11): initial revision.
+
+classsage.categories.infinite_enumerated_sets.InfiniteEnumeratedSets(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+The category of infinite enumerated sets.
+
+An infinite enumerated sets is a countable set together with a
+canonical enumeration of its elements.
+
+EXAMPLES:
+
+Sage
+
+sage:InfiniteEnumeratedSets()Category of infinite enumerated setssage:InfiniteEnumeratedSets().super_categories()[Category of enumerated sets, Category of infinite sets]sage:InfiniteEnumeratedSets().all_super_categories()[Category of infinite enumerated sets, Category of enumerated sets, Category of infinite sets, Category of sets, Category of sets with partial maps, Category of objects]
+
+Python
+
+>>>fromsage.allimport*>>>InfiniteEnumeratedSets()Category of infinite enumerated sets>>>InfiniteEnumeratedSets().super_categories()[Category of enumerated sets, Category of infinite sets]>>>InfiniteEnumeratedSets().all_super_categories()[Category of infinite enumerated sets, Category of enumerated sets, Category of infinite sets, Category of sets, Category of sets with partial maps, Category of objects]
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+list()[source]¶
+
+Raise an error because
+self
+is an infinite enumerated set.
+
+EXAMPLES:
+
+Sage
+
+sage:NN=InfiniteEnumeratedSets().example()sage:NN.list()Traceback (most recent call last):...NotImplementedError: cannot list an infinite set
+
+Python
+
+>>>fromsage.allimport*>>>NN=InfiniteEnumeratedSets().example()>>>NN.list()Traceback (most recent call last):...NotImplementedError: cannot list an infinite set
+
+random_element()[source]¶
+
+Raise an error because
+self
+is an infinite enumerated set.
+
+EXAMPLES:
+
+Sage
+
+sage:NN=InfiniteEnumeratedSets().example()sage:NN.random_element()Traceback (most recent call last):...NotImplementedError: infinite set
+
+Python
+
+>>>fromsage.allimport*>>>NN=InfiniteEnumeratedSets().example()>>>NN.random_element()Traceback (most recent call last):...NotImplementedError: infinite set
+
+TODO: should this be an optional abstract_method instead?
+
+tuple()[source]¶
+
+Raise an error because
+self
+is an infinite enumerated set.
+
+EXAMPLES:
+
+Sage
+
+sage:NN=InfiniteEnumeratedSets().example()sage:NN.tuple()Traceback (most recent call last):...NotImplementedError: cannot list an infinite set
+
+Python
+
+>>>fromsage.allimport*>>>NN=InfiniteEnumeratedSets().example()>>>NN.tuple()Traceback (most recent call last):...NotImplementedError: cannot list an infinite set

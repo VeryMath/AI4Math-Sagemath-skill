@@ -1,0 +1,48 @@
+Monoids¶
+
+classsage.monoids.monoid.Monoid_class(names, category=None)[source]¶
+
+Bases:
+Parent
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.monoids.monoidimportMonoid_classsage:Monoid_class(('a','b'))<sage.monoids.monoid.Monoid_class_with_category object at ...>
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.monoids.monoidimportMonoid_class>>>Monoid_class(('a','b'))<sage.monoids.monoid.Monoid_class_with_category object at ...>
+
+gens()[source]¶
+
+Return the generators for
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:F.<a,b,c,d,e>=FreeMonoid(5)sage:F.gens()(a, b, c, d, e)
+
+Python
+
+>>>fromsage.allimport*>>>F=FreeMonoid(Integer(5),names=('a','b','c','d','e',));(a,b,c,d,e,)=F._first_ngens(5)>>>F.gens()(a, b, c, d, e)
+
+monoid_generators()[source]¶
+
+Return the generators for
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:F.<a,b,c,d,e>=FreeMonoid(5)sage:F.monoid_generators()Family (a, b, c, d, e)
+
+Python
+
+>>>fromsage.allimport*>>>F=FreeMonoid(Integer(5),names=('a','b','c','d','e',));(a,b,c,d,e,)=F._first_ngens(5)>>>F.monoid_generators()Family (a, b, c, d, e)

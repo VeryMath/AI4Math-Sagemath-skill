@@ -1,0 +1,7 @@
+Cubic Hecke Algebras¶
+
+Cubic Hecke Algebras
+
+Cubic Hecke Base Rings
+
+Cubic Hecke matrix representations
