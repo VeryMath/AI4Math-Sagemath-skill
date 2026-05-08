@@ -1,0 +1,106 @@
+Wrapper for Singular’s Rings¶
+
+AUTHORS:
+
+Martin Albrecht (2009-07): initial implementation
+
+Kwankyu Lee (2010-06): added matrix term order support
+
+Miguel Marco (2021): added transcendental extensions over Q
+
+sage.libs.singular.ring.currRing_wrapper()[source]¶
+
+Return a wrapper for the current ring, for use in debugging
+
+ring_refcount_dict
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.libs.singular.ringimportcurrRing_wrappersage:currRing_wrapper()The ring pointer ...
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.libs.singular.ringimportcurrRing_wrapper>>>currRing_wrapper()The ring pointer ...
+
+sage.libs.singular.ring.poison_currRing(frame, event, arg)[source]¶
+
+Poison the
+currRing
+pointer.
+
+This function sets the
+currRing
+to an illegal value. By
+setting it as the python debug hook, you can poison the currRing
+before every evaluated Python command (but not within Cython
+code).
+
+INPUT:
+
+frame
+,
+event
+,
+arg
+– the standard arguments for the
+CPython debugger hook; they are not used
+
+OUTPUT:
+
+Returns itself, which ensures that
+poison_currRing()
+will
+stay in the debugger hook.
+
+EXAMPLES:
+
+Sage
+
+sage:previous_trace_func=sys.gettrace()# None if no debugger runningsage:fromsage.libs.singular.ringimportpoison_currRingsage:sys.settrace(poison_currRing)sage:sys.gettrace()<cyfunction poison_currRing at ...>sage:sys.settrace(previous_trace_func)# switch it off again
+
+Python
+
+>>>fromsage.allimport*>>>previous_trace_func=sys.gettrace()# None if no debugger running>>>fromsage.libs.singular.ringimportpoison_currRing>>>sys.settrace(poison_currRing)>>>sys.gettrace()<cyfunction poison_currRing at ...>>>>sys.settrace(previous_trace_func)# switch it off again
+
+sage.libs.singular.ring.print_currRing()[source]¶
+
+Print the
+currRing
+pointer.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.libs.singular.ringimportprint_currRingsage:print_currRing()# random outputDEBUG: currRing == 0x7fc6fa6ec480sage:fromsage.libs.singular.ringimportpoison_currRingsage:_=poison_currRing(None,None,None)sage:print_currRing()DEBUG: currRing == 0x0
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.libs.singular.ringimportprint_currRing>>>print_currRing()# random outputDEBUG: currRing == 0x7fc6fa6ec480>>>fromsage.libs.singular.ringimportpoison_currRing>>>_=poison_currRing(None,None,None)>>>print_currRing()DEBUG: currRing == 0x0
+
+classsage.libs.singular.ring.ring_wrapper_Py[source]¶
+
+Bases:
+object
+
+Python object wrapping the ring pointer.
+
+This is useful to store ring pointers in Python containers.
+
+You must not construct instances of this class yourself, use
+
+wrap_ring()
+instead.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.libs.singular.ringimportring_wrapper_Pysage:ring_wrapper_Py<class 'sage.libs.singular.ring.ring_wrapper_Py'>
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.libs.singular.ringimportring_wrapper_Py>>>ring_wrapper_Py<class 'sage.libs.singular.ring.ring_wrapper_Py'>

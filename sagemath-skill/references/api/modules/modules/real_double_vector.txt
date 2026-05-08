@@ -1,0 +1,5 @@
+Pickling for the old RDF vector class¶
+
+AUTHORS:
+
+Jason Grout

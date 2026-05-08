@@ -1,0 +1,84 @@
+Generalized Coxeter Groups¶
+
+classsage.categories.generalized_coxeter_groups.GeneralizedCoxeterGroups[source]¶
+
+Bases:
+Category_singleton
+
+The category of generalized Coxeter groups.
+
+A generalized Coxeter group is a group with a presentation of
+the following form:
+
+\[\langle s_i \mid s_i^{p_i}, s_i s_j \cdots = s_j s_i \cdots \rangle,\]
+
+where \(p_i > 1\), \(i \in I\), and the factors in the braid relation
+occur \(m_{ij} = m_{ji}\) times for all \(i \neq j \in I\).
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.generalized_coxeter_groupsimportGeneralizedCoxeterGroupssage:C=GeneralizedCoxeterGroups();CCategory of generalized Coxeter groups
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.generalized_coxeter_groupsimportGeneralizedCoxeterGroups>>>C=GeneralizedCoxeterGroups();CCategory of generalized Coxeter groups
+
+classFinite(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+The category of finite generalized Coxeter groups.
+
+extra_super_categories()[source]¶
+
+Implement that a finite generalized Coxeter group is a
+well-generated complex reflection group.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.generalized_coxeter_groupsimportGeneralizedCoxeterGroupssage:fromsage.categories.complex_reflection_groupsimportComplexReflectionGroupssage:Cat=GeneralizedCoxeterGroups().Finite()sage:Cat.extra_super_categories()[Category of well generated finite complex reflection groups]sage:Cat.is_subcategory(ComplexReflectionGroups().Finite().WellGenerated())True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.generalized_coxeter_groupsimportGeneralizedCoxeterGroups>>>fromsage.categories.complex_reflection_groupsimportComplexReflectionGroups>>>Cat=GeneralizedCoxeterGroups().Finite()>>>Cat.extra_super_categories()[Category of well generated finite complex reflection groups]>>>Cat.is_subcategory(ComplexReflectionGroups().Finite().WellGenerated())True
+
+additional_structure()[source]¶
+
+Return
+None
+.
+
+Indeed, all the structure generalized Coxeter groups have in
+addition to groups (simple reflections, …) is already
+defined in the super category.
+
+See also
+
+Category.additional_structure()
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.generalized_coxeter_groupsimportGeneralizedCoxeterGroupssage:GeneralizedCoxeterGroups().additional_structure()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.generalized_coxeter_groupsimportGeneralizedCoxeterGroups>>>GeneralizedCoxeterGroups().additional_structure()
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.generalized_coxeter_groupsimportGeneralizedCoxeterGroupssage:GeneralizedCoxeterGroups().super_categories()[Category of complex reflection or generalized Coxeter groups]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.generalized_coxeter_groupsimportGeneralizedCoxeterGroups>>>GeneralizedCoxeterGroups().super_categories()[Category of complex reflection or generalized Coxeter groups]

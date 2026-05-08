@@ -1,0 +1,15 @@
+Graded bialgebras¶
+
+sage.categories.graded_bialgebras.GradedBialgebras(base_ring)[source]¶
+
+The category of graded bialgebras.
+
+EXAMPLES:
+
+Sage
+
+sage:C=GradedBialgebras(QQ);CJoin of Category of graded algebras over Rational Field and Category of bialgebras over Rational Field and Category of graded coalgebras over Rational Fieldsage:CisBialgebras(QQ).Graded()True
+
+Python
+
+>>>fromsage.allimport*>>>C=GradedBialgebras(QQ);CJoin of Category of graded algebras over Rational Field and Category of bialgebras over Rational Field and Category of graded coalgebras over Rational Field>>>CisBialgebras(QQ).Graded()True

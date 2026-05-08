@@ -1,0 +1,431 @@
+Line plots¶
+
+classsage.plot.line.Line(xdata, ydata, options)[source]¶
+
+Bases:
+GraphicPrimitive_xydata
+
+Primitive class that initializes the line graphics type.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.plot.lineimportLinesage:Line([1,2,7],[1,5,-1],{})Line defined by 3 points
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.plot.lineimportLine>>>Line([Integer(1),Integer(2),Integer(7)],[Integer(1),Integer(5),-Integer(1)],{})Line defined by 3 points
+
+plot3d(z=0, **kwds)[source]¶
+
+Plots a 2D line in 3D, with default height zero.
+
+EXAMPLES:
+
+Sage
+
+sage:E=EllipticCurve('37a').plot(thickness=5).plot3d()# needs sage.schemessage:F=EllipticCurve('37a').plot(thickness=5).plot3d(z=2)# needs sage.schemessage:E+F# long time (5s on sage.math, 2012), needs sage.schemesGraphics3d Object
+
+Python
+
+>>>fromsage.allimport*>>>E=EllipticCurve('37a').plot(thickness=Integer(5)).plot3d()# needs sage.schemes>>>F=EllipticCurve('37a').plot(thickness=Integer(5)).plot3d(z=Integer(2))# needs sage.schemes>>>E+F# long time (5s on sage.math, 2012), needs sage.schemesGraphics3d Object
+
+sage.plot.line.line(points, **kwds)[source]¶
+
+Return either a 2-dimensional or 3-dimensional line depending
+on value of points.
+
+INPUT:
+
+points
+– either a single point (as a tuple), a list of
+points, a single complex number, or a list of complex numbers
+
+For information regarding additional arguments, see either line2d?
+or line3d?.
+
+EXAMPLES:
+
+Sage
+
+sage:line([(0,0),(1,1)])Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>line([(Integer(0),Integer(0)),(Integer(1),Integer(1))])Graphics object consisting of 1 graphics primitive
+
+Sage
+
+sage:line([(0,0,1),(1,1,1)])Graphics3d Object
+
+Python
+
+>>>fromsage.allimport*>>>line([(Integer(0),Integer(0),Integer(1)),(Integer(1),Integer(1),Integer(1))])Graphics3d Object
+
+sage.plot.line.line2d(points, alpha=1, rgbcolor=(0,0,1), thickness=1, legend_label=None, legend_color=None, aspect_ratio='automatic', **options)[source]¶
+
+Create the line through the given list of points.
+
+INPUT:
+
+points
+– either a single point (as a tuple), a list of
+points, a single complex number, or a list of complex numbers
+
+Type
+line2d.options
+for a dictionary of the default options for
+lines. You can change this to change the defaults for all future
+lines. Use
+line2d.reset()
+to reset to the default options.
+
+INPUT:
+
+alpha
+– how transparent the line is
+
+thickness
+– how thick the line is
+
+rgbcolor
+– the color as an RGB tuple
+
+hue
+– the color given as a hue
+
+legend_color
+– the color of the text in the legend
+
+legend_label
+– the label for this item in the legend
+
+Any MATPLOTLIB line option may also be passed in. E.g.,
+
+linestyle
+– (default:
+'-'
+) the style of the line, which is one of
+
+'-'
+or
+'solid'
+
+'--'
+or
+'dashed'
+
+'-.'
+or
+'dashdot'
+
+':'
+or
+'dotted'
+
+"None"
+or
+""
+or
+""
+(nothing)
+
+The linestyle can also be prefixed with a drawing style (e.g.,
+'steps--'
+)
+
+'default'
+(connect the points with straight lines)
+
+'steps'
+or
+'steps-pre'
+(step function; horizontal
+line is to the left of point)
+
+'steps-mid'
+(step function; points are in the middle of
+horizontal lines)
+
+'steps-post'
+(step function; horizontal line is to the
+right of point)
+
+marker
+– the style of the markers, which is one of
+
+"None"
+or
+""
+or
+""
+(nothing) – default
+
+","
+(pixel),
+"."
+(point)
+
+"_"
+(horizontal line),
+"|"
+(vertical line)
+
+"o"
+(circle),
+"p"
+(pentagon),
+"s"
+(square),
+"x"
+(x),
+"+"
+(plus),
+"*"
+(star)
+
+"D"
+(diamond),
+"d"
+(thin diamond)
+
+"H"
+(hexagon),
+"h"
+(alternative hexagon)
+
+"<"
+(triangle left),
+">"
+(triangle right),
+"^"
+(triangle up),
+"v"
+(triangle down)
+
+"1"
+(tri down),
+"2"
+(tri up),
+"3"
+(tri left),
+"4"
+(tri right)
+
+0
+(tick left),
+1
+(tick right),
+2
+(tick up),
+3
+(tick down)
+
+4
+(caret left),
+5
+(caret right),
+6
+(caret up),
+7
+(caret down)
+
+"$...$"
+(math TeX string)
+
+markersize
+– the size of the marker in points
+
+markeredgecolor
+– the color of the marker edge
+
+markerfacecolor
+– the color of the marker face
+
+markeredgewidth
+– the size of the marker edge in points
+
+EXAMPLES:
+
+A line with no points or one point:
+
+Sage
+
+sage:line([])# returns an empty plotGraphics object consisting of 0 graphics primitivessage:importnumpy;line(numpy.array([]))# needs numpyGraphics object consisting of 0 graphics primitivessage:line([(1,1)])Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>line([])# returns an empty plotGraphics object consisting of 0 graphics primitives>>>importnumpy;line(numpy.array([]))# needs numpyGraphics object consisting of 0 graphics primitives>>>line([(Integer(1),Integer(1))])Graphics object consisting of 1 graphics primitive
+
+A line with numpy arrays:
+
+Sage
+
+sage:line(numpy.array([[1,2],[3,4]]))# needs numpyGraphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>line(numpy.array([[Integer(1),Integer(2)],[Integer(3),Integer(4)]]))# needs numpyGraphics object consisting of 1 graphics primitive
+
+A line with a legend:
+
+Sage
+
+sage:line([(0,0),(1,1)],legend_label='line')Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>line([(Integer(0),Integer(0)),(Integer(1),Integer(1))],legend_label='line')Graphics object consisting of 1 graphics primitive
+
+Lines with different colors in the legend text:
+
+Sage
+
+sage:p1=line([(0,0),(1,1)],legend_label='line')sage:p2=line([(1,1),(2,4)],legend_label='squared',legend_color='red')sage:p1+p2Graphics object consisting of 2 graphics primitives
+
+Python
+
+>>>fromsage.allimport*>>>p1=line([(Integer(0),Integer(0)),(Integer(1),Integer(1))],legend_label='line')>>>p2=line([(Integer(1),Integer(1)),(Integer(2),Integer(4))],legend_label='squared',legend_color='red')>>>p1+p2Graphics object consisting of 2 graphics primitives
+
+Extra options will get passed on to show(), as long as they are valid:
+
+Sage
+
+sage:line([(0,1),(3,4)],figsize=[10,2])Graphics object consisting of 1 graphics primitivesage:line([(0,1),(3,4)]).show(figsize=[10,2])# These are equivalent
+
+Python
+
+>>>fromsage.allimport*>>>line([(Integer(0),Integer(1)),(Integer(3),Integer(4))],figsize=[Integer(10),Integer(2)])Graphics object consisting of 1 graphics primitive>>>line([(Integer(0),Integer(1)),(Integer(3),Integer(4))]).show(figsize=[Integer(10),Integer(2)])# These are equivalent
+
+We can also use a logarithmic scale if the data will support it:
+
+Sage
+
+sage:line([(1,2),(2,4),(3,4),(4,8),(4.5,32)],scale='loglog',base=2)Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>line([(Integer(1),Integer(2)),(Integer(2),Integer(4)),(Integer(3),Integer(4)),(Integer(4),Integer(8)),(RealNumber('4.5'),Integer(32))],scale='loglog',base=Integer(2))Graphics object consisting of 1 graphics primitive
+
+Many more examples below!
+
+A blue conchoid of Nicomedes:
+
+Sage
+
+sage:frommathimportpisage:L=[[1+5*cos(pi/2+pi*i/100),....:tan(pi/2+pi*i/100)*(1+5*cos(pi/2+pi*i/100))]foriinrange(1,100)]sage:line(L,rgbcolor=(1/4,1/8,3/4))Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>frommathimportpi>>>L=[[Integer(1)+Integer(5)*cos(pi/Integer(2)+pi*i/Integer(100)),...tan(pi/Integer(2)+pi*i/Integer(100))*(Integer(1)+Integer(5)*cos(pi/Integer(2)+pi*i/Integer(100)))]foriinrange(Integer(1),Integer(100))]>>>line(L,rgbcolor=(Integer(1)/Integer(4),Integer(1)/Integer(8),Integer(3)/Integer(4)))Graphics object consisting of 1 graphics primitive
+
+A line with 2 complex points:
+
+Sage
+
+sage:i=CC(0,1)sage:line([1+i,2+3*i])Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>i=CC(Integer(0),Integer(1))>>>line([Integer(1)+i,Integer(2)+Integer(3)*i])Graphics object consisting of 1 graphics primitive
+
+A blue hypotrochoid (3 leaves):
+
+Sage
+
+sage:n=4;h=3;b=2sage:L=[[n*cos(pi*i/100)+h*cos((n/b)*pi*i/100),....:n*sin(pi*i/100)-h*sin((n/b)*pi*i/100)]foriinrange(200)]sage:line(L,rgbcolor=(1/4,1/4,3/4))Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>n=Integer(4);h=Integer(3);b=Integer(2)>>>L=[[n*cos(pi*i/Integer(100))+h*cos((n/b)*pi*i/Integer(100)),...n*sin(pi*i/Integer(100))-h*sin((n/b)*pi*i/Integer(100))]foriinrange(Integer(200))]>>>line(L,rgbcolor=(Integer(1)/Integer(4),Integer(1)/Integer(4),Integer(3)/Integer(4)))Graphics object consisting of 1 graphics primitive
+
+A blue hypotrochoid (4 leaves):
+
+Sage
+
+sage:n=6;h=5;b=2sage:L=[[n*cos(pi*i/100)+h*cos((n/b)*pi*i/100),....:n*sin(pi*i/100)-h*sin((n/b)*pi*i/100)]foriinrange(200)]sage:line(L,rgbcolor=(1/4,1/4,3/4))Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>n=Integer(6);h=Integer(5);b=Integer(2)>>>L=[[n*cos(pi*i/Integer(100))+h*cos((n/b)*pi*i/Integer(100)),...n*sin(pi*i/Integer(100))-h*sin((n/b)*pi*i/Integer(100))]foriinrange(Integer(200))]>>>line(L,rgbcolor=(Integer(1)/Integer(4),Integer(1)/Integer(4),Integer(3)/Integer(4)))Graphics object consisting of 1 graphics primitive
+
+A red limacon of Pascal:
+
+Sage
+
+sage:L=[[sin(pi*i/100)+sin(pi*i/50),....:-(1+cos(pi*i/100)+cos(pi*i/50))]foriinrange(-100,101)]sage:line(L,rgbcolor=(1,1/4,1/2))Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>L=[[sin(pi*i/Integer(100))+sin(pi*i/Integer(50)),...-(Integer(1)+cos(pi*i/Integer(100))+cos(pi*i/Integer(50)))]foriinrange(-Integer(100),Integer(101))]>>>line(L,rgbcolor=(Integer(1),Integer(1)/Integer(4),Integer(1)/Integer(2)))Graphics object consisting of 1 graphics primitive
+
+A light green trisectrix of Maclaurin:
+
+Sage
+
+sage:L=[[2*(1-4*cos(-pi/2+pi*i/100)^2),....:10*tan(-pi/2+pi*i/100)*(1-4*cos(-pi/2+pi*i/100)^2)]foriinrange(1,100)]sage:line(L,rgbcolor=(1/4,1,1/8))Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>L=[[Integer(2)*(Integer(1)-Integer(4)*cos(-pi/Integer(2)+pi*i/Integer(100))**Integer(2)),...Integer(10)*tan(-pi/Integer(2)+pi*i/Integer(100))*(Integer(1)-Integer(4)*cos(-pi/Integer(2)+pi*i/Integer(100))**Integer(2))]foriinrange(Integer(1),Integer(100))]>>>line(L,rgbcolor=(Integer(1)/Integer(4),Integer(1),Integer(1)/Integer(8)))Graphics object consisting of 1 graphics primitive
+
+A green lemniscate of Bernoulli:
+
+Sage
+
+sage:cosines=[cos(-pi/2+pi*i/100)foriinrange(201)]sage:v=[(1/c,tan(-pi/2+pi*i/100))fori,cinenumerate(cosines)ifc!=0]sage:L=[(a/(a^2+b^2),b/(a^2+b^2))fora,binv]sage:line(L,rgbcolor=(1/4,3/4,1/8))Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>cosines=[cos(-pi/Integer(2)+pi*i/Integer(100))foriinrange(Integer(201))]>>>v=[(Integer(1)/c,tan(-pi/Integer(2)+pi*i/Integer(100)))fori,cinenumerate(cosines)ifc!=Integer(0)]>>>L=[(a/(a**Integer(2)+b**Integer(2)),b/(a**Integer(2)+b**Integer(2)))fora,binv]>>>line(L,rgbcolor=(Integer(1)/Integer(4),Integer(3)/Integer(4),Integer(1)/Integer(8)))Graphics object consisting of 1 graphics primitive
+
+A red plot of the Jacobi elliptic function \(\text{sn}(x,2)\), \(-3 < x < 3\):
+
+Sage
+
+sage:L=[(i/100.0,real_part(jacobi('sn',i/100.0,2.0)))....:foriinrange(-300,300,30)]sage:line(L,rgbcolor=(3/4,1/4,1/8))Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>L=[(i/RealNumber('100.0'),real_part(jacobi('sn',i/RealNumber('100.0'),RealNumber('2.0'))))...foriinrange(-Integer(300),Integer(300),Integer(30))]>>>line(L,rgbcolor=(Integer(3)/Integer(4),Integer(1)/Integer(4),Integer(1)/Integer(8)))Graphics object consisting of 1 graphics primitive
+
+A red plot of \(J\)-Bessel function \(J_2(x)\), \(0 < x < 10\):
+
+Sage
+
+sage:L=[(i/10.0,bessel_J(2,i/10.0))foriinrange(100)]sage:line(L,rgbcolor=(3/4,1/4,5/8))Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>>L=[(i/RealNumber('10.0'),bessel_J(Integer(2),i/RealNumber('10.0')))foriinrange(Integer(100))]>>>line(L,rgbcolor=(Integer(3)/Integer(4),Integer(1)/Integer(4),Integer(5)/Integer(8)))Graphics object consisting of 1 graphics primitive
+
+A purple plot of the Riemann zeta function \(\zeta(1/2 + it)\), \(0 < t < 30\):
+
+Sage
+
+sage:# needs sage.libs.pari sage.rings.complex_doublesage:i=CDF.gen()sage:v=[zeta(0.5+n/10*i)forninrange(300)]sage:L=[(z.real(),z.imag())forzinv]sage:line(L,rgbcolor=(3/4,1/2,5/8))Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.libs.pari sage.rings.complex_double>>>i=CDF.gen()>>>v=[zeta(RealNumber('0.5')+n/Integer(10)*i)forninrange(Integer(300))]>>>L=[(z.real(),z.imag())forzinv]>>>line(L,rgbcolor=(Integer(3)/Integer(4),Integer(1)/Integer(2),Integer(5)/Integer(8)))Graphics object consisting of 1 graphics primitive
+
+A purple plot of the Hasse-Weil \(L\)-function \(L(E, 1 + it)\), \(-1 < t < 10\):
+
+Sage
+
+sage:# needs sage.schemessage:E=EllipticCurve('37a')sage:vals=E.lseries().values_along_line(1-I,1+10*I,100)# critical linesage:L=[(z[1].real(),z[1].imag())forzinvals]sage:line(L,rgbcolor=(3/4,1/2,5/8))Graphics object consisting of 1 graphics primitive
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.schemes>>>E=EllipticCurve('37a')>>>vals=E.lseries().values_along_line(Integer(1)-I,Integer(1)+Integer(10)*I,Integer(100))# critical line>>>L=[(z[Integer(1)].real(),z[Integer(1)].imag())forzinvals]>>>line(L,rgbcolor=(Integer(3)/Integer(4),Integer(1)/Integer(2),Integer(5)/Integer(8)))Graphics object consisting of 1 graphics primitive
+
+A red, blue, and green “cool cat”:
+
+Sage
+
+sage:# needs sage.symbolicsage:G=plot(-cos(x),-2,2,thickness=5,rgbcolor=(0.5,1,0.5))sage:P=polygon([[1,2],[5,6],[5,0]],rgbcolor=(1,0,0))sage:Q=polygon([(-x,y)forx,yinP[0]],rgbcolor=(0,0,1))sage:G+P+Q# show the plotGraphics object consisting of 3 graphics primitives
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.symbolic>>>G=plot(-cos(x),-Integer(2),Integer(2),thickness=Integer(5),rgbcolor=(RealNumber('0.5'),Integer(1),RealNumber('0.5')))>>>P=polygon([[Integer(1),Integer(2)],[Integer(5),Integer(6)],[Integer(5),Integer(0)]],rgbcolor=(Integer(1),Integer(0),Integer(0)))>>>Q=polygon([(-x,y)forx,yinP[Integer(0)]],rgbcolor=(Integer(0),Integer(0),Integer(1)))>>>G+P+Q# show the plotGraphics object consisting of 3 graphics primitives

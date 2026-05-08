@@ -1,0 +1,113 @@
+SymPy –> Sage conversion¶
+
+The file consists of
+_sage_()
+methods that are added lazily to
+the respective SymPy objects. Any call of the
+_sympy_()
+method
+of a symbolic expression will trigger the addition. See
+
+sage.symbolic.expression_conversion.SymPyConverter
+for the
+conversion to SymPy.
+
+Only
+Function
+objects where the names differ need their own
+_sage()_
+
+method. There are several functions with differing name that have an alias
+in Sage that is the same as the name in SymPy, so no explicit translation
+is needed for them:
+
+Sage
+
+sage:fromsympyimportSymbol,Si,Ci,Shi,Chi,signsage:sx=Symbol('x')sage:assertsin_integral(x)._sympy_()==Si(sx)sage:assertsin_integral(x)==Si(sx)._sage_()sage:assertsinh_integral(x)._sympy_()==Shi(sx)sage:assertsinh_integral(x)==Shi(sx)._sage_()sage:assertcos_integral(x)._sympy_()==Ci(sx)sage:assertcos_integral(x)==Ci(sx)._sage_()sage:assertcosh_integral(x)._sympy_()==Chi(sx)sage:assertcosh_integral(x)==Chi(sx)._sage_()sage:assertsgn(x)._sympy_()==sign(sx)sage:assertsgn(x)==sign(sx)._sage_()
+
+Python
+
+>>>fromsage.allimport*>>>fromsympyimportSymbol,Si,Ci,Shi,Chi,sign>>>sx=Symbol('x')>>>assertsin_integral(x)._sympy_()==Si(sx)>>>assertsin_integral(x)==Si(sx)._sage_()>>>assertsinh_integral(x)._sympy_()==Shi(sx)>>>assertsinh_integral(x)==Shi(sx)._sage_()>>>assertcos_integral(x)._sympy_()==Ci(sx)>>>assertcos_integral(x)==Ci(sx)._sage_()>>>assertcosh_integral(x)._sympy_()==Chi(sx)>>>assertcosh_integral(x)==Chi(sx)._sage_()>>>assertsgn(x)._sympy_()==sign(sx)>>>assertsgn(x)==sign(sx)._sage_()
+
+AUTHORS:
+
+Ralf Stephan (2017-10)
+
+classsage.interfaces.sympy.UndefSageHelper[source]¶
+
+Bases:
+object
+
+Helper class to convert sympy function objects to sage functions
+
+EXAMPLES:
+
+Sage
+
+sage:fromsympyimportFunctionsage:f=function('f')sage:F=Function('f')sage:assertf._sympy_()==Fsage:assertf==F._sage_()
+
+Python
+
+>>>fromsage.allimport*>>>fromsympyimportFunction>>>f=function('f')>>>F=Function('f')>>>assertf._sympy_()==F>>>assertf==F._sage_()
+
+sage.interfaces.sympy.check_all()[source]¶
+
+Call some tests that were originally in SymPy.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.interfaces.sympyimportcheck_allsage:check_all()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.interfaces.sympyimportcheck_all>>>check_all()
+
+sage.interfaces.sympy.check_expression(expr, var_symbols, only_from_sympy=False)[source]¶
+
+Do
+eval(expr)
+both in Sage and SymPy and other checks.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.interfaces.sympyimportcheck_expressionsage:check_expression("1.123*x","x")
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.interfaces.sympyimportcheck_expression>>>check_expression("1.123*x","x")
+
+sage.interfaces.sympy.sympy_init(*args, **kwargs)[source]¶
+
+Add
+_sage_()
+methods to SymPy objects where needed.
+
+This gets called with every call to
+Expression._sympy_()
+
+so there is only need to call it if you bypass
+_sympy_()
+to
+create SymPy objects. Note that SymPy objects have
+_sage_()
+
+methods hard installed but having them inside Sage as
+one file makes them easier to maintain for Sage developers.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.interfaces.sympyimportsympy_initsage:fromsympyimportSymbol,Abssage:sympy_init()sage:assertabs(x)==Abs(Symbol('x'))._sage_()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.interfaces.sympyimportsympy_init>>>fromsympyimportSymbol,Abs>>>sympy_init()>>>assertabs(x)==Abs(Symbol('x'))._sage_()
+
+sage.interfaces.sympy.sympy_set_to_list(set, vars)[source]¶
+
+Convert all set objects that can be returned by SymPy’s solvers.

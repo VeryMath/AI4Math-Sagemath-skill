@@ -1,0 +1,70 @@
+Base class for dense matrices¶
+
+classsage.matrix.matrix_dense.Matrix_dense[source]¶
+
+Bases:
+Matrix
+
+antitranspose()[source]¶
+
+Return the antitranspose of
+self
+, without changing
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:A=matrix(2,3,range(6));A[0 1 2][3 4 5]sage:A.antitranspose()[5 2][4 1][3 0]
+
+Python
+
+>>>fromsage.allimport*>>>A=matrix(Integer(2),Integer(3),range(Integer(6)));A[0 1 2][3 4 5]>>>A.antitranspose()[5 2][4 1][3 0]
+
+Sage
+
+sage:A.subdivide(1,2);A[0 1|2][---+-][3 4|5]sage:A.antitranspose()[5|2][-+-][4|1][3|0]
+
+Python
+
+>>>fromsage.allimport*>>>A.subdivide(Integer(1),Integer(2));A[0 1|2][---+-][3 4|5]>>>A.antitranspose()[5|2][-+-][4|1][3|0]
+
+transpose()[source]¶
+
+Return the transpose of
+self
+, without changing
+self
+.
+
+EXAMPLES: We create a matrix, compute its transpose, and note that
+the original matrix is not changed.
+
+Sage
+
+sage:M=MatrixSpace(QQ,2)sage:A=M([1,2,3,4])sage:B=A.transpose()sage:print(B)[1 3][2 4]sage:print(A)[1 2][3 4]
+
+Python
+
+>>>fromsage.allimport*>>>M=MatrixSpace(QQ,Integer(2))>>>A=M([Integer(1),Integer(2),Integer(3),Integer(4)])>>>B=A.transpose()>>>print(B)[1 3][2 4]>>>print(A)[1 2][3 4]
+
+T
+is a convenient shortcut for the transpose:
+
+Sage
+
+sage:A.T[1 3][2 4]
+
+Python
+
+>>>fromsage.allimport*>>>A.T[1 3][2 4]
+
+Sage
+
+sage:A.subdivide(None,1);A[1|2][3|4]sage:A.transpose()[1 3][---][2 4]
+
+Python
+
+>>>fromsage.allimport*>>>A.subdivide(None,Integer(1));A[1|2][3|4]>>>A.transpose()[1 3][---][2 4]

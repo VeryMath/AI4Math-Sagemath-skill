@@ -1,0 +1,84 @@
+Divisor groups¶
+
+AUTHORS:
+
+David Kohel (2006): Initial version
+
+Volker Braun (2010-07-16): Documentation, doctests, coercion fixes, bugfixes.
+
+sage.schemes.generic.divisor_group.DivisorGroup(scheme, base_ring=None)[source]¶
+
+Return the group of divisors on the scheme.
+
+INPUT:
+
+scheme
+– a scheme
+
+base_ring
+– usually either \(\ZZ\) (default) or \(\QQ\). The
+coefficient ring of the divisors. Not to be confused with the
+base ring of the scheme!
+
+OUTPUT: an instance of
+DivisorGroup_generic
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.schemes.generic.divisor_groupimportDivisorGroupsage:DivisorGroup(Spec(ZZ))Group of ZZ-Divisors on Spectrum of Integer Ringsage:DivisorGroup(Spec(ZZ),base_ring=QQ)Group of QQ-Divisors on Spectrum of Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.schemes.generic.divisor_groupimportDivisorGroup>>>DivisorGroup(Spec(ZZ))Group of ZZ-Divisors on Spectrum of Integer Ring>>>DivisorGroup(Spec(ZZ),base_ring=QQ)Group of QQ-Divisors on Spectrum of Integer Ring
+
+classsage.schemes.generic.divisor_group.DivisorGroup_curve(scheme, base_ring)[source]¶
+
+Bases:
+DivisorGroup_generic
+
+Special case of the group of divisors on a curve.
+
+classsage.schemes.generic.divisor_group.DivisorGroup_generic(scheme, base_ring)[source]¶
+
+Bases:
+FormalSums
+
+The divisor group on a variety.
+
+base_extend(R)[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.schemes.generic.divisor_groupimportDivisorGroupsage:DivisorGroup(Spec(ZZ),ZZ).base_extend(QQ)Group of QQ-Divisors on Spectrum of Integer Ringsage:DivisorGroup(Spec(ZZ),ZZ).base_extend(GF(7))Group of (Finite Field of size 7)-Divisors on Spectrum of Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.schemes.generic.divisor_groupimportDivisorGroup>>>DivisorGroup(Spec(ZZ),ZZ).base_extend(QQ)Group of QQ-Divisors on Spectrum of Integer Ring>>>DivisorGroup(Spec(ZZ),ZZ).base_extend(GF(Integer(7)))Group of (Finite Field of size 7)-Divisors on Spectrum of Integer Ring
+
+Divisor groups are unique:
+
+Sage
+
+sage:A.<x,y>=AffineSpace(2,CC)# needs sage.rings.real_mpfrsage:C=Curve(y^2-x^9-x)# needs sage.rings.real_mpfr sage.schemessage:DivisorGroup(C,ZZ).base_extend(QQ)isDivisorGroup(C,QQ)# needs sage.rings.real_mpfr sage.schemesTrue
+
+Python
+
+>>>fromsage.allimport*>>>A=AffineSpace(Integer(2),CC,names=('x','y',));(x,y,)=A._first_ngens(2)# needs sage.rings.real_mpfr>>>C=Curve(y**Integer(2)-x**Integer(9)-x)# needs sage.rings.real_mpfr sage.schemes>>>DivisorGroup(C,ZZ).base_extend(QQ)isDivisorGroup(C,QQ)# needs sage.rings.real_mpfr sage.schemesTrue
+
+scheme()[source]¶
+
+Return the scheme supporting the divisors.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.schemes.generic.divisor_groupimportDivisorGroupsage:Div=DivisorGroup(Spec(ZZ))# indirect testsage:Div.scheme()Spectrum of Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.schemes.generic.divisor_groupimportDivisorGroup>>>Div=DivisorGroup(Spec(ZZ))# indirect test>>>Div.scheme()Spectrum of Integer Ring

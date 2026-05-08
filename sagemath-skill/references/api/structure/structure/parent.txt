@@ -1,0 +1,1166 @@
+Base class for parent objects¶
+
+CLASS HIERARCHY:
+
+SageObject CategoryObject Parent
+
+A simple example of registering coercions:
+
+Sage
+
+sage:classA_class(Parent):....:def__init__(self,name):....:Parent.__init__(self)....:self._populate_coercion_lists_()....:self.rename(name)....:....:defcategory(self):....:returnSets()....:....:def_element_constructor_(self,i):....:assert(isinstance(i,(int,Integer)))....:returnElementWrapper(self,i)sage:A=A_class("A")sage:B=A_class("B")sage:C=A_class("C")sage:deff(a):....:returnB(a.value+1)sage:classMyMorphism(Morphism):....:def__init__(self,domain,codomain):....:Morphism.__init__(self,Hom(domain,codomain))....:....:def_call_(self,x):....:returnself.codomain()(x.value)sage:f=MyMorphism(A,B)sage:f Generic morphism: From: A To: Bsage:B.register_coercion(f)sage:C.register_coercion(MyMorphism(B,C))sage:A(A(1))==A(1)Truesage:B(A(1))==B(1)Truesage:C(A(1))==C(1)Truesage:A(B(1))Traceback (most recent call last):...AssertionError
+
+Python
+
+>>>fromsage.allimport*>>>classA_class(Parent):...def__init__(self,name):...Parent.__init__(self)...self._populate_coercion_lists_()...self.rename(name)....:>>>defcategory(self):...returnSets()....:>>>def_element_constructor_(self,i):...assert(isinstance(i,(int,Integer)))...returnElementWrapper(self,i)>>>A=A_class("A")>>>B=A_class("B")>>>C=A_class("C")>>>deff(a):...returnB(a.value+Integer(1))>>>classMyMorphism(Morphism):...def__init__(self,domain,codomain):...Morphism.__init__(self,Hom(domain,codomain))....:>>>def_call_(self,x):...returnself.codomain()(x.value)>>>f=MyMorphism(A,B)>>>f Generic morphism: From: A To: B>>>B.register_coercion(f)>>>C.register_coercion(MyMorphism(B,C))>>>A(A(Integer(1)))==A(Integer(1))True>>>B(A(Integer(1)))==B(Integer(1))True>>>C(A(Integer(1)))==C(Integer(1))True>>>A(B(Integer(1)))Traceback (most recent call last):...AssertionError
+
+When implementing an element of a ring, one would typically provide the
+element class with
+_rmul_
+and/or
+_lmul_
+methods for the action of a
+base ring, and with
+_mul_
+for the ring multiplication. However, prior to
+Issue #14249, it would have been necessary to additionally define a method
+
+_an_element_()
+for the parent. But now, the following example works:
+
+Sage
+
+sage:fromsage.structure.elementimportRingElementsage:classMyElement(RingElement):....:def__init__(self,parent,x,y):....:RingElement.__init__(self,parent)....:def_mul_(self,other):....:returnself....:def_rmul_(self,other):....:returnself....:def_lmul_(self,other):....:returnselfsage:classMyParent(Parent):....:Element=MyElement
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.elementimportRingElement>>>classMyElement(RingElement):...def__init__(self,parent,x,y):...RingElement.__init__(self,parent)...def_mul_(self,other):...returnself...def_rmul_(self,other):...returnself...def_lmul_(self,other):...returnself>>>classMyParent(Parent):...Element=MyElement
+
+Now, we define
+
+Sage
+
+sage:P=MyParent(base=ZZ,category=Rings())sage:a=P(1,2)sage:a*aisaTruesage:a*2isaTruesage:2*aisaTrue
+
+Python
+
+>>>fromsage.allimport*>>>P=MyParent(base=ZZ,category=Rings())>>>a=P(Integer(1),Integer(2))>>>a*aisaTrue>>>a*Integer(2)isaTrue>>>Integer(2)*aisaTrue
+
+classsage.structure.parent.EltPair[source]¶
+
+Bases:
+object
+
+short_repr()[source]¶
+
+classsage.structure.parent.Parent[source]¶
+
+Bases:
+CategoryObject
+
+Base class for all parents.
+
+Parents are the Sage/mathematical analogues of container
+objects in computer science.
+
+INPUT:
+
+base
+– an algebraic structure considered to be the “base” of
+this parent (e.g. the base field for a vector space)
+
+category
+– a category or list/tuple of categories. The category
+in which this parent lies (or list or tuple thereof). Since
+categories support more general super-categories, this should be the
+most specific category possible. If category is a list or tuple, a
+
+JoinCategory
+is created out of them. If category is not
+specified, the category will be guessed (see
+
+CategoryObject
+), but will
+not be used to inherit parent’s or element’s code from this category.
+
+names
+– names of generators
+
+normalize
+– whether to standardize the names (remove
+punctuation, etc.)
+
+facade
+– a parent, or tuple thereof, or
+True
+
+If
+facade
+is specified, then
+Sets().Facade()
+is added
+to the categories of the parent. Furthermore, if
+facade
+is
+not
+True
+, the internal attribute
+_facade_for
+is set
+accordingly for use by
+
+Sets.Facade.ParentMethods.facade_for()
+.
+
+Internal invariants:
+
+self._element_init_pass_parent==guess_pass_parent(self,self._element_constructor)
+Ensures that
+__call__()
+
+passes down the parent properly to
+
+_element_constructor()
+. See Issue #5979.
+
+Todo
+
+Eventually, category should be
+
+Sets
+by default.
+
+__call__(x=0, *args, **kwds)[source]¶
+
+This is the generic call method for all parents.
+
+When called, it will find a map based on the Parent (or type) of x.
+If a coercion exists, it will always be chosen. This map will
+then be called (with the arguments and keywords if any).
+
+By default this will dispatch as quickly as possible to
+
+_element_constructor_()
+though faster pathways are
+possible if so desired.
+
+_populate_coercion_lists_(coerce_list=[], action_list=[], convert_list=[], embedding=None, convert_method_name=None, element_constructor=None, init_no_parent=None, unpickling=False)[source]¶
+
+This function allows one to specify coercions, actions, conversions
+and embeddings involving this parent.
+
+IT SHOULD ONLY BE CALLED DURING THE __INIT__ method, often at the end.
+
+INPUT:
+
+coerce_list
+– list of coercion Morphisms to
+self
+and
+parents with canonical coercions to
+self
+
+action_list
+– list of actions on and by
+self
+
+convert_list
+– list of conversion Maps to
+self
+and
+parents with conversions to
+self
+
+embedding
+– a single Morphism from
+self
+
+convert_method_name
+– a name to look for that other elements
+can implement to create elements of
+self
+(e.g.
+_integer_
+)
+
+init_no_parent
+– if
+True
+omit passing
+self
+in as the
+first argument of element_constructor for conversion. This
+is useful if parents are unique, or element_constructor is a
+bound method (this latter case can be detected automatically).
+
+__mul__(x)[source]¶
+
+This is a multiplication method that more or less directly
+calls another attribute
+_mul_
+(single underscore). This
+is because
+__mul__
+cannot be implemented via inheritance
+from the parent methods of the category, but
+_mul_
+can
+be inherited. This is, e.g., used when creating twosided
+ideals of matrix algebras. See Issue #7797.
+
+EXAMPLES:
+
+Sage
+
+sage:MS=MatrixSpace(QQ,2,2)# needs sage.modules
+
+Python
+
+>>>fromsage.allimport*>>>MS=MatrixSpace(QQ,Integer(2),Integer(2))# needs sage.modules
+
+This matrix space is in fact an algebra, and in particular
+it is a ring, from the point of view of categories:
+
+Sage
+
+sage:MS.category()# needs sage.modulesCategory of infinite finite dimensional algebras with basis over (number fields and quotient fields and metric spaces)sage:MSinRings()# needs sage.modulesTrue
+
+Python
+
+>>>fromsage.allimport*>>>MS.category()# needs sage.modulesCategory of infinite finite dimensional algebras with basis over (number fields and quotient fields and metric spaces)>>>MSinRings()# needs sage.modulesTrue
+
+However, its class does not inherit from the base class
+
+Ring
+:
+
+Sage
+
+sage:isinstance(MS,Ring)# needs sage.modulesFalse
+
+Python
+
+>>>fromsage.allimport*>>>isinstance(MS,Ring)# needs sage.modulesFalse
+
+Its
+_mul_
+method is inherited from the category, and
+can be used to create a left or right ideal:
+
+Sage
+
+sage:# needs sage.modulessage:MS._mul_.__module__'sage.categories.rings'sage:MS*MS.1# indirect doctestLeft Ideal( [0 1] [0 0]) of Full MatrixSpace of 2 by 2 dense matrices over Rational Fieldsage:MS*[MS.1,2]Left Ideal( [0 1] [0 0], [2 0] [0 2]) of Full MatrixSpace of 2 by 2 dense matrices over Rational Fieldsage:MS.1*MSRight Ideal( [0 1] [0 0]) of Full MatrixSpace of 2 by 2 dense matrices over Rational Fieldsage:[MS.1,2]*MSRight Ideal( [0 1] [0 0], [2 0] [0 2]) of Full MatrixSpace of 2 by 2 dense matrices over Rational Field
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.modules>>>MS._mul_.__module__'sage.categories.rings'>>>MS*MS.gen(1)# indirect doctestLeft Ideal( [0 1] [0 0]) of Full MatrixSpace of 2 by 2 dense matrices over Rational Field>>>MS*[MS.gen(1),Integer(2)]Left Ideal( [0 1] [0 0],<BLANKLINE> [2 0] [0 2]) of Full MatrixSpace of 2 by 2 dense matrices over Rational Field>>>MS.gen(1)*MSRight Ideal( [0 1] [0 0]) of Full MatrixSpace of 2 by 2 dense matrices over Rational Field>>>[MS.gen(1),Integer(2)]*MSRight Ideal( [0 1] [0 0],<BLANKLINE> [2 0] [0 2]) of Full MatrixSpace of 2 by 2 dense matrices over Rational Field
+
+__contains__(x)[source]¶
+
+True
+if there is an element of
+self
+that is equal to
+x
+
+under
+==
+, or if
+x
+is already an element of
+self
+. Also,
+
+True
+in other cases involving the Symbolic Ring, which is handled
+specially.
+
+For many structures we test this by using
+__call__()
+and
+then testing equality between
+x
+and the result.
+
+The Symbolic Ring is treated differently because it is
+ultra-permissive about letting other rings coerce in, but
+ultra-strict about doing comparisons.
+
+EXAMPLES:
+
+Sage
+
+sage:2inIntegers(7)Truesage:2inZZTruesage:Integers(7)(3)inZZTruesage:3/1inZZTruesage:5inQQTruesage:IinRR# needs sage.rings.real_mpfr sage.symbolicFalsesage:RIF(1,2)inRIFTruesage:# needs sage.symbolicsage:SR(2)inZZTruesage:piinRIF# there is no element of RIF equal to piFalsesage:sqrt(2)inCCTruesage:piinRRTruesage:piinCCTruesage:piinRDFTruesage:piinCDFTrue
+
+Python
+
+>>>fromsage.allimport*>>>Integer(2)inIntegers(Integer(7))True>>>Integer(2)inZZTrue>>>Integers(Integer(7))(Integer(3))inZZTrue>>>Integer(3)/Integer(1)inZZTrue>>>Integer(5)inQQTrue>>>IinRR# needs sage.rings.real_mpfr sage.symbolicFalse>>>RIF(Integer(1),Integer(2))inRIFTrue>>># needs sage.symbolic>>>SR(Integer(2))inZZTrue>>>piinRIF# there is no element of RIF equal to piFalse>>>sqrt(Integer(2))inCCTrue>>>piinRRTrue>>>piinCCTrue>>>piinRDFTrue>>>piinCDFTrue
+
+Note that we have
+
+Sage
+
+sage:3/2inRIFTrue
+
+Python
+
+>>>fromsage.allimport*>>>Integer(3)/Integer(2)inRIFTrue
+
+because
+3/2
+has an exact representation in
+RIF
+(i.e. can be
+represented as an interval that contains exactly one value):
+
+Sage
+
+sage:RIF(3/2).is_exact()True
+
+Python
+
+>>>fromsage.allimport*>>>RIF(Integer(3)/Integer(2)).is_exact()True
+
+On the other hand, we have
+
+Sage
+
+sage:2/3inRIFFalse
+
+Python
+
+>>>fromsage.allimport*>>>Integer(2)/Integer(3)inRIFFalse
+
+because
+2/3
+has no exact representation in
+RIF
+. Since
+
+RIF(2/3)
+is a nontrivial interval, it cannot be equal to anything
+(not even itself):
+
+Sage
+
+sage:RIF(2/3).is_exact()Falsesage:RIF(2/3).endpoints()(0.666666666666666, 0.666666666666667)sage:RIF(2/3)==RIF(2/3)False
+
+Python
+
+>>>fromsage.allimport*>>>RIF(Integer(2)/Integer(3)).is_exact()False>>>RIF(Integer(2)/Integer(3)).endpoints()(0.666666666666666, 0.666666666666667)>>>RIF(Integer(2)/Integer(3))==RIF(Integer(2)/Integer(3))False
+
+_coerce_map_from_(S)[source]¶
+
+Override this method to specify coercions beyond those specified
+in
+coerce_list
+.
+
+If no such coercion exists, return
+None
+or
+False
+. Otherwise, it
+may return either an actual Map to use for the coercion, a callable
+(in which case it will be wrapped in a Map), or
+True
+(in which case
+a generic map will be provided).
+
+_convert_map_from_(S)[source]¶
+
+Override this method to provide additional conversions beyond those
+given in
+convert_list
+.
+
+This function is called after coercions are attempted. If there is a
+coercion morphism in the opposite direction, one should consider
+adding a section method to that.
+
+This MUST return a Map from
+S
+to
+self
+, or
+None
+. If
+None
+
+is returned then a generic map will be provided.
+
+_get_action_(S, op, self_on_left)[source]¶
+
+Override this method to provide an action of
+self
+on
+S
+or
+S
+
+on
+self
+beyond what was specified in
+action_list
+.
+
+This must return an action which accepts an element of
+self
+and an
+element of
+S
+(in the order specified by
+self_on_left
+).
+
+_an_element_()[source]¶
+
+Return an element of
+self
+.
+
+Want it in sufficient generality
+that poorly-written functions will not work when they are not
+supposed to. This is cached so does not have to be super fast.
+
+EXAMPLES:
+
+Sage
+
+sage:QQ._an_element_()1/2sage:ZZ['x,y,z']._an_element_()x
+
+Python
+
+>>>fromsage.allimport*>>>QQ._an_element_()1/2>>>ZZ['x,y,z']._an_element_()x
+
+_repr_option(key)[source]¶
+
+Metadata about the
+_repr_()
+output.
+
+INPUT:
+
+key
+– string; a key for different metadata informations
+that can be inquired about
+
+Valid
+key
+arguments are:
+
+'ascii_art'
+: The
+_repr_()
+output is multi-line
+ascii art and each line must be printed starting at the same
+column, or the meaning is lost.
+
+'element_ascii_art'
+: same but for the output of the
+elements. Used in
+sage.repl.display.formatter
+.
+
+'element_is_atomic'
+: the elements print atomically, that
+is, parenthesis are not required when printing out any of
+\(x - y\), \(x + y\), \(x^y\) and \(x/y\).
+
+OUTPUT: boolean
+
+EXAMPLES:
+
+Sage
+
+sage:ZZ._repr_option('ascii_art')Falsesage:MatrixSpace(ZZ,2)._repr_option('element_ascii_art')# needs sage.modulesTrue
+
+Python
+
+>>>fromsage.allimport*>>>ZZ._repr_option('ascii_art')False>>>MatrixSpace(ZZ,Integer(2))._repr_option('element_ascii_art')# needs sage.modulesTrue
+
+_init_category_(category)[source]¶
+
+Initialize the category framework.
+
+Most parents initialize their category upon construction, and
+this is the recommended behavior. For example, this happens
+when the constructor calls
+Parent.__init__()
+directly or
+indirectly. However, some parents defer this for performance
+reasons. For example,
+
+sage.matrix.matrix_space.MatrixSpace
+does not.
+
+EXAMPLES:
+
+Sage
+
+sage:P=Parent()sage:P.category()Category of setssage:classMyParent(Parent):....:def__init__(self):....:self._init_category_(Groups())sage:MyParent().category()Category of groups
+
+Python
+
+>>>fromsage.allimport*>>>P=Parent()>>>P.category()Category of sets>>>classMyParent(Parent):...def__init__(self):...self._init_category_(Groups())>>>MyParent().category()Category of groups
+
+_is_coercion_cached(domain)[source]¶
+
+Test whether the coercion from
+domain
+is already cached.
+
+EXAMPLES:
+
+Sage
+
+sage:R.<XX>=QQsage:R._remove_from_coerce_cache(QQ)sage:R._is_coercion_cached(QQ)Falsesage:_=R.coerce_map_from(QQ)sage:R._is_coercion_cached(QQ)True
+
+Python
+
+>>>fromsage.allimport*>>>R=QQ;(XX,)=R._first_ngens(1)>>>R._remove_from_coerce_cache(QQ)>>>R._is_coercion_cached(QQ)False>>>_=R.coerce_map_from(QQ)>>>R._is_coercion_cached(QQ)True
+
+_is_conversion_cached(domain)[source]¶
+
+Test whether the conversion from
+domain
+is already set.
+
+EXAMPLES:
+
+Sage
+
+sage:P=Parent()sage:P._is_conversion_cached(P)Falsesage:P.convert_map_from(P)Identity endomorphism of <sage.structure.parent.Parent object at ...>sage:P._is_conversion_cached(P)True
+
+Python
+
+>>>fromsage.allimport*>>>P=Parent()>>>P._is_conversion_cached(P)False>>>P.convert_map_from(P)Identity endomorphism of <sage.structure.parent.Parent object at ...>>>>P._is_conversion_cached(P)True
+
+Hom(codomain, category=None)[source]¶
+
+Return the homspace
+Hom(self,codomain,category)
+.
+
+INPUT:
+
+codomain
+– a parent
+
+category
+– a category or
+None
+(default:
+None
+)
+If
+None
+, the meet of the category of
+self
+and
+
+codomain
+is used.
+
+OUTPUT:
+
+The homspace of all homomorphisms from
+self
+to
+
+codomain
+in the category
+category
+.
+
+See also
+
+Hom()
+
+EXAMPLES:
+
+Sage
+
+sage:R.<x,y>=PolynomialRing(QQ,2)sage:R.Hom(QQ)Set of Homomorphisms from Multivariate Polynomial Ring in x, y over Rational Field to Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>R=PolynomialRing(QQ,Integer(2),names=('x','y',));(x,y,)=R._first_ngens(2)>>>R.Hom(QQ)Set of Homomorphisms from Multivariate Polynomial Ring in x, y over Rational Field to Rational Field
+
+Homspaces are defined for very general Sage objects, even elements of familiar rings:
+
+Sage
+
+sage:n=5;Hom(n,7)Set of Morphisms from 5 to 7 in Category of elements of Integer Ringsage:z=(2/3);Hom(z,8/1)Set of Morphisms from 2/3 to 8 in Category of elements of Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>n=Integer(5);Hom(n,Integer(7))Set of Morphisms from 5 to 7 in Category of elements of Integer Ring>>>z=(Integer(2)/Integer(3));Hom(z,Integer(8)/Integer(1))Set of Morphisms from 2/3 to 8 in Category of elements of Rational Field
+
+This example illustrates the optional third argument:
+
+Sage
+
+sage:QQ.Hom(ZZ,Sets())Set of Morphisms from Rational Field to Integer Ring in Category of sets
+
+Python
+
+>>>fromsage.allimport*>>>QQ.Hom(ZZ,Sets())Set of Morphisms from Rational Field to Integer Ring in Category of sets
+
+A parent may specify how to construct certain homsets by
+implementing a method
+_Hom_`(codomain,category).See:func:`~sage.categories.homset.Hom()
+for details.
+
+an_element()[source]¶
+
+Return a (preferably typical) element of this parent.
+
+This is used both for illustration and testing purposes. If
+the set
+self
+is empty,
+an_element()
+raises the
+exception
+EmptySetError
+.
+
+This calls
+_an_element_()
+(which see), and caches the
+result. Parent are thus encouraged to override
+_an_element_()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:CDF.an_element()# needs sage.rings.complex_double1.0*Isage:ZZ[['t']].an_element()t
+
+Python
+
+>>>fromsage.allimport*>>>CDF.an_element()# needs sage.rings.complex_double1.0*I>>>ZZ[['t']].an_element()t
+
+In case the set is empty, an
+EmptySetError
+is raised:
+
+Sage
+
+sage:Set([]).an_element()Traceback (most recent call last):...EmptySetError
+
+Python
+
+>>>fromsage.allimport*>>>Set([]).an_element()Traceback (most recent call last):...EmptySetError
+
+category()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:P=Parent()sage:P.category()Category of setssage:classMyParent(Parent):....:def__init__(self):passsage:MyParent().category()Category of sets
+
+Python
+
+>>>fromsage.allimport*>>>P=Parent()>>>P.category()Category of sets>>>classMyParent(Parent):...def__init__(self):pass>>>MyParent().category()Category of sets
+
+coerce(x)[source]¶
+
+Return x as an element of
+self
+, if and only if there is a
+canonical coercion from the parent of x to
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:QQ.coerce(ZZ(2))2sage:ZZ.coerce(QQ(2))Traceback (most recent call last):...TypeError: no canonical coercion from Rational Field to Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>QQ.coerce(ZZ(Integer(2)))2>>>ZZ.coerce(QQ(Integer(2)))Traceback (most recent call last):...TypeError: no canonical coercion from Rational Field to Integer Ring
+
+We make an exception for zero:
+
+Sage
+
+sage:V=GF(7)^7# needs sage.modulessage:V.coerce(0)# needs sage.modules(0, 0, 0, 0, 0, 0, 0)
+
+Python
+
+>>>fromsage.allimport*>>>V=GF(Integer(7))**Integer(7)# needs sage.modules>>>V.coerce(Integer(0))# needs sage.modules(0, 0, 0, 0, 0, 0, 0)
+
+coerce_embedding()[source]¶
+
+Return the embedding of
+self
+into some other parent, if such a
+parent exists.
+
+This does not mean that there are no coercion maps from
+self
+into
+other fields, this is simply a specific morphism specified out of
+
+self
+and usually denotes a special relationship (e.g. sub-objects,
+choice of completion, etc.)
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.rings.number_fieldsage:x=polygen(ZZ,'x')sage:K.<a>=NumberField(x^3+x^2+1,embedding=1)sage:K.coerce_embedding()Generic morphism: From: Number Field in a with defining polynomial x^3 + x^2 + 1 with a = -1.465571231876768? To: Real Lazy Field Defn: a -> -1.465571231876768?sage:K.<a>=NumberField(x^3+x^2+1,embedding=CC.gen())sage:K.coerce_embedding()Generic morphism: From: Number Field in a with defining polynomial x^3 + x^2 + 1 with a = 0.2327856159383841? + 0.7925519925154479?*I To: Complex Lazy Field Defn: a -> 0.2327856159383841? + 0.7925519925154479?*I
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.number_field>>>x=polygen(ZZ,'x')>>>K=NumberField(x**Integer(3)+x**Integer(2)+Integer(1),embedding=Integer(1),names=('a',));(a,)=K._first_ngens(1)>>>K.coerce_embedding()Generic morphism: From: Number Field in a with defining polynomial x^3 + x^2 + 1 with a = -1.465571231876768? To: Real Lazy Field Defn: a -> -1.465571231876768?>>>K=NumberField(x**Integer(3)+x**Integer(2)+Integer(1),embedding=CC.gen(),names=('a',));(a,)=K._first_ngens(1)>>>K.coerce_embedding()Generic morphism: From: Number Field in a with defining polynomial x^3 + x^2 + 1 with a = 0.2327856159383841? + 0.7925519925154479?*I To: Complex Lazy Field Defn: a -> 0.2327856159383841? + 0.7925519925154479?*I
+
+coerce_map_from(S)[source]¶
+
+Return a
+Map
+object to coerce from
+S
+to
+self
+if one
+exists, or
+None
+if no such coercion exists.
+
+EXAMPLES:
+
+By Issue #12313, a special kind of weak key dictionary is used to
+store coercion and conversion maps, namely
+
+MonoDict
+. In that way, a memory
+leak was fixed that would occur in the following test:
+
+Sage
+
+sage:importgcsage:_=gc.collect()sage:K=GF(1<<55,'t')# needs sage.rings.finite_ringssage:foriinrange(50):# needs sage.rings.finite_rings sage.schemes....:a=K.random_element()....:E=EllipticCurve(j=a)....:b=K.has_coerce_map_from(E)sage:_=gc.collect()sage:len([xforxingc.get_objects()ifisinstance(x,type(E))])# needs sage.rings.finite_rings sage.schemes1
+
+Python
+
+>>>fromsage.allimport*>>>importgc>>>_=gc.collect()>>>K=GF(Integer(1)<<Integer(55),'t')# needs sage.rings.finite_rings>>>foriinrange(Integer(50)):# needs sage.rings.finite_rings sage.schemes...a=K.random_element()...E=EllipticCurve(j=a)...b=K.has_coerce_map_from(E)>>>_=gc.collect()>>>len([xforxingc.get_objects()ifisinstance(x,type(E))])# needs sage.rings.finite_rings sage.schemes1
+
+convert_map_from(S)[source]¶
+
+This function returns a
+Map
+from \(S\) to
+self
+,
+which may or may not succeed on all inputs.
+If a coercion map from S to
+self
+exists,
+then the it will be returned. If a coercion from
+self
+to \(S\) exists,
+then it will attempt to return a section of that map.
+
+Under the new coercion model, this is the fastest way to convert
+elements of \(S\) to elements of
+self
+(short of manually constructing
+the elements) and is used by
+__call__()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:m=ZZ.convert_map_from(QQ)sage:mGeneric map: From: Rational Field To: Integer Ringsage:m(-35/7)-5sage:parent(m(-35/7))Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>m=ZZ.convert_map_from(QQ)>>>mGeneric map: From: Rational Field To: Integer Ring>>>m(-Integer(35)/Integer(7))-5>>>parent(m(-Integer(35)/Integer(7)))Integer Ring
+
+element_class()[source]¶
+
+The (default) class for the elements of this parent.
+
+FIXME’s and design issues:
+
+If self.Element is “trivial enough”, should we optimize it away with:
+self.element_class = dynamic_class(“%s.element_class”%self.__class__.__name__, (category.element_class,), self.Element)
+
+This should lookup for Element classes in all super classes
+
+get_action(S, op=None, self_on_left=True, self_el=None, S_el=None)[source]¶
+
+Return an action of
+self
+on
+S
+or
+S
+on
+self
+.
+
+To provide additional actions, override
+_get_action_()
+.
+
+Warning
+
+This is not the method that you typically want to call.
+Instead, call
+coercion_model.get_action(...)
+which
+caches results (this
+Parent.get_action
+method does not).
+
+has_coerce_map_from(S)[source]¶
+
+Return
+True
+if there is a natural map from
+S
+to
+self
+.
+Otherwise, return
+False
+.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.has_coerce_map_from(QQ)Truesage:RDF.has_coerce_map_from(QQ['x'])Falsesage:RDF['x'].has_coerce_map_from(QQ['x'])Truesage:RDF['x,y'].has_coerce_map_from(QQ['x'])True
+
+Python
+
+>>>fromsage.allimport*>>>RDF.has_coerce_map_from(QQ)True>>>RDF.has_coerce_map_from(QQ['x'])False>>>RDF['x'].has_coerce_map_from(QQ['x'])True>>>RDF['x,y'].has_coerce_map_from(QQ['x'])True
+
+hom(im_gens, codomain=None, check=None, base_map=None, category=None, **kwds)[source]¶
+
+Return the unique homomorphism from
+self
+to
+codomain
+that
+sends
+self.gens()
+to the entries of
+im_gens
+.
+
+This raises a
+TypeError
+if there is no such homomorphism.
+
+INPUT:
+
+im_gens
+– the images in the codomain of the generators
+of this object under the homomorphism
+
+codomain
+– the codomain of the homomorphism
+
+base_map
+– a map from the base ring to the codomain; if not
+given, coercion is used
+
+check
+– whether to verify that the images of generators
+extend to define a map (using only canonical coercions)
+
+OUTPUT: a homomorphism
+self-->codomain
+
+Note
+
+As a shortcut, one can also give an object X instead of
+
+im_gens
+, in which case return the (if it exists)
+natural map to X.
+
+EXAMPLES:
+
+Polynomial Ring: We first illustrate construction of a few
+homomorphisms involving a polynomial ring:
+
+Sage
+
+sage:R.<x>=PolynomialRing(ZZ)sage:f=R.hom([5],QQ)sage:f(x^2-19)6sage:R.<x>=PolynomialRing(QQ)sage:f=R.hom([5],GF(7))Traceback (most recent call last):...ValueError: relations do not all (canonically) map to 0under map determined by images of generatorssage:# needs sage.rings.finite_ringssage:R.<x>=PolynomialRing(GF(7))sage:f=R.hom([3],GF(49,'a'))sage:fRing morphism: From: Univariate Polynomial Ring in x over Finite Field of size 7 To: Finite Field in a of size 7^2 Defn: x |--> 3sage:f(x+6)2sage:f(x^2+1)3
+
+Python
+
+>>>fromsage.allimport*>>>R=PolynomialRing(ZZ,names=('x',));(x,)=R._first_ngens(1)>>>f=R.hom([Integer(5)],QQ)>>>f(x**Integer(2)-Integer(19))6>>>R=PolynomialRing(QQ,names=('x',));(x,)=R._first_ngens(1)>>>f=R.hom([Integer(5)],GF(Integer(7)))Traceback (most recent call last):...ValueError: relations do not all (canonically) map to 0under map determined by images of generators>>># needs sage.rings.finite_rings>>>R=PolynomialRing(GF(Integer(7)),names=('x',));(x,)=R._first_ngens(1)>>>f=R.hom([Integer(3)],GF(Integer(49),'a'))>>>fRing morphism: From: Univariate Polynomial Ring in x over Finite Field of size 7 To: Finite Field in a of size 7^2 Defn: x |--> 3>>>f(x+Integer(6))2>>>f(x**Integer(2)+Integer(1))3
+
+Natural morphism:
+
+Sage
+
+sage:f=ZZ.hom(GF(5))sage:f(7)2sage:fNatural morphism: From: Integer Ring To: Finite Field of size 5
+
+Python
+
+>>>fromsage.allimport*>>>f=ZZ.hom(GF(Integer(5)))>>>f(Integer(7))2>>>fNatural morphism: From: Integer Ring To: Finite Field of size 5
+
+There might not be a natural morphism, in which case a
+
+TypeError
+is raised:
+
+Sage
+
+sage:QQ.hom(ZZ)Traceback (most recent call last):...TypeError: natural coercion morphism from Rational Field to Integer Ring not defined
+
+Python
+
+>>>fromsage.allimport*>>>QQ.hom(ZZ)Traceback (most recent call last):...TypeError: natural coercion morphism from Rational Field to Integer Ring not defined
+
+is_exact()[source]¶
+
+Test whether elements of this parent are represented exactly.
+
+Note
+
+This defaults to true, so even if it does return
+True
+
+you have no guarantee (unless the parent has properly
+overloaded this).
+
+OUTPUT:
+
+Return
+True
+if elements of this parent are represented exactly, i.e.,
+there is no precision loss when doing arithmetic.
+
+EXAMPLES:
+
+Sage
+
+sage:QQ.is_exact()Truesage:ZZ.is_exact()Truesage:Qp(7).is_exact()# needs sage.rings.padicsFalsesage:Zp(7,type='capped-abs').is_exact()# needs sage.rings.padicsFalse
+
+Python
+
+>>>fromsage.allimport*>>>QQ.is_exact()True>>>ZZ.is_exact()True>>>Qp(Integer(7)).is_exact()# needs sage.rings.padicsFalse>>>Zp(Integer(7),type='capped-abs').is_exact()# needs sage.rings.padicsFalse
+
+register_action(action)[source]¶
+
+Update the coercion model to use
+action
+to act on
+self
+.
+
+action
+should be of type
+sage.categories.action.Action
+.
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.categories.actionsage:importoperatorsage:classSymmetricGroupAction(sage.categories.action.Action):....:"Act on a multivariate polynomial ring by permuting the generators."....:def__init__(self,G,M,is_left=True):....:sage.categories.action.Action.__init__(self,G,M,is_left,operator.mul)....:....:def_act_(self,g,a):....:D={}....:fork,vina.monomial_coefficients().items():....:nk=[0]*len(k)....:foriinrange(len(k)):....:nk[g(i+1)-1]=k[i]....:D[tuple(nk)]=v....:returna.parent()(D)sage:# needs sage.groupssage:R.<x,y,z>=QQ['x, y, z']sage:G=SymmetricGroup(3)sage:act=SymmetricGroupAction(G,R)sage:t=x+2*y+3*zsage:# needs sage.groupssage:act(G((1,2)),t)2*x + y + 3*zsage:act(G((2,3)),t)x + 3*y + 2*zsage:act(G((1,2,3)),t)3*x + y + 2*z
+
+Python
+
+>>>fromsage.allimport*>>>importsage.categories.action>>>importoperator>>>classSymmetricGroupAction(sage.categories.action.Action):..."Act on a multivariate polynomial ring by permuting the generators."...def__init__(self,G,M,is_left=True):...sage.categories.action.Action.__init__(self,G,M,is_left,operator.mul)....:>>>def_act_(self,g,a):...D={}...fork,vina.monomial_coefficients().items():...nk=[Integer(0)]*len(k)...foriinrange(len(k)):...nk[g(i+Integer(1))-Integer(1)]=k[i]...D[tuple(nk)]=v...returna.parent()(D)>>># needs sage.groups>>>R=QQ['x, y, z'];(x,y,z,)=R._first_ngens(3)>>>G=SymmetricGroup(Integer(3))>>>act=SymmetricGroupAction(G,R)>>>t=x+Integer(2)*y+Integer(3)*z>>># needs sage.groups>>>act(G((Integer(1),Integer(2))),t)2*x + y + 3*z>>>act(G((Integer(2),Integer(3))),t)x + 3*y + 2*z>>>act(G((Integer(1),Integer(2),Integer(3))),t)3*x + y + 2*z
+
+This should fail, since we have not registered the left
+action:
+
+Sage
+
+sage:G((1,2))*t# needs sage.groupsTraceback (most recent call last):...TypeError: ...
+
+Python
+
+>>>fromsage.allimport*>>>G((Integer(1),Integer(2)))*t# needs sage.groupsTraceback (most recent call last):...TypeError: ...
+
+Now let’s make it work:
+
+Sage
+
+sage:# needs sage.groupssage:R._unset_coercions_used()sage:R.register_action(act)sage:G((1,2))*t2*x + y + 3*z
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.groups>>>R._unset_coercions_used()>>>R.register_action(act)>>>G((Integer(1),Integer(2)))*t2*x + y + 3*z
+
+register_coercion(mor)[source]¶
+
+Update the coercion model to use \(mor : P \to \text{self}\) to coerce
+from a parent
+P
+into
+self
+.
+
+For safety, an error is raised if another coercion has already
+been registered or discovered between
+P
+and
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:K.<a>=ZZ['a']sage:L.<b>=ZZ['b']sage:L_into_K=L.hom([-a])# non-trivial automorphismsage:K.register_coercion(L_into_K)sage:K(0)+b-asage:a+b0sage:K(b)# check that convert calls coerce first; normally this is just a-asage:L(0)+ainK# this goes through the coercion mechanism of KTruesage:L(a)inL# this still goes through the convert mechanism of LTruesage:K.register_coercion(L_into_K)Traceback (most recent call last):...AssertionError: coercion from Univariate Polynomial Ring in b over Integer Ring to Univariate Polynomial Ring in a over Integer Ring already registered or discovered
+
+Python
+
+>>>fromsage.allimport*>>>K=ZZ['a'];(a,)=K._first_ngens(1)>>>L=ZZ['b'];(b,)=L._first_ngens(1)>>>L_into_K=L.hom([-a])# non-trivial automorphism>>>K.register_coercion(L_into_K)>>>K(Integer(0))+b-a>>>a+b0>>>K(b)# check that convert calls coerce first; normally this is just a-a>>>L(Integer(0))+ainK# this goes through the coercion mechanism of KTrue>>>L(a)inL# this still goes through the convert mechanism of LTrue>>>K.register_coercion(L_into_K)Traceback (most recent call last):...AssertionError: coercion from Univariate Polynomial Ring in b over Integer Ring to Univariate Polynomial Ring in a over Integer Ring already registered or discovered
+
+register_conversion(mor)[source]¶
+
+Update the coercion model to use \(\text{mor} : P \to \text{self}\) to convert
+from
+P
+into
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:K.<a>=ZZ['a']sage:M.<c>=ZZ['c']sage:M_into_K=M.hom([a])# trivial automorphismsage:K._unset_coercions_used()sage:K.register_conversion(M_into_K)sage:K(c)asage:K(0)+cTraceback (most recent call last):...TypeError: ...
+
+Python
+
+>>>fromsage.allimport*>>>K=ZZ['a'];(a,)=K._first_ngens(1)>>>M=ZZ['c'];(c,)=M._first_ngens(1)>>>M_into_K=M.hom([a])# trivial automorphism>>>K._unset_coercions_used()>>>K.register_conversion(M_into_K)>>>K(c)a>>>K(Integer(0))+cTraceback (most recent call last):...TypeError: ...
+
+register_embedding(embedding)[source]¶
+
+Add embedding to coercion model.
+
+This method updates the coercion model to use
+\(\text{embedding} : \text{self} \to P\) to embed
+self
+into
+the parent
+P
+.
+
+There can only be one embedding registered; it can only be registered
+once; and it must be registered before using this parent in the
+coercion model.
+
+EXAMPLES:
+
+Sage
+
+sage:S3=AlternatingGroup(3)# needs sage.groupssage:G=SL(3,QQ)# needs sage.groupssage:p=S3[2];p.matrix()# needs sage.groups[0 0 1][1 0 0][0 1 0]
+
+Python
+
+>>>fromsage.allimport*>>>S3=AlternatingGroup(Integer(3))# needs sage.groups>>>G=SL(Integer(3),QQ)# needs sage.groups>>>p=S3[Integer(2)];p.matrix()# needs sage.groups[0 0 1][1 0 0][0 1 0]
+
+In general one cannot mix matrices and permutations:
+
+Sage
+
+sage:# needs sage.groupssage:G(p)Traceback (most recent call last):...TypeError: unable to convert (1,3,2) to a rationalsage:phi=S3.hom(lambdap:G(p.matrix()),codomain=G)sage:phi(p)[0 0 1][1 0 0][0 1 0]sage:S3._unset_coercions_used()sage:S3.register_embedding(phi)
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.groups>>>G(p)Traceback (most recent call last):...TypeError: unable to convert (1,3,2) to a rational>>>phi=S3.hom(lambdap:G(p.matrix()),codomain=G)>>>phi(p)[0 0 1][1 0 0][0 1 0]>>>S3._unset_coercions_used()>>>S3.register_embedding(phi)
+
+By Issue #14711, coerce maps should be copied when using outside of
+the coercion system:
+
+Sage
+
+sage:phi=copy(S3.coerce_embedding());phi# needs sage.groupsGeneric morphism: From: Alternating group of order 3!/2 as a permutation group To: Special Linear Group of degree 3 over Rational Fieldsage:phi(p)# needs sage.groups[0 0 1][1 0 0][0 1 0]
+
+Python
+
+>>>fromsage.allimport*>>>phi=copy(S3.coerce_embedding());phi# needs sage.groupsGeneric morphism: From: Alternating group of order 3!/2 as a permutation group To: Special Linear Group of degree 3 over Rational Field>>>phi(p)# needs sage.groups[0 0 1][1 0 0][0 1 0]
+
+This does not work since matrix groups are still old-style
+parents (see Issue #14014):
+
+Sage
+
+sage:G(p)# not implemented # needs sage.groups
+
+Python
+
+>>>fromsage.allimport*>>>G(p)# not implemented # needs sage.groups
+
+Though one can have a permutation act on the rows of a matrix:
+
+Sage
+
+sage:G(1)*p# needs sage.groups[0 0 1][1 0 0][0 1 0]
+
+Python
+
+>>>fromsage.allimport*>>>G(Integer(1))*p# needs sage.groups[0 0 1][1 0 0][0 1 0]
+
+Some more advanced examples:
+
+Sage
+
+sage:# needs sage.rings.number_fieldsage:x=QQ['x'].0sage:t=abs(ZZ.random_element(10^6))sage:K=NumberField(x^2+2*3*7*11,"a"+str(t))sage:a=K.gen()sage:K_into_MS=K.hom([a.matrix()])sage:K._unset_coercions_used()sage:K.register_embedding(K_into_MS)sage:# needs sage.rings.number_fieldsage:L=NumberField(x^2+2*3*7*11*19*31,....:"b"+str(abs(ZZ.random_element(10^6))))sage:b=L.gen()sage:L_into_MS=L.hom([b.matrix()])sage:L._unset_coercions_used()sage:L.register_embedding(L_into_MS)sage:K.coerce_embedding()(a)# needs sage.rings.number_field[ 0 1][-462 0]sage:L.coerce_embedding()(b)# needs sage.rings.number_field[ 0 1][-272118 0]sage:a.matrix()*b.matrix()# needs sage.rings.number_field[-272118 0][ 0 -462]sage:a.matrix()*b.matrix()# needs sage.rings.number_field[-272118 0][ 0 -462]
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.number_field>>>x=QQ['x'].gen(0)>>>t=abs(ZZ.random_element(Integer(10)**Integer(6)))>>>K=NumberField(x**Integer(2)+Integer(2)*Integer(3)*Integer(7)*Integer(11),"a"+str(t))>>>a=K.gen()>>>K_into_MS=K.hom([a.matrix()])>>>K._unset_coercions_used()>>>K.register_embedding(K_into_MS)>>># needs sage.rings.number_field>>>L=NumberField(x**Integer(2)+Integer(2)*Integer(3)*Integer(7)*Integer(11)*Integer(19)*Integer(31),..."b"+str(abs(ZZ.random_element(Integer(10)**Integer(6)))))>>>b=L.gen()>>>L_into_MS=L.hom([b.matrix()])>>>L._unset_coercions_used()>>>L.register_embedding(L_into_MS)>>>K.coerce_embedding()(a)# needs sage.rings.number_field[ 0 1][-462 0]>>>L.coerce_embedding()(b)# needs sage.rings.number_field[ 0 1][-272118 0]>>>a.matrix()*b.matrix()# needs sage.rings.number_field[-272118 0][ 0 -462]>>>a.matrix()*b.matrix()# needs sage.rings.number_field[-272118 0][ 0 -462]
+
+classsage.structure.parent.Set_generic[source]¶
+
+Bases:
+Parent
+
+Abstract base class for sets.
+
+object()[source]¶
+
+Return the underlying object of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:Set(QQ).object()Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>Set(QQ).object()Rational Field
+
+sage.structure.parent.is_Parent(x)[source]¶
+
+Return
+True
+if x is a parent object, i.e., derives from
+sage.structure.parent.Parent and
+False
+otherwise.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.structure.parentimportis_Parentsage:is_Parent(2/3)doctest:warning...DeprecationWarning: the function is_Parent is deprecated;use 'isinstance(..., Parent)' insteadSee https://github.com/sagemath/sage/issues/37922 for details.Falsesage:is_Parent(ZZ)Truesage:is_Parent(Primes())True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.parentimportis_Parent>>>is_Parent(Integer(2)/Integer(3))doctest:warning...DeprecationWarning: the function is_Parent is deprecated;use 'isinstance(..., Parent)' insteadSee https://github.com/sagemath/sage/issues/37922 for details.False>>>is_Parent(ZZ)True>>>is_Parent(Primes())True

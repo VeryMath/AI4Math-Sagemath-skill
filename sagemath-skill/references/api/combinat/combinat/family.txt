@@ -1,0 +1,5 @@
+Families¶
+
+This is a backward compatibility stub. Use
+sage.sets.family
+instead.

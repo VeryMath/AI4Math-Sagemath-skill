@@ -1,0 +1,46 @@
+G-Sets¶
+
+classsage.categories.g_sets.GSets(G)[source]¶
+
+Bases:
+Category
+
+The category of \(G\)-sets, for a group \(G\).
+
+EXAMPLES:
+
+Sage
+
+sage:S=SymmetricGroup(3)# needs sage.groupssage:GSets(S)# needs sage.groupsCategory of G-sets for Symmetric group of order 3! as a permutation group
+
+Python
+
+>>>fromsage.allimport*>>>S=SymmetricGroup(Integer(3))# needs sage.groups>>>GSets(S)# needs sage.groupsCategory of G-sets for Symmetric group of order 3! as a permutation group
+
+TODO: should this derive from Category_over_base?
+
+classmethodan_instance()[source]¶
+
+Return an instance of this class.
+
+EXAMPLES:
+
+Sage
+
+sage:GSets.an_instance()# indirect doctest # needs sage.groupsCategory of G-sets for Symmetric group of order 8! as a permutation group
+
+Python
+
+>>>fromsage.allimport*>>>GSets.an_instance()# indirect doctest # needs sage.groupsCategory of G-sets for Symmetric group of order 8! as a permutation group
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:GSets(SymmetricGroup(8)).super_categories()# needs sage.groups[Category of sets]
+
+Python
+
+>>>fromsage.allimport*>>>GSets(SymmetricGroup(Integer(8))).super_categories()# needs sage.groups[Category of sets]

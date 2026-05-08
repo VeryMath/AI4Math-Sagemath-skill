@@ -1,0 +1,366 @@
+Manifold Structures¶
+
+These classes encode the structure of a manifold.
+
+AUTHORS:
+
+Travis Scrimshaw (2015-11-25): Initial version
+
+Eric Gourgoulhon (2015): add
+DifferentialStructure
+and
+
+RealDifferentialStructure
+
+Eric Gourgoulhon (2018): add
+PseudoRiemannianStructure
+,
+
+RiemannianStructure
+and
+LorentzianStructure
+
+classsage.manifolds.structure.DegenerateStructure[source]¶
+
+Bases:
+Singleton
+
+The structure of a degenerate manifold.
+
+chart[source]¶
+
+alias of
+RealDiffChart
+
+homset[source]¶
+
+alias of
+DifferentiableManifoldHomset
+
+name='degenerate_metric'¶
+
+scalar_field_algebra[source]¶
+
+alias of
+DiffScalarFieldAlgebra
+
+subcategory(cat)[source]¶
+
+Return the subcategory of
+cat
+corresponding to the structure
+of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.manifolds.structureimportDegenerateStructuresage:fromsage.categories.manifoldsimportManifoldssage:DegenerateStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.manifolds.structureimportDegenerateStructure>>>fromsage.categories.manifoldsimportManifolds>>>DegenerateStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+classsage.manifolds.structure.DifferentialStructure[source]¶
+
+Bases:
+Singleton
+
+The structure of a differentiable manifold over a general topological
+field.
+
+chart[source]¶
+
+alias of
+DiffChart
+
+homset[source]¶
+
+alias of
+DifferentiableManifoldHomset
+
+name='differentiable'¶
+
+scalar_field_algebra[source]¶
+
+alias of
+DiffScalarFieldAlgebra
+
+subcategory(cat)[source]¶
+
+Return the subcategory of
+cat
+corresponding to the structure
+of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.manifolds.structureimportDifferentialStructuresage:fromsage.categories.manifoldsimportManifoldssage:DifferentialStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.manifolds.structureimportDifferentialStructure>>>fromsage.categories.manifoldsimportManifolds>>>DifferentialStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+classsage.manifolds.structure.LorentzianStructure[source]¶
+
+Bases:
+Singleton
+
+The structure of a Lorentzian manifold.
+
+chart[source]¶
+
+alias of
+RealDiffChart
+
+homset[source]¶
+
+alias of
+DifferentiableManifoldHomset
+
+name='Lorentzian'¶
+
+scalar_field_algebra[source]¶
+
+alias of
+DiffScalarFieldAlgebra
+
+subcategory(cat)[source]¶
+
+Return the subcategory of
+cat
+corresponding to the structure
+of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.manifolds.structureimportLorentzianStructuresage:fromsage.categories.manifoldsimportManifoldssage:LorentzianStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.manifolds.structureimportLorentzianStructure>>>fromsage.categories.manifoldsimportManifolds>>>LorentzianStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+classsage.manifolds.structure.PseudoRiemannianStructure[source]¶
+
+Bases:
+Singleton
+
+The structure of a pseudo-Riemannian manifold.
+
+chart[source]¶
+
+alias of
+RealDiffChart
+
+homset[source]¶
+
+alias of
+DifferentiableManifoldHomset
+
+name='pseudo-Riemannian'¶
+
+scalar_field_algebra[source]¶
+
+alias of
+DiffScalarFieldAlgebra
+
+subcategory(cat)[source]¶
+
+Return the subcategory of
+cat
+corresponding to the structure
+of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.manifolds.structureimportPseudoRiemannianStructuresage:fromsage.categories.manifoldsimportManifoldssage:PseudoRiemannianStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.manifolds.structureimportPseudoRiemannianStructure>>>fromsage.categories.manifoldsimportManifolds>>>PseudoRiemannianStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+classsage.manifolds.structure.RealDifferentialStructure[source]¶
+
+Bases:
+Singleton
+
+The structure of a differentiable manifold over \(\RR\).
+
+chart[source]¶
+
+alias of
+RealDiffChart
+
+homset[source]¶
+
+alias of
+DifferentiableManifoldHomset
+
+name='differentiable'¶
+
+scalar_field_algebra[source]¶
+
+alias of
+DiffScalarFieldAlgebra
+
+subcategory(cat)[source]¶
+
+Return the subcategory of
+cat
+corresponding to the structure
+of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.manifolds.structureimportRealDifferentialStructuresage:fromsage.categories.manifoldsimportManifoldssage:RealDifferentialStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.manifolds.structureimportRealDifferentialStructure>>>fromsage.categories.manifoldsimportManifolds>>>RealDifferentialStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+classsage.manifolds.structure.RealTopologicalStructure[source]¶
+
+Bases:
+Singleton
+
+The structure of a topological manifold over \(\RR\).
+
+chart[source]¶
+
+alias of
+RealChart
+
+homset[source]¶
+
+alias of
+TopologicalManifoldHomset
+
+name='topological'¶
+
+scalar_field_algebra[source]¶
+
+alias of
+ScalarFieldAlgebra
+
+subcategory(cat)[source]¶
+
+Return the subcategory of
+cat
+corresponding to the structure
+of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.manifolds.structureimportRealTopologicalStructuresage:fromsage.categories.manifoldsimportManifoldssage:RealTopologicalStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.manifolds.structureimportRealTopologicalStructure>>>fromsage.categories.manifoldsimportManifolds>>>RealTopologicalStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+classsage.manifolds.structure.RiemannianStructure[source]¶
+
+Bases:
+Singleton
+
+The structure of a Riemannian manifold.
+
+chart[source]¶
+
+alias of
+RealDiffChart
+
+homset[source]¶
+
+alias of
+DifferentiableManifoldHomset
+
+name='Riemannian'¶
+
+scalar_field_algebra[source]¶
+
+alias of
+DiffScalarFieldAlgebra
+
+subcategory(cat)[source]¶
+
+Return the subcategory of
+cat
+corresponding to the structure
+of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.manifolds.structureimportRiemannianStructuresage:fromsage.categories.manifoldsimportManifoldssage:RiemannianStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.manifolds.structureimportRiemannianStructure>>>fromsage.categories.manifoldsimportManifolds>>>RiemannianStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+classsage.manifolds.structure.TopologicalStructure[source]¶
+
+Bases:
+Singleton
+
+The structure of a topological manifold over a general topological field.
+
+chart[source]¶
+
+alias of
+Chart
+
+homset[source]¶
+
+alias of
+TopologicalManifoldHomset
+
+name='topological'¶
+
+scalar_field_algebra[source]¶
+
+alias of
+ScalarFieldAlgebra
+
+subcategory(cat)[source]¶
+
+Return the subcategory of
+cat
+corresponding to the structure
+of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.manifolds.structureimportTopologicalStructuresage:fromsage.categories.manifoldsimportManifoldssage:TopologicalStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.manifolds.structureimportTopologicalStructure>>>fromsage.categories.manifoldsimportManifolds>>>TopologicalStructure().subcategory(Manifolds(RR))Category of manifolds over Real Field with 53 bits of precision

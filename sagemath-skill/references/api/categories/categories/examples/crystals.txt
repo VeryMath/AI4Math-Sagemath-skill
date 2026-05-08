@@ -1,0 +1,179 @@
+Example of a crystal¶
+
+classsage.categories.examples.crystals.HighestWeightCrystalOfTypeA(n=3)[source]¶
+
+Bases:
+UniqueRepresentation
+,
+Parent
+
+An example of a crystal: the highest weight crystal of type \(A_n\)
+of highest weight \(\omega_1\).
+
+The purpose of this class is to provide a minimal template for
+implementing crystals. See
+
+CrystalOfLetters
+for a
+full featured and optimized implementation.
+
+EXAMPLES:
+
+Sage
+
+sage:C=Crystals().example()sage:CHighest weight crystal of type A_3 of highest weight omega_1sage:C.category()Category of classical crystals
+
+Python
+
+>>>fromsage.allimport*>>>C=Crystals().example()>>>CHighest weight crystal of type A_3 of highest weight omega_1>>>C.category()Category of classical crystals
+
+The elements of this crystal are in the set \(\{1,\ldots,n+1\}\):
+
+Sage
+
+sage:C.list()[1, 2, 3, 4]sage:C.module_generators[0]1
+
+Python
+
+>>>fromsage.allimport*>>>C.list()[1, 2, 3, 4]>>>C.module_generators[Integer(0)]1
+
+The crystal operators themselves correspond to the elementary
+transpositions:
+
+Sage
+
+sage:b=C.module_generators[0]sage:b.f(1)2sage:b.f(1).e(1)==bTrue
+
+Python
+
+>>>fromsage.allimport*>>>b=C.module_generators[Integer(0)]>>>b.f(Integer(1))2>>>b.f(Integer(1)).e(Integer(1))==bTrue
+
+Only the following basic operations are implemented:
+
+cartan_type()
+or an attribute _cartan_type
+
+an attribute module_generators
+
+Element.e()
+
+Element.f()
+
+All the other usual crystal operations are inherited from the
+categories; for example:
+
+Sage
+
+sage:C.cardinality()4
+
+Python
+
+>>>fromsage.allimport*>>>C.cardinality()4
+
+classElement[source]¶
+
+Bases:
+ElementWrapper
+
+e(i)[source]¶
+
+Return the action of \(e_i\) on
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:C=Crystals().example(4)sage:[[c,i,c.e(i)]foriinC.index_set()forcinCifc.e(i)isnotNone][[2, 1, 1], [3, 2, 2], [4, 3, 3], [5, 4, 4]]
+
+Python
+
+>>>fromsage.allimport*>>>C=Crystals().example(Integer(4))>>>[[c,i,c.e(i)]foriinC.index_set()forcinCifc.e(i)isnotNone][[2, 1, 1], [3, 2, 2], [4, 3, 3], [5, 4, 4]]
+
+f(i)[source]¶
+
+Return the action of \(f_i\) on
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:C=Crystals().example(4)sage:[[c,i,c.f(i)]foriinC.index_set()forcinCifc.f(i)isnotNone][[1, 1, 2], [2, 2, 3], [3, 3, 4], [4, 4, 5]]
+
+Python
+
+>>>fromsage.allimport*>>>C=Crystals().example(Integer(4))>>>[[c,i,c.f(i)]foriinC.index_set()forcinCifc.f(i)isnotNone][[1, 1, 2], [2, 2, 3], [3, 3, 4], [4, 4, 5]]
+
+classsage.categories.examples.crystals.NaiveCrystal[source]¶
+
+Bases:
+UniqueRepresentation
+,
+Parent
+
+This is an example of a “crystal” which does not come from any kind of
+representation, designed primarily to test the Stembridge local rules with.
+The crystal has vertices labeled 0 through 5, with 0 the highest weight.
+
+The code here could also possibly be generalized to create a class that
+automatically builds a crystal from an edge-colored digraph, if someone
+feels adventurous.
+
+Currently, only the methods
+highest_weight_vector()
+,
+e()
+, and
+f()
+are
+guaranteed to work.
+
+EXAMPLES:
+
+Sage
+
+sage:C=Crystals().example(choice='naive')sage:C.highest_weight_vector()0
+
+Python
+
+>>>fromsage.allimport*>>>C=Crystals().example(choice='naive')>>>C.highest_weight_vector()0
+
+classElement[source]¶
+
+Bases:
+ElementWrapper
+
+e(i)[source]¶
+
+Return the action of \(e_i\) on
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:C=Crystals().example(choice='naive')sage:[[c,i,c.e(i)]foriinC.index_set()forcin[C(j)forjin[0..5]]ifc.e(i)isnotNone][[1, 1, 0], [2, 1, 1], [3, 1, 2], [5, 1, 3], [4, 2, 0], [5, 2, 4]]
+
+Python
+
+>>>fromsage.allimport*>>>C=Crystals().example(choice='naive')>>>[[c,i,c.e(i)]foriinC.index_set()forcin[C(j)forjin(ellipsis_range(Integer(0),Ellipsis,Integer(5)))]ifc.e(i)isnotNone][[1, 1, 0], [2, 1, 1], [3, 1, 2], [5, 1, 3], [4, 2, 0], [5, 2, 4]]
+
+f(i)[source]¶
+
+Return the action of \(f_i\) on
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:C=Crystals().example(choice='naive')sage:[[c,i,c.f(i)]foriinC.index_set()forcin[C(j)forjin[0..5]]ifc.f(i)isnotNone][[0, 1, 1], [1, 1, 2], [2, 1, 3], [3, 1, 5], [0, 2, 4], [4, 2, 5]]
+
+Python
+
+>>>fromsage.allimport*>>>C=Crystals().example(choice='naive')>>>[[c,i,c.f(i)]foriinC.index_set()forcin[C(j)forjin(ellipsis_range(Integer(0),Ellipsis,Integer(5)))]ifc.f(i)isnotNone][[0, 1, 1], [1, 1, 2], [2, 1, 3], [3, 1, 5], [0, 2, 4], [4, 2, 5]]

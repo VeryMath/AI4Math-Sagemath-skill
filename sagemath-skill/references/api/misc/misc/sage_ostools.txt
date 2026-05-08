@@ -1,0 +1,184 @@
+Miscellaneous operating system functions¶
+
+sage.misc.sage_ostools.have_program(program, path=None)[source]¶
+
+Return
+True
+if a
+program
+executable is found in the path
+given by
+path
+.
+
+INPUT:
+
+program
+– string, the name of the program to check
+
+path
+– string or
+None
+. Paths to search for
+program
+,
+separated by
+os.pathsep
+. If
+None
+, use the
+PATH
+
+environment variable.
+
+OUTPUT: boolean
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.sage_ostoolsimporthave_programsage:have_program('ls')doctest:warning...DeprecationWarning: have_program is deprecated; use shutil.which insteadSee https://github.com/sagemath/sage/issues/32957 for details.Truesage:have_program('there_is_not_a_program_with_this_name')Falsesage:have_program('sh','/bin')Truesage:have_program('sage','/there_is_not_a_path_with_this_name')Falsesage:have_program('there_is_not_a_program_with_this_name',"/bin")False
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.sage_ostoolsimporthave_program>>>have_program('ls')doctest:warning...DeprecationWarning: have_program is deprecated; use shutil.which insteadSee https://github.com/sagemath/sage/issues/32957 for details.True>>>have_program('there_is_not_a_program_with_this_name')False>>>have_program('sh','/bin')True>>>have_program('sage','/there_is_not_a_path_with_this_name')False>>>have_program('there_is_not_a_program_with_this_name',"/bin")False
+
+classsage.misc.sage_ostools.redirection[source]¶
+
+Bases:
+object
+
+Context to implement redirection of files, analogous to the
+
+>file
+or
+1>&2
+syntax in POSIX shells.
+
+Unlike the
+redirect_stdout
+and
+redirect_stderr
+contexts in
+the Python 3.4 standard library, this acts on the OS level, not on
+the Python level. This implies that it only works for true files,
+not duck-type file objects such as
+StringIO
+.
+
+INPUT:
+
+source
+– the file to be redirected
+
+dest
+– where the source file should be redirected to
+
+close
+– boolean (default:
+True
+); whether to close the
+destination file upon exiting the context. This is only supported
+if
+dest
+is a Python file.
+
+The
+source
+and
+dest
+arguments can be either Python files
+or file descriptors.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.sage_ostoolsimportredirectionsage:fn=tmp_filename()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.sage_ostoolsimportredirection>>>fn=tmp_filename()
+
+Sage
+
+sage:withredirection(sys.stdout,open(fn,'w')):....:print("hello world!")sage:withopen(fn)asf:....:_=sys.stdout.write(f.read())hello world!
+
+Python
+
+>>>fromsage.allimport*>>>withredirection(sys.stdout,open(fn,'w')):...print("hello world!")>>>withopen(fn)asf:..._=sys.stdout.write(f.read())hello world!
+
+We can do the same using a file descriptor as source:
+
+Sage
+
+sage:fd=sys.stdout.fileno()sage:withredirection(fd,open(fn,'wb')):....:_=os.write(fd,b"hello world!\n")sage:withopen(fn)asf:....:_=sys.stdout.write(f.read())hello world!
+
+Python
+
+>>>fromsage.allimport*>>>fd=sys.stdout.fileno()>>>withredirection(fd,open(fn,'wb')):..._=os.write(fd,b"hello world!\n")>>>withopen(fn)asf:..._=sys.stdout.write(f.read())hello world!
+
+The converse also works:
+
+Sage
+
+sage:withopen(fn,'w')asf:....:_=f.write("This goes to the file\n")....:withredirection(f,sys.stdout,close=False):....:_=f.write("This goes to stdout\n")....:_=f.write("This goes to the file again\n")This goes to stdoutsage:withopen(fn)asf:....:_=sys.stdout.write(f.read())This goes to the fileThis goes to the file again
+
+Python
+
+>>>fromsage.allimport*>>>withopen(fn,'w')asf:..._=f.write("This goes to the file\n")...withredirection(f,sys.stdout,close=False):..._=f.write("This goes to stdout\n")..._=f.write("This goes to the file again\n")This goes to stdout>>>withopen(fn)asf:..._=sys.stdout.write(f.read())This goes to the fileThis goes to the file again
+
+The same
+redirection
+instance can be reused multiple times,
+provided that
+close=False
+:
+
+Sage
+
+sage:f=open(fn,'w+')sage:r=redirection(sys.stdout,f,close=False)sage:withr:....:print("Line 1")sage:withr:....:print("Line 2")sage:withf:....:_=f.seek(0)....:_=sys.stdout.write(f.read())Line 1Line 2
+
+Python
+
+>>>fromsage.allimport*>>>f=open(fn,'w+')>>>r=redirection(sys.stdout,f,close=False)>>>withr:...print("Line 1")>>>withr:...print("Line 2")>>>withf:..._=f.seek(Integer(0))..._=sys.stdout.write(f.read())Line 1Line 2
+
+The redirection also works for subprocesses:
+
+Sage
+
+sage:importsubprocesssage:withredirection(sys.stdout,open(fn,'w')):....:_=subprocess.call(["echo","hello world"])sage:withopen(fn)asf:....:_=sys.stdout.write(f.read())hello world
+
+Python
+
+>>>fromsage.allimport*>>>importsubprocess>>>withredirection(sys.stdout,open(fn,'w')):..._=subprocess.call(["echo","hello world"])>>>withopen(fn)asf:..._=sys.stdout.write(f.read())hello world
+
+dest_fd[source]¶
+
+dest_file[source]¶
+
+dup_source_fd[source]¶
+
+source_fd[source]¶
+
+source_file[source]¶
+
+sage.misc.sage_ostools.restore_cwd(chdir=None)[source]¶
+
+Context manager that restores the original working directory upon exiting.
+
+INPUT:
+
+chdir
+– optionally change directories to the given directory
+upon entering the context manager
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.sage_ostoolsimportrestore_cwdsage:importtempfilesage:orig_cwd=os.getcwd()sage:withtempfile.TemporaryDirectory()asd:....:withrestore_cwd(d):....:print(os.getcwd()==orig_cwd)Falsesage:os.getcwd()==orig_cwdTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.sage_ostoolsimportrestore_cwd>>>importtempfile>>>orig_cwd=os.getcwd()>>>withtempfile.TemporaryDirectory()asd:...withrestore_cwd(d):...print(os.getcwd()==orig_cwd)False>>>os.getcwd()==orig_cwdTrue

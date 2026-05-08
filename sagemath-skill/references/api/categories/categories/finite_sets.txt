@@ -1,0 +1,116 @@
+Finite sets¶
+
+classsage.categories.finite_sets.FiniteSets(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+The category of finite sets.
+
+EXAMPLES:
+
+Sage
+
+sage:C=FiniteSets();CCategory of finite setssage:C.super_categories()[Category of sets]sage:C.all_super_categories()[Category of finite sets, Category of sets, Category of sets with partial maps, Category of objects]sage:C.example()NotImplemented
+
+Python
+
+>>>fromsage.allimport*>>>C=FiniteSets();CCategory of finite sets>>>C.super_categories()[Category of sets]>>>C.all_super_categories()[Category of finite sets, Category of sets, Category of sets with partial maps, Category of objects]>>>C.example()NotImplemented
+
+classAlgebras(category, *args)[source]¶
+
+Bases:
+AlgebrasCategory
+
+extra_super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:FiniteSets().Algebras(QQ).extra_super_categories()[Category of finite dimensional vector spaces with basis over Rational Field]
+
+Python
+
+>>>fromsage.allimport*>>>FiniteSets().Algebras(QQ).extra_super_categories()[Category of finite dimensional vector spaces with basis over Rational Field]
+
+This implements the fact that the algebra of a finite set
+is finite dimensional:
+
+Sage
+
+sage:FiniteMonoids().Algebras(QQ).is_subcategory(AlgebrasWithBasis(QQ).FiniteDimensional())True
+
+Python
+
+>>>fromsage.allimport*>>>FiniteMonoids().Algebras(QQ).is_subcategory(AlgebrasWithBasis(QQ).FiniteDimensional())True
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+is_finite()[source]¶
+
+Return
+True
+since
+self
+is finite.
+
+EXAMPLES:
+
+Sage
+
+sage:C=FiniteEnumeratedSets().example()sage:C.is_finite()True
+
+Python
+
+>>>fromsage.allimport*>>>C=FiniteEnumeratedSets().example()>>>C.is_finite()True
+
+classSubcategoryMethods[source]¶
+
+Bases:
+object
+
+Infinite()[source]¶
+
+Incompatible axiom.
+
+EXAMPLES:
+
+Sage
+
+sage:P=Posets().Finite()sage:P.Infinite()Traceback (most recent call last):...TypeError: incompatible axioms: finite and infinite
+
+Python
+
+>>>fromsage.allimport*>>>P=Posets().Finite()>>>P.Infinite()Traceback (most recent call last):...TypeError: incompatible axioms: finite and infinite
+
+classSubquotients(category, *args)[source]¶
+
+Bases:
+SubquotientsCategory
+
+extra_super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:FiniteSets().Subquotients().extra_super_categories()[Category of finite sets]
+
+Python
+
+>>>fromsage.allimport*>>>FiniteSets().Subquotients().extra_super_categories()[Category of finite sets]
+
+This implements the fact that a subquotient (and therefore
+a quotient or subobject) of a finite set is finite:
+
+Sage
+
+sage:FiniteSets().Subquotients().is_subcategory(FiniteSets())Truesage:FiniteSets().Quotients().is_subcategory(FiniteSets())Truesage:FiniteSets().Subobjects().is_subcategory(FiniteSets())True
+
+Python
+
+>>>fromsage.allimport*>>>FiniteSets().Subquotients().is_subcategory(FiniteSets())True>>>FiniteSets().Quotients().is_subcategory(FiniteSets())True>>>FiniteSets().Subobjects().is_subcategory(FiniteSets())True

@@ -59,7 +59,7 @@ conda clean -i
 ## 4. 创建 conda 环境并安装 SageMath 包
 
 ```bash
-conda create -n sagemath-env python=3.11 -y
+conda create -n sage_env python=3.11 -y
 ```
 
 激活环境：
@@ -67,13 +67,13 @@ conda create -n sagemath-env python=3.11 -y
 - Windows（PowerShell / CMD）：
 
 ```powershell
-conda activate sagemath-env
+conda activate sage_env
 ```
 
 - macOS / Linux：
 
 ```bash
-conda activate sagemath-env
+conda activate sage_env
 ```
 
 安装 SageMath（通过 conda-forge）：
@@ -112,7 +112,7 @@ python -c "import sageall; print('sageall ok')"
 环境创建完成后，后续所有 SageMath 相关命令都先执行：
 
 ```bash
-conda activate sagemath-env
+conda activate sage_env
 ```
 
 然后再运行 `sage` 或 Python 脚本。

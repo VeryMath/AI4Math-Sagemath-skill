@@ -1,0 +1,10 @@
+Base class for old-style parent objects with a base ring¶
+
+classsage.structure.parent_base.ParentWithBase[source]¶
+
+Bases:
+Parent
+
+This class is being deprecated, see parent.Parent for the new model.
+
+base_extend(X)[source]¶

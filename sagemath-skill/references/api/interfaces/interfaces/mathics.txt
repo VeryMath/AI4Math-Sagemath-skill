@@ -1,0 +1,642 @@
+Interface to Mathics¶
+
+Mathics is an open source interpreter for the Wolfram Language.
+From the introduction of its reference manual:
+
+Note
+
+Mathics — to be pronounced like “Mathematics” without the
+“emat” — is a general-purpose computer algebra system (CAS).
+It is meant to be a free, light-weight alternative to
+Mathematica®. It is free both as in “free beer” and as in
+“freedom”. There are various online mirrors running
+Mathics but it is also possible to run Mathics locally.
+A list of mirrors can be found at the Mathics homepage,
+http://mathics.github.io.
+
+The programming language of Mathics is meant to resemble
+Wolfram’s famous Mathematica® as much as possible. However,
+Mathics is in no way affiliated or supported by Wolfram.
+Mathics will probably never have the power to compete with
+Mathematica® in industrial applications; yet, it might be
+an interesting alternative for educational purposes.
+
+The Mathics interface will only work if the optional Sage package Mathics
+is installed. The interface lets you send certain Sage objects to Mathics,
+run Mathics functions, import certain Mathics expressions to Sage,
+or any combination of the above.
+
+To send a Sage object
+sobj
+to Mathics, call
+mathics(sobj)
+.
+This exports the Sage object to Mathics and returns a new Sage object
+wrapping the Mathics expression/variable, so that you can use the
+Mathics variable from within Sage. You can then call Mathics
+functions on the new object; for example:
+
+Sage
+
+sage:fromsage.interfaces.mathicsimportmathicssage:mobj=mathics(x^2-1);mobj# optional - mathics-1 + x ^ 2sage:mobj.Factor()# optional - mathics(-1 + x) (1 + x)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.interfaces.mathicsimportmathics>>>mobj=mathics(x**Integer(2)-Integer(1));mobj# optional - mathics-1 + x ^ 2>>>mobj.Factor()# optional - mathics(-1 + x) (1 + x)
+
+In the above example the factorization is done using Mathics’s
+
+Factor[]
+function.
+
+To see Mathics’s output you can simply print the Mathics wrapper
+object. However if you want to import Mathics’s output back to Sage,
+call the Mathics wrapper object’s
+sage()
+method. This method returns
+a native Sage object:
+
+Sage
+
+sage:# optional - mathicssage:mobj=mathics(x^2-1)sage:mobj2=mobj.Factor();mobj2(-1 + x) (1 + x)sage:mobj2.parent()Mathicssage:sobj=mobj2.sage();sobj(x + 1)*(x - 1)sage:sobj.parent()Symbolic Ring
+
+Python
+
+>>>fromsage.allimport*>>># optional - mathics>>>mobj=mathics(x**Integer(2)-Integer(1))>>>mobj2=mobj.Factor();mobj2(-1 + x) (1 + x)>>>mobj2.parent()Mathics>>>sobj=mobj2.sage();sobj(x + 1)*(x - 1)>>>sobj.parent()Symbolic Ring
+
+If you want to run a Mathics function and don’t already have the input
+in the form of a Sage object, then it might be simpler to input a string to
+
+mathics(expr)
+. This string will be evaluated as if you had typed it
+into Mathics:
+
+Sage
+
+sage:mathics('Factor[x^2-1]')# optional - mathics(-1 + x) (1 + x)sage:mathics('Range[3]')# optional - mathics{1, 2, 3}
+
+Python
+
+>>>fromsage.allimport*>>>mathics('Factor[x^2-1]')# optional - mathics(-1 + x) (1 + x)>>>mathics('Range[3]')# optional - mathics{1, 2, 3}
+
+If you want work with the internal Mathics expression, then you can call
+
+mathics.eval(expr)
+, which returns an instance of
+
+mathics.core.expression.Expression
+. If you want the result to
+be a string formatted like Mathics’s InputForm, call
+repr(mobj)
+on
+the wrapper object
+mobj
+. If you want a string formatted in Sage style,
+call
+mobj._sage_repr()
+:
+
+Sage
+
+sage:mathics.eval('x^2 - 1')# optional - mathics'-1 + x ^ 2'sage:repr(mathics('Range[3]'))# optional - mathics'{1, 2, 3}'sage:mathics('Range[3]')._sage_repr()# optional - mathics'[1, 2, 3]'
+
+Python
+
+>>>fromsage.allimport*>>>mathics.eval('x^2 - 1')# optional - mathics'-1 + x ^ 2'>>>repr(mathics('Range[3]'))# optional - mathics'{1, 2, 3}'>>>mathics('Range[3]')._sage_repr()# optional - mathics'[1, 2, 3]'
+
+Finally, if you just want to use a Mathics command line from within
+Sage, the function
+mathics_console()
+dumps you into an interactive
+command-line Mathics session.
+
+Tutorial¶
+
+We follow some of the tutorial from
+http://library.wolfram.com/conferences/devconf99/withoff/Basic1.html/.
+
+Syntax¶
+
+Now make 1 and add it to itself. The result is a Mathics
+object.
+
+Sage
+
+sage:m=mathicssage:a=m(1)+m(1);a# optional - mathics2sage:a.parent()# optional - mathicsMathicssage:m('1+1')# optional - mathics2sage:m(3)**m(50)# optional - mathics717897987691852588770249
+
+Python
+
+>>>fromsage.allimport*>>>m=mathics>>>a=m(Integer(1))+m(Integer(1));a# optional - mathics2>>>a.parent()# optional - mathicsMathics>>>m('1+1')# optional - mathics2>>>m(Integer(3))**m(Integer(50))# optional - mathics717897987691852588770249
+
+The following is equivalent to
+Plus[2,3]
+in
+Mathics:
+
+Sage
+
+sage:m=mathicssage:m(2).Plus(m(3))# optional - mathics5
+
+Python
+
+>>>fromsage.allimport*>>>m=mathics>>>m(Integer(2)).Plus(m(Integer(3)))# optional - mathics5
+
+We can also compute \(7(2+3)\).
+
+Sage
+
+sage:m(7).Times(m(2).Plus(m(3)))# optional - mathics35sage:m('7(2+3)')# optional - mathics35
+
+Python
+
+>>>fromsage.allimport*>>>m(Integer(7)).Times(m(Integer(2)).Plus(m(Integer(3))))# optional - mathics35>>>m('7(2+3)')# optional - mathics35
+
+Some typical input¶
+
+We solve an equation and a system of two equations:
+
+Sage
+
+sage:# optional - mathicssage:eqn=mathics('3x + 5 == 14')sage:eqn5 + 3 x == 14sage:eqn.Solve('x'){{x -> 3}}sage:sys=mathics('{x^2 - 3y == 3, 2x - y == 1}')sage:print(sys){x ^ 2 - 3 y == 3, 2 x - y == 1}sage:sys.Solve('{x, y}'){{x -> 0, y -> -1}, {x -> 6, y -> 11}}
+
+Python
+
+>>>fromsage.allimport*>>># optional - mathics>>>eqn=mathics('3x + 5 == 14')>>>eqn5 + 3 x == 14>>>eqn.Solve('x'){{x -> 3}}>>>sys=mathics('{x^2 - 3y == 3, 2x - y == 1}')>>>print(sys){x ^ 2 - 3 y == 3, 2 x - y == 1}>>>sys.Solve('{x, y}'){{x -> 0, y -> -1}, {x -> 6, y -> 11}}
+
+Assignments and definitions¶
+
+If you assign the mathics \(5\) to a variable \(c\)
+in Sage, this does not affect the \(c\) in Mathics.
+
+Sage
+
+sage:c=m(5)# optional - mathicssage:print(m('b + c x'))# optional - mathics b + c xsage:print(m('b')+c*m('x'))# optional - mathics b + 5 x
+
+Python
+
+>>>fromsage.allimport*>>>c=m(Integer(5))# optional - mathics>>>print(m('b + c x'))# optional - mathics b + c x>>>print(m('b')+c*m('x'))# optional - mathics b + 5 x
+
+The Sage interfaces changes Sage lists into Mathics lists:
+
+Sage
+
+sage:m=mathicssage:eq1=m('x^2 - 3y == 3')# optional - mathicssage:eq2=m('2x - y == 1')# optional - mathicssage:v=m([eq1,eq2]);v# optional - mathics{x ^ 2 - 3 y == 3, 2 x - y == 1}sage:v.Solve(['x','y'])# optional - mathics{{x -> 0, y -> -1}, {x -> 6, y -> 11}}
+
+Python
+
+>>>fromsage.allimport*>>>m=mathics>>>eq1=m('x^2 - 3y == 3')# optional - mathics>>>eq2=m('2x - y == 1')# optional - mathics>>>v=m([eq1,eq2]);v# optional - mathics{x ^ 2 - 3 y == 3, 2 x - y == 1}>>>v.Solve(['x','y'])# optional - mathics{{x -> 0, y -> -1}, {x -> 6, y -> 11}}
+
+Function definitions¶
+
+Define mathics functions by simply sending the definition to
+the interpreter.
+
+Sage
+
+sage:m=mathicssage:_=mathics('f[p_] = p^2');# optional - mathicssage:m('f[9]')# optional - mathics81
+
+Python
+
+>>>fromsage.allimport*>>>m=mathics>>>_=mathics('f[p_] = p^2');# optional - mathics>>>m('f[9]')# optional - mathics81
+
+Numerical Calculations¶
+
+We find the \(x\) such that \(e^x - 3x = 0\).
+
+Sage
+
+sage:eqn=mathics('Exp[x] - 3x == 0')# optional - mathicssage:eqn.FindRoot(['x',2])# optional - mathics{x -> 1.51213}
+
+Python
+
+>>>fromsage.allimport*>>>eqn=mathics('Exp[x] - 3x == 0')# optional - mathics>>>eqn.FindRoot(['x',Integer(2)])# optional - mathics{x -> 1.51213}
+
+Note that this agrees with what the PARI interpreter gp produces:
+
+Sage
+
+sage:gp('solve(x=1,2,exp(x)-3*x)')1.5121345516578424738967396780720387046
+
+Python
+
+>>>fromsage.allimport*>>>gp('solve(x=1,2,exp(x)-3*x)')1.5121345516578424738967396780720387046
+
+Next we find the minimum of a polynomial using the two different
+ways of accessing Mathics:
+
+Sage
+
+sage:mathics('FindMinimum[x^3 - 6x^2 + 11x - 5, {x,3}]')# not tested (since not supported, so far){0.6150998205402516, {x -> 2.5773502699629733}}sage:f=mathics('x^3 - 6x^2 + 11x - 5')# optional - mathicssage:f.FindMinimum(['x',3])# not tested (since not supported, so far){0.6150998205402516, {x -> 2.5773502699629733}}
+
+Python
+
+>>>fromsage.allimport*>>>mathics('FindMinimum[x^3 - 6x^2 + 11x - 5, {x,3}]')# not tested (since not supported, so far){0.6150998205402516, {x -> 2.5773502699629733}}>>>f=mathics('x^3 - 6x^2 + 11x - 5')# optional - mathics>>>f.FindMinimum(['x',Integer(3)])# not tested (since not supported, so far){0.6150998205402516, {x -> 2.5773502699629733}}
+
+Polynomial and Integer Factorization¶
+
+We factor a polynomial of degree 200 over the integers.
+
+Sage
+
+sage:R.<x>=PolynomialRing(ZZ)sage:f=(x**100+17*x+5)*(x**100-5*x+20)sage:fx^200 + 12*x^101 + 25*x^100 - 85*x^2 + 315*x + 100sage:g=mathics(str(f))# optional - mathicssage:print(g)# optional - mathics100 + 315 x - 85 x ^ 2 + 25 x ^ 100 + 12 x ^ 101 + x ^ 200sage:g# optional - mathics100 + 315 x - 85 x ^ 2 + 25 x ^ 100 + 12 x ^ 101 + x ^ 200sage:print(g.Factor())# optional - mathics(5 + 17 x + x ^ 100) (20 - 5 x + x ^ 100)
+
+Python
+
+>>>fromsage.allimport*>>>R=PolynomialRing(ZZ,names=('x',));(x,)=R._first_ngens(1)>>>f=(x**Integer(100)+Integer(17)*x+Integer(5))*(x**Integer(100)-Integer(5)*x+Integer(20))>>>fx^200 + 12*x^101 + 25*x^100 - 85*x^2 + 315*x + 100>>>g=mathics(str(f))# optional - mathics>>>print(g)# optional - mathics100 + 315 x - 85 x ^ 2 + 25 x ^ 100 + 12 x ^ 101 + x ^ 200>>>g# optional - mathics100 + 315 x - 85 x ^ 2 + 25 x ^ 100 + 12 x ^ 101 + x ^ 200>>>print(g.Factor())# optional - mathics(5 + 17 x + x ^ 100) (20 - 5 x + x ^ 100)
+
+We can also factor a multivariate polynomial:
+
+Sage
+
+sage:f=mathics('x^6 + (-y - 2)*x^5 + (y^3 + 2*y)*x^4 - y^4*x^3')# optional - mathicssage:print(f.Factor())# optional - mathicsx ^ 3 (x - y) (-2 x + x ^ 2 + y ^ 3)
+
+Python
+
+>>>fromsage.allimport*>>>f=mathics('x^6 + (-y - 2)*x^5 + (y^3 + 2*y)*x^4 - y^4*x^3')# optional - mathics>>>print(f.Factor())# optional - mathicsx ^ 3 (x - y) (-2 x + x ^ 2 + y ^ 3)
+
+We factor an integer:
+
+Sage
+
+sage:# optional - mathicssage:n=mathics(2434500)sage:n.FactorInteger(){{2, 2}, {3, 2}, {5, 3}, {541, 1}}sage:n=mathics(2434500)sage:F=n.FactorInteger();F{{2, 2}, {3, 2}, {5, 3}, {541, 1}}sage:F[1]{2, 2}sage:F[4]{541, 1}
+
+Python
+
+>>>fromsage.allimport*>>># optional - mathics>>>n=mathics(Integer(2434500))>>>n.FactorInteger(){{2, 2}, {3, 2}, {5, 3}, {541, 1}}>>>n=mathics(Integer(2434500))>>>F=n.FactorInteger();F{{2, 2}, {3, 2}, {5, 3}, {541, 1}}>>>F[Integer(1)]{2, 2}>>>F[Integer(4)]{541, 1}
+
+Long Input¶
+
+The Mathics interface reads in even very long input (using
+files) in a robust manner.
+
+Sage
+
+sage:t='"%s"'%10^10000 # ten thousand character string.
+sage:a=mathics(t)# optional - mathicssage:a=mathics.eval(t)# optional - mathics
+
+Python
+
+>>>fromsage.allimport*>>>t='"%s"'%Integer(10)**Integer(10000) # ten thousand character string.
+>>>a=mathics(t)# optional - mathics>>>a=mathics.eval(t)# optional - mathics
+
+Loading and saving¶
+
+Mathics has an excellent
+InputForm
+function,
+which makes saving and loading Mathics objects possible. The
+first examples test saving and loading to strings.
+
+Sage
+
+sage:# optional - mathicssage:x=mathics(pi/2)sage:print(x)Pi / 2sage:loads(dumps(x))==xTruesage:n=x.N(50)sage:print(n) 1.5707963267948966192313216916397514420985846996876sage:loads(dumps(n))==nTrue
+
+Python
+
+>>>fromsage.allimport*>>># optional - mathics>>>x=mathics(pi/Integer(2))>>>print(x)Pi / 2>>>loads(dumps(x))==xTrue>>>n=x.N(Integer(50))>>>print(n) 1.5707963267948966192313216916397514420985846996876>>>loads(dumps(n))==nTrue
+
+Complicated translations¶
+
+The
+mobj.sage()
+method tries to convert a Mathics object to a Sage
+object. In many cases, it will just work. In particular, it should be able to
+convert expressions entirely consisting of:
+
+numbers, i.e. integers, floats, complex numbers;
+
+functions and named constants also present in Sage, where:
+
+Sage knows how to translate the function or constant’s name from
+Mathics’s, or
+
+the Sage name for the function or constant is trivially related to
+Mathics’s;
+
+symbolic variables whose names don’t pathologically overlap with
+objects already defined in Sage.
+
+This method will not work when Mathics’s output includes:
+
+strings;
+
+functions unknown to Sage;
+
+Mathics functions with different parameters/parameter order to
+the Sage equivalent.
+
+If you want to convert more complicated Mathics expressions, you can
+instead call
+mobj._sage_()
+and supply a translation dictionary:
+
+Sage
+
+sage:x=var('x')sage:m=mathics('NewFn[x]')# optional - mathicssage:m._sage_(locals={'NewFn':sin,'x':x})# optional - mathicssin(x)
+
+Python
+
+>>>fromsage.allimport*>>>x=var('x')>>>m=mathics('NewFn[x]')# optional - mathics>>>m._sage_(locals={'NewFn':sin,'x':x})# optional - mathicssin(x)
+
+For more details, see the documentation for
+._sage_()
+.
+
+OTHER Examples:
+
+Sage
+
+sage:defmath_bessel_K(nu,x):....:returnmathics(nu).BesselK(x).N(20)sage:math_bessel_K(2,I)# optional - mathics-2.5928861754911969782 + 0.18048997206696202663 I
+
+Python
+
+>>>fromsage.allimport*>>>defmath_bessel_K(nu,x):...returnmathics(nu).BesselK(x).N(Integer(20))>>>math_bessel_K(Integer(2),I)# optional - mathics-2.5928861754911969782 + 0.18048997206696202663 I
+
+Sage
+
+sage:slist=[[1,2],3.,4+I]sage:mlist=mathics(slist);mlist# optional - mathics{{1, 2}, 3., 4 + I}sage:slist2=list(mlist);slist2# optional - mathics[{1, 2}, 3., 4 + I]sage:slist2[0]# optional - mathics{1, 2}sage:slist2[0].parent()# optional - mathicsMathicssage:slist3=mlist.sage();slist3# optional - mathics[[1, 2], 3.00000000000000, 4.00000000000000 + 1.00000000000000*I]
+
+Python
+
+>>>fromsage.allimport*>>>slist=[[Integer(1),Integer(2)],RealNumber('3.'),Integer(4)+I]>>>mlist=mathics(slist);mlist# optional - mathics{{1, 2}, 3., 4 + I}>>>slist2=list(mlist);slist2# optional - mathics[{1, 2}, 3., 4 + I]>>>slist2[Integer(0)]# optional - mathics{1, 2}>>>slist2[Integer(0)].parent()# optional - mathicsMathics>>>slist3=mlist.sage();slist3# optional - mathics[[1, 2], 3.00000000000000, 4.00000000000000 + 1.00000000000000*I]
+
+Sage
+
+sage:mathics('10.^80')# optional - mathics1.×10^80sage:mathics('10.^80').sage()# optional - mathics1.00000000000000e80
+
+Python
+
+>>>fromsage.allimport*>>>mathics('10.^80')# optional - mathics1.×10^80>>>mathics('10.^80').sage()# optional - mathics1.00000000000000e80
+
+AUTHORS:
+
+Sebastian Oehms (2021): first version from a copy of the Mathematica interface (see Issue #31778).
+
+Thanks to Rocky Bernstein and Juan Mauricio Matera for their support. For further acknowledgments see this list.
+
+classsage.interfaces.mathics.Mathics(maxread=None, logfile=None, init_list_length=1024, seed=None)[source]¶
+
+Bases:
+Interface
+
+Interface to the Mathics interpreter.
+
+Implemented according to the Mathematica interface but avoiding Pexpect
+functionality.
+
+EXAMPLES:
+
+Sage
+
+sage:# optional - mathicssage:t=mathics('Tan[I + 0.5]')sage:t.parent()Mathicssage:ts=t.sage()sage:ts.parent()Complex Field with 53 bits of precisionsage:t==mathics(ts)Truesage:mtan=mathics.Tansage:mt=mtan(I+1/2)sage:mt==tTruesage:u=mathics(I+1/2)sage:u.Tan()==mtTrue
+
+Python
+
+>>>fromsage.allimport*>>># optional - mathics>>>t=mathics('Tan[I + 0.5]')>>>t.parent()Mathics>>>ts=t.sage()>>>ts.parent()Complex Field with 53 bits of precision>>>t==mathics(ts)True>>>mtan=mathics.Tan>>>mt=mtan(I+Integer(1)/Integer(2))>>>mt==tTrue>>>u=mathics(I+Integer(1)/Integer(2))>>>u.Tan()==mtTrue
+
+More examples can be found in the module header.
+
+chdir(dir)[source]¶
+
+Change Mathics’s current working directory.
+
+EXAMPLES:
+
+Sage
+
+sage:mathics.chdir('/')# optional - mathicssage:mathics('Directory[]')# optional - mathics/
+
+Python
+
+>>>fromsage.allimport*>>>mathics.chdir('/')# optional - mathics>>>mathics('Directory[]')# optional - mathics/
+
+console()[source]¶
+
+Spawn a new Mathics command-line session.
+
+EXAMPLES:
+
+Sage
+
+sage:mathics.console()# not testedMathics 2.1.1.dev0on CPython 3.9.2 (default, Mar 19 2021, 22:23:28)using SymPy 1.7, mpmath 1.2.1, numpy 1.19.5, cython 0.29.21Copyright (C) 2011-2021 The Mathics Team.This program comes with ABSOLUTELY NO WARRANTY.This is free software, and you are welcome to redistribute itunder certain conditions.See the documentation for the full license.Quit by evaluating Quit[] or by pressing CONTROL-D.In[1]:= Sin[0.5]Out[1]= 0.479426Goodbye!sage:
+
+Python
+
+>>>fromsage.allimport*>>>mathics.console()# not testedMathics 2.1.1.dev0on CPython 3.9.2 (default, Mar 19 2021, 22:23:28)using SymPy 1.7, mpmath 1.2.1, numpy 1.19.5, cython 0.29.21Copyright (C) 2011-2021 The Mathics Team.This program comes with ABSOLUTELY NO WARRANTY.This is free software, and you are welcome to redistribute itunder certain conditions.See the documentation for the full license.Quit by evaluating Quit[] or by pressing CONTROL-D.In[1]:= Sin[0.5]Out[1]= 0.479426Goodbye!sage:
+
+eval(code, *args, **kwds)[source]¶
+
+Evaluates a command inside the Mathics interpreter and returns the output
+in printable form.
+
+EXAMPLES:
+
+Sage
+
+sage:mathics.eval('1+1')# optional - mathics'2'
+
+Python
+
+>>>fromsage.allimport*>>>mathics.eval('1+1')# optional - mathics'2'
+
+get(var)[source]¶
+
+Get the value of the variable var.
+
+EXAMPLES:
+
+Sage
+
+sage:mathics.set('u','2*x +E')# optional - mathicssage:mathics.get('u')# optional - mathics'2 x + E'
+
+Python
+
+>>>fromsage.allimport*>>>mathics.set('u','2*x +E')# optional - mathics>>>mathics.get('u')# optional - mathics'2 x + E'
+
+help(cmd, long=False)[source]¶
+
+Return the Mathics documentation of the given command.
+
+EXAMPLES:
+
+Sage
+
+sage:mathics.help('Sin')# optional - mathics'sine function\n'sage:print(_)# optional - mathicssine functionsage:print(mathics.help('Sin',long=True))# optional - mathicssine functionAttributes[Sin] = {Listable, NumericFunction, Protected}sage:print(mathics.Factorial.__doc__)# optional - mathicsfactorialsage:u=mathics('Pi')# optional - mathicssage:print(u.Cos.__doc__)# optional - mathicscosine function
+
+Python
+
+>>>fromsage.allimport*>>>mathics.help('Sin')# optional - mathics'sine function\n'>>>print(_)# optional - mathicssine function<BLANKLINE>>>>print(mathics.help('Sin',long=True))# optional - mathicssine function<BLANKLINE>Attributes[Sin] = {Listable, NumericFunction, Protected}<BLANKLINE>>>>print(mathics.Factorial.__doc__)# optional - mathicsfactorial<BLANKLINE>>>>u=mathics('Pi')# optional - mathics>>>print(u.Cos.__doc__)# optional - mathicscosine function<BLANKLINE>
+
+set(var, value)[source]¶
+
+Set the variable var to the given value.
+
+EXAMPLES:
+
+Sage
+
+sage:mathics.set('u','2*x +E')# optional - mathicssage:bool(mathics('u').sage()==2*x+e)# optional - mathicsTrue
+
+Python
+
+>>>fromsage.allimport*>>>mathics.set('u','2*x +E')# optional - mathics>>>bool(mathics('u').sage()==Integer(2)*x+e)# optional - mathicsTrue
+
+classsage.interfaces.mathics.MathicsElement(parent, value, is_name=False, name=None)[source]¶
+
+Bases:
+ExtraTabCompletion
+,
+InterfaceElement
+
+Element class of the Mathics interface.
+
+Its instances are usually constructed via the instance call of its parent.
+It wrapes the Mathics library for this object. In a session Mathics methods
+can be obtained using tab completion.
+
+EXAMPLES:
+
+Sage
+
+sage:# optional - mathicssage:me=mathics(e);meEsage:type(me)<class 'sage.interfaces.mathics.MathicsElement'>sage:P=me.parent();PMathicssage:type(P)<class 'sage.interfaces.mathics.Mathics'>
+
+Python
+
+>>>fromsage.allimport*>>># optional - mathics>>>me=mathics(e);meE>>>type(me)<class 'sage.interfaces.mathics.MathicsElement'>>>>P=me.parent();PMathics>>>type(P)<class 'sage.interfaces.mathics.Mathics'>
+
+Access to the Mathics expression objects:
+
+Sage
+
+sage:# optional - mathicssage:res=me._mathics_resultsage:type(res)<class 'mathics.core.evaluation.Result'>sage:expr=res.last_eval;expr<Symbol: System`E>sage:type(expr)<class 'mathics.core.symbols.Symbol'>
+
+Python
+
+>>>fromsage.allimport*>>># optional - mathics>>>res=me._mathics_result>>>type(res)<class 'mathics.core.evaluation.Result'>>>>expr=res.last_eval;expr<Symbol: System`E>>>>type(expr)<class 'mathics.core.symbols.Symbol'>
+
+Applying Mathics methods:
+
+Sage
+
+sage:# optional - mathicssage:me.to_sympy()Esage:me.get_name()'System`E'sage:me.is_inexact()False
+
+Python
+
+>>>fromsage.allimport*>>># optional - mathics>>>me.to_sympy()E>>>me.get_name()'System`E'>>>me.is_inexact()False
+
+Conversion to Sage:
+
+Sage
+
+sage:bool(me.sage()==e)# optional - mathicsTrue
+
+Python
+
+>>>fromsage.allimport*>>>bool(me.sage()==e)# optional - mathicsTrue
+
+n(*args, **kwargs)[source]¶
+
+Numerical approximation by converting to Sage object first.
+
+Convert the object into a Sage object and return its numerical
+approximation. See documentation of the function
+
+sage.misc.functional.n()
+for details.
+
+EXAMPLES:
+
+Sage
+
+sage:mathics('Pi').n(10)# optional -- mathics3.1sage:mathics('Pi').n()# optional -- mathics3.14159265358979sage:mathics('Pi').n(digits=10)# optional -- mathics3.141592654
+
+Python
+
+>>>fromsage.allimport*>>>mathics('Pi').n(Integer(10))# optional -- mathics3.1>>>mathics('Pi').n()# optional -- mathics3.14159265358979>>>mathics('Pi').n(digits=Integer(10))# optional -- mathics3.141592654
+
+save_image(filename, ImageSize=600)[source]¶
+
+Save a mathics graphics.
+
+INPUT:
+
+filename
+– string; the filename to save as. The
+extension determines the image file format
+
+ImageSize
+– integer; the size of the resulting image
+
+EXAMPLES:
+
+Sage
+
+sage:P=mathics('Plot[Sin[x],{x,-2Pi,4Pi}]')# optional - mathicssage:filename=tmp_filename()# optional - mathicssage:P.save_image(filename,ImageSize=800)# optional - mathics
+
+Python
+
+>>>fromsage.allimport*>>>P=mathics('Plot[Sin[x],{x,-2Pi,4Pi}]')# optional - mathics>>>filename=tmp_filename()# optional - mathics>>>P.save_image(filename,ImageSize=Integer(800))# optional - mathics
+
+show(ImageSize=600)[source]¶
+
+Show a mathics expression immediately.
+
+This method attempts to display the graphics immediately,
+without waiting for the currently running code (if any) to
+return to the command line. Be careful, calling it from within
+a loop will potentially launch a large number of external
+viewer programs.
+
+INPUT:
+
+ImageSize
+– integer; the size of the resulting image
+
+OUTPUT:
+
+This method does not return anything. Use
+save()
+if you
+want to save the figure as an image.
+
+EXAMPLES:
+
+Sage
+
+sage:Q=mathics('Sin[x Cos[y]]/Sqrt[1-x^2]')# optional - mathicssage:show(Q)# optional - mathicsSin[x Cos[y]] / Sqrt[1 - x ^ 2]sage:P=mathics('Plot[Sin[x],{x,-2Pi,4Pi}]')# optional - mathicssage:show(P)# optional - mathicssage:P.show(ImageSize=800)# optional - mathics
+
+Python
+
+>>>fromsage.allimport*>>>Q=mathics('Sin[x Cos[y]]/Sqrt[1-x^2]')# optional - mathics>>>show(Q)# optional - mathicsSin[x Cos[y]] / Sqrt[1 - x ^ 2]>>>P=mathics('Plot[Sin[x],{x,-2Pi,4Pi}]')# optional - mathics>>>show(P)# optional - mathics>>>P.show(ImageSize=Integer(800))# optional - mathics
+
+sage.interfaces.mathics.mathics_console()[source]¶
+
+Spawn a new Mathics command-line session.
+
+EXAMPLES:
+
+Sage
+
+sage:mathics_console()# not testedMathics 2.1.1.dev0on CPython 3.9.2 (default, Mar 19 2021, 22:23:28)using SymPy 1.7, mpmath 1.2.1, numpy 1.19.5, cython 0.29.21Copyright (C) 2011-2021 The Mathics Team.This program comes with ABSOLUTELY NO WARRANTY.This is free software, and you are welcome to redistribute itunder certain conditions.See the documentation for the full license.Quit by evaluating Quit[] or by pressing CONTROL-D.In[1]:= Sin[0.5]Out[1]= 0.479426Goodbye!
+
+Python
+
+>>>fromsage.allimport*>>>mathics_console()# not testedMathics 2.1.1.dev0on CPython 3.9.2 (default, Mar 19 2021, 22:23:28)using SymPy 1.7, mpmath 1.2.1, numpy 1.19.5, cython 0.29.21Copyright (C) 2011-2021 The Mathics Team.This program comes with ABSOLUTELY NO WARRANTY.This is free software, and you are welcome to redistribute itunder certain conditions.See the documentation for the full license.Quit by evaluating Quit[] or by pressing CONTROL-D.In[1]:= Sin[0.5]Out[1]= 0.479426Goodbye!
+
+sage.interfaces.mathics.reduce_load(X)[source]¶
+
+Used in unpickling a Mathics element.
+
+This function is just the
+__call__
+method of the interface instance.
+
+EXAMPLES:
+
+Sage
+
+sage:sage.interfaces.mathics.reduce_load('Denominator[a / b]')# optional -- mathicsb
+
+Python
+
+>>>fromsage.allimport*>>>sage.interfaces.mathics.reduce_load('Denominator[a / b]')# optional -- mathicsb

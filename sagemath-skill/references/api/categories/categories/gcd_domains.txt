@@ -1,0 +1,66 @@
+Gcd domains¶
+
+classsage.categories.gcd_domains.GcdDomains[source]¶
+
+Bases:
+Category_singleton
+
+The category of gcd domains
+domains where gcd can be computed but where there is no guarantee of
+factorisation into irreducibles
+
+EXAMPLES:
+
+Sage
+
+sage:GcdDomains()Category of gcd domainssage:GcdDomains().super_categories()[Category of integral domains]
+
+Python
+
+>>>fromsage.allimport*>>>GcdDomains()Category of gcd domains>>>GcdDomains().super_categories()[Category of integral domains]
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+additional_structure()[source]¶
+
+Return
+None
+.
+
+Indeed, the category of gcd domains defines no additional
+structure: a ring morphism between two gcd domains is a gcd
+domain morphism.
+
+See also
+
+Category.additional_structure()
+
+EXAMPLES:
+
+Sage
+
+sage:GcdDomains().additional_structure()
+
+Python
+
+>>>fromsage.allimport*>>>GcdDomains().additional_structure()
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:GcdDomains().super_categories()[Category of integral domains]
+
+Python
+
+>>>fromsage.allimport*>>>GcdDomains().super_categories()[Category of integral domains]

@@ -1,0 +1,32 @@
+Restricted growth arrays¶
+
+These combinatorial objects are in bijection with set partitions.
+
+classsage.combinat.restricted_growth.RestrictedGrowthArrays(n)[source]¶
+
+Bases:
+UniqueRepresentation
+,
+Parent
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.combinat.restricted_growthimportRestrictedGrowthArrayssage:R=RestrictedGrowthArrays(3)sage:R==loads(dumps(R))Truesage:TestSuite(R).run(skip=['_test_an_element',# needs sage.libs.flint....:'_test_enumerated_set_contains','_test_some_elements'])
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.combinat.restricted_growthimportRestrictedGrowthArrays>>>R=RestrictedGrowthArrays(Integer(3))>>>R==loads(dumps(R))True>>>TestSuite(R).run(skip=['_test_an_element',# needs sage.libs.flint...'_test_enumerated_set_contains','_test_some_elements'])
+
+cardinality()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.combinat.restricted_growthimportRestrictedGrowthArrayssage:R=RestrictedGrowthArrays(6)sage:R.cardinality()# needs sage.libs.flint203
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.combinat.restricted_growthimportRestrictedGrowthArrays>>>R=RestrictedGrowthArrays(Integer(6))>>>R.cardinality()# needs sage.libs.flint203

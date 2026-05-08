@@ -1,0 +1,38 @@
+Graded coalgebras with basis¶
+
+classsage.categories.graded_coalgebras_with_basis.GradedCoalgebrasWithBasis(base_category)[source]¶
+
+Bases:
+GradedModulesCategory
+
+The category of graded coalgebras with a distinguished basis.
+
+EXAMPLES:
+
+Sage
+
+sage:C=GradedCoalgebrasWithBasis(QQ);CCategory of graded coalgebras with basis over Rational Fieldsage:CisCoalgebras(QQ).WithBasis().Graded()True
+
+Python
+
+>>>fromsage.allimport*>>>C=GradedCoalgebrasWithBasis(QQ);CCategory of graded coalgebras with basis over Rational Field>>>CisCoalgebras(QQ).WithBasis().Graded()True
+
+classSignedTensorProducts(category, *args)[source]¶
+
+Bases:
+SignedTensorProductsCategory
+
+The category of coalgebras with basis constructed by signed tensor
+product of coalgebras with basis.
+
+extra_super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:Cat=CoalgebrasWithBasis(QQ).Graded()sage:Cat.SignedTensorProducts().extra_super_categories()[Category of graded coalgebras with basis over Rational Field]sage:Cat.SignedTensorProducts().super_categories()[Category of graded coalgebras with basis over Rational Field, Category of signed tensor products of graded coalgebras over Rational Field]
+
+Python
+
+>>>fromsage.allimport*>>>Cat=CoalgebrasWithBasis(QQ).Graded()>>>Cat.SignedTensorProducts().extra_super_categories()[Category of graded coalgebras with basis over Rational Field]>>>Cat.SignedTensorProducts().super_categories()[Category of graded coalgebras with basis over Rational Field, Category of signed tensor products of graded coalgebras over Rational Field]

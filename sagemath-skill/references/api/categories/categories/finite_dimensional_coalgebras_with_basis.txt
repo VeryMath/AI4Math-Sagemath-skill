@@ -1,0 +1,15 @@
+Finite dimensional coalgebras with basis¶
+
+sage.categories.finite_dimensional_coalgebras_with_basis.FiniteDimensionalCoalgebrasWithBasis(base_ring)[source]¶
+
+The category of finite dimensional coalgebras with a distinguished basis.
+
+EXAMPLES:
+
+Sage
+
+sage:C=FiniteDimensionalCoalgebrasWithBasis(QQ);CCategory of finite dimensional coalgebras with basis over Rational Fieldsage:sorted(C.super_categories(),key=str)[Category of coalgebras with basis over Rational Field, Category of finite dimensional vector spaces with basis over Rational Field]sage:CisCoalgebras(QQ).WithBasis().FiniteDimensional()True
+
+Python
+
+>>>fromsage.allimport*>>>C=FiniteDimensionalCoalgebrasWithBasis(QQ);CCategory of finite dimensional coalgebras with basis over Rational Field>>>sorted(C.super_categories(),key=str)[Category of coalgebras with basis over Rational Field, Category of finite dimensional vector spaces with basis over Rational Field]>>>CisCoalgebras(QQ).WithBasis().FiniteDimensional()True

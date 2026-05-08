@@ -1,0 +1,64 @@
+D-complete posets¶
+
+AUTHORS:
+
+Stefan Grosser (06-2020): initial implementation
+
+classsage.combinat.posets.d_complete.DCompletePoset(hasse_diagram, elements, category, facade, key)[source]¶
+
+Bases:
+FiniteJoinSemilattice
+
+A d-complete poset.
+
+D-complete posets are a class of posets introduced by Proctor
+in [Proc1999]. It includes common families such as shapes, shifted
+shapes, and rooted forests. Proctor showed in [PDynk1999] that
+d-complete posets have decompositions in irreducible posets,
+and showed in [Proc2014] that d-complete posets admit a hook-length
+formula (see Wikipedia article Hook_length_formula). A complete proof of
+the hook-length formula can be found in [KY2019].
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.combinat.posets.poset_examplesimportPosetssage:P=Posets.DoubleTailedDiamond(2)sage:TestSuite(P).run()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.combinat.posets.poset_examplesimportPosets>>>P=Posets.DoubleTailedDiamond(Integer(2))>>>TestSuite(P).run()
+
+get_hook(elmt)[source]¶
+
+Return the hook length of the element
+elmt
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.combinat.posets.d_completeimportDCompletePosetsage:P=DCompletePoset(DiGraph({0:[1],1:[2]}))sage:P.get_hook(1)2
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.combinat.posets.d_completeimportDCompletePoset>>>P=DCompletePoset(DiGraph({Integer(0):[Integer(1)],Integer(1):[Integer(2)]}))>>>P.get_hook(Integer(1))2
+
+get_hooks()[source]¶
+
+Return all the hook lengths as a dictionary.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.combinat.posets.d_completeimportDCompletePosetsage:P=DCompletePoset(DiGraph({0:[1,2],1:[3],2:[3],3:[]}))sage:P.get_hooks(){0: 1, 1: 2, 2: 2, 3: 3}sage:fromsage.combinat.posets.poset_examplesimportPosetssage:YDP321=Posets.YoungDiagramPoset(Partition([3,2,1]))sage:P=DCompletePoset(YDP321._hasse_diagram.reverse())sage:P.get_hooks(){0: 5, 1: 3, 2: 1, 3: 3, 4: 1, 5: 1}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.combinat.posets.d_completeimportDCompletePoset>>>P=DCompletePoset(DiGraph({Integer(0):[Integer(1),Integer(2)],Integer(1):[Integer(3)],Integer(2):[Integer(3)],Integer(3):[]}))>>>P.get_hooks(){0: 1, 1: 2, 2: 2, 3: 3}>>>fromsage.combinat.posets.poset_examplesimportPosets>>>YDP321=Posets.YoungDiagramPoset(Partition([Integer(3),Integer(2),Integer(1)]))>>>P=DCompletePoset(YDP321._hasse_diagram.reverse())>>>P.get_hooks(){0: 5, 1: 3, 2: 1, 3: 3, 4: 1, 5: 1}
+
+hook_product()[source]¶
+
+Return the hook product for the poset.

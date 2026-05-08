@@ -1,0 +1,285 @@
+Rings¶
+
+This module provides the abstract base class
+Ring
+from which
+all rings in Sage (used to) derive, as well as a selection of more
+specific base classes.
+
+Warning
+
+Those classes, except maybe for the lowest ones like
+
+CommutativeRing
+and
+Field
+,
+are being progressively deprecated in favor of the corresponding
+categories. which are more flexible, in particular with respect to multiple
+inheritance.
+
+The class inheritance hierarchy is:
+
+Ring
+(to be deprecated)
+
+Algebra
+(deprecated and essentially removed)
+
+CommutativeRing
+
+NoetherianRing
+(deprecated and essentially removed)
+
+CommutativeAlgebra
+(deprecated and essentially removed)
+
+IntegralDomain
+(deprecated and essentially removed)
+
+DedekindDomain
+(deprecated and essentially removed)
+
+PrincipalIdealDomain
+(deprecated and essentially removed)
+
+Subclasses of
+CommutativeRing
+are
+
+Field
+
+FiniteField
+
+Some aspects of this structure may seem strange, but this is an unfortunate
+consequence of the fact that Cython classes do not support multiple
+inheritance.
+
+(A distinct but equally awkward issue is that sometimes we may not know in
+advance whether or not a ring belongs in one of these classes; e.g. some
+orders in number fields are Dedekind domains, but others are not, and we still
+want to offer a unified interface, so orders are never instances of the
+deprecated
+DedekindDomain
+class.)
+
+AUTHORS:
+
+David Harvey (2006-10-16): changed
+CommutativeAlgebra
+to derive from
+
+CommutativeRing
+instead of from
+Algebra
+.
+
+David Loeffler (2009-07-09): documentation fixes, added to reference manual.
+
+Simon King (2011-03-29): Proper use of the category framework for rings.
+
+Simon King (2011-05-20): Modify multiplication and _ideal_class_ to support
+ideals of non-commutative rings.
+
+classsage.rings.ring.Algebra[source]¶
+
+Bases:
+Ring
+
+classsage.rings.ring.CommutativeAlgebra[source]¶
+
+Bases:
+CommutativeRing
+
+classsage.rings.ring.CommutativeRing[source]¶
+
+Bases:
+Ring
+
+Generic commutative ring.
+
+fraction_field()[source]¶
+
+Return the fraction field of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:R=Integers(389)['x,y']sage:Frac(R)Fraction Field of Multivariate Polynomial Ring in x, y over Ring of integers modulo 389sage:R.fraction_field()Fraction Field of Multivariate Polynomial Ring in x, y over Ring of integers modulo 389
+
+Python
+
+>>>fromsage.allimport*>>>R=Integers(Integer(389))['x,y']>>>Frac(R)Fraction Field of Multivariate Polynomial Ring in x, y over Ring of integers modulo 389>>>R.fraction_field()Fraction Field of Multivariate Polynomial Ring in x, y over Ring of integers modulo 389
+
+classsage.rings.ring.DedekindDomain[source]¶
+
+Bases:
+CommutativeRing
+
+classsage.rings.ring.Field[source]¶
+
+Bases:
+CommutativeRing
+
+Generic field
+
+classsage.rings.ring.IntegralDomain[source]¶
+
+Bases:
+CommutativeRing
+
+classsage.rings.ring.NoetherianRing[source]¶
+
+Bases:
+CommutativeRing
+
+classsage.rings.ring.PrincipalIdealDomain[source]¶
+
+Bases:
+CommutativeRing
+
+classsage.rings.ring.Ring[source]¶
+
+Bases:
+ParentWithGens
+
+Generic ring class.
+
+base_extend(X)[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:QQ.base_extend(GF(7))Traceback (most recent call last):...TypeError: no base extension definedsage:ZZ.base_extend(GF(7))Finite Field of size 7
+
+Python
+
+>>>fromsage.allimport*>>>QQ.base_extend(GF(Integer(7)))Traceback (most recent call last):...TypeError: no base extension defined>>>ZZ.base_extend(GF(Integer(7)))Finite Field of size 7
+
+category()[source]¶
+
+Return the category to which this ring belongs.
+
+Note
+
+This method exists because sometimes a ring is its own base ring.
+During initialisation of a ring \(R\), it may be checked whether the
+base ring (hence, the ring itself) is a ring. Hence, it is
+necessary that
+R.category()
+tells that
+R
+is a ring, even
+before its category is properly initialised.
+
+EXAMPLES:
+
+Sage
+
+sage:FreeAlgebra(QQ,3,'x').category()# todo: use a ring which is not an algebra! # needs sage.combinat sage.modulesCategory of algebras with basis over Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>FreeAlgebra(QQ,Integer(3),'x').category()# todo: use a ring which is not an algebra! # needs sage.combinat sage.modulesCategory of algebras with basis over Rational Field
+
+Since a quotient of the integers is its own base ring, and during
+initialisation of a ring it is tested whether the base ring belongs
+to the category of rings, the following is an indirect test that the
+
+category()
+method of rings returns the category of rings
+even before the initialisation was successful:
+
+Sage
+
+sage:I=Integers(15)sage:I.base_ring()isITruesage:I.category()Join of Category of finite commutative rings and Category of subquotients of monoids and Category of quotients of semigroups and Category of finite enumerated sets
+
+Python
+
+>>>fromsage.allimport*>>>I=Integers(Integer(15))>>>I.base_ring()isITrue>>>I.category()Join of Category of finite commutative rings and Category of subquotients of monoids and Category of quotients of semigroups and Category of finite enumerated sets
+
+one()[source]¶
+
+Return the one element of this ring (cached), if it exists.
+
+EXAMPLES:
+
+Sage
+
+sage:ZZ.one()1sage:QQ.one()1sage:QQ['x'].one()1
+
+Python
+
+>>>fromsage.allimport*>>>ZZ.one()1>>>QQ.one()1>>>QQ['x'].one()1
+
+The result is cached:
+
+Sage
+
+sage:ZZ.one()isZZ.one()True
+
+Python
+
+>>>fromsage.allimport*>>>ZZ.one()isZZ.one()True
+
+order()[source]¶
+
+The number of elements of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:GF(19).order()19sage:QQ.order()+Infinity
+
+Python
+
+>>>fromsage.allimport*>>>GF(Integer(19)).order()19>>>QQ.order()+Infinity
+
+zero()[source]¶
+
+Return the zero element of this ring (cached).
+
+EXAMPLES:
+
+Sage
+
+sage:ZZ.zero()0sage:QQ.zero()0sage:QQ['x'].zero()0
+
+Python
+
+>>>fromsage.allimport*>>>ZZ.zero()0>>>QQ.zero()0>>>QQ['x'].zero()0
+
+The result is cached:
+
+Sage
+
+sage:ZZ.zero()isZZ.zero()True
+
+Python
+
+>>>fromsage.allimport*>>>ZZ.zero()isZZ.zero()True
+
+sage.rings.ring.is_Ring(x)[source]¶
+
+Return
+True
+if
+x
+is a ring.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.rings.ringimportis_Ringsage:is_Ring(ZZ)doctest:warning...DeprecationWarning: The function is_Ring is deprecated; use '... in Rings()' insteadSee https://github.com/sagemath/sage/issues/38288 for details.Truesage:MS=MatrixSpace(QQ,2)# needs sage.modulessage:is_Ring(MS)# needs sage.modulesTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.rings.ringimportis_Ring>>>is_Ring(ZZ)doctest:warning...DeprecationWarning: The function is_Ring is deprecated; use '... in Rings()' insteadSee https://github.com/sagemath/sage/issues/38288 for details.True>>>MS=MatrixSpace(QQ,Integer(2))# needs sage.modules>>>is_Ring(MS)# needs sage.modulesTrue

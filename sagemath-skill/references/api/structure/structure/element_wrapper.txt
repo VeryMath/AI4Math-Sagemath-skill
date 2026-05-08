@@ -1,0 +1,116 @@
+Element Wrapper¶
+
+Wrapping Sage or Python objects as Sage elements.
+
+AUTHORS:
+
+Nicolas Thiery (2008-2010): Initial version
+
+Travis Scrimshaw (2013-05-04): Cythonized version
+
+classsage.structure.element_wrapper.DummyParent(name)[source]¶
+
+Bases:
+UniqueRepresentation
+,
+Parent
+
+A class for creating dummy parents for testing
+ElementWrapper
+
+classsage.structure.element_wrapper.ElementWrapper[source]¶
+
+Bases:
+Element
+
+A class for wrapping Sage or Python objects as Sage elements.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.structure.element_wrapperimportDummyParentsage:parent=DummyParent("A parent")sage:o=ElementWrapper(parent,"bla");o'bla'sage:isinstance(o,sage.structure.element.Element)Truesage:o.parent()A parentsage:o.value'bla'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.element_wrapperimportDummyParent>>>parent=DummyParent("A parent")>>>o=ElementWrapper(parent,"bla");o'bla'>>>isinstance(o,sage.structure.element.Element)True>>>o.parent()A parent>>>o.value'bla'
+
+Note that
+o
+is not an instance of
+str
+, but rather
+contains a
+str
+. Therefore,
+o
+does not inherit the string
+methods. On the other hand, it is provided with reasonable default
+implementations for equality testing, hashing, etc.
+
+The typical use case of
+ElementWrapper
+is for trivially
+constructing new element classes from pre-existing Sage or Python
+classes, with a containment relation. Here we construct the
+tropical monoid of integers endowed with
+min
+as
+multiplication. There, it is desirable not to inherit the
+
+factor
+method from
+Integer
+:
+
+Sage
+
+sage:classMinMonoid(Parent):....:def_repr_(self):....:return"The min monoid"....:sage:M=MinMonoid()sage:classMinMonoidElement(ElementWrapper):....:wrapped_class=Integer....:....:def__mul__(self,other):....:returnMinMonoidElement(self.parent(),min(self.value,other.value))sage:x=MinMonoidElement(M,5);x5sage:x.parent()The min monoidsage:x.value5sage:y=MinMonoidElement(M,3)sage:x*y3
+
+Python
+
+>>>fromsage.allimport*>>>classMinMonoid(Parent):...def_repr_(self):...return"The min monoid"....:>>>M=MinMonoid()>>>classMinMonoidElement(ElementWrapper):...wrapped_class=Integer....:>>>def__mul__(self,other):...returnMinMonoidElement(self.parent(),min(self.value,other.value))>>>x=MinMonoidElement(M,Integer(5));x5>>>x.parent()The min monoid>>>x.value5>>>y=MinMonoidElement(M,Integer(3))>>>x*y3
+
+This example was voluntarily kept to a bare minimum. See the
+examples in the categories (e.g.
+Semigroups().example()
+) for
+several full featured applications.
+
+Warning
+
+Versions before Issue #14519 had parent as the second argument and
+the value as the first.
+
+value[source]¶
+
+classsage.structure.element_wrapper.ElementWrapperCheckWrappedClass[source]¶
+
+Bases:
+ElementWrapper
+
+An
+elementwrapper
+such that comparison
+operations are done against subclasses of
+wrapped_class
+.
+
+wrapped_class¶
+
+alias of
+object
+
+classsage.structure.element_wrapper.ElementWrapperTester[source]¶
+
+Bases:
+ElementWrapper
+
+Test class for the default
+__copy()
+method of subclasses of
+
+ElementWrapper
+.
+
+append(x)[source]¶
