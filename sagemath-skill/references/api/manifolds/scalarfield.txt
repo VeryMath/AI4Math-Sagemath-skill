@@ -1,5 +1,0 @@
-Scalar Fields¶
-
-Algebra of Scalar Fields
-
-Scalar Fields

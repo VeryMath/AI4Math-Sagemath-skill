@@ -1,9 +1,0 @@
-Combinatorics on matrices¶
-
-Dancing Links internal pyx code
-
-Dancing links C++ wrapper
-
-Hadamard matrices
-
-Latin squares

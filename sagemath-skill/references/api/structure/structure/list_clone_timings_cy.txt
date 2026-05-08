@@ -1,9 +1,0 @@
-Cython Functions for Timing Clone Protocol¶
-
-sage.structure.list_clone_timings_cy.cy_add1_immutable(bla)[source]¶
-
-sage.structure.list_clone_timings_cy.cy_add1_internal(bla)[source]¶
-
-sage.structure.list_clone_timings_cy.cy_add1_mutable(bla)[source]¶
-
-sage.structure.list_clone_timings_cy.cy_add1_with(bla)[source]¶

@@ -1,9 +1,0 @@
-Cellular Automata¶
-
-Catalog of Cellular Automata
-
-Elementary Cellular Automata
-
-Graftal Lace Cellular Automata
-
-Soliton Cellular Automata

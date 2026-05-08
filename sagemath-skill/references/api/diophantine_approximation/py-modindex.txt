@@ -1,9 +1,0 @@
-Python Module Index
-
-r
-
-r
-
-sage.rings
-
-sage.rings.continued_fraction

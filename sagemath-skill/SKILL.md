@@ -1,112 +1,75 @@
 ---
 name: sagemath-skill
-description: Use SageMath as a Python package for exact symbolic and mathematical computation, with a bundled full-text SageMath reference manual and search workflow. Use when a task needs SageMath APIs for algebra, number theory, combinatorics, polynomial rings, matrices, calculus, graphs, topology, geometry, coding theory, cryptography, manifolds, modular forms, or any nontrivial exact mathematical computation where the agent must look up correct SageMath constructors, methods, examples, or calling conventions before writing and validating code.
+description: 数学工具：计算机代数系统 sagemath 的全面指南，使用 sagemath 代码时必读。
+trigger_keywords:                   
+  - 数学
+  - 代数
+  - 微积分
+  - 数论
+  - 证明
+  - 求出
+  - 计算
 ---
 
-# SageMath Skill
+# SageMath 使用指南
+这个 Skill 包括 SageMath 的使用指南，请你充分利用本 Skill 提供的资源，严格遵守本 Skill 的要求，帮助用户开发出高质量的基于 SageMath 的代码。  
+本文档包含内容目录以及基础指南，请你在本文档的目录部分查找你需要的内容，根据用户需求读取相关文档，辅助开发。
 
-## Core Rules
+## 重要规则
+在帮助用户使用 SageMath 解决问题时，一律将 SageMath 作为 Python 的一个包，编写融入了 SageMath 工具的 Python 代码。
+除非用户另有要求，否则你必须时刻严格遵守这一要求。   
 
-Always treat SageMath as a Python package. This preserves the original SageMath skill contract. Prefer the Sage Python namespace; most reference examples use:
+# 目录
+##  
+如果 SageMath 未安装，请参考 references/install_sagemath.md.
 
-```python
-from sage.all import *
-```
 
-If the active environment exposes `sageall` instead of `sage.all`, use `from sageall import *` and keep the rest of the workflow unchanged.
 
-Do not write code that depends on Sage notebook/preparser-only syntax such as `R.<x> = PolynomialRing(QQ)` unless the user explicitly asks for Sage REPL syntax. Prefer the Python examples in the reference files, for example:
 
-```python
-R = PolynomialRing(QQ, names=("x",))
-(x,) = R._first_ngens(1)
-```
+## 分析学
+- sage-continued-fraction: `references/NT/sage-continued-fraction.md`
+- sage-radix-expansion-rational: `references/NT/sage-radix-expansion-rational.md`
+- sage-fibonacci-lucas-recurrence: `references/NT/sage-fibonacci-lucas-recurrence.md`
 
-Never invent SageMath APIs from memory. Locate the relevant reference file first, read the exact constructor or method signature, adapt the documented Python example, then execute the code.
+## 代数学
+- sage-gaussian-integer-arithmetic: `references/NT/sage-gaussian-integer-arithmetic.md`
+- sage-gaussian-factorization: `references/NT/sage-gaussian-factorization.md`
+- sage-gaussian-congruence-residue: `references/NT/sage-gaussian-congruence-residue.md`
+- sage-modular-linear-system-matrix: `references/NT/sage-modular-linear-system-matrix.md`
+- sage-polynomial-roots-mod-n: `references/NT/sage-polynomial-roots-mod-n.md`
 
-## Reference Layout
-
-The full SageMath text reference is bundled in `references/api/`, preserving every `.txt` file from the source reference tree. The files are organized by top-level domain such as `rings`, `groups`, `polynomial_rings`, `matrices`, `number_fields`, `graphs`, `manifolds`, and `calculus`.
-
-Use these generated navigation files:
-
-- `references/domain_guide.md`: task-to-domain routing table and file naming hints.
-- `references/domain_index.md`: generated compact domain catalog.
-- `references/domain_index.json`: machine-readable domain catalog.
-- `references/reference_manifest.jsonl`: one metadata record per bundled reference file.
-
-## Lookup Workflow
-
-1. Classify the mathematical task. If the domain is not obvious, read `references/domain_guide.md`.
-2. Search the bundled reference with `scripts/sage_ref_search.py`. Start with domain-limited search when possible:
-
-```bash
-python3 scripts/sage_ref_search.py "Groebner basis ideal quotient" --domain polynomial_rings --examples
-```
-
-3. Open the returned `references/api/...` file and inspect the exact constructor, method, input parameters, warnings, and Python examples:
-
-```bash
-python3 scripts/sage_ref_search.py --show references/api/polynomial_rings/rings/polynomial/multi_polynomial_ideal.txt --pattern groebner
-```
-
-If the exact returned path differs, use that returned path. Many files end in `.txt`; do not assume a path by memory.
-
-4. Write SageMath-enabled Python code using the documented Python calling convention. Use explicit constructors and parent rings/fields rather than relying on hidden coercions.
-5. Execute and verify the code with `scripts/sagemath_runner.py`:
-
-```bash
-python3 scripts/sagemath_runner.py /path/to/your_script.py
-```
-
-If execution fails, search the error terms together with the constructor or method name, reread the reference, and revise the code.
-
-## Installation Check
-
-Before running SageMath code, check whether SageMath is available as a Python package. Prefer an existing conda environment named `sage_env`; try the `sage.all` probe first and the `sageall` probe if needed:
-
-```bash
-conda env list
-conda activate sage_env
-conda list sagemath
-python -c "from sage.all import *; print(factor(2024))"
-python -c "from sageall import *; print(factor(2024))"
-```
-
-If no environment contains SageMath, ask the user before installing. For installation guidance, read `references/install_sagemath.md`.
-
-## Search Tactics
-
-Use concrete mathematical nouns, constructor names, and operation names. Good queries include:
-
-- `finite field polynomial factorization`
-- `matrix smith form integer`
-- `number field class group`
-- `elliptic curve rational points`
-- `graph chromatic polynomial`
-- `simplicial complex homology`
-- `symbolic integrate differential equation`
-
-When search is broad, restrict with `--domain`. When a file is promising but long, inspect only a method or term:
-
-```bash
-python3 scripts/sage_ref_search.py --show references/api/graphs/graphs/graph.txt --pattern chromatic_polynomial --context 5
-```
-
-Read `index.txt` for unfamiliar domains, `constructor.txt` for public factories, `all.txt` for exposed names, `*_element.txt` for element methods, and `*_morphism.txt` or `homset.txt` for maps and homomorphisms.
-
-## Output Standards
-
-When answering the user:
-
-- State which SageMath API or reference file you relied on when it matters.
-- Provide executable Python code, not Sage prompt transcripts.
-- Include the verified output or clearly say if execution was not possible.
-- Translate results into mathematical language after the computation.
-
-## Prohibited Behavior
-
-- Do not load large unrelated reference files. Use the domain guide and search script first.
-- Do not cross domains without evidence from the docs; for example, do not solve a ring-theory task using calculus APIs because a name happens to match.
-- Do not silently fall back to pure Python approximations for exact SageMath tasks. If SageMath is unavailable, say so and ask before installation.
-- Do not trust a failed or partial computation. Rerun after fixing the code and report the final verified result.
+## 数论
+- sage-base-conversion-radix-arithmetic: `references/NT/sage-base-conversion-radix-arithmetic.md`
+- sage-calendar-weekday: `references/NT/sage-calendar-weekday.md`
+- sage-check-digit-codes: `references/NT/sage-check-digit-codes.md`
+- sage-chinese-remainder: `references/NT/sage-chinese-remainder.md`
+- sage-congruence-predicate-arithmetic: `references/NT/sage-congruence-predicate-arithmetic.md`
+- sage-crypto-rsa-elgamal: `references/NT/sage-crypto-rsa-elgamal.md`
+- sage-divisibility-linear-combination: `references/NT/sage-divisibility-linear-combination.md`
+- sage-divisor-functions: `references/NT/sage-divisor-functions.md`
+- sage-factorial-residue-wilson-fermat: `references/NT/sage-factorial-residue-wilson-fermat.md`
+- sage-gcd-bezout: `references/NT/sage-gcd-bezout.md`
+- sage-index-arithmetic-discrete-log: `references/NT/sage-index-arithmetic-discrete-log.md`
+- sage-linear-congruence: `references/NT/sage-linear-congruence.md`
+- sage-linear-diophantine: `references/NT/sage-linear-diophantine.md`
+- sage-modular-inverse-cancellation: `references/NT/sage-modular-inverse-cancellation.md`
+- sage-modular-order-primitive-root: `references/NT/sage-modular-order-primitive-root.md`
+- sage-modular-power-euler-fermat: `references/NT/sage-modular-power-euler-fermat.md`
+- sage-order-root-primality-tests: `references/NT/sage-order-root-primality-tests.md`
+- sage-p-adic-valuation-divisibility: `references/NT/sage-p-adic-valuation-divisibility.md`
+- sage-pm1-index-cable-design: `references/NT/sage-pm1-index-cable-design.md`
+- sage-pollard-rho-factorization: `references/NT/sage-pollard-rho-factorization.md`
+- sage-prime-pattern-search: `references/NT/sage-prime-pattern-search.md`
+- sage-prime-search-and-count: `references/NT/sage-prime-search-and-count.md`
+- sage-pseudoprime-carmichael: `references/NT/sage-pseudoprime-carmichael.md`
+- sage-pythagorean-triples: `references/NT/sage-pythagorean-triples.md`
+- sage-quadratic-congruence-polynomial: `references/NT/sage-quadratic-congruence-polynomial.md`
+- sage-quadratic-residue: `references/NT/sage-quadratic-residue.md`
+- sage-sum-of-squares-classification: `references/NT/sage-sum-of-squares-classification.md`
+- sage-sum-of-squares-pell: `references/NT/sage-sum-of-squares-pell.md`
+- sage-totient-factorization: `references/NT/sage-totient-factorization.md`
+- sage-universal-exponent-lambda: `references/NT/sage-universal-exponent-lambda.md`
+## 组合数学
+- sage-classical-cipher-analysis: `references/NT/sage-classical-cipher-analysis.md`
+- sage-hash-probing-addressing: `references/NT/sage-hash-probing-addressing.md`
+- sage-prng-period-sequence: `references/NT/sage-prng-period-sequence.md`

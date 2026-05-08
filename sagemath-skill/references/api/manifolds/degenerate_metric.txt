@@ -1,5 +1,0 @@
-Degenerate Metric Manifolds¶
-
-Degenerate manifolds
-
-Degenerate submanifolds

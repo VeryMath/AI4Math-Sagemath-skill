@@ -1,5 +1,0 @@
-Tangent Spaces¶
-
-Tangent Spaces
-
-Tangent Vectors

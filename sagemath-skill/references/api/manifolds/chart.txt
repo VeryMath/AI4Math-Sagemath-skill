@@ -1,7 +1,0 @@
-Coordinate Charts¶
-
-Coordinate Charts
-
-Chart Functions
-
-Coordinate calculus methods

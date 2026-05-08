@@ -1,4 +1,0 @@
-Coercion methods for categories¶
-
-The purpose of this Cython module is to hold special coercion methods,
-which are inserted by their respective categories.

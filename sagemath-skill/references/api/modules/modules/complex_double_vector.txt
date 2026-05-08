@@ -1,5 +1,0 @@
-Pickling for the old CDF vector class¶
-
-AUTHORS:
-
-Jason Grout
