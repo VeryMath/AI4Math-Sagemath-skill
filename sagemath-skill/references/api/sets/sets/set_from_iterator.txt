@@ -1,0 +1,384 @@
+Enumerated set from iterator¶
+
+EXAMPLES:
+
+We build a set from the iterator
+graphs
+that returns a canonical
+representative for each isomorphism class of graphs:
+
+Sage
+
+sage:# needs sage.graphssage:fromsage.sets.set_from_iteratorimportEnumeratedSetFromIteratorsage:E=EnumeratedSetFromIterator(....:graphs,....:name='Graphs',....:category=InfiniteEnumeratedSets(),....:cache=True)sage:EGraphssage:E.unrank(0)Graph on 0 verticessage:E.unrank(4)Graph on 3 verticessage:E.cardinality()+Infinitysage:E.category()Category of facade infinite enumerated sets
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.graphs>>>fromsage.sets.set_from_iteratorimportEnumeratedSetFromIterator>>>E=EnumeratedSetFromIterator(...graphs,...name='Graphs',...category=InfiniteEnumeratedSets(),...cache=True)>>>EGraphs>>>E.unrank(Integer(0))Graph on 0 vertices>>>E.unrank(Integer(4))Graph on 3 vertices>>>E.cardinality()+Infinity>>>E.category()Category of facade infinite enumerated sets
+
+The module also provides decorator for functions and methods:
+
+Sage
+
+sage:fromsage.sets.set_from_iteratorimportset_from_functionsage:@set_from_function....:deff(n):returnxsrange(n)sage:f(3){0, 1, 2}sage:f(5){0, 1, 2, 3, 4}sage:f(100){0, 1, 2, 3, 4, ...}sage:fromsage.sets.set_from_iteratorimportset_from_methodsage:classA:....:@set_from_method....:deff(self,n):....:returnxsrange(n)sage:a=A()sage:a.f(3){0, 1, 2}sage:f(100){0, 1, 2, 3, 4, ...}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.set_from_iteratorimportset_from_function>>>@set_from_function...deff(n):returnxsrange(n)>>>f(Integer(3)){0, 1, 2}>>>f(Integer(5)){0, 1, 2, 3, 4}>>>f(Integer(100)){0, 1, 2, 3, 4, ...}>>>fromsage.sets.set_from_iteratorimportset_from_method>>>classA:...@set_from_method...deff(self,n):...returnxsrange(n)>>>a=A()>>>a.f(Integer(3)){0, 1, 2}>>>f(Integer(100)){0, 1, 2, 3, 4, ...}
+
+classsage.sets.set_from_iterator.Decorator[source]¶
+
+Bases:
+object
+
+Abstract class that manage documentation and sources of the wrapped object.
+
+The method needs to be stored in the attribute
+self.f
+
+classsage.sets.set_from_iterator.DummyExampleForPicklingTest[source]¶
+
+Bases:
+object
+
+Class example to test pickling with the decorator
+set_from_method
+.
+
+Warning
+
+This class is intended to be used in doctest only.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.sets.set_from_iteratorimportDummyExampleForPicklingTestsage:DummyExampleForPicklingTest().f(){10, 11, 12, 13, 14, ...}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.set_from_iteratorimportDummyExampleForPicklingTest>>>DummyExampleForPicklingTest().f(){10, 11, 12, 13, 14, ...}
+
+f()[source]¶
+
+Return the set between
+self.start
+and
+self.stop
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.sets.set_from_iteratorimportDummyExampleForPicklingTestsage:d=DummyExampleForPicklingTest()sage:d.f(){10, 11, 12, 13, 14, ...}sage:d.start=4sage:d.stop=200sage:d.f(){4, 5, 6, 7, 8, ...}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.set_from_iteratorimportDummyExampleForPicklingTest>>>d=DummyExampleForPicklingTest()>>>d.f(){10, 11, 12, 13, 14, ...}>>>d.start=Integer(4)>>>d.stop=Integer(200)>>>d.f(){4, 5, 6, 7, 8, ...}
+
+start=10¶
+
+stop=100¶
+
+classsage.sets.set_from_iterator.EnumeratedSetFromIterator(f, args=None, kwds=None, name=None, category=None, cache=False)[source]¶
+
+Bases:
+Parent
+
+A class for enumerated set built from an iterator.
+
+INPUT:
+
+f
+– a function that returns an iterable from which the set is built from
+
+args
+– tuple; arguments to be sent to the function \(f\)
+
+kwds
+– dictionary; keywords to be sent to the function \(f\)
+
+name
+– an optional name for the set
+
+category
+– (default:
+None
+) an optional category for that
+enumerated set. If you know that your iterator will stop after a finite
+number of steps you should set it as
+FiniteEnumeratedSets
+, conversely if
+you know that your iterator will run over and over you should set it as
+
+InfiniteEnumeratedSets
+.
+
+cache
+– boolean (default:
+False
+); whether or not use a cache
+mechanism for the iterator. If
+True
+, then the function \(f\) is called
+only once.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.sets.set_from_iteratorimportEnumeratedSetFromIteratorsage:E=EnumeratedSetFromIterator(graphs,args=(7,));E# needs sage.graphs{Graph on 7 vertices, Graph on 7 vertices, Graph on 7 vertices, Graph on 7 vertices, Graph on 7 vertices, ...}sage:E.category()# needs sage.graphsCategory of facade enumerated sets
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.set_from_iteratorimportEnumeratedSetFromIterator>>>E=EnumeratedSetFromIterator(graphs,args=(Integer(7),));E# needs sage.graphs{Graph on 7 vertices, Graph on 7 vertices, Graph on 7 vertices, Graph on 7 vertices, Graph on 7 vertices, ...}>>>E.category()# needs sage.graphsCategory of facade enumerated sets
+
+The same example with a cache and a custom name:
+
+Sage
+
+sage:E=EnumeratedSetFromIterator(graphs,args=(8,),cache=True,# needs sage.graphs....:name="Graphs with 8 vertices",....:category=FiniteEnumeratedSets());EGraphs with 8 verticessage:E.unrank(3)# needs sage.graphsGraph on 8 verticessage:E.category()# needs sage.graphsCategory of facade finite enumerated sets
+
+Python
+
+>>>fromsage.allimport*>>>E=EnumeratedSetFromIterator(graphs,args=(Integer(8),),cache=True,# needs sage.graphs...name="Graphs with 8 vertices",...category=FiniteEnumeratedSets());EGraphs with 8 vertices>>>E.unrank(Integer(3))# needs sage.graphsGraph on 8 vertices>>>E.category()# needs sage.graphsCategory of facade finite enumerated sets
+
+Note
+
+In order to make the
+TestSuite
+works, the elements of the set
+should have parents.
+
+clear_cache()[source]¶
+
+Clear the cache.
+
+EXAMPLES:
+
+Sage
+
+sage:fromitertoolsimportcountsage:fromsage.sets.set_from_iteratorimportEnumeratedSetFromIteratorsage:E=EnumeratedSetFromIterator(count,args=(1,),cache=True)sage:e1=E._cache;e1lazy list [1, 2, 3, ...]sage:E.clear_cache()sage:E._cachelazy list [1, 2, 3, ...]sage:e1isE._cacheFalse
+
+Python
+
+>>>fromsage.allimport*>>>fromitertoolsimportcount>>>fromsage.sets.set_from_iteratorimportEnumeratedSetFromIterator>>>E=EnumeratedSetFromIterator(count,args=(Integer(1),),cache=True)>>>e1=E._cache;e1lazy list [1, 2, 3, ...]>>>E.clear_cache()>>>E._cachelazy list [1, 2, 3, ...]>>>e1isE._cacheFalse
+
+is_parent_of(x)[source]¶
+
+Test whether
+x
+is in
+self
+.
+
+If the set is infinite, only the answer
+True
+should be expected in
+finite time.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.sets.set_from_iteratorimportEnumeratedSetFromIteratorsage:P=Partitions(12,min_part=2,max_part=5)# needs sage.combinatsage:E=EnumeratedSetFromIterator(P.__iter__)# needs sage.combinatsage:P([5,5,2])inE# needs sage.combinatTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.set_from_iteratorimportEnumeratedSetFromIterator>>>P=Partitions(Integer(12),min_part=Integer(2),max_part=Integer(5))# needs sage.combinat>>>E=EnumeratedSetFromIterator(P.__iter__)# needs sage.combinat>>>P([Integer(5),Integer(5),Integer(2)])inE# needs sage.combinatTrue
+
+unrank(i)[source]¶
+
+Return the element at position
+i
+.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.graphssage:fromsage.sets.set_from_iteratorimportEnumeratedSetFromIteratorsage:E=EnumeratedSetFromIterator(graphs,args=(8,),cache=True)sage:F=EnumeratedSetFromIterator(graphs,args=(8,),cache=False)sage:E.unrank(2)Graph on 8 verticessage:E.unrank(2)==F.unrank(2)True
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.graphs>>>fromsage.sets.set_from_iteratorimportEnumeratedSetFromIterator>>>E=EnumeratedSetFromIterator(graphs,args=(Integer(8),),cache=True)>>>F=EnumeratedSetFromIterator(graphs,args=(Integer(8),),cache=False)>>>E.unrank(Integer(2))Graph on 8 vertices>>>E.unrank(Integer(2))==F.unrank(Integer(2))True
+
+classsage.sets.set_from_iterator.EnumeratedSetFromIterator_function_decorator(f=None, name=None, **options)[source]¶
+
+Bases:
+Decorator
+
+Decorator for
+EnumeratedSetFromIterator
+.
+
+Name could be string or a function
+(args,kwds)->string
+.
+
+Warning
+
+If you are going to use this with the decorator
+cached_function()
+,
+you must place the
+@cached_function
+first. See the example below.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.sets.set_from_iteratorimportset_from_functionsage:@set_from_function....:deff(n):....:foriinrange(n):....:yieldi**2+i+1sage:f(3){1, 3, 7}sage:f(100){1, 3, 7, 13, 21, ...}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.set_from_iteratorimportset_from_function>>>@set_from_function...deff(n):...foriinrange(n):...yieldi**Integer(2)+i+Integer(1)>>>f(Integer(3)){1, 3, 7}>>>f(Integer(100)){1, 3, 7, 13, 21, ...}
+
+To avoid ambiguity, it is always better to use it with a call which
+provides optional global initialization for the call to
+
+EnumeratedSetFromIterator
+:
+
+Sage
+
+sage:@set_from_function(category=InfiniteEnumeratedSets())....:defFibonacci():....:a=1;b=2....:whileTrue:....:yielda....:a,b=b,a+bsage:F=Fibonacci();F{1, 2, 3, 5, 8, ...}sage:F.cardinality()+Infinity
+
+Python
+
+>>>fromsage.allimport*>>>@set_from_function(category=InfiniteEnumeratedSets())...defFibonacci():...a=Integer(1);b=Integer(2)...whileTrue:...yielda...a,b=b,a+b>>>F=Fibonacci();F{1, 2, 3, 5, 8, ...}>>>F.cardinality()+Infinity
+
+A simple example with many options:
+
+Sage
+
+sage:@set_from_function(name="From %(m)d to %(n)d",....:category=FiniteEnumeratedSets())....:deff(m,n):returnxsrange(m,n+1)sage:E=f(3,10);EFrom 3 to 10sage:E.list()[3, 4, 5, 6, 7, 8, 9, 10]sage:E=f(1,100);EFrom 1 to 100sage:E.cardinality()100sage:f(n=100,m=1)==ETrue
+
+Python
+
+>>>fromsage.allimport*>>>@set_from_function(name="From %(m)d to %(n)d",...category=FiniteEnumeratedSets())...deff(m,n):returnxsrange(m,n+Integer(1))>>>E=f(Integer(3),Integer(10));EFrom 3 to 10>>>E.list()[3, 4, 5, 6, 7, 8, 9, 10]>>>E=f(Integer(1),Integer(100));EFrom 1 to 100>>>E.cardinality()100>>>f(n=Integer(100),m=Integer(1))==ETrue
+
+An example which mixes together
+set_from_function()
+and
+
+cached_method()
+:
+
+Sage
+
+sage:@cached_function....:@set_from_function(name="Graphs on %(n)d vertices",....:category=FiniteEnumeratedSets(),cache=True)....:defGraphs(n):returngraphs(n)sage:Graphs(10)# needs sage.graphsGraphs on 10 verticessage:Graphs(10).unrank(0)# needs sage.graphsGraph on 10 verticessage:Graphs(10)isGraphs(10)# needs sage.graphsTrue
+
+Python
+
+>>>fromsage.allimport*>>>@cached_function...@set_from_function(name="Graphs on %(n)d vertices",...category=FiniteEnumeratedSets(),cache=True)...defGraphs(n):returngraphs(n)>>>Graphs(Integer(10))# needs sage.graphsGraphs on 10 vertices>>>Graphs(Integer(10)).unrank(Integer(0))# needs sage.graphsGraph on 10 vertices>>>Graphs(Integer(10))isGraphs(Integer(10))# needs sage.graphsTrue
+
+The
+@cached_function
+must go first:
+
+Sage
+
+sage:@set_from_function(name="Graphs on %(n)d vertices",....:category=FiniteEnumeratedSets(),cache=True)....:@cached_function....:defGraphs(n):returngraphs(n)sage:Graphs(10)# needs sage.graphsGraphs on 10 verticessage:Graphs(10).unrank(0)# needs sage.graphsGraph on 10 verticessage:Graphs(10)isGraphs(10)# needs sage.graphsFalse
+
+Python
+
+>>>fromsage.allimport*>>>@set_from_function(name="Graphs on %(n)d vertices",...category=FiniteEnumeratedSets(),cache=True)...@cached_function...defGraphs(n):returngraphs(n)>>>Graphs(Integer(10))# needs sage.graphsGraphs on 10 vertices>>>Graphs(Integer(10)).unrank(Integer(0))# needs sage.graphsGraph on 10 vertices>>>Graphs(Integer(10))isGraphs(Integer(10))# needs sage.graphsFalse
+
+classsage.sets.set_from_iterator.EnumeratedSetFromIterator_method_caller(inst, f, name=None, **options)[source]¶
+
+Bases:
+Decorator
+
+Caller for decorated method in class.
+
+INPUT:
+
+inst
+– an instance of a class
+
+f
+– a method of a class of
+inst
+(and not of the instance itself)
+
+name
+– (optional) either a string (which may contains substitution
+rules from argument or a function
+args,kwds->string
+
+options
+– any option accepted by
+EnumeratedSetFromIterator
+
+classsage.sets.set_from_iterator.EnumeratedSetFromIterator_method_decorator(f=None, **options)[source]¶
+
+Bases:
+object
+
+Decorator for enumerated set built from a method.
+
+INPUT:
+
+f
+– (optional) function from which are built the enumerated sets at
+each call
+
+name
+– (optional) string (which may contains substitution rules from
+argument) or a function
+(args,kwds)->string
+
+any option accepted by
+EnumeratedSetFromIterator
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.sets.set_from_iteratorimportset_from_methodsage:classA():....:defn(self):return12....:@set_from_method....:deff(self):returnxsrange(self.n())sage:a=A()sage:print(a.f.__class__)<class 'sage.sets.set_from_iterator.EnumeratedSetFromIterator_method_caller'>sage:a.f(){0, 1, 2, 3, 4, ...}sage:A.f(a){0, 1, 2, 3, 4, ...}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.set_from_iteratorimportset_from_method>>>classA():...defn(self):returnInteger(12)...@set_from_method...deff(self):returnxsrange(self.n())>>>a=A()>>>print(a.f.__class__)<class 'sage.sets.set_from_iterator.EnumeratedSetFromIterator_method_caller'>>>>a.f(){0, 1, 2, 3, 4, ...}>>>A.f(a){0, 1, 2, 3, 4, ...}
+
+A more complicated example with a parametrized name:
+
+Sage
+
+sage:classB():....:@set_from_method(name="Graphs(%(n)d)",....:category=FiniteEnumeratedSets())....:defgraphs(self,n):returngraphs(n)sage:b=B()sage:G3=b.graphs(3);G3Graphs(3)sage:G3.cardinality()# needs sage.graphs4sage:G3.category()Category of facade finite enumerated setssage:B.graphs(b,3)Graphs(3)
+
+Python
+
+>>>fromsage.allimport*>>>classB():...@set_from_method(name="Graphs(%(n)d)",...category=FiniteEnumeratedSets())...defgraphs(self,n):returngraphs(n)>>>b=B()>>>G3=b.graphs(Integer(3));G3Graphs(3)>>>G3.cardinality()# needs sage.graphs4>>>G3.category()Category of facade finite enumerated sets>>>B.graphs(b,Integer(3))Graphs(3)
+
+And a last example with a name parametrized by a function:
+
+Sage
+
+sage:classD():....:def__init__(self,name):self.name=str(name)....:def__str__(self):returnself.name....:@set_from_method(name=lambdaself,n:str(self)*n,....:category=FiniteEnumeratedSets())....:defsubset(self,n):....:returnxsrange(n)sage:d=D('a')sage:E=d.subset(3);Eaaasage:E.list()[0, 1, 2]sage:F=d.subset(n=10);Faaaaaaaaaasage:F.list()[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+Python
+
+>>>fromsage.allimport*>>>classD():...def__init__(self,name):self.name=str(name)...def__str__(self):returnself.name...@set_from_method(name=lambdaself,n:str(self)*n,...category=FiniteEnumeratedSets())...defsubset(self,n):...returnxsrange(n)>>>d=D('a')>>>E=d.subset(Integer(3));Eaaa>>>E.list()[0, 1, 2]>>>F=d.subset(n=Integer(10));Faaaaaaaaaa>>>F.list()[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+Todo
+
+It is not yet possible to use
+set_from_method
+in conjunction with
+
+cached_method
+.
+
+sage.sets.set_from_iterator.set_from_function[source]¶
+
+alias of
+EnumeratedSetFromIterator_function_decorator
+
+sage.sets.set_from_iterator.set_from_method[source]¶
+
+alias of
+EnumeratedSetFromIterator_method_decorator

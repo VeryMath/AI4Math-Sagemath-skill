@@ -1,0 +1,81 @@
+Cremona modular symbols¶
+
+sage.libs.eclib.constructor.CremonaModularSymbols(level, sign=0, cuspidal=False, verbose=0)[source]¶
+
+Return the space of Cremona modular symbols with given level, sign, etc.
+
+INPUT:
+
+level
+– integer; at least 2, not just positive!
+
+sign
+– integer (default: 0); either 0 or 1 or -1
+
+cuspidal
+– boolean (default:
+False
+); if
+True
+, compute only
+the cuspidal subspace
+
+verbose
+– boolean (default:
+False
+); if
+True
+, print verbose
+information while creating space
+
+EXAMPLES:
+
+Sage
+
+sage:M=CremonaModularSymbols(43);MCremona Modular Symbols space of dimension 7 for Gamma_0(43) of weight 2 with sign 0sage:M=CremonaModularSymbols(43,sign=1);MCremona Modular Symbols space of dimension 4 for Gamma_0(43) of weight 2 with sign 1sage:M=CremonaModularSymbols(43,cuspidal=True);MCremona Cuspidal Modular Symbols space of dimension 6 for Gamma_0(43) of weight 2 with sign 0sage:M=CremonaModularSymbols(43,cuspidal=True,sign=1);MCremona Cuspidal Modular Symbols space of dimension 3 for Gamma_0(43) of weight 2 with sign 1
+
+Python
+
+>>>fromsage.allimport*>>>M=CremonaModularSymbols(Integer(43));MCremona Modular Symbols space of dimension 7 for Gamma_0(43) of weight 2 with sign 0>>>M=CremonaModularSymbols(Integer(43),sign=Integer(1));MCremona Modular Symbols space of dimension 4 for Gamma_0(43) of weight 2 with sign 1>>>M=CremonaModularSymbols(Integer(43),cuspidal=True);MCremona Cuspidal Modular Symbols space of dimension 6 for Gamma_0(43) of weight 2 with sign 0>>>M=CremonaModularSymbols(Integer(43),cuspidal=True,sign=Integer(1));MCremona Cuspidal Modular Symbols space of dimension 3 for Gamma_0(43) of weight 2 with sign 1
+
+When run interactively, the following command will display verbose output:
+
+Sage
+
+sage:M=CremonaModularSymbols(43,verbose=1)After 2-term relations, ngens = 22ngens = 22maxnumrel = 32relation matrix has = 704 entries...Finished 3-term relations: numrel = 16 ( maxnumrel = 32)relmat has 42 nonzero entries (density = 0.0596591)Computing kernel...time to compute kernel = (... seconds)rk = 7Number of cusps is 2ncusps = 2About to compute matrix of deltadelta matrix done: size 2x7.About to compute kernel of deltadoneFinished constructing homspace.sage:MCremona Modular Symbols space of dimension 7 for Gamma_0(43) of weight 2 with sign 0
+
+Python
+
+>>>fromsage.allimport*>>>M=CremonaModularSymbols(Integer(43),verbose=Integer(1))After 2-term relations, ngens = 22ngens = 22maxnumrel = 32relation matrix has = 704 entries...Finished 3-term relations: numrel = 16 ( maxnumrel = 32)relmat has 42 nonzero entries (density = 0.0596591)Computing kernel...time to compute kernel = (... seconds)rk = 7Number of cusps is 2ncusps = 2About to compute matrix of deltadelta matrix done: size 2x7.About to compute kernel of deltadoneFinished constructing homspace.>>>MCremona Modular Symbols space of dimension 7 for Gamma_0(43) of weight 2 with sign 0
+
+The input must be valid or a
+ValueError
+is raised:
+
+Sage
+
+sage:M=CremonaModularSymbols(-1)Traceback (most recent call last):...ValueError: the level (= -1) must be at least 2sage:M=CremonaModularSymbols(0)Traceback (most recent call last):...ValueError: the level (= 0) must be at least 2
+
+Python
+
+>>>fromsage.allimport*>>>M=CremonaModularSymbols(-Integer(1))Traceback (most recent call last):...ValueError: the level (= -1) must be at least 2>>>M=CremonaModularSymbols(Integer(0))Traceback (most recent call last):...ValueError: the level (= 0) must be at least 2
+
+The sign can only be 0 or 1 or -1:
+
+Sage
+
+sage:M=CremonaModularSymbols(10,sign=-2)Traceback (most recent call last):...ValueError: sign (= -2) is not supported; use 0, +1 or -1
+
+Python
+
+>>>fromsage.allimport*>>>M=CremonaModularSymbols(Integer(10),sign=-Integer(2))Traceback (most recent call last):...ValueError: sign (= -2) is not supported; use 0, +1 or -1
+
+We do allow -1 as a sign (see Issue #9476):
+
+Sage
+
+sage:CremonaModularSymbols(10,sign=-1)Cremona Modular Symbols space of dimension 0 for Gamma_0(10) of weight 2 with sign -1
+
+Python
+
+>>>fromsage.allimport*>>>CremonaModularSymbols(Integer(10),sign=-Integer(1))Cremona Modular Symbols space of dimension 0 for Gamma_0(10) of weight 2 with sign -1

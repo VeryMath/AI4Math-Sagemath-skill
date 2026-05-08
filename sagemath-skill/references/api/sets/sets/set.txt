@@ -1,0 +1,779 @@
+Sets¶
+
+AUTHORS:
+
+William Stein (2005) - first version
+
+William Stein (2006-02-16) - large number of documentation and
+examples; improved code
+
+Mike Hansen (2007-3-25) - added differences and symmetric
+differences; fixed operators
+
+Florent Hivert (2010-06-17) - Adapted to categories
+
+Nicolas M. Thiery (2011-03-15) - Added subset and superset methods
+
+Julian Rueth (2013-04-09) - Collected common code in
+
+Set_object_binary
+, fixed
+__hash__
+.
+
+sage.sets.set.Set(X=None, category=None)[source]¶
+
+Create the underlying set of
+X
+.
+
+If
+X
+is a list, tuple, Python set, or
+X.is_finite()
+is
+
+True
+, this returns a wrapper around Python’s enumerated immutable
+
+frozenset
+type with extra functionality. Otherwise it returns a
+more formal wrapper.
+
+If you need the functionality of mutable sets, use Python’s
+builtin set type.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.rings.finite_ringssage:X=Set(GF(9,'a'))sage:X{0, 1, 2, a, a + 1, a + 2, 2*a, 2*a + 1, 2*a + 2}sage:type(X)<class 'sage.sets.set.Set_object_enumerated_with_category'>sage:Y=X.union(Set(QQ))sage:YSet-theoretic union of {0, 1, 2, a, a + 1, a + 2, 2*a, 2*a + 1, 2*a + 2} and Set of elements of Rational Fieldsage:type(Y)<class 'sage.sets.set.Set_object_union_with_category'>
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.finite_rings>>>X=Set(GF(Integer(9),'a'))>>>X{0, 1, 2, a, a + 1, a + 2, 2*a, 2*a + 1, 2*a + 2}>>>type(X)<class 'sage.sets.set.Set_object_enumerated_with_category'>>>>Y=X.union(Set(QQ))>>>YSet-theoretic union of {0, 1, 2, a, a + 1, a + 2, 2*a, 2*a + 1, 2*a + 2} and Set of elements of Rational Field>>>type(Y)<class 'sage.sets.set.Set_object_union_with_category'>
+
+Usually sets can be used as dictionary keys.
+
+Sage
+
+sage:# needs sage.symbolicsage:d={Set([2*I,1+I]):10}sage:d# key is randomly ordered{{I + 1, 2*I}: 10}sage:d[Set([1+I,2*I])]10sage:d[Set((1+I,2*I))]10
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.symbolic>>>d={Set([Integer(2)*I,Integer(1)+I]):Integer(10)}>>>d# key is randomly ordered{{I + 1, 2*I}: 10}>>>d[Set([Integer(1)+I,Integer(2)*I])]10>>>d[Set((Integer(1)+I,Integer(2)*I))]10
+
+The original object is often forgotten.
+
+Sage
+
+sage:v=[1,2,3]sage:X=Set(v)sage:X{1, 2, 3}sage:v.append(5)sage:X{1, 2, 3}sage:5inXFalse
+
+Python
+
+>>>fromsage.allimport*>>>v=[Integer(1),Integer(2),Integer(3)]>>>X=Set(v)>>>X{1, 2, 3}>>>v.append(Integer(5))>>>X{1, 2, 3}>>>Integer(5)inXFalse
+
+Set also accepts iterators, but be careful to only give finite
+sets:
+
+Sage
+
+sage:sorted(Set(range(1,6)))[1, 2, 3, 4, 5]sage:sorted(Set(list(range(1,6))))[1, 2, 3, 4, 5]sage:sorted(Set(iter(range(1,6))))[1, 2, 3, 4, 5]
+
+Python
+
+>>>fromsage.allimport*>>>sorted(Set(range(Integer(1),Integer(6))))[1, 2, 3, 4, 5]>>>sorted(Set(list(range(Integer(1),Integer(6)))))[1, 2, 3, 4, 5]>>>sorted(Set(iter(range(Integer(1),Integer(6)))))[1, 2, 3, 4, 5]
+
+We can also create sets from different types:
+
+Sage
+
+sage:sorted(Set([Sequence([3,1],immutable=True),5,QQ,Partition([3,1,1])]),key=str)# needs sage.combinat[5, Rational Field, [3, 1, 1], [3, 1]]
+
+Python
+
+>>>fromsage.allimport*>>>sorted(Set([Sequence([Integer(3),Integer(1)],immutable=True),Integer(5),QQ,Partition([Integer(3),Integer(1),Integer(1)])]),key=str)# needs sage.combinat[5, Rational Field, [3, 1, 1], [3, 1]]
+
+Sets with unhashable objects work, but with less functionality:
+
+Sage
+
+sage:A=Set([QQ,(3,1),5])# hashablesage:sorted(A.list(),key=repr)[(3, 1), 5, Rational Field]sage:type(A)<class 'sage.sets.set.Set_object_enumerated_with_category'>sage:B=Set([QQ,[3,1],5])# unhashablesage:sorted(B.list(),key=repr)Traceback (most recent call last):...AttributeError: 'Set_object_with_category' object has no attribute 'list'...sage:type(B)<class 'sage.sets.set.Set_object_with_category'>
+
+Python
+
+>>>fromsage.allimport*>>>A=Set([QQ,(Integer(3),Integer(1)),Integer(5)])# hashable>>>sorted(A.list(),key=repr)[(3, 1), 5, Rational Field]>>>type(A)<class 'sage.sets.set.Set_object_enumerated_with_category'>>>>B=Set([QQ,[Integer(3),Integer(1)],Integer(5)])# unhashable>>>sorted(B.list(),key=repr)Traceback (most recent call last):...AttributeError: 'Set_object_with_category' object has no attribute 'list'...>>>type(B)<class 'sage.sets.set.Set_object_with_category'>
+
+classsage.sets.set.Set_add_sub_operators[source]¶
+
+Bases:
+object
+
+Mix-in class providing the operators
+__add__
+and
+__sub__
+.
+
+The operators delegate to the methods
+union
+and
+intersection
+,
+which need to be implemented by the class.
+
+classsage.sets.set.Set_base[source]¶
+
+Bases:
+object
+
+Abstract base class for sets, not necessarily parents.
+
+difference(X)[source]¶
+
+Return the set difference
+self-X
+.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set(ZZ).difference(Primes())sage:4inXTruesage:3inXFalsesage:4/1inXTruesage:X=Set(GF(9,'b')).difference(Set(GF(27,'c')));X# needs sage.rings.finite_rings{0, 1, 2, b, b + 1, b + 2, 2*b, 2*b + 1, 2*b + 2}sage:X=Set(GF(9,'b')).difference(Set(GF(27,'b')));X# needs sage.rings.finite_rings{0, 1, 2, b, b + 1, b + 2, 2*b, 2*b + 1, 2*b + 2}
+
+Python
+
+>>>fromsage.allimport*>>>X=Set(ZZ).difference(Primes())>>>Integer(4)inXTrue>>>Integer(3)inXFalse>>>Integer(4)/Integer(1)inXTrue>>>X=Set(GF(Integer(9),'b')).difference(Set(GF(Integer(27),'c')));X# needs sage.rings.finite_rings{0, 1, 2, b, b + 1, b + 2, 2*b, 2*b + 1, 2*b + 2}>>>X=Set(GF(Integer(9),'b')).difference(Set(GF(Integer(27),'b')));X# needs sage.rings.finite_rings{0, 1, 2, b, b + 1, b + 2, 2*b, 2*b + 1, 2*b + 2}
+
+intersection(X)[source]¶
+
+Return the intersection of
+self
+and
+X
+.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set(ZZ).intersection(Primes())sage:4inXFalsesage:3inXTruesage:2/1inXTruesage:X=Set(GF(9,'b')).intersection(Set(GF(27,'c')));X# needs sage.rings.finite_rings{}sage:X=Set(GF(9,'b')).intersection(Set(GF(27,'b')));X# needs sage.rings.finite_rings{}
+
+Python
+
+>>>fromsage.allimport*>>>X=Set(ZZ).intersection(Primes())>>>Integer(4)inXFalse>>>Integer(3)inXTrue>>>Integer(2)/Integer(1)inXTrue>>>X=Set(GF(Integer(9),'b')).intersection(Set(GF(Integer(27),'c')));X# needs sage.rings.finite_rings{}>>>X=Set(GF(Integer(9),'b')).intersection(Set(GF(Integer(27),'b')));X# needs sage.rings.finite_rings{}
+
+symmetric_difference(X)[source]¶
+
+Return the symmetric difference of
+self
+and
+X
+.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set([1,2,3]).symmetric_difference(Set([3,4]))sage:X{1, 2, 4}
+
+Python
+
+>>>fromsage.allimport*>>>X=Set([Integer(1),Integer(2),Integer(3)]).symmetric_difference(Set([Integer(3),Integer(4)]))>>>X{1, 2, 4}
+
+union(X)[source]¶
+
+Return the union of
+self
+and
+X
+.
+
+EXAMPLES:
+
+Sage
+
+sage:Set(QQ).union(Set(ZZ))Set-theoretic union of Set of elements of Rational Field and Set of elements of Integer Ringsage:Set(QQ)+Set(ZZ)Set-theoretic union of Set of elements of Rational Field and Set of elements of Integer Ringsage:X=Set(QQ).union(Set(GF(3)));XSet-theoretic union of Set of elements of Rational Field and {0, 1, 2}sage:2/3inXTruesage:GF(3)(2)inX# needs sage.libs.pariTruesage:GF(5)(2)inXFalsesage:sorted(Set(GF(7))+Set(GF(3)),key=int)[0, 0, 1, 1, 2, 2, 3, 4, 5, 6]
+
+Python
+
+>>>fromsage.allimport*>>>Set(QQ).union(Set(ZZ))Set-theoretic union of Set of elements of Rational Field and Set of elements of Integer Ring>>>Set(QQ)+Set(ZZ)Set-theoretic union of Set of elements of Rational Field and Set of elements of Integer Ring>>>X=Set(QQ).union(Set(GF(Integer(3))));XSet-theoretic union of Set of elements of Rational Field and {0, 1, 2}>>>Integer(2)/Integer(3)inXTrue>>>GF(Integer(3))(Integer(2))inX# needs sage.libs.pariTrue>>>GF(Integer(5))(Integer(2))inXFalse>>>sorted(Set(GF(Integer(7)))+Set(GF(Integer(3))),key=int)[0, 0, 1, 1, 2, 2, 3, 4, 5, 6]
+
+classsage.sets.set.Set_boolean_operators[source]¶
+
+Bases:
+object
+
+Mix-in class providing the Boolean operators
+__or__
+,
+__and__
+,
+__xor__
+.
+
+The operators delegate to the methods
+union
+,
+intersection
+, and
+
+symmetric_difference
+, which need to be implemented by the class.
+
+classsage.sets.set.Set_object(X, category=None)[source]¶
+
+Bases:
+Set_generic
+,
+Set_base
+,
+Set_boolean_operators
+,
+Set_add_sub_operators
+
+A set attached to an almost arbitrary object.
+
+EXAMPLES:
+
+Sage
+
+sage:K=GF(19)sage:Set(K){0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}sage:S=Set(K)sage:latex(S)\left\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18\right\}sage:TestSuite(S).run()sage:latex(Set(ZZ))\Bold{Z}
+
+Python
+
+>>>fromsage.allimport*>>>K=GF(Integer(19))>>>Set(K){0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}>>>S=Set(K)>>>latex(S)\left\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18\right\}>>>TestSuite(S).run()>>>latex(Set(ZZ))\Bold{Z}
+
+cardinality()[source]¶
+
+Return the cardinality of this set, which is either an integer or
+
+Infinity
+.
+
+EXAMPLES:
+
+Sage
+
+sage:Set(ZZ).cardinality()+Infinitysage:Primes().cardinality()+Infinitysage:Set(GF(5)).cardinality()5sage:Set(GF(5^2,'a')).cardinality()# needs sage.rings.finite_rings25
+
+Python
+
+>>>fromsage.allimport*>>>Set(ZZ).cardinality()+Infinity>>>Primes().cardinality()+Infinity>>>Set(GF(Integer(5))).cardinality()5>>>Set(GF(Integer(5)**Integer(2),'a')).cardinality()# needs sage.rings.finite_rings25
+
+is_empty()[source]¶
+
+Return boolean representing emptiness of the set.
+
+OUTPUT:
+True
+if the set is empty,
+False
+otherwise
+
+EXAMPLES:
+
+Sage
+
+sage:Set([]).is_empty()Truesage:Set([0]).is_empty()Falsesage:Set([1..100]).is_empty()Falsesage:Set(SymmetricGroup(2).list()).is_empty()# needs sage.groupsFalsesage:Set(ZZ).is_empty()False
+
+Python
+
+>>>fromsage.allimport*>>>Set([]).is_empty()True>>>Set([Integer(0)]).is_empty()False>>>Set((ellipsis_range(Integer(1),Ellipsis,Integer(100)))).is_empty()False>>>Set(SymmetricGroup(Integer(2)).list()).is_empty()# needs sage.groupsFalse>>>Set(ZZ).is_empty()False
+
+is_finite()[source]¶
+
+Return
+True
+if
+self
+is finite.
+
+EXAMPLES:
+
+Sage
+
+sage:Set(QQ).is_finite()Falsesage:Set(GF(250037)).is_finite()# needs sage.rings.finite_ringsTruesage:Set(Integers(2^1000000)).is_finite()Truesage:Set([1,'a',ZZ]).is_finite()True
+
+Python
+
+>>>fromsage.allimport*>>>Set(QQ).is_finite()False>>>Set(GF(Integer(250037))).is_finite()# needs sage.rings.finite_ringsTrue>>>Set(Integers(Integer(2)**Integer(1000000))).is_finite()True>>>Set([Integer(1),'a',ZZ]).is_finite()True
+
+object()[source]¶
+
+Return underlying object.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set(QQ)sage:X.object()Rational Fieldsage:X=Primes()sage:X.object()Set of all prime numbers: 2, 3, 5, 7, ...
+
+Python
+
+>>>fromsage.allimport*>>>X=Set(QQ)>>>X.object()Rational Field>>>X=Primes()>>>X.object()Set of all prime numbers: 2, 3, 5, 7, ...
+
+subsets(size=None)[source]¶
+
+Return the
+Subsets
+object representing the subsets of a set.
+If size is specified, return the subsets of that size.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set([1,2,3])sage:list(X.subsets())[{}, {1}, {2}, {3}, {1, 2}, {1, 3}, {2, 3}, {1, 2, 3}]sage:list(X.subsets(2))[{1, 2}, {1, 3}, {2, 3}]
+
+Python
+
+>>>fromsage.allimport*>>>X=Set([Integer(1),Integer(2),Integer(3)])>>>list(X.subsets())[{}, {1}, {2}, {3}, {1, 2}, {1, 3}, {2, 3}, {1, 2, 3}]>>>list(X.subsets(Integer(2)))[{1, 2}, {1, 3}, {2, 3}]
+
+subsets_lattice()[source]¶
+
+Return the lattice of subsets ordered by containment.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set([1,2,3])sage:X.subsets_lattice()# needs sage.graphsFinite lattice containing 8 elementssage:Y=Set()sage:Y.subsets_lattice()# needs sage.graphsFinite lattice containing 1 elements
+
+Python
+
+>>>fromsage.allimport*>>>X=Set([Integer(1),Integer(2),Integer(3)])>>>X.subsets_lattice()# needs sage.graphsFinite lattice containing 8 elements>>>Y=Set()>>>Y.subsets_lattice()# needs sage.graphsFinite lattice containing 1 elements
+
+classsage.sets.set.Set_object_binary(X, Y, op, latex_op, category=None)[source]¶
+
+Bases:
+Set_object
+
+An abstract common base class for sets defined by a binary operation (ex.
+
+Set_object_union
+,
+Set_object_intersection
+,
+
+Set_object_difference
+, and
+
+Set_object_symmetric_difference
+).
+
+INPUT:
+
+X
+,
+Y
+– sets, the operands to
+op
+
+op
+– string describing the binary operation
+
+latex_op
+– string used for rendering this object in LaTeX
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set(QQ^2)# needs sage.modulessage:Y=Set(ZZ)sage:fromsage.sets.setimportSet_object_binarysage:S=Set_object_binary(X,Y,"union","\\cup");S# needs sage.modulesSet-theoretic union of Set of elements of Vector space of dimension 2 over Rational Field and Set of elements of Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>X=Set(QQ**Integer(2))# needs sage.modules>>>Y=Set(ZZ)>>>fromsage.sets.setimportSet_object_binary>>>S=Set_object_binary(X,Y,"union","\\cup");S# needs sage.modulesSet-theoretic union of Set of elements of Vector space of dimension 2 over Rational Field and Set of elements of Integer Ring
+
+classsage.sets.set.Set_object_difference(X, Y, category=None)[source]¶
+
+Bases:
+Set_object_binary
+
+Formal difference of two sets.
+
+is_finite()[source]¶
+
+Return whether this set is finite.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set(range(10))sage:Y=Set(range(-10,5))sage:Z=Set(QQ)sage:X.difference(Y).is_finite()Truesage:X.difference(Z).is_finite()Truesage:Z.difference(X).is_finite()Falsesage:Z.difference(Set(ZZ)).is_finite()Traceback (most recent call last):...NotImplementedError
+
+Python
+
+>>>fromsage.allimport*>>>X=Set(range(Integer(10)))>>>Y=Set(range(-Integer(10),Integer(5)))>>>Z=Set(QQ)>>>X.difference(Y).is_finite()True>>>X.difference(Z).is_finite()True>>>Z.difference(X).is_finite()False>>>Z.difference(Set(ZZ)).is_finite()Traceback (most recent call last):...NotImplementedError
+
+classsage.sets.set.Set_object_enumerated(X, category=None)[source]¶
+
+Bases:
+Set_object
+
+A finite enumerated set.
+
+cardinality()[source]¶
+
+Return the cardinality of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:Set([1,1]).cardinality()1sage:Set(GF(998244353)).cardinality()998244353
+
+Python
+
+>>>fromsage.allimport*>>>Set([Integer(1),Integer(1)]).cardinality()1>>>Set(GF(Integer(998244353))).cardinality()998244353
+
+difference(other)[source]¶
+
+Return the set difference
+self-other
+.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set([1,2,3,4])sage:Y=Set([1,2])sage:X.difference(Y){3, 4}sage:Z=Set(ZZ)sage:W=Set([2.5,4,5,6])sage:W.difference(Z)# needs sage.rings.real_mpfr{2.50000000000000}
+
+Python
+
+>>>fromsage.allimport*>>>X=Set([Integer(1),Integer(2),Integer(3),Integer(4)])>>>Y=Set([Integer(1),Integer(2)])>>>X.difference(Y){3, 4}>>>Z=Set(ZZ)>>>W=Set([RealNumber('2.5'),Integer(4),Integer(5),Integer(6)])>>>W.difference(Z)# needs sage.rings.real_mpfr{2.50000000000000}
+
+frozenset()[source]¶
+
+Return the Python frozenset object associated to this set,
+which is an immutable set (hence hashable).
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.rings.finite_ringssage:X=Set(GF(8,'c'))sage:X{0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}sage:s=X.set();s{0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}sage:hash(s)Traceback (most recent call last):...TypeError: unhashable type: 'set'sage:s=X.frozenset();sfrozenset({0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1})sage:hash(s)!=hash(tuple(X.set()))# needs sage.rings.finite_ringsTruesage:type(s)# needs sage.rings.finite_rings<... 'frozenset'>
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.finite_rings>>>X=Set(GF(Integer(8),'c'))>>>X{0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}>>>s=X.set();s{0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}>>>hash(s)Traceback (most recent call last):...TypeError: unhashable type: 'set'>>>s=X.frozenset();sfrozenset({0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1})>>>hash(s)!=hash(tuple(X.set()))# needs sage.rings.finite_ringsTrue>>>type(s)# needs sage.rings.finite_rings<... 'frozenset'>
+
+intersection(other)[source]¶
+
+Return the intersection of
+self
+and
+other
+.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set(GF(8,'c'))# needs sage.rings.finite_ringssage:Y=Set([GF(8,'c').0,1,2,3])# needs sage.rings.finite_ringssage:sorted(X.intersection(Y),key=str)# needs sage.rings.finite_rings[1, c]
+
+Python
+
+>>>fromsage.allimport*>>>X=Set(GF(Integer(8),'c'))# needs sage.rings.finite_rings>>>Y=Set([GF(Integer(8),'c').gen(0),Integer(1),Integer(2),Integer(3)])# needs sage.rings.finite_rings>>>sorted(X.intersection(Y),key=str)# needs sage.rings.finite_rings[1, c]
+
+is_disjoint(other)[source]¶
+
+alias of
+isdisjoint()
+.
+
+is_finite()[source]¶
+
+Return
+True
+as this is a finite set.
+
+EXAMPLES:
+
+Sage
+
+sage:Set(GF(19)).is_finite()True
+
+Python
+
+>>>fromsage.allimport*>>>Set(GF(Integer(19))).is_finite()True
+
+is_subset(other)[source]¶
+
+alias of
+issubset()
+.
+
+is_superset(other)[source]¶
+
+alias of
+issuperset()
+.
+
+isdisjoint(other)[source]¶
+
+Return whether
+self
+and
+other
+are disjoint.
+
+INPUT:
+
+other
+– a finite Set
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set([1,2,3])sage:Y=Set([2,4,6])sage:Z=Set([4,5,6])sage:X.isdisjoint(Y)Falsesage:X.isdisjoint(Z)Truesage:Y.isdisjoint(Z)False
+
+Python
+
+>>>fromsage.allimport*>>>X=Set([Integer(1),Integer(2),Integer(3)])>>>Y=Set([Integer(2),Integer(4),Integer(6)])>>>Z=Set([Integer(4),Integer(5),Integer(6)])>>>X.isdisjoint(Y)False>>>X.isdisjoint(Z)True>>>Y.isdisjoint(Z)False
+
+issubset(other)[source]¶
+
+Return whether
+self
+is a subset of
+other
+.
+
+INPUT:
+
+other
+– a finite Set
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set([1,3,5])sage:Y=Set([0,1,2,3,5,7])sage:X.issubset(Y)Truesage:Y.issubset(X)Falsesage:X.issubset(X)True
+
+Python
+
+>>>fromsage.allimport*>>>X=Set([Integer(1),Integer(3),Integer(5)])>>>Y=Set([Integer(0),Integer(1),Integer(2),Integer(3),Integer(5),Integer(7)])>>>X.issubset(Y)True>>>Y.issubset(X)False>>>X.issubset(X)True
+
+issuperset(other)[source]¶
+
+Return whether
+self
+is a superset of
+other
+.
+
+INPUT:
+
+other
+– a finite Set
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set([1,3,5])sage:Y=Set([0,1,2,3,5])sage:X.issuperset(Y)Falsesage:Y.issuperset(X)Truesage:X.issuperset(X)True
+
+Python
+
+>>>fromsage.allimport*>>>X=Set([Integer(1),Integer(3),Integer(5)])>>>Y=Set([Integer(0),Integer(1),Integer(2),Integer(3),Integer(5)])>>>X.issuperset(Y)False>>>Y.issuperset(X)True>>>X.issuperset(X)True
+
+list()[source]¶
+
+Return the elements of
+self
+, as a list.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.rings.finite_ringssage:X=Set(GF(8,'c'))sage:X{0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}sage:X.list()[0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1]sage:type(X.list())<... 'list'>
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.finite_rings>>>X=Set(GF(Integer(8),'c'))>>>X{0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}>>>X.list()[0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1]>>>type(X.list())<... 'list'>
+
+Todo
+
+FIXME: What should be the order of the result?
+That of
+self.object()
+? Or the order given by
+
+set(self.object())
+? Note that
+__getitem__()
+is
+currently implemented in term of this list method, which
+is really inefficient …
+
+random_element()[source]¶
+
+Return a random element in this set.
+
+EXAMPLES:
+
+Sage
+
+sage:Set([1,2,3]).random_element()# random2
+
+Python
+
+>>>fromsage.allimport*>>>Set([Integer(1),Integer(2),Integer(3)]).random_element()# random2
+
+set()[source]¶
+
+Return the Python set object associated to this set.
+
+Python has a notion of finite set, and often Sage sets
+have an associated Python set. This function returns
+that set.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.rings.finite_ringssage:X=Set(GF(8,'c'))sage:X{0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}sage:X.set(){0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}sage:type(X.set())<... 'set'>sage:type(X)<class 'sage.sets.set.Set_object_enumerated_with_category'>
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.finite_rings>>>X=Set(GF(Integer(8),'c'))>>>X{0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}>>>X.set(){0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}>>>type(X.set())<... 'set'>>>>type(X)<class 'sage.sets.set.Set_object_enumerated_with_category'>
+
+symmetric_difference(other)[source]¶
+
+Return the symmetric difference of
+self
+and
+other
+.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set([1,2,3,4])sage:Y=Set([1,2])sage:X.symmetric_difference(Y){3, 4}sage:Z=Set(ZZ)sage:W=Set([2.5,4,5,6])sage:U=W.symmetric_difference(Z)sage:2.5inUTruesage:4inUFalsesage:V=Z.symmetric_difference(W)sage:V==UTruesage:2.5inVTruesage:6inVFalse
+
+Python
+
+>>>fromsage.allimport*>>>X=Set([Integer(1),Integer(2),Integer(3),Integer(4)])>>>Y=Set([Integer(1),Integer(2)])>>>X.symmetric_difference(Y){3, 4}>>>Z=Set(ZZ)>>>W=Set([RealNumber('2.5'),Integer(4),Integer(5),Integer(6)])>>>U=W.symmetric_difference(Z)>>>RealNumber('2.5')inUTrue>>>Integer(4)inUFalse>>>V=Z.symmetric_difference(W)>>>V==UTrue>>>RealNumber('2.5')inVTrue>>>Integer(6)inVFalse
+
+union(other)[source]¶
+
+Return the union of
+self
+and
+other
+.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.rings.finite_ringssage:X=Set(GF(8,'c'))sage:Y=Set([GF(8,'c').0,1,2,3])sage:X{0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}sage:sorted(Y)[1, 2, 3, c]sage:sorted(X.union(Y),key=str)[0, 1, 2, 3, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1]
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.finite_rings>>>X=Set(GF(Integer(8),'c'))>>>Y=Set([GF(Integer(8),'c').gen(0),Integer(1),Integer(2),Integer(3)])>>>X{0, 1, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1}>>>sorted(Y)[1, 2, 3, c]>>>sorted(X.union(Y),key=str)[0, 1, 2, 3, c, c + 1, c^2, c^2 + 1, c^2 + c, c^2 + c + 1]
+
+classsage.sets.set.Set_object_intersection(X, Y, category=None)[source]¶
+
+Bases:
+Set_object_binary
+
+Formal intersection of two sets.
+
+is_finite()[source]¶
+
+Return whether this set is finite.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set(IntegerRange(100))sage:Y=Set(ZZ)sage:X.intersection(Y).is_finite()Truesage:Y.intersection(X).is_finite()Truesage:Y.intersection(Set(QQ)).is_finite()Traceback (most recent call last):...NotImplementedError
+
+Python
+
+>>>fromsage.allimport*>>>X=Set(IntegerRange(Integer(100)))>>>Y=Set(ZZ)>>>X.intersection(Y).is_finite()True>>>Y.intersection(X).is_finite()True>>>Y.intersection(Set(QQ)).is_finite()Traceback (most recent call last):...NotImplementedError
+
+classsage.sets.set.Set_object_symmetric_difference(X, Y, category=None)[source]¶
+
+Bases:
+Set_object_binary
+
+Formal symmetric difference of two sets.
+
+is_finite()[source]¶
+
+Return whether this set is finite.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set(range(10))sage:Y=Set(range(-10,5))sage:Z=Set(QQ)sage:X.symmetric_difference(Y).is_finite()Truesage:X.symmetric_difference(Z).is_finite()Falsesage:Z.symmetric_difference(X).is_finite()Falsesage:Z.symmetric_difference(Set(ZZ)).is_finite()Traceback (most recent call last):...NotImplementedError
+
+Python
+
+>>>fromsage.allimport*>>>X=Set(range(Integer(10)))>>>Y=Set(range(-Integer(10),Integer(5)))>>>Z=Set(QQ)>>>X.symmetric_difference(Y).is_finite()True>>>X.symmetric_difference(Z).is_finite()False>>>Z.symmetric_difference(X).is_finite()False>>>Z.symmetric_difference(Set(ZZ)).is_finite()Traceback (most recent call last):...NotImplementedError
+
+classsage.sets.set.Set_object_union(X, Y, category=None)[source]¶
+
+Bases:
+Set_object_binary
+
+A formal union of two sets.
+
+cardinality()[source]¶
+
+Return the cardinality of this set.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set(GF(3)).union(Set(GF(2)))sage:X{0, 1, 2, 0, 1}sage:X.cardinality()5sage:X=Set(GF(3)).union(Set(ZZ))sage:X.cardinality()+Infinity
+
+Python
+
+>>>fromsage.allimport*>>>X=Set(GF(Integer(3))).union(Set(GF(Integer(2))))>>>X{0, 1, 2, 0, 1}>>>X.cardinality()5>>>X=Set(GF(Integer(3))).union(Set(ZZ))>>>X.cardinality()+Infinity
+
+is_finite()[source]¶
+
+Return whether this set is finite.
+
+EXAMPLES:
+
+Sage
+
+sage:X=Set(range(10))sage:Y=Set(range(-10,0))sage:Z=Set(Primes())sage:X.union(Y).is_finite()Truesage:X.union(Z).is_finite()False
+
+Python
+
+>>>fromsage.allimport*>>>X=Set(range(Integer(10)))>>>Y=Set(range(-Integer(10),Integer(0)))>>>Z=Set(Primes())>>>X.union(Y).is_finite()True>>>X.union(Z).is_finite()False
+
+sage.sets.set.has_finite_length(obj)[source]¶
+
+Return
+True
+if
+obj
+is known to have finite length.
+
+This is mainly meant for pure Python types, so we do not call any
+Sage-specific methods.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.sets.setimporthas_finite_lengthsage:has_finite_length(tuple(range(10)))Truesage:has_finite_length(list(range(10)))Truesage:has_finite_length(set(range(10)))Truesage:has_finite_length(iter(range(10)))Falsesage:has_finite_length(GF(17^127))# needs sage.rings.finite_ringsTruesage:has_finite_length(ZZ)False
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.setimporthas_finite_length>>>has_finite_length(tuple(range(Integer(10))))True>>>has_finite_length(list(range(Integer(10))))True>>>has_finite_length(set(range(Integer(10))))True>>>has_finite_length(iter(range(Integer(10))))False>>>has_finite_length(GF(Integer(17)**Integer(127)))# needs sage.rings.finite_ringsTrue>>>has_finite_length(ZZ)False

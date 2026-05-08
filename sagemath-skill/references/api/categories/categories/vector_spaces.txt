@@ -1,0 +1,326 @@
+Vector Spaces¶
+
+classsage.categories.vector_spaces.VectorSpaces(K)[source]¶
+
+Bases:
+Category_module
+
+The category of (abstract) vector spaces over a given field.
+
+??? with an embedding in an ambient vector space ???
+
+EXAMPLES:
+
+Sage
+
+sage:VectorSpaces(QQ)Category of vector spaces over Rational Fieldsage:VectorSpaces(QQ).super_categories()[Category of modules over Rational Field]
+
+Python
+
+>>>fromsage.allimport*>>>VectorSpaces(QQ)Category of vector spaces over Rational Field>>>VectorSpaces(QQ).super_categories()[Category of modules over Rational Field]
+
+classCartesianProducts(category, *args)[source]¶
+
+Bases:
+CartesianProductsCategory
+
+extra_super_categories()[source]¶
+
+The category of vector spaces is closed under Cartesian products:
+
+Sage
+
+sage:C=VectorSpaces(QQ)sage:C.CartesianProducts()Category of Cartesian products of vector spaces over Rational Fieldsage:CinC.CartesianProducts().super_categories()True
+
+Python
+
+>>>fromsage.allimport*>>>C=VectorSpaces(QQ)>>>C.CartesianProducts()Category of Cartesian products of vector spaces over Rational Field>>>CinC.CartesianProducts().super_categories()True
+
+classDualObjects(category, *args)[source]¶
+
+Bases:
+DualObjectsCategory
+
+extra_super_categories()[source]¶
+
+Return the dual category.
+
+EXAMPLES:
+
+The category of algebras over the Rational Field is dual
+to the category of coalgebras over the same field:
+
+Sage
+
+sage:C=VectorSpaces(QQ)sage:C.dual()Category of duals of vector spaces over Rational Fieldsage:C.dual().super_categories()# indirect doctest[Category of vector spaces over Rational Field]
+
+Python
+
+>>>fromsage.allimport*>>>C=VectorSpaces(QQ)>>>C.dual()Category of duals of vector spaces over Rational Field>>>C.dual().super_categories()# indirect doctest[Category of vector spaces over Rational Field]
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+classFiltered(base_category)[source]¶
+
+Bases:
+FilteredModulesCategory
+
+Category of filtered vector spaces.
+
+classFiniteDimensional(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_over_base_ring
+
+classTensorProducts(category, *args)[source]¶
+
+Bases:
+TensorProductsCategory
+
+extra_super_categories()[source]¶
+
+Implement the fact that a (finite) tensor product of
+finite dimensional vector spaces is a finite dimensional vector space.
+
+EXAMPLES:
+
+Sage
+
+sage:VectorSpaces(QQ).FiniteDimensional().TensorProducts().extra_super_categories()[Category of finite dimensional vector spaces over Rational Field]sage:VectorSpaces(QQ).FiniteDimensional().TensorProducts().FiniteDimensional()Category of tensor products of finite dimensional vector spaces over Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>VectorSpaces(QQ).FiniteDimensional().TensorProducts().extra_super_categories()[Category of finite dimensional vector spaces over Rational Field]>>>VectorSpaces(QQ).FiniteDimensional().TensorProducts().FiniteDimensional()Category of tensor products of finite dimensional vector spaces over Rational Field
+
+classGraded(base_category)[source]¶
+
+Bases:
+GradedModulesCategory
+
+Category of graded vector spaces.
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+dimension()[source]¶
+
+Return the dimension of this vector space.
+
+EXAMPLES:
+
+Sage
+
+sage:M=FreeModule(FiniteField(19),100)# needs sage.modulessage:W=M.submodule([M.gen(50)])# needs sage.modulessage:W.dimension()# needs sage.modules1sage:M=FiniteRankFreeModule(QQ,3)# needs sage.modulessage:M.dimension()# needs sage.modules3sage:M.tensor_module(1,2).dimension()# needs sage.modules27
+
+Python
+
+>>>fromsage.allimport*>>>M=FreeModule(FiniteField(Integer(19)),Integer(100))# needs sage.modules>>>W=M.submodule([M.gen(Integer(50))])# needs sage.modules>>>W.dimension()# needs sage.modules1>>>M=FiniteRankFreeModule(QQ,Integer(3))# needs sage.modules>>>M.dimension()# needs sage.modules3>>>M.tensor_module(Integer(1),Integer(2)).dimension()# needs sage.modules27
+
+classTensorProducts(category, *args)[source]¶
+
+Bases:
+TensorProductsCategory
+
+extra_super_categories()[source]¶
+
+The category of vector spaces is closed under tensor products:
+
+Sage
+
+sage:C=VectorSpaces(QQ)sage:C.TensorProducts()Category of tensor products of vector spaces over Rational Fieldsage:CinC.TensorProducts().super_categories()True
+
+Python
+
+>>>fromsage.allimport*>>>C=VectorSpaces(QQ)>>>C.TensorProducts()Category of tensor products of vector spaces over Rational Field>>>CinC.TensorProducts().super_categories()True
+
+classWithBasis(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_over_base_ring
+
+classCartesianProducts(category, *args)[source]¶
+
+Bases:
+CartesianProductsCategory
+
+extra_super_categories()[source]¶
+
+The category of vector spaces with basis is closed under Cartesian products:
+
+Sage
+
+sage:C=VectorSpaces(QQ).WithBasis()sage:C.CartesianProducts()Category of Cartesian products of vector spaces with basis over Rational Fieldsage:CinC.CartesianProducts().super_categories()True
+
+Python
+
+>>>fromsage.allimport*>>>C=VectorSpaces(QQ).WithBasis()>>>C.CartesianProducts()Category of Cartesian products of vector spaces with basis over Rational Field>>>CinC.CartesianProducts().super_categories()True
+
+classFiltered(base_category)[source]¶
+
+Bases:
+FilteredModulesCategory
+
+Category of filtered vector spaces with basis.
+
+example(base_ring=None)[source]¶
+
+Return an example of a graded vector space with basis,
+as per
+Category.example()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:Modules(QQ).WithBasis().Graded().example()# needs sage.combinat sage.modulesAn example of a graded module with basis: the free module on partitions over Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>Modules(QQ).WithBasis().Graded().example()# needs sage.combinat sage.modulesAn example of a graded module with basis: the free module on partitions over Rational Field
+
+classFiniteDimensional(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_over_base_ring
+
+classTensorProducts(category, *args)[source]¶
+
+Bases:
+TensorProductsCategory
+
+extra_super_categories()[source]¶
+
+Implement the fact that a (finite) tensor product of
+finite dimensional vector spaces is a finite dimensional vector space.
+
+EXAMPLES:
+
+Sage
+
+sage:VectorSpaces(QQ).WithBasis().FiniteDimensional().TensorProducts().extra_super_categories()[Category of finite dimensional vector spaces with basis over Rational Field]sage:VectorSpaces(QQ).WithBasis().FiniteDimensional().TensorProducts().FiniteDimensional()Category of tensor products of finite dimensional vector spaces with basis over Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>VectorSpaces(QQ).WithBasis().FiniteDimensional().TensorProducts().extra_super_categories()[Category of finite dimensional vector spaces with basis over Rational Field]>>>VectorSpaces(QQ).WithBasis().FiniteDimensional().TensorProducts().FiniteDimensional()Category of tensor products of finite dimensional vector spaces with basis over Rational Field
+
+classGraded(base_category)[source]¶
+
+Bases:
+GradedModulesCategory
+
+Category of graded vector spaces with basis.
+
+example(base_ring=None)[source]¶
+
+Return an example of a graded vector space with basis,
+as per
+Category.example()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:Modules(QQ).WithBasis().Graded().example()# needs sage.combinat sage.modulesAn example of a graded module with basis: the free module on partitions over Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>Modules(QQ).WithBasis().Graded().example()# needs sage.combinat sage.modulesAn example of a graded module with basis: the free module on partitions over Rational Field
+
+classTensorProducts(category, *args)[source]¶
+
+Bases:
+TensorProductsCategory
+
+extra_super_categories()[source]¶
+
+The category of vector spaces with basis is closed under tensor products:
+
+Sage
+
+sage:C=VectorSpaces(QQ).WithBasis()sage:C.TensorProducts()Category of tensor products of vector spaces with basis over Rational Fieldsage:CinC.TensorProducts().super_categories()True
+
+Python
+
+>>>fromsage.allimport*>>>C=VectorSpaces(QQ).WithBasis()>>>C.TensorProducts()Category of tensor products of vector spaces with basis over Rational Field>>>CinC.TensorProducts().super_categories()True
+
+is_abelian()[source]¶
+
+Return whether this category is abelian.
+
+This is always
+True
+since the base ring is a field.
+
+EXAMPLES:
+
+Sage
+
+sage:VectorSpaces(QQ).WithBasis().is_abelian()True
+
+Python
+
+>>>fromsage.allimport*>>>VectorSpaces(QQ).WithBasis().is_abelian()True
+
+additional_structure()[source]¶
+
+Return
+None
+.
+
+Indeed, the category of vector spaces defines no additional
+structure: a bimodule morphism between two vector spaces is a
+vector space morphism.
+
+See also
+
+Category.additional_structure()
+
+Todo
+
+Should this category be a
+CategoryWithAxiom
+?
+
+EXAMPLES:
+
+Sage
+
+sage:VectorSpaces(QQ).additional_structure()
+
+Python
+
+>>>fromsage.allimport*>>>VectorSpaces(QQ).additional_structure()
+
+base_field()[source]¶
+
+Return the base field over which the vector spaces of this
+category are all defined.
+
+EXAMPLES:
+
+Sage
+
+sage:VectorSpaces(QQ).base_field()Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>VectorSpaces(QQ).base_field()Rational Field
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:VectorSpaces(QQ).super_categories()[Category of modules over Rational Field]
+
+Python
+
+>>>fromsage.allimport*>>>VectorSpaces(QQ).super_categories()[Category of modules over Rational Field]

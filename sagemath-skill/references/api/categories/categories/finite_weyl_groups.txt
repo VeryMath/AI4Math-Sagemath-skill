@@ -1,0 +1,28 @@
+Finite Weyl Groups¶
+
+classsage.categories.finite_weyl_groups.FiniteWeylGroups(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom
+
+The category of finite Weyl groups.
+
+EXAMPLES:
+
+Sage
+
+sage:C=FiniteWeylGroups()sage:CCategory of finite Weyl groupssage:C.super_categories()[Category of finite Coxeter groups, Category of Weyl groups]sage:C.example()The symmetric group on {0, ..., 3}
+
+Python
+
+>>>fromsage.allimport*>>>C=FiniteWeylGroups()>>>CCategory of finite Weyl groups>>>C.super_categories()[Category of finite Coxeter groups, Category of Weyl groups]>>>C.example()The symmetric group on {0, ..., 3}
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+classParentMethods[source]¶
+
+Bases:
+object

@@ -1,0 +1,98 @@
+Groups of imaginary elements¶
+
+Note
+
+One main purpose of such groups is in an
+
+asymptoticring's
+
+growthgroup
+
+when an element like \(n^z\)
+(for some constant \(z\)) is split into
+\(n^{\Re z + I\Im z}\).
+(Note that the first summand in the exponent determines the growth,
+the second does not influence the growth.)
+
+AUTHORS:
+
+Daniel Krenn (2018)
+
+Classes and Methods¶
+
+classsage.groups.misc_gps.imaginary_groups.ImaginaryElement(parent, imag)[source]¶
+
+Bases:
+AdditiveGroupElement
+
+An element of
+ImaginaryGroup
+.
+
+INPUT:
+
+parent
+– a SageMath parent
+
+imag
+– an element of parent’s base
+
+imag()[source]¶
+
+Return the imaginary part of this imaginary element.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.misc_gps.imaginary_groupsimportImaginaryGroupsage:J=ImaginaryGroup(ZZ)sage:J(I).imag()# needs sage.symbolic1sage:imag_part(J(I))# indirect doctest # needs sage.symbolic1
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.misc_gps.imaginary_groupsimportImaginaryGroup>>>J=ImaginaryGroup(ZZ)>>>J(I).imag()# needs sage.symbolic1>>>imag_part(J(I))# indirect doctest # needs sage.symbolic1
+
+real()[source]¶
+
+Return the real part (\(=0\)) of this imaginary element.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.misc_gps.imaginary_groupsimportImaginaryGroupsage:J=ImaginaryGroup(ZZ)sage:J(I).real()# needs sage.symbolic0sage:real_part(J(I))# indirect doctest # needs sage.symbolic0
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.misc_gps.imaginary_groupsimportImaginaryGroup>>>J=ImaginaryGroup(ZZ)>>>J(I).real()# needs sage.symbolic0>>>real_part(J(I))# indirect doctest # needs sage.symbolic0
+
+classsage.groups.misc_gps.imaginary_groups.ImaginaryGroup(base, category)[source]¶
+
+Bases:
+UniqueRepresentation
+,
+Parent
+
+A group whose elements are purely imaginary.
+
+INPUT:
+
+base
+– a SageMath parent
+
+category
+– a category
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.misc_gps.imaginary_groupsimportImaginaryGroupsage:J=ImaginaryGroup(ZZ)sage:J(0)0sage:J(imag=100)100*Isage:J(3*I)# needs sage.symbolic3*Isage:J(1+2*I)# needs sage.symbolicTraceback (most recent call last):...ValueError: 2*I + 1 is not inImaginary Group over Integer Ringbecause it is not purely imaginary
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.misc_gps.imaginary_groupsimportImaginaryGroup>>>J=ImaginaryGroup(ZZ)>>>J(Integer(0))0>>>J(imag=Integer(100))100*I>>>J(Integer(3)*I)# needs sage.symbolic3*I>>>J(Integer(1)+Integer(2)*I)# needs sage.symbolicTraceback (most recent call last):...ValueError: 2*I + 1 is not inImaginary Group over Integer Ringbecause it is not purely imaginary
+
+Element[source]¶
+
+alias of
+ImaginaryElement

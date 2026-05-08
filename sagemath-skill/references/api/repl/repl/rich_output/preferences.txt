@@ -1,0 +1,312 @@
+Display Preferences¶
+
+This class is used to express display preferences that are not simply
+a choice of a particular output format. For example, whether to prefer
+vector over raster graphics. By convention, the value
+None
+is
+always a valid value for a preference and means no particular
+preference.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.preferencesimportDisplayPreferencessage:prefs=DisplayPreferences()sage:prefs.available_options()(align_latex, graphics, supplemental_plot, text)sage:prefs.textisNoneTruesage:prefs.text='ascii_art'sage:prefs.text'ascii_art'sage:prefsDisplay preferences:* align_latex is not specified* graphics is not specified* supplemental_plot is not specified* text = ascii_art
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.preferencesimportDisplayPreferences>>>prefs=DisplayPreferences()>>>prefs.available_options()(align_latex, graphics, supplemental_plot, text)>>>prefs.textisNoneTrue>>>prefs.text='ascii_art'>>>prefs.text'ascii_art'>>>prefsDisplay preferences:* align_latex is not specified* graphics is not specified* supplemental_plot is not specified* text = ascii_art
+
+Properties can be unset by deleting them or by assigning
+None
+:
+
+Sage
+
+sage:prefs.text='ascii_art'sage:delprefs.textsage:prefs.textisNoneTruesage:prefs.text='ascii_art'sage:prefs.text=Nonesage:prefs.textisNoneTrue
+
+Python
+
+>>>fromsage.allimport*>>>prefs.text='ascii_art'>>>delprefs.text>>>prefs.textisNoneTrue>>>prefs.text='ascii_art'>>>prefs.text=None>>>prefs.textisNoneTrue
+
+Properties have documentation attached:
+
+Sage
+
+sage:importpydocsage:doc=pydoc.render_doc(prefs)sage:assert' graphics'indocsage:assert' Preferred graphics format'indocsage:assert' text'indocsage:assert' Which textual representation is preferred'indoc
+
+Python
+
+>>>fromsage.allimport*>>>importpydoc>>>doc=pydoc.render_doc(prefs)>>>assert' graphics'indoc>>>assert' Preferred graphics format'indoc>>>assert' text'indoc>>>assert' Which textual representation is preferred'indoc
+
+Values can also be specified as keyword arguments to the constructor:
+
+Sage
+
+sage:DisplayPreferences(text='latex')Display preferences:* align_latex is not specified* graphics is not specified* supplemental_plot is not specified* text = latex
+
+Python
+
+>>>fromsage.allimport*>>>DisplayPreferences(text='latex')Display preferences:* align_latex is not specified* graphics is not specified* supplemental_plot is not specified* text = latex
+
+Todo
+
+A value-checking preference system should be used elsewhere in
+Sage, too. The class here is just a simple implementation, a
+proper implementation would use a metaclass to construct the
+preference items.
+
+classsage.repl.rich_output.preferences.DisplayPreferences(*args, **kwds)[source]¶
+
+Bases:
+PreferencesABC
+
+propertyalign_latex[source]¶
+
+Preferred mode of latex displays
+
+Allowed values:
+
+None
+(default): no preference
+
+‘center’
+
+‘left’
+
+propertygraphics[source]¶
+
+Preferred graphics format
+
+Allowed values:
+
+None
+(default): no preference
+
+‘disable’
+
+‘vector’
+
+‘raster’
+
+propertysupplemental_plot[source]¶
+
+Whether to graphically display graphs and other graph-like objects
+that implement rich output. When not specified small objects are
+show graphically and large objects as textual overview.
+
+Allowed values:
+
+None
+(default): no preference
+
+‘always’
+
+‘never’
+
+propertytext[source]¶
+
+Which textual representation is preferred
+
+Allowed values:
+
+None
+(default): no preference
+
+‘plain’
+
+‘ascii_art’
+
+‘unicode_art’
+
+‘latex’
+
+classsage.repl.rich_output.preferences.PreferencesABC(*args, **kwds)[source]¶
+
+Bases:
+SageObject
+
+Preferences for displaying graphics.
+
+These can be preferences expressed by the user or by the
+display backend. They are specified as keyword arguments.
+
+INPUT:
+
+*args*
+– positional arguments are preferences
+instances. The property values will be inherited from left
+to right, that is, later parents override values from
+earlier parents.
+
+**kwds
+– keyword arguments; will be used to initialize
+properties, and override inherited values if necessary
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.preferencesimportDisplayPreferencessage:p1=DisplayPreferences(graphics='vector')sage:p2=DisplayPreferences(graphics='raster')sage:DisplayPreferences(p1,p2)Display preferences:* align_latex is not specified* graphics = raster* supplemental_plot is not specified* text is not specified
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.preferencesimportDisplayPreferences>>>p1=DisplayPreferences(graphics='vector')>>>p2=DisplayPreferences(graphics='raster')>>>DisplayPreferences(p1,p2)Display preferences:* align_latex is not specified* graphics = raster* supplemental_plot is not specified* text is not specified
+
+If specified in the opposite order, the setting from
+p1
+is
+inherited:
+
+Sage
+
+sage:DisplayPreferences(p2,p1)Display preferences:* align_latex is not specified* graphics = vector* supplemental_plot is not specified* text is not specified
+
+Python
+
+>>>fromsage.allimport*>>>DisplayPreferences(p2,p1)Display preferences:* align_latex is not specified* graphics = vector* supplemental_plot is not specified* text is not specified
+
+Further keywords override:
+
+Sage
+
+sage:DisplayPreferences(p2,p1,graphics='disable')Display preferences:* align_latex is not specified* graphics = disable* supplemental_plot is not specified* text is not specified
+
+Python
+
+>>>fromsage.allimport*>>>DisplayPreferences(p2,p1,graphics='disable')Display preferences:* align_latex is not specified* graphics = disable* supplemental_plot is not specified* text is not specified
+
+available_options()[source]¶
+
+Return the available options.
+
+OUTPUT:
+
+tuple of the preference items as instances of
+Property
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.preferencesimportDisplayPreferencessage:DisplayPreferences().available_options()(align_latex, graphics, supplemental_plot, text)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.preferencesimportDisplayPreferences>>>DisplayPreferences().available_options()(align_latex, graphics, supplemental_plot, text)
+
+classsage.repl.rich_output.preferences.Property(name, allowed_values, doc=None)[source]¶
+
+Bases:
+property
+
+Preference item.
+
+INPUT:
+
+name
+– string; the name of the property
+
+allowed_values
+– list/tuple/iterable of allowed values
+
+doc
+– string (optional); the docstring of the property
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.preferencesimportPropertysage:prop=Property('foo',[0,1,2],'The Foo Property')sage:prop.__doc__'The Foo Property\n\nAllowed values:\n\n* ``None`` (default): no preference\n\n* 0\n\n* 1\n\n* 2'sage:prop.allowed_values(0, 1, 2)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.preferencesimportProperty>>>prop=Property('foo',[Integer(0),Integer(1),Integer(2)],'The Foo Property')>>>prop.__doc__'The Foo Property\n\nAllowed values:\n\n* ``None`` (default): no preference\n\n* 0\n\n* 1\n\n* 2'>>>prop.allowed_values(0, 1, 2)
+
+deleter(prefs)[source]¶
+
+Delete the current value of the property.
+
+INPUT:
+
+prefs
+– the
+PreferencesABC
+instance that the
+property is bound to
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.preferencesimportProperty,PreferencesABCsage:prop=Property('foo',[0,1,2],'The Foo Property')sage:prefs=PreferencesABC()sage:prop.getter(prefs)isNoneTruesage:prop.setter(prefs,1)sage:prop.deleter(prefs)sage:prop.getter(prefs)isNoneTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.preferencesimportProperty,PreferencesABC>>>prop=Property('foo',[Integer(0),Integer(1),Integer(2)],'The Foo Property')>>>prefs=PreferencesABC()>>>prop.getter(prefs)isNoneTrue>>>prop.setter(prefs,Integer(1))>>>prop.deleter(prefs)>>>prop.getter(prefs)isNoneTrue
+
+getter(prefs)[source]¶
+
+Get the current value of the property.
+
+INPUT:
+
+prefs
+– the
+PreferencesABC
+instance that the
+property is bound to
+
+OUTPUT: one of the allowed values or
+None
+if not set
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.preferencesimportProperty,PreferencesABCsage:prop=Property('foo',[0,1,2],'The Foo Property')sage:prefs=PreferencesABC()sage:prop.getter(prefs)isNoneTruesage:prop.setter(prefs,1)sage:prop.getter(prefs)1
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.preferencesimportProperty,PreferencesABC>>>prop=Property('foo',[Integer(0),Integer(1),Integer(2)],'The Foo Property')>>>prefs=PreferencesABC()>>>prop.getter(prefs)isNoneTrue>>>prop.setter(prefs,Integer(1))>>>prop.getter(prefs)1
+
+setter(prefs, value)[source]¶
+
+Get the current value of the property.
+
+INPUT:
+
+prefs
+– the
+PreferencesABC
+instance that the
+property is bound to
+
+value
+– anything. The new value of the
+property. Setting a property to
+None
+is equivalent to
+deleting the value.
+
+OUTPUT:
+
+This method does not return anything. A
+ValueError
+is
+raised if the given
+value
+is not one of the allowed
+values.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.preferencesimportProperty,PreferencesABCsage:prop=Property('foo',[0,1,2],'The Foo Property')sage:prefs=PreferencesABC()sage:prop.getter(prefs)isNoneTruesage:prop.setter(prefs,1)sage:prop.getter(prefs)1sage:prop.setter(prefs,None)sage:prop.getter(prefs)isNoneTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.preferencesimportProperty,PreferencesABC>>>prop=Property('foo',[Integer(0),Integer(1),Integer(2)],'The Foo Property')>>>prefs=PreferencesABC()>>>prop.getter(prefs)isNoneTrue>>>prop.setter(prefs,Integer(1))>>>prop.getter(prefs)1>>>prop.setter(prefs,None)>>>prop.getter(prefs)isNoneTrue

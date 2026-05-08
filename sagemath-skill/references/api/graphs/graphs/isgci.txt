@@ -1,0 +1,667 @@
+ISGCI: Information System on Graph Classes and their Inclusions¶
+
+This module implements an interface to the
+ISGCI database in Sage.
+
+This database gathers information on graph classes and their inclusions in each
+other. It also contains information on the complexity of several computational
+problems.
+
+It is available on the GraphClasses.org
+website maintained by H.N. de Ridder et al.
+
+How to use it?¶
+
+Presently, it is possible to use this database through the variables and methods
+present in the
+graph_classes
+object.
+For instance:
+
+Sage
+
+sage:Trees=graph_classes.Treesage:Chordal=graph_classes.Chordal
+
+Python
+
+>>>fromsage.allimport*>>>Trees=graph_classes.Tree>>>Chordal=graph_classes.Chordal
+
+Inclusions¶
+
+It is then possible to check the inclusion of classes inside of others, if the
+information is available in the database:
+
+Sage
+
+sage:Trees<=ChordalTrue
+
+Python
+
+>>>fromsage.allimport*>>>Trees<=ChordalTrue
+
+And indeed, trees are chordal graphs.
+
+The ISGCI database is not all-knowing, and so comparing two classes can return
+
+True
+,
+False
+, or
+Unknown
+(see the
+documentationoftheUnknowntruthvalue
+).
+
+An unknown answer to
+A<=B
+only means that ISGCI cannot deduce from the
+information in its database that
+A
+is a subclass of
+B
+nor that it is
+not. For instance, ISGCI does not know at the moment that some chordal graphs
+are not trees:
+
+Sage
+
+sage:graph_classes.Chordal<=graph_classes.TreeUnknown
+
+Python
+
+>>>fromsage.allimport*>>>graph_classes.Chordal<=graph_classes.TreeUnknown
+
+Descriptions¶
+
+Given a graph class, one can obtain its associated information in the ISGCI
+database with the
+description()
+method:
+
+Sage
+
+sage:Chordal.description()Class of graphs : Chordal-------------------------id:gc_32name:chordal...Problems:-----------3-Colourability:LinearClique:PolynomialCliquecover:Polynomial...
+
+Python
+
+>>>fromsage.allimport*>>>Chordal.description()Class of graphs : Chordal-------------------------id:gc_32name:chordal...Problems:-----------3-Colourability:LinearClique:PolynomialCliquecover:Polynomial...
+
+It is possible to obtain the complete list of the classes stored in ISGCI by
+calling the
+show_all()
+method (beware – long output):
+
+Sage
+
+sage:graph_classes.show_all()id | name | type | smallgraph----------------------------------------------------------------------------------------------------------------------gc_309|$K_4$--minor--free|base|gc_541|$N^*$|base|gc_215|$N^*$--perfect|base|gc_5|$P_4$--bipartite|base|gc_3|$P_4$--brittle|base|gc_6|$P_4$--comparability|base|gc_7|$P_4$--extendible|base|...
+
+Python
+
+>>>fromsage.allimport*>>>graph_classes.show_all()id | name | type | smallgraph----------------------------------------------------------------------------------------------------------------------gc_309|$K_4$--minor--free|base|gc_541|$N^*$|base|gc_215|$N^*$--perfect|base|gc_5|$P_4$--bipartite|base|gc_3|$P_4$--brittle|base|gc_6|$P_4$--comparability|base|gc_7|$P_4$--extendible|base|...
+
+Until a proper search method is implemented, this lets one find classes which do
+not appear in
+graph_classes.*
+.
+
+To retrieve a class of graph from its ISGCI ID one may use
+the
+get_class()
+method:
+
+Sage
+
+sage:GC=graph_classes.get_class("gc_5")sage:GC$P_4$--bipartite graphs
+
+Python
+
+>>>fromsage.allimport*>>>GC=graph_classes.get_class("gc_5")>>>GC$P_4$--bipartite graphs
+
+Recognition of graphs¶
+
+The graph classes represented by the ISGCI database can alternatively be used to
+access recognition algorithms. For instance, in order to check that a given
+graph is a tree one has the following the options
+
+Sage
+
+sage:graphs.PathGraph(5)ingraph_classes.TreeTrue
+
+Python
+
+>>>fromsage.allimport*>>>graphs.PathGraph(Integer(5))ingraph_classes.TreeTrue
+
+or:
+
+Sage
+
+sage:graphs.PathGraph(5).is_tree()True
+
+Python
+
+>>>fromsage.allimport*>>>graphs.PathGraph(Integer(5)).is_tree()True
+
+Furthermore, all ISGCI graph classes which are defined by the exclusion of a
+finite sequence of induced subgraphs benefit from a generic recognition
+algorithm. For instance
+
+Sage
+
+sage:g=graphs.PetersenGraph()sage:gingraph_classes.ClawFreeFalsesage:g.line_graph()ingraph_classes.ClawFreeTrue
+
+Python
+
+>>>fromsage.allimport*>>>g=graphs.PetersenGraph()>>>gingraph_classes.ClawFreeFalse>>>g.line_graph()ingraph_classes.ClawFreeTrue
+
+Or directly from ISGCI
+
+Sage
+
+sage:gc=graph_classes.get_class("gc_441")sage:gcdiamond--free graphssage:graphs.PetersenGraph()ingcTrue
+
+Python
+
+>>>fromsage.allimport*>>>gc=graph_classes.get_class("gc_441")>>>gcdiamond--free graphs>>>graphs.PetersenGraph()ingcTrue
+
+Predefined classes¶
+
+graph_classes
+currently predefines the following graph classes
+
+Class
+
+Related methods
+
+Apex
+
+is_apex()
+,
+
+apex_vertices()
+
+AT_free
+
+is_asteroidal_triple_free()
+
+Biconnected
+
+is_biconnected()
+,
+
+blocks_and_cut_vertices()
+,
+
+blocks_and_cuts_tree()
+
+BinaryTrees
+
+BalancedTree()
+,
+
+is_tree()
+
+Bipartite
+
+BalancedTree()
+,
+
+is_bipartite()
+
+Block
+
+is_block_graph()
+,
+
+blocks_and_cut_vertices()
+,
+
+RandomBlockGraph()
+
+Chordal
+
+is_chordal()
+
+Claw-Free
+
+ClawGraph()
+
+Comparability
+
+Gallai
+
+is_gallai_tree()
+
+Grid
+
+Grid2dGraph()
+,
+
+GridGraph()
+
+Interval
+
+RandomIntervalGraph()
+,
+
+IntervalGraph()
+,
+
+is_interval()
+
+Line
+
+line_graph_forbidden_subgraphs()
+,
+
+is_line_graph()
+
+Modular
+
+modular_decomposition()
+
+Outerplanar
+
+is_circular_planar()
+
+Perfect
+
+is_perfect()
+
+Planar
+
+is_planar()
+
+Polyhedral
+
+is_polyhedral()
+
+Split
+
+is_split()
+
+Tree
+
+trees()
+,
+
+is_tree()
+
+UnitDisk
+
+IntervalGraph()
+
+UnitInterval
+
+is_interval()
+
+Sage’s view of ISGCI¶
+
+The database is stored by Sage in two ways.
+
+The classes: the list of all graph classes and their properties is stored
+in a huge dictionary (see
+classes()
+).
+Below is what Sage knows of
+gc_249
+:
+
+Sage
+
+sage:graph_classes.classes()['gc_249']# random{'problem': {'Independent set': 'Polynomial', 'Treewidth': 'Unknown', 'Weighted independent set': 'Polynomial', 'Cliquewidth expression': 'NP-complete', 'Weighted clique': 'Polynomial', 'Clique cover': 'Unknown', 'Domination': 'NP-complete', 'Clique': 'Polynomial', 'Colourability': 'NP-complete', 'Cliquewidth': 'Unbounded', '3-Colourability': 'NP-complete', 'Recognition': 'Linear'}, 'type': 'base', 'id': 'gc_249', 'name': 'line'}
+
+Python
+
+>>>fromsage.allimport*>>>graph_classes.classes()['gc_249']# random{'problem': {'Independent set': 'Polynomial', 'Treewidth': 'Unknown', 'Weighted independent set': 'Polynomial', 'Cliquewidth expression': 'NP-complete', 'Weighted clique': 'Polynomial', 'Clique cover': 'Unknown', 'Domination': 'NP-complete', 'Clique': 'Polynomial', 'Colourability': 'NP-complete', 'Cliquewidth': 'Unbounded', '3-Colourability': 'NP-complete', 'Recognition': 'Linear'}, 'type': 'base', 'id': 'gc_249', 'name': 'line'}
+
+The class inclusion digraph: Sage remembers the class inclusions through
+the inclusion digraph (see
+inclusion_digraph()
+).
+Its nodes are ID of ISGCI classes:
+
+Sage
+
+sage:d=graph_classes.inclusion_digraph()sage:d.vertices(sort=True)[-10:]['gc_990', 'gc_991', 'gc_992', 'gc_993', 'gc_994', 'gc_995', 'gc_996', 'gc_997', 'gc_998', 'gc_999']
+
+Python
+
+>>>fromsage.allimport*>>>d=graph_classes.inclusion_digraph()>>>d.vertices(sort=True)[-Integer(10):]['gc_990', 'gc_991', 'gc_992', 'gc_993', 'gc_994', 'gc_995', 'gc_996', 'gc_997', 'gc_998', 'gc_999']
+
+An arc from
+gc1
+to
+gc2
+means that
+gc1
+is a superclass of
+gc2
+.
+This being said, not all edges are stored ! To ensure that a given class is
+included in another one, we have to check whether there is in the digraph a
+
+path
+from the first one to the other:
+
+Sage
+
+sage:bip_id=graph_classes.Bipartite._gc_idsage:perfect_id=graph_classes.Perfect._gc_idsage:d.has_edge(perfect_id,bip_id)Falsesage:d.distance(perfect_id,bip_id)2
+
+Python
+
+>>>fromsage.allimport*>>>bip_id=graph_classes.Bipartite._gc_id>>>perfect_id=graph_classes.Perfect._gc_id>>>d.has_edge(perfect_id,bip_id)False>>>d.distance(perfect_id,bip_id)2
+
+Hence bipartite graphs are perfect graphs. We can see how ISGCI obtains this
+result
+
+Sage
+
+sage:p=d.shortest_path(perfect_id,bip_id)sage:len(p)-12sage:print(p)# random['gc_56', 'gc_76', 'gc_69']sage:forcinp:....:print(graph_classes.get_class(c))perfect graphs...bipartite graphs
+
+Python
+
+>>>fromsage.allimport*>>>p=d.shortest_path(perfect_id,bip_id)>>>len(p)-Integer(1)2>>>print(p)# random['gc_56', 'gc_76', 'gc_69']>>>forcinp:...print(graph_classes.get_class(c))perfect graphs...bipartite graphs
+
+What ISGCI knows is that perfect graphs contain unimodular graph which contain
+bipartite graphs. Therefore bipartite graphs are perfect !
+
+Note
+
+The inclusion digraph is NOT ACYCLIC. Indeed, several entries exist in
+the ISGCI database which represent the same graph class, for instance
+Perfect graphs and Berge graphs:
+
+Sage
+
+sage:graph_classes.inclusion_digraph().is_directed_acyclic()Falsesage:Berge=graph_classes.get_class("gc_274");BergeBerge graphssage:Perfect=graph_classes.get_class("gc_56");Perfectperfect graphssage:Berge<=PerfectTruesage:Perfect<=BergeTruesage:Perfect==BergeTrue
+
+Python
+
+>>>fromsage.allimport*>>>graph_classes.inclusion_digraph().is_directed_acyclic()False>>>Berge=graph_classes.get_class("gc_274");BergeBerge graphs>>>Perfect=graph_classes.get_class("gc_56");Perfectperfect graphs>>>Berge<=PerfectTrue>>>Perfect<=BergeTrue>>>Perfect==BergeTrue
+
+Information for developers¶
+
+The database is loaded not so large, but it is still preferable to
+only load it on demand. This is achieved through the cached methods
+
+classes()
+and
+
+inclusion_digraph()
+.
+
+Upon the first access to the database, the information is extracted
+from the XML file and stored in the cache of three methods:
+
+sage.graphs.isgci._classes
+(dictionary)
+
+sage.graphs.isgci._inclusions
+(list of dictionaries)
+
+sage.graphs.isgci._inclusion_digraph
+(DiGraph)
+
+Note that the digraph is only built if necessary (for instance if
+the user tries to compare two classes).
+
+Todo
+
+Technical things:
+
+Query the database for non-inclusion results so that comparisons can
+return
+False
+, and implement strict inclusions.
+
+Implement a proper search method for the classes not listed in
+
+graph_classes
+
+See also
+
+sage.graphs.isgci.show_all()
+.
+
+Some of the graph classes appearing in
+graph_classes
+already have a recognition
+algorithm implemented in Sage. It would be so nice to be able to
+write
+ginTrees
+,
+ginPerfect
+,
+ginChordal
+, … :-)
+
+Long-term stuff:
+
+Implement simple accessors for all the information in the ISGCI
+database (as can be done from the website)
+
+Implement intersection of graph classes
+
+Write generic recognition algorithms for specific classes (when a graph
+class is defined by the exclusion of subgraphs, one can write a generic
+algorithm checking the existence of each of the graphs, and this method
+already exists in Sage).
+
+Improve the performance of Sage’s graph library by letting it take
+advantage of the properties of graph classes. For example,
+
+Graph.independent_set()
+could use the library to detect that a given
+graph is, say, a tree or a planar graph, and use a specialized algorithm
+for finding an independent set.
+
+AUTHORS:¶
+
+H.N. de Ridder et al. (ISGCI database)
+
+Nathann Cohen (Sage implementation)
+
+Methods¶
+
+classsage.graphs.isgci.GraphClass(name, gc_id, recognition_function=None)[source]¶
+
+Bases:
+SageObject
+,
+CachedRepresentation
+
+An instance of this class represents a Graph Class, matching some entry in
+the ISGCI database.
+
+EXAMPLES:
+
+Testing the inclusion of two classes:
+
+Sage
+
+sage:Chordal=graph_classes.Chordalsage:Trees=graph_classes.Treesage:Trees<=ChordalTruesage:Chordal<=TreesUnknown
+
+Python
+
+>>>fromsage.allimport*>>>Chordal=graph_classes.Chordal>>>Trees=graph_classes.Tree>>>Trees<=ChordalTrue>>>Chordal<=TreesUnknown
+
+description()[source]¶
+
+Print the information of ISGCI about the current class.
+
+EXAMPLES:
+
+Sage
+
+sage:graph_classes.Chordal.description()Class of graphs : Chordal-------------------------id:gc_32name:chordal...Problems:-----------3-Colourability:LinearClique:PolynomialCliquecover:Polynomial...Recognition:Linear...
+
+Python
+
+>>>fromsage.allimport*>>>graph_classes.Chordal.description()Class of graphs : Chordal-------------------------id:gc_32name:chordal...Problems:-----------3-Colourability:LinearClique:PolynomialCliquecover:Polynomial...Recognition:Linear...
+
+forbidden_subgraphs()[source]¶
+
+Return the list of forbidden induced subgraphs defining the class.
+
+If the graph class is not defined by a finite list of forbidden
+induced subgraphs,
+None
+is returned instead.
+
+EXAMPLES:
+
+Sage
+
+sage:graph_classes.Perfect.forbidden_subgraphs()sage:gc=graph_classes.get_class('gc_62')sage:gcclaw--free graphssage:gc.forbidden_subgraphs()[Graph on 4 vertices]sage:gc.forbidden_subgraphs()[0].is_isomorphic(graphs.ClawGraph())True
+
+Python
+
+>>>fromsage.allimport*>>>graph_classes.Perfect.forbidden_subgraphs()>>>gc=graph_classes.get_class('gc_62')>>>gcclaw--free graphs>>>gc.forbidden_subgraphs()[Graph on 4 vertices]>>>gc.forbidden_subgraphs()[Integer(0)].is_isomorphic(graphs.ClawGraph())True
+
+classsage.graphs.isgci.GraphClasses[source]¶
+
+Bases:
+UniqueRepresentation
+
+classes()[source]¶
+
+Return the graph classes, as a dictionary.
+
+Upon the first call, this loads the database from the local XML
+file. Subsequent calls are cached.
+
+EXAMPLES:
+
+Sage
+
+sage:t=graph_classes.classes()sage:type(t)<... 'dict'>sage:sorted(t["gc_151"].keys())['id', 'name',... 'problem',... 'type']sage:t["gc_151"]['name']'cograph'sage:t["gc_151"]['problem']['Clique']{'complexity': 'Linear'}
+
+Python
+
+>>>fromsage.allimport*>>>t=graph_classes.classes()>>>type(t)<... 'dict'>>>>sorted(t["gc_151"].keys())['id', 'name',... 'problem',... 'type']>>>t["gc_151"]['name']'cograph'>>>t["gc_151"]['problem']['Clique']{'complexity': 'Linear'}
+
+get_class(id)[source]¶
+
+Return the class corresponding to the given id in the ISGCI database.
+
+INPUT:
+
+id
+– string; the desired class’ ID
+
+See also
+
+show_all()
+
+EXAMPLES:
+
+With an existing id:
+
+Sage
+
+sage:Cographs=graph_classes.get_class("gc_151")sage:Cographscograph graphs
+
+Python
+
+>>>fromsage.allimport*>>>Cographs=graph_classes.get_class("gc_151")>>>Cographscograph graphs
+
+With a wrong id:
+
+Sage
+
+sage:graph_classes.get_class(-1)Traceback (most recent call last):...ValueError: The given class id does not exist in the ISGCI database. Is the db too old ? You can update it with graph_classes.update_db().
+
+Python
+
+>>>fromsage.allimport*>>>graph_classes.get_class(-Integer(1))Traceback (most recent call last):...ValueError: The given class id does not exist in the ISGCI database. Is the db too old ? You can update it with graph_classes.update_db().
+
+inclusion_digraph()[source]¶
+
+Return the class inclusion digraph.
+
+Upon the first call, this loads the database from the local XML file.
+Subsequent calls are cached.
+
+EXAMPLES:
+
+Sage
+
+sage:g=graph_classes.inclusion_digraph();gDigraph on ... vertices
+
+Python
+
+>>>fromsage.allimport*>>>g=graph_classes.inclusion_digraph();gDigraph on ... vertices
+
+inclusions()[source]¶
+
+Return the graph class inclusions.
+
+OUTPUT: list of dictionaries
+
+Upon the first call, this loads the database from the local XML file.
+Subsequent calls are cached.
+
+EXAMPLES:
+
+Sage
+
+sage:t=graph_classes.inclusions()sage:type(t)<... 'list'>sage:t[0]{'sub': 'gc_1', 'super': 'gc_2'}
+
+Python
+
+>>>fromsage.allimport*>>>t=graph_classes.inclusions()>>>type(t)<... 'list'>>>>t[Integer(0)]{'sub': 'gc_1', 'super': 'gc_2'}
+
+show_all()[source]¶
+
+Print all graph classes stored in ISGCI.
+
+EXAMPLES:
+
+Sage
+
+sage:graph_classes.show_all()id | name | type | smallgraph----------------------------------------------------------------------------------------------------------------------gc_309|$K_4$--minor--free|base|gc_541|$N^*$|base|gc_215|$N^*$--perfect|base|gc_5|$P_4$--bipartite|base|gc_3|$P_4$--brittle|base|gc_6|$P_4$--comparability|base|gc_7|$P_4$--extendible|base|...
+
+Python
+
+>>>fromsage.allimport*>>>graph_classes.show_all()id | name | type | smallgraph----------------------------------------------------------------------------------------------------------------------gc_309|$K_4$--minor--free|base|gc_541|$N^*$|base|gc_215|$N^*$--perfect|base|gc_5|$P_4$--bipartite|base|gc_3|$P_4$--brittle|base|gc_6|$P_4$--comparability|base|gc_7|$P_4$--extendible|base|...
+
+smallgraphs()[source]¶
+
+Return a dictionary associating a graph to a graph description string.
+
+Upon the first call, this loads the database from the local XML files.
+Subsequent calls are cached.
+
+EXAMPLES:
+
+Sage
+
+sage:t=graph_classes.smallgraphs()sage:t['2C_4']Graph on 8 verticessage:t['2K_3 + e']Graph on 6 verticessage:t['fish']Graph on 6 verticessage:t['bull']Graph on 5 vertices
+
+Python
+
+>>>fromsage.allimport*>>>t=graph_classes.smallgraphs()>>>t['2C_4']Graph on 8 vertices>>>t['2K_3 + e']Graph on 6 vertices>>>t['fish']Graph on 6 vertices>>>t['bull']Graph on 5 vertices
+
+update_db()[source]¶
+
+Update the ISGCI database by downloading the latest version from
+internet.
+
+This method downloads the ISGCI database from the website
+GraphClasses.org. It then extracts the
+zip file and parses its XML content. The XML file is saved in the directory
+controlled by the
+DatabaseGraphs
+class (usually,
+$HOME/.sage/db
+).
+
+EXAMPLES:
+
+Sage
+
+sage:graph_classes.update_db()# optional - internetDatabase downloaded
+
+Python
+
+>>>fromsage.allimport*>>>graph_classes.update_db()# optional - internetDatabase downloaded

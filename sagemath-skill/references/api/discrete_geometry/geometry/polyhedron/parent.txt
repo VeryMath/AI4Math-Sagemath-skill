@@ -1,0 +1,486 @@
+Parents for Polyhedra¶
+
+sage.geometry.polyhedron.parent.Polyhedra(ambient_space_or_base_ring, ambient_dim, backend=None, ambient_space=None, base_ring=None)[source]¶
+
+Construct a suitable parent class for polyhedra.
+
+INPUT:
+
+base_ring
+– a ring; currently there are backends for \(\ZZ\),
+\(\QQ\), and \(\RDF\)
+
+ambient_dim
+– integer; the ambient space dimension
+
+ambient_space
+– a free module
+
+backend
+– string. The name of the backend for computations. There are
+several backends implemented:
+
+backend="ppl"
+uses the Parma Polyhedra Library
+
+backend="cdd"
+uses CDD
+
+backend="normaliz"
+uses normaliz
+
+backend="polymake"
+uses polymake
+
+backend="field"
+a generic Sage implementation
+
+OUTPUT:
+
+A parent class for polyhedra over the given base ring if the
+backend supports it. If not, the parent base ring can be larger
+(for example, \(\QQ\) instead of \(\ZZ\)). If there is no
+implementation at all, a
+ValueError
+is raised.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:Polyhedra(AA,3)# needs sage.rings.number_fieldPolyhedra in AA^3sage:Polyhedra(ZZ,3)Polyhedra in ZZ^3sage:type(_)<class 'sage.geometry.polyhedron.parent.Polyhedra_ZZ_ppl_with_category'>sage:Polyhedra(QQ,3,backend='cdd')Polyhedra in QQ^3sage:type(_)<class 'sage.geometry.polyhedron.parent.Polyhedra_QQ_cdd_with_category'>
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>Polyhedra(AA,Integer(3))# needs sage.rings.number_fieldPolyhedra in AA^3>>>Polyhedra(ZZ,Integer(3))Polyhedra in ZZ^3>>>type(_)<class 'sage.geometry.polyhedron.parent.Polyhedra_ZZ_ppl_with_category'>>>>Polyhedra(QQ,Integer(3),backend='cdd')Polyhedra in QQ^3>>>type(_)<class 'sage.geometry.polyhedron.parent.Polyhedra_QQ_cdd_with_category'>
+
+CDD does not support integer polytopes directly:
+
+Sage
+
+sage:Polyhedra(ZZ,3,backend='cdd')Polyhedra in QQ^3
+
+Python
+
+>>>fromsage.allimport*>>>Polyhedra(ZZ,Integer(3),backend='cdd')Polyhedra in QQ^3
+
+Using a more general form of the constructor:
+
+Sage
+
+sage:V=VectorSpace(QQ,3)sage:Polyhedra(V)isPolyhedra(QQ,3)Truesage:Polyhedra(V,backend='field')isPolyhedra(QQ,3,'field')Truesage:Polyhedra(backend='field',ambient_space=V)isPolyhedra(QQ,3,'field')Truesage:M=FreeModule(ZZ,2)sage:Polyhedra(M,backend='ppl')isPolyhedra(ZZ,2,'ppl')True
+
+Python
+
+>>>fromsage.allimport*>>>V=VectorSpace(QQ,Integer(3))>>>Polyhedra(V)isPolyhedra(QQ,Integer(3))True>>>Polyhedra(V,backend='field')isPolyhedra(QQ,Integer(3),'field')True>>>Polyhedra(backend='field',ambient_space=V)isPolyhedra(QQ,Integer(3),'field')True>>>M=FreeModule(ZZ,Integer(2))>>>Polyhedra(M,backend='ppl')isPolyhedra(ZZ,Integer(2),'ppl')True
+
+classsage.geometry.polyhedron.parent.Polyhedra_QQ_cdd(base_ring, ambient_dim, backend)[source]¶
+
+Bases:
+Polyhedra_base
+
+Element[source]¶
+
+alias of
+Polyhedron_QQ_cdd
+
+classsage.geometry.polyhedron.parent.Polyhedra_QQ_normaliz(base_ring, ambient_dim, backend)[source]¶
+
+Bases:
+Polyhedra_base
+
+Element[source]¶
+
+alias of
+Polyhedron_QQ_normaliz
+
+classsage.geometry.polyhedron.parent.Polyhedra_QQ_ppl(base_ring, ambient_dim, backend)[source]¶
+
+Bases:
+Polyhedra_base
+
+Element[source]¶
+
+alias of
+Polyhedron_QQ_ppl
+
+classsage.geometry.polyhedron.parent.Polyhedra_RDF_cdd(base_ring, ambient_dim, backend)[source]¶
+
+Bases:
+Polyhedra_base
+
+Element[source]¶
+
+alias of
+Polyhedron_RDF_cdd
+
+classsage.geometry.polyhedron.parent.Polyhedra_ZZ_normaliz(base_ring, ambient_dim, backend)[source]¶
+
+Bases:
+Polyhedra_base
+
+Element[source]¶
+
+alias of
+Polyhedron_ZZ_normaliz
+
+classsage.geometry.polyhedron.parent.Polyhedra_ZZ_ppl(base_ring, ambient_dim, backend)[source]¶
+
+Bases:
+Polyhedra_base
+
+Element[source]¶
+
+alias of
+Polyhedron_ZZ_ppl
+
+classsage.geometry.polyhedron.parent.Polyhedra_base(base_ring, ambient_dim, backend)[source]¶
+
+Bases:
+UniqueRepresentation
+,
+Parent
+
+Polyhedra in a fixed ambient space.
+
+INPUT:
+
+base_ring
+– either
+ZZ
+,
+QQ
+, or
+RDF
+; the base
+ring of the ambient module/vector space
+
+ambient_dim
+– integer; the ambient space dimension
+
+backend
+– string; the name of the backend for computations. There are
+several backends implemented:
+
+backend="ppl"
+uses the Parma Polyhedra Library
+
+backend="cdd"
+uses CDD
+
+backend="normaliz"
+uses normaliz
+
+backend="polymake"
+uses polymake
+
+backend="field"
+a generic Sage implementation
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:Polyhedra(ZZ,3)Polyhedra in ZZ^3
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>Polyhedra(ZZ,Integer(3))Polyhedra in ZZ^3
+
+Hrepresentation_space()[source]¶
+
+Return the linear space containing the H-representation vectors.
+
+OUTPUT: a free module over the base ring of dimension
+ambient_dim()
++ 1
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:Polyhedra(ZZ,2).Hrepresentation_space()Ambient free module of rank 3 over the principal ideal domain Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>Polyhedra(ZZ,Integer(2)).Hrepresentation_space()Ambient free module of rank 3 over the principal ideal domain Integer Ring
+
+Vrepresentation_space()[source]¶
+
+Return the ambient vector space.
+
+This is the vector space or module containing the
+Vrepresentation vectors.
+
+OUTPUT: a free module over the base ring of dimension
+ambient_dim()
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:Polyhedra(QQ,4).Vrepresentation_space()Vector space of dimension 4 over Rational Fieldsage:Polyhedra(QQ,4).ambient_space()Vector space of dimension 4 over Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>Polyhedra(QQ,Integer(4)).Vrepresentation_space()Vector space of dimension 4 over Rational Field>>>Polyhedra(QQ,Integer(4)).ambient_space()Vector space of dimension 4 over Rational Field
+
+ambient_dim()[source]¶
+
+Return the dimension of the ambient space.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:Polyhedra(QQ,3).ambient_dim()3
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>Polyhedra(QQ,Integer(3)).ambient_dim()3
+
+ambient_space()[source]¶
+
+alias of
+Vrepresentation_space()
+.
+
+an_element()[source]¶
+
+Return a Polyhedron.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:Polyhedra(QQ,4).an_element()A 4-dimensional polyhedron in QQ^4 defined as the convex hull of 5 vertices
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>Polyhedra(QQ,Integer(4)).an_element()A 4-dimensional polyhedron in QQ^4 defined as the convex hull of 5 vertices
+
+backend()[source]¶
+
+Return the backend.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:Polyhedra(QQ,3).backend()'ppl'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>Polyhedra(QQ,Integer(3)).backend()'ppl'
+
+base_extend(base_ring, backend=None, ambient_dim=None)[source]¶
+
+Return the base extended parent.
+
+INPUT:
+
+base_ring
+,
+backend
+– see
+
+Polyhedron()
+
+ambient_dim
+– if not
+None
+change ambient dimension
+accordingly
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:Polyhedra(ZZ,3).base_extend(QQ)Polyhedra in QQ^3sage:Polyhedra(ZZ,3).an_element().base_extend(QQ)A 3-dimensional polyhedron in QQ^3 defined as the convex hull of 4 verticessage:Polyhedra(QQ,2).base_extend(ZZ)Polyhedra in QQ^2
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>Polyhedra(ZZ,Integer(3)).base_extend(QQ)Polyhedra in QQ^3>>>Polyhedra(ZZ,Integer(3)).an_element().base_extend(QQ)A 3-dimensional polyhedron in QQ^3 defined as the convex hull of 4 vertices>>>Polyhedra(QQ,Integer(2)).base_extend(ZZ)Polyhedra in QQ^2
+
+change_ring(base_ring, backend=None, ambient_dim=None)[source]¶
+
+Return the parent with the new base ring.
+
+INPUT:
+
+base_ring
+,
+backend
+– see
+
+Polyhedron()
+
+ambient_dim
+– if not
+None
+change ambient dimension
+accordingly
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:Polyhedra(ZZ,3).change_ring(QQ)Polyhedra in QQ^3sage:Polyhedra(ZZ,3).an_element().change_ring(QQ)A 3-dimensional polyhedron in QQ^3 defined as the convex hull of 4 verticessage:Polyhedra(RDF,3).change_ring(QQ).backend()'cdd'sage:Polyhedra(QQ,3).change_ring(ZZ,ambient_dim=4)Polyhedra in ZZ^4sage:Polyhedra(QQ,3,backend='cdd').change_ring(QQ,ambient_dim=4).backend()'cdd'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>Polyhedra(ZZ,Integer(3)).change_ring(QQ)Polyhedra in QQ^3>>>Polyhedra(ZZ,Integer(3)).an_element().change_ring(QQ)A 3-dimensional polyhedron in QQ^3 defined as the convex hull of 4 vertices>>>Polyhedra(RDF,Integer(3)).change_ring(QQ).backend()'cdd'>>>Polyhedra(QQ,Integer(3)).change_ring(ZZ,ambient_dim=Integer(4))Polyhedra in ZZ^4>>>Polyhedra(QQ,Integer(3),backend='cdd').change_ring(QQ,ambient_dim=Integer(4)).backend()'cdd'
+
+empty()[source]¶
+
+Return the empty polyhedron.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:P=Polyhedra(QQ,4)sage:P.empty()The empty polyhedron in QQ^4sage:P.empty().is_empty()True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>P=Polyhedra(QQ,Integer(4))>>>P.empty()The empty polyhedron in QQ^4>>>P.empty().is_empty()True
+
+list()[source]¶
+
+Return the two polyhedra in ambient dimension 0, raise an error otherwise.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:P=Polyhedra(QQ,3)sage:P.cardinality()+Infinitysage:P=Polyhedra(AA,0)sage:P.category()Category of finite enumerated polyhedral sets over Algebraic Real Fieldsage:P.list()[The empty polyhedron in AA^0, A 0-dimensional polyhedron in AA^0 defined as the convex hull of 1 vertex]sage:P.cardinality()2
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>P=Polyhedra(QQ,Integer(3))>>>P.cardinality()+Infinity>>>P=Polyhedra(AA,Integer(0))>>>P.category()Category of finite enumerated polyhedral sets over Algebraic Real Field>>>P.list()[The empty polyhedron in AA^0, A 0-dimensional polyhedron in AA^0 defined as the convex hull of 1 vertex]>>>P.cardinality()2
+
+recycle(polyhedron)[source]¶
+
+Recycle the H/V-representation objects of a polyhedron.
+
+This speeds up creation of new polyhedra by reusing
+objects. After recycling a polyhedron object, it is not in a
+consistent state any more and neither the polyhedron nor its
+H/V-representation objects may be used any more.
+
+INPUT:
+
+polyhedron
+– a polyhedron whose parent is
+self
+
+EXAMPLES:
+
+Sage
+
+sage:p=Polyhedron([(0,0),(1,0),(0,1)])sage:p.parent().recycle(p)
+
+Python
+
+>>>fromsage.allimport*>>>p=Polyhedron([(Integer(0),Integer(0)),(Integer(1),Integer(0)),(Integer(0),Integer(1))])>>>p.parent().recycle(p)
+
+some_elements()[source]¶
+
+Return a list of some elements of the semigroup.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:Polyhedra(QQ,4).some_elements()[A 3-dimensional polyhedron in QQ^4 defined as the convex hull of 4 vertices, A 4-dimensional polyhedron in QQ^4 defined as the convex hull of 1 vertex and 4 rays, A 2-dimensional polyhedron in QQ^4 defined as the convex hull of 2 vertices and 1 ray, The empty polyhedron in QQ^4]sage:Polyhedra(ZZ,0).some_elements()[The empty polyhedron in ZZ^0, A 0-dimensional polyhedron in ZZ^0 defined as the convex hull of 1 vertex]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>Polyhedra(QQ,Integer(4)).some_elements()[A 3-dimensional polyhedron in QQ^4 defined as the convex hull of 4 vertices, A 4-dimensional polyhedron in QQ^4 defined as the convex hull of 1 vertex and 4 rays, A 2-dimensional polyhedron in QQ^4 defined as the convex hull of 2 vertices and 1 ray, The empty polyhedron in QQ^4]>>>Polyhedra(ZZ,Integer(0)).some_elements()[The empty polyhedron in ZZ^0, A 0-dimensional polyhedron in ZZ^0 defined as the convex hull of 1 vertex]
+
+universe()[source]¶
+
+Return the entire ambient space as polyhedron.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:P=Polyhedra(QQ,4)sage:P.universe()A 4-dimensional polyhedron in QQ^4 defined as the convex hull of 1 vertex and 4 linessage:P.universe().is_universe()True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>P=Polyhedra(QQ,Integer(4))>>>P.universe()A 4-dimensional polyhedron in QQ^4 defined as the convex hull of 1 vertex and 4 lines>>>P.universe().is_universe()True
+
+zero()[source]¶
+
+Return the polyhedron consisting of the origin, which is the
+neutral element for Minkowski addition.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportPolyhedrasage:p=Polyhedra(QQ,4).zero();pA 0-dimensional polyhedron in QQ^4 defined as the convex hull of 1 vertexsage:p+p==pTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportPolyhedra>>>p=Polyhedra(QQ,Integer(4)).zero();pA 0-dimensional polyhedron in QQ^4 defined as the convex hull of 1 vertex>>>p+p==pTrue
+
+classsage.geometry.polyhedron.parent.Polyhedra_field(base_ring, ambient_dim, backend)[source]¶
+
+Bases:
+Polyhedra_base
+
+Element[source]¶
+
+alias of
+Polyhedron_field
+
+classsage.geometry.polyhedron.parent.Polyhedra_normaliz(base_ring, ambient_dim, backend)[source]¶
+
+Bases:
+Polyhedra_base
+
+Element[source]¶
+
+alias of
+Polyhedron_normaliz
+
+classsage.geometry.polyhedron.parent.Polyhedra_number_field(base_ring, ambient_dim, backend)[source]¶
+
+Bases:
+Polyhedra_base
+
+Element[source]¶
+
+alias of
+Polyhedron_number_field
+
+classsage.geometry.polyhedron.parent.Polyhedra_polymake(base_ring, ambient_dim, backend)[source]¶
+
+Bases:
+Polyhedra_base
+
+Element[source]¶
+
+alias of
+Polyhedron_polymake
+
+sage.geometry.polyhedron.parent.does_backend_handle_base_ring(backend)[source]¶
+
+Return true, if
+backend
+can handle
+base_ring
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.geometry.polyhedron.parentimportdoes_backend_handle_base_ringsage:does_backend_handle_base_ring(QQ,'ppl')Truesage:does_backend_handle_base_ring(QQ[sqrt(5)],'ppl')# needs sage.rings.number_field sage.symbolicFalsesage:does_backend_handle_base_ring(QQ[sqrt(5)],'field')# needs sage.rings.number_field sage.symbolicTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.geometry.polyhedron.parentimportdoes_backend_handle_base_ring>>>does_backend_handle_base_ring(QQ,'ppl')True>>>does_backend_handle_base_ring(QQ[sqrt(Integer(5))],'ppl')# needs sage.rings.number_field sage.symbolicFalse>>>does_backend_handle_base_ring(QQ[sqrt(Integer(5))],'field')# needs sage.rings.number_field sage.symbolicTrue

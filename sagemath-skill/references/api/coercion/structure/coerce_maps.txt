@@ -1,0 +1,76 @@
+Coerce maps¶
+
+classsage.structure.coerce_maps.CCallableConvertMap_class[source]¶
+
+Bases:
+Map
+
+classsage.structure.coerce_maps.CallableConvertMap[source]¶
+
+Bases:
+Map
+
+This lets one easily create maps from any callable object.
+
+This is especially useful to create maps from bound methods.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.structure.coerce_mapsimportCallableConvertMapsage:deffoo(P,x):returnx/2sage:f=CallableConvertMap(ZZ,QQ,foo)sage:f(3)3/2sage:fConversion via foo map: From: Integer Ring To: Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.coerce_mapsimportCallableConvertMap>>>deffoo(P,x):returnx/Integer(2)>>>f=CallableConvertMap(ZZ,QQ,foo)>>>f(Integer(3))3/2>>>fConversion via foo map: From: Integer Ring To: Rational Field
+
+Create a homomorphism from \(\RR\) to \(\RR^+\) viewed as additive groups.
+
+Sage
+
+sage:# needs sage.symbolicsage:f=CallableConvertMap(RR,RR,exp,parent_as_first_arg=False)sage:f(0)1.00000000000000sage:f(1)2.71828182845905sage:f(-3)0.0497870683678639
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.symbolic>>>f=CallableConvertMap(RR,RR,exp,parent_as_first_arg=False)>>>f(Integer(0))1.00000000000000>>>f(Integer(1))2.71828182845905>>>f(-Integer(3))0.0497870683678639
+
+classsage.structure.coerce_maps.DefaultConvertMap_unique[source]¶
+
+Bases:
+Map
+
+This morphism simply defers action to the codomain’s
+element_constructor method, WITHOUT passing in the codomain as the
+first argument.
+
+This is used for creating elements that don’t take a parent as the
+first argument to their __init__ method, for example, Integers,
+Rationals, Algebraic Reals… all have a unique parent. It is also
+used when the element_constructor is a bound method (whose self
+argument is assumed to be bound to the codomain).
+
+classsage.structure.coerce_maps.ListMorphism[source]¶
+
+Bases:
+Map
+
+classsage.structure.coerce_maps.NamedConvertMap[source]¶
+
+Bases:
+Map
+
+This is used for creating elements via the _xxx_ methods.
+
+For example, many elements implement an _integer_ method to
+convert to ZZ, or a _rational_ method to convert to QQ.
+
+method_name[source]¶
+
+classsage.structure.coerce_maps.TryMap[source]¶
+
+Bases:
+Map
+
+sage.structure.coerce_maps.test_CCallableConvertMap(domain, name=None)[source]¶
+
+For testing CCallableConvertMap_class.

@@ -1,0 +1,51 @@
+Test for nested class Parent¶
+
+This file contains a discussion, examples, and tests about nested
+classes and parents. It is kept in a separate file to avoid import
+loops.
+
+EXAMPLES:
+
+Currently pickling fails for parents using nested classes (typically
+for categories), but deriving only from Parent:
+
+Sage
+
+sage:fromsage.misc.test_nested_classimportTestParent1,TestParent2,TestParent3,TestParent4sage:P=TestParent1()sage:TestSuite(P).run()Failure ...The following tests failed: _test_elements, _test_pickling
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.test_nested_classimportTestParent1,TestParent2,TestParent3,TestParent4>>>P=TestParent1()>>>TestSuite(P).run()Failure ...The following tests failed: _test_elements, _test_pickling
+
+They actually need to be in the NestedClassMetaclass. However, due to
+a technical detail, this is currently not directly supported:
+
+Sage
+
+sage:P=TestParent2()Traceback (most recent call last):...TypeError: metaclass conflict: the metaclass of a derived class must be a (non-strict) subclass of the metaclasses of all its basessage:TestSuite(P).run()# not tested
+
+Python
+
+>>>fromsage.allimport*>>>P=TestParent2()Traceback (most recent call last):...TypeError: metaclass conflict: the metaclass of a derived class must be a (non-strict) subclass of the metaclasses of all its bases>>>TestSuite(P).run()# not tested
+
+Instead, the easiest is to inherit from UniqueRepresentation, which is
+what you want to do anyway most of the time:
+
+Sage
+
+sage:P=TestParent3()sage:TestSuite(P).run()
+
+Python
+
+>>>fromsage.allimport*>>>P=TestParent3()>>>TestSuite(P).run()
+
+This is what all Sage’s parents using categories currently do. An
+alternative is to use ClasscallMetaclass as metaclass:
+
+Sage
+
+sage:P=TestParent4()sage:TestSuite(P).run()
+
+Python
+
+>>>fromsage.allimport*>>>P=TestParent4()>>>TestSuite(P).run()

@@ -1,0 +1,78 @@
+Set of all objects of a given Python class¶
+
+sage.sets.pythonclass.Set_PythonType(typ)[source]¶
+
+Return the (unique) Parent that represents the set of Python objects
+of a specified type.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.sets.pythonclassimportSet_PythonTypesage:Set_PythonType(list)Set of Python objects of class 'list'sage:Set_PythonType(list)isSet_PythonType(list)Truesage:S=Set_PythonType(tuple)sage:S([1,2,3])(1, 2, 3)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.pythonclassimportSet_PythonType>>>Set_PythonType(list)Set of Python objects of class 'list'>>>Set_PythonType(list)isSet_PythonType(list)True>>>S=Set_PythonType(tuple)>>>S([Integer(1),Integer(2),Integer(3)])(1, 2, 3)
+
+S is a parent which models the set of all lists:
+
+Sage
+
+sage:S.category()Category of infinite sets
+
+Python
+
+>>>fromsage.allimport*>>>S.category()Category of infinite sets
+
+classsage.sets.pythonclass.Set_PythonType_class[source]¶
+
+Bases:
+Set_generic
+
+The set of Python objects of a given class.
+
+The elements of this set are not instances of
+
+Element
+; they are instances of
+the given class.
+
+INPUT:
+
+typ
+– a Python (new-style) class
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.sets.pythonclassimportSet_PythonTypesage:S=Set_PythonType(int);SSet of Python objects of class 'int'sage:int('1')inSTruesage:Integer('1')inSFalsesage:Set_PythonType(2)Traceback (most recent call last):...TypeError: must be initialized with a class, not 2
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.pythonclassimportSet_PythonType>>>S=Set_PythonType(int);SSet of Python objects of class 'int'>>>int('1')inSTrue>>>Integer('1')inSFalse>>>Set_PythonType(Integer(2))Traceback (most recent call last):...TypeError: must be initialized with a class, not 2
+
+cardinality()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.sets.pythonclassimportSet_PythonTypesage:S=Set_PythonType(bool)sage:S.cardinality()2sage:S=Set_PythonType(int)sage:S.cardinality()+Infinity
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.pythonclassimportSet_PythonType>>>S=Set_PythonType(bool)>>>S.cardinality()2>>>S=Set_PythonType(int)>>>S.cardinality()+Infinity
+
+object()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.sets.pythonclassimportSet_PythonTypesage:Set_PythonType(tuple).object()<... 'tuple'>
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.sets.pythonclassimportSet_PythonType>>>Set_PythonType(tuple).object()<... 'tuple'>

@@ -1,0 +1,114 @@
+Super modules with basis¶
+
+classsage.categories.super_modules_with_basis.SuperModulesWithBasis(base_category)[source]¶
+
+Bases:
+SuperModulesCategory
+
+The category of super modules with a distinguished basis.
+
+An \(R\)-super module with a distinguished basis is an
+\(R\)-super module equipped with an \(R\)-module basis whose elements are
+homogeneous.
+
+EXAMPLES:
+
+Sage
+
+sage:C=GradedModulesWithBasis(QQ);CCategory of graded vector spaces with basis over Rational Fieldsage:sorted(C.super_categories(),key=str)[Category of filtered vector spaces with basis over Rational Field, Category of graded modules with basis over Rational Field, Category of graded vector spaces over Rational Field]sage:CisModulesWithBasis(QQ).Graded()True
+
+Python
+
+>>>fromsage.allimport*>>>C=GradedModulesWithBasis(QQ);CCategory of graded vector spaces with basis over Rational Field>>>sorted(C.super_categories(),key=str)[Category of filtered vector spaces with basis over Rational Field, Category of graded modules with basis over Rational Field, Category of graded vector spaces over Rational Field]>>>CisModulesWithBasis(QQ).Graded()True
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+even_component()[source]¶
+
+Return the even component of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.modulessage:Q=QuadraticForm(QQ,2,[1,2,3])sage:C.<x,y>=CliffordAlgebra(Q)sage:a=x*y+x-3*y+4sage:a.even_component()x*y + 4
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.modules>>>Q=QuadraticForm(QQ,Integer(2),[Integer(1),Integer(2),Integer(3)])>>>C=CliffordAlgebra(Q,names=('x','y',));(x,y,)=C._first_ngens(2)>>>a=x*y+x-Integer(3)*y+Integer(4)>>>a.even_component()x*y + 4
+
+is_even_odd()[source]¶
+
+Return
+0
+if
+self
+is an even element and
+1
+if
+
+self
+is an odd element.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.modulessage:Q=QuadraticForm(QQ,2,[1,2,3])sage:C.<x,y>=CliffordAlgebra(Q)sage:a=x+ysage:a.is_even_odd()1sage:a=x*y+4sage:a.is_even_odd()0sage:a=x+4sage:a.is_even_odd()Traceback (most recent call last):...ValueError: element is not homogeneoussage:E.<x,y>=ExteriorAlgebra(QQ)# needs sage.modulessage:(x*y).is_even_odd()# needs sage.modules0
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.modules>>>Q=QuadraticForm(QQ,Integer(2),[Integer(1),Integer(2),Integer(3)])>>>C=CliffordAlgebra(Q,names=('x','y',));(x,y,)=C._first_ngens(2)>>>a=x+y>>>a.is_even_odd()1>>>a=x*y+Integer(4)>>>a.is_even_odd()0>>>a=x+Integer(4)>>>a.is_even_odd()Traceback (most recent call last):...ValueError: element is not homogeneous>>>E=ExteriorAlgebra(QQ,names=('x','y',));(x,y,)=E._first_ngens(2)# needs sage.modules>>>(x*y).is_even_odd()# needs sage.modules0
+
+is_super_homogeneous()[source]¶
+
+Return whether this element is homogeneous, in the sense
+of a super module (i.e., is even or odd).
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.modulessage:Q=QuadraticForm(QQ,2,[1,2,3])sage:C.<x,y>=CliffordAlgebra(Q)sage:a=x+ysage:a.is_super_homogeneous()Truesage:a=x*y+4sage:a.is_super_homogeneous()Truesage:a=x*y+x-3*y+4sage:a.is_super_homogeneous()False
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.modules>>>Q=QuadraticForm(QQ,Integer(2),[Integer(1),Integer(2),Integer(3)])>>>C=CliffordAlgebra(Q,names=('x','y',));(x,y,)=C._first_ngens(2)>>>a=x+y>>>a.is_super_homogeneous()True>>>a=x*y+Integer(4)>>>a.is_super_homogeneous()True>>>a=x*y+x-Integer(3)*y+Integer(4)>>>a.is_super_homogeneous()False
+
+The exterior algebra has a \(\ZZ\) grading, which induces the
+\(\ZZ / 2\ZZ\) grading. However the definition of homogeneous
+elements differs because of the different gradings:
+
+Sage
+
+sage:# needs sage.combinat sage.modulessage:E.<x,y>=ExteriorAlgebra(QQ)sage:a=x*y+4sage:a.is_super_homogeneous()Truesage:a.is_homogeneous()False
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.combinat sage.modules>>>E=ExteriorAlgebra(QQ,names=('x','y',));(x,y,)=E._first_ngens(2)>>>a=x*y+Integer(4)>>>a.is_super_homogeneous()True>>>a.is_homogeneous()False
+
+odd_component()[source]¶
+
+Return the odd component of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.modulessage:Q=QuadraticForm(QQ,2,[1,2,3])sage:C.<x,y>=CliffordAlgebra(Q)sage:a=x*y+x-3*y+4sage:a.odd_component()x - 3*y
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.modules>>>Q=QuadraticForm(QQ,Integer(2),[Integer(1),Integer(2),Integer(3)])>>>C=CliffordAlgebra(Q,names=('x','y',));(x,y,)=C._first_ngens(2)>>>a=x*y+x-Integer(3)*y+Integer(4)>>>a.odd_component()x - 3*y
+
+classParentMethods[source]¶
+
+Bases:
+object

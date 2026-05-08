@@ -1,0 +1,220 @@
+CW Complexes¶
+
+classsage.categories.cw_complexes.CWComplexes[source]¶
+
+Bases:
+Category_singleton
+
+The category of CW complexes.
+
+A CW complex is a Closure-finite cell complex in the Weak topology.
+
+REFERENCES:
+
+Wikipedia article CW_complex
+
+Note
+
+The notion of “finite” is that the number of cells is finite.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.cw_complexesimportCWComplexessage:C=CWComplexes();CCategory of CW complexes
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.cw_complexesimportCWComplexes>>>C=CWComplexes();CCategory of CW complexes
+
+Compact_extra_super_categories()[source]¶
+
+Return extraneous super categories for
+CWComplexes().Compact()
+.
+
+A compact CW complex is finite, see Proposition A.1 in [Hat2002].
+
+Todo
+
+Fix the name of finite CW complexes.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.cw_complexesimportCWComplexessage:CWComplexes().Compact()# indirect doctestCategory of finite finite dimensional CW complexessage:CWComplexes().Compact()isCWComplexes().Finite()True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.cw_complexesimportCWComplexes>>>CWComplexes().Compact()# indirect doctestCategory of finite finite dimensional CW complexes>>>CWComplexes().Compact()isCWComplexes().Finite()True
+
+classConnected(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom
+
+The category of connected CW complexes.
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+dimension()[source]¶
+
+Return the dimension of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.cw_complexesimportCWComplexessage:X=CWComplexes().example()sage:X.an_element().dimension()2
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.cw_complexesimportCWComplexes>>>X=CWComplexes().example()>>>X.an_element().dimension()2
+
+classFinite(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom
+
+Category of finite CW complexes.
+
+A finite CW complex is a CW complex with a finite number of cells.
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+dimension()[source]¶
+
+Return the dimension of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.cw_complexesimportCWComplexessage:X=CWComplexes().example()sage:X.dimension()2
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.cw_complexesimportCWComplexes>>>X=CWComplexes().example()>>>X.dimension()2
+
+extra_super_categories()[source]¶
+
+Return the extra super categories of
+self
+.
+
+A finite CW complex is a compact finite-dimensional CW complex.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.cw_complexesimportCWComplexessage:C=CWComplexes().Finite()sage:C.extra_super_categories()[Category of finite dimensional CW complexes, Category of compact topological spaces]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.cw_complexesimportCWComplexes>>>C=CWComplexes().Finite()>>>C.extra_super_categories()[Category of finite dimensional CW complexes, Category of compact topological spaces]
+
+classFiniteDimensional(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom
+
+Category of finite dimensional CW complexes.
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+cells()[source]¶
+
+Return the cells of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.cw_complexesimportCWComplexessage:X=CWComplexes().example()sage:C=X.cells()sage:sorted((d,C[d])fordinC.keys())[(0, (0-cell v,)), (1, (0-cell e1, 0-cell e2)), (2, (2-cell f,))]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.cw_complexesimportCWComplexes>>>X=CWComplexes().example()>>>C=X.cells()>>>sorted((d,C[d])fordinC.keys())[(0, (0-cell v,)), (1, (0-cell e1, 0-cell e2)), (2, (2-cell f,))]
+
+dimension()[source]¶
+
+Return the dimension of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.cw_complexesimportCWComplexessage:X=CWComplexes().example()sage:X.dimension()2
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.cw_complexesimportCWComplexes>>>X=CWComplexes().example()>>>X.dimension()2
+
+classSubcategoryMethods[source]¶
+
+Bases:
+object
+
+Connected()[source]¶
+
+Return the full subcategory of the connected objects of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.cw_complexesimportCWComplexessage:CWComplexes().Connected()Category of connected CW complexes
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.cw_complexesimportCWComplexes>>>CWComplexes().Connected()Category of connected CW complexes
+
+FiniteDimensional()[source]¶
+
+Return the full subcategory of the finite dimensional
+objects of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.cw_complexesimportCWComplexessage:C=CWComplexes().FiniteDimensional();CCategory of finite dimensional CW complexes
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.cw_complexesimportCWComplexes>>>C=CWComplexes().FiniteDimensional();CCategory of finite dimensional CW complexes
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.cw_complexesimportCWComplexessage:CWComplexes().super_categories()[Category of topological spaces]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.cw_complexesimportCWComplexes>>>CWComplexes().super_categories()[Category of topological spaces]

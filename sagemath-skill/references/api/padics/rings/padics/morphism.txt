@@ -1,0 +1,87 @@
+Frobenius endomorphisms on \(p\)-adic fields¶
+
+classsage.rings.padics.morphism.FrobeniusEndomorphism_padics[source]¶
+
+Bases:
+RingHomomorphism
+
+A class implementing Frobenius endomorphisms on \(p\)-adic fields.
+
+is_identity()[source]¶
+
+Return
+True
+if this morphism is the identity morphism.
+
+EXAMPLES:
+
+Sage
+
+sage:K.<a>=Qq(5^3)sage:Frob=K.frobenius_endomorphism()sage:Frob.is_identity()Falsesage:(Frob^3).is_identity()True
+
+Python
+
+>>>fromsage.allimport*>>>K=Qq(Integer(5)**Integer(3),names=('a',));(a,)=K._first_ngens(1)>>>Frob=K.frobenius_endomorphism()>>>Frob.is_identity()False>>>(Frob**Integer(3)).is_identity()True
+
+is_injective()[source]¶
+
+Return
+True
+since any power of the Frobenius endomorphism
+over an unramified \(p\)-adic field is always injective.
+
+EXAMPLES:
+
+Sage
+
+sage:K.<a>=Qq(5^3)sage:Frob=K.frobenius_endomorphism()sage:Frob.is_injective()True
+
+Python
+
+>>>fromsage.allimport*>>>K=Qq(Integer(5)**Integer(3),names=('a',));(a,)=K._first_ngens(1)>>>Frob=K.frobenius_endomorphism()>>>Frob.is_injective()True
+
+is_surjective()[source]¶
+
+Return
+True
+since any power of the Frobenius endomorphism
+over an unramified \(p\)-adic field is always surjective.
+
+EXAMPLES:
+
+Sage
+
+sage:K.<a>=Qq(5^3)sage:Frob=K.frobenius_endomorphism()sage:Frob.is_surjective()True
+
+Python
+
+>>>fromsage.allimport*>>>K=Qq(Integer(5)**Integer(3),names=('a',));(a,)=K._first_ngens(1)>>>Frob=K.frobenius_endomorphism()>>>Frob.is_surjective()True
+
+order()[source]¶
+
+Return the order of this endomorphism.
+
+EXAMPLES:
+
+Sage
+
+sage:K.<a>=Qq(5^12)sage:Frob=K.frobenius_endomorphism()sage:Frob.order()12sage:(Frob^2).order()6sage:(Frob^9).order()4
+
+Python
+
+>>>fromsage.allimport*>>>K=Qq(Integer(5)**Integer(12),names=('a',));(a,)=K._first_ngens(1)>>>Frob=K.frobenius_endomorphism()>>>Frob.order()12>>>(Frob**Integer(2)).order()6>>>(Frob**Integer(9)).order()4
+
+power()[source]¶
+
+Return the smallest integer \(n\) such that this endomorphism
+is the \(n\)-th power of the absolute (arithmetic) Frobenius.
+
+EXAMPLES:
+
+Sage
+
+sage:K.<a>=Qq(5^12)sage:Frob=K.frobenius_endomorphism()sage:Frob.power()1sage:(Frob^9).power()9sage:(Frob^13).power()1
+
+Python
+
+>>>fromsage.allimport*>>>K=Qq(Integer(5)**Integer(12),names=('a',));(a,)=K._first_ngens(1)>>>Frob=K.frobenius_endomorphism()>>>Frob.power()1>>>(Frob**Integer(9)).power()9>>>(Frob**Integer(13)).power()1

@@ -1,0 +1,101 @@
+Lambda Bracket Algebras With Basis¶
+
+AUTHORS:
+
+Reimundo Heluani (2020-08-21): Initial implementation.
+
+classsage.categories.lambda_bracket_algebras_with_basis.LambdaBracketAlgebrasWithBasis(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_over_base_ring
+
+The category of Lambda bracket algebras with basis.
+
+EXAMPLES:
+
+Sage
+
+sage:LieConformalAlgebras(QQbar).WithBasis()# needs sage.rings.number_fieldCategory of Lie conformal algebras with basis over Algebraic Field
+
+Python
+
+>>>fromsage.allimport*>>>LieConformalAlgebras(QQbar).WithBasis()# needs sage.rings.number_fieldCategory of Lie conformal algebras with basis over Algebraic Field
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+index()[source]¶
+
+The index of this basis element.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.combinat sage.modulessage:V=lie_conformal_algebras.NeveuSchwarz(QQ)sage:V.inject_variables()Defining L, G, Csage:G.T(3).index()('G', 3)sage:v=V.an_element();vL + G + Csage:v.index()Traceback (most recent call last):...ValueError: index can only be computed for monomials, got L + G + C
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.combinat sage.modules>>>V=lie_conformal_algebras.NeveuSchwarz(QQ)>>>V.inject_variables()Defining L, G, C>>>G.T(Integer(3)).index()('G', 3)>>>v=V.an_element();vL + G + C>>>v.index()Traceback (most recent call last):...ValueError: index can only be computed for monomials, got L + G + C
+
+classFinitelyGeneratedAsLambdaBracketAlgebra(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_over_base_ring
+
+The category of finitely generated lambda bracket algebras with
+basis.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.rings.number_fieldsage:C=LieConformalAlgebras(QQbar)sage:C1=C.WithBasis().FinitelyGenerated();C1Category of finitely generated Lie conformal algebras with basis over Algebraic Fieldsage:C2=C.FinitelyGenerated().WithBasis();C2Category of finitely generated Lie conformal algebras with basis over Algebraic Fieldsage:C1isC2True
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.number_field>>>C=LieConformalAlgebras(QQbar)>>>C1=C.WithBasis().FinitelyGenerated();C1Category of finitely generated Lie conformal algebras with basis over Algebraic Field>>>C2=C.FinitelyGenerated().WithBasis();C2Category of finitely generated Lie conformal algebras with basis over Algebraic Field>>>C1isC2True
+
+classGraded(base_category)[source]¶
+
+Bases:
+GradedModulesCategory
+
+The category of H-graded finitely generated lambda bracket
+algebras with basis.
+
+EXAMPLES:
+
+Sage
+
+sage:C=LieConformalAlgebras(QQbar)# needs sage.rings.number_fieldsage:C.WithBasis().FinitelyGenerated().Graded()# needs sage.rings.number_fieldCategory of H-graded finitely generated Lie conformal algebras with basis over Algebraic Field
+
+Python
+
+>>>fromsage.allimport*>>>C=LieConformalAlgebras(QQbar)# needs sage.rings.number_field>>>C.WithBasis().FinitelyGenerated().Graded()# needs sage.rings.number_fieldCategory of H-graded finitely generated Lie conformal algebras with basis over Algebraic Field
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+degree_on_basis(m)[source]¶
+
+Return the degree of the basis element indexed by
+m
+
+in
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:V=lie_conformal_algebras.Virasoro(QQ)# needs sage.combinat sage.modulessage:V.degree_on_basis(('L',2))# needs sage.combinat sage.modules4
+
+Python
+
+>>>fromsage.allimport*>>>V=lie_conformal_algebras.Virasoro(QQ)# needs sage.combinat sage.modules>>>V.degree_on_basis(('L',Integer(2)))# needs sage.combinat sage.modules4

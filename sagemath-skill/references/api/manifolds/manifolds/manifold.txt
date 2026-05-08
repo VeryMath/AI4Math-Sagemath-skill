@@ -1,0 +1,3244 @@
+Topological Manifolds¶
+
+Given a topological field \(K\) (in most applications, \(K = \RR\) or
+\(K = \CC\)) and a nonnegative integer \(n\), a topological manifold of
+dimension\(n\)over K is a topological space \(M\) such that
+
+\(M\) is a Hausdorff space,
+
+\(M\) is second countable,
+
+every point in \(M\) has a neighborhood homeomorphic to \(K^n\).
+
+Topological manifolds are implemented via the class
+
+TopologicalManifold
+. Open subsets of topological manifolds
+are also implemented via
+TopologicalManifold
+, since they are
+topological manifolds by themselves.
+
+In the current setting, topological manifolds are mostly described by
+means of charts (see
+Chart
+).
+
+TopologicalManifold
+serves as a base class for more specific
+manifold classes.
+
+The user interface is provided by the generic function
+
+Manifold()
+, with
+with the argument
+structure
+set to
+'topological'
+.
+
+Example 1: the 2-sphere as a topological manifold of dimension
+2 over \(\RR\)
+
+One starts by declaring \(S^2\) as a 2-dimensional topological manifold:
+
+Sage
+
+sage:M=Manifold(2,'S^2',structure='topological')sage:M2-dimensional topological manifold S^2
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'S^2',structure='topological')>>>M2-dimensional topological manifold S^2
+
+Since the base topological field has not been specified in the argument list
+of
+Manifold
+, \(\RR\) is assumed:
+
+Sage
+
+sage:M.base_field()Real Field with 53 bits of precisionsage:dim(M)2
+
+Python
+
+>>>fromsage.allimport*>>>M.base_field()Real Field with 53 bits of precision>>>dim(M)2
+
+Let us consider the complement of a point, the “North pole” say; this is an
+open subset of \(S^2\), which we call \(U\):
+
+Sage
+
+sage:U=M.open_subset('U');UOpen subset U of the 2-dimensional topological manifold S^2
+
+Python
+
+>>>fromsage.allimport*>>>U=M.open_subset('U');UOpen subset U of the 2-dimensional topological manifold S^2
+
+A standard chart on \(U\) is provided by the stereographic projection from the
+North pole to the equatorial plane:
+
+Sage
+
+sage:stereoN.<x,y>=U.chart();stereoNChart (U, (x, y))
+
+Python
+
+>>>fromsage.allimport*>>>stereoN=U.chart(names=('x','y',));(x,y,)=stereoN._first_ngens(2);stereoNChart (U, (x, y))
+
+Thanks to the operator
+<x,y>
+on the left-hand side, the coordinates
+declared in a chart (here \(x\) and \(y\)), are accessible by their names;
+they are Sage’s symbolic variables:
+
+Sage
+
+sage:yysage:type(y)<class 'sage.symbolic.expression.Expression'>
+
+Python
+
+>>>fromsage.allimport*>>>yy>>>type(y)<class 'sage.symbolic.expression.Expression'>
+
+The South pole is the point of coordinates \((x, y) = (0, 0)\) in the above
+chart:
+
+Sage
+
+sage:S=U.point((0,0),chart=stereoN,name='S');SPoint S on the 2-dimensional topological manifold S^2
+
+Python
+
+>>>fromsage.allimport*>>>S=U.point((Integer(0),Integer(0)),chart=stereoN,name='S');SPoint S on the 2-dimensional topological manifold S^2
+
+Let us call \(V\) the open subset that is the complement of the South pole and
+let us introduce on it the chart induced by the stereographic projection from
+the South pole to the equatorial plane:
+
+Sage
+
+sage:V=M.open_subset('V');VOpen subset V of the 2-dimensional topological manifold S^2sage:stereoS.<u,v>=V.chart();stereoSChart (V, (u, v))
+
+Python
+
+>>>fromsage.allimport*>>>V=M.open_subset('V');VOpen subset V of the 2-dimensional topological manifold S^2>>>stereoS=V.chart(names=('u','v',));(u,v,)=stereoS._first_ngens(2);stereoSChart (V, (u, v))
+
+The North pole is the point of coordinates \((u, v) = (0, 0)\) in this chart:
+
+Sage
+
+sage:N=V.point((0,0),chart=stereoS,name='N');NPoint N on the 2-dimensional topological manifold S^2
+
+Python
+
+>>>fromsage.allimport*>>>N=V.point((Integer(0),Integer(0)),chart=stereoS,name='N');NPoint N on the 2-dimensional topological manifold S^2
+
+To fully construct the manifold, we declare that it is the union of \(U\)
+and \(V\):
+
+Sage
+
+sage:M.declare_union(U,V)
+
+Python
+
+>>>fromsage.allimport*>>>M.declare_union(U,V)
+
+and we provide the transition map between the charts
+stereoN
+=
+\((U, (x, y))\) and
+stereoS
+= \((V, (u, v))\), denoting by \(W\) the
+intersection of \(U\) and \(V\) (\(W\) is the subset of \(U\) defined by
+\(x^2 + y^2 \neq 0\), as well as the subset of \(V\) defined by
+\(u^2 + v^2 \neq 0\)):
+
+Sage
+
+sage:stereoN_to_S=stereoN.transition_map(stereoS,[x/(x^2+y^2),y/(x^2+y^2)],....:intersection_name='W',restrictions1=x^2+y^2!=0,....:restrictions2=u^2+v^2!=0)sage:stereoN_to_SChange of coordinates from Chart (W, (x, y)) to Chart (W, (u, v))sage:stereoN_to_S.display()u = x/(x^2 + y^2)v = y/(x^2 + y^2)
+
+Python
+
+>>>fromsage.allimport*>>>stereoN_to_S=stereoN.transition_map(stereoS,[x/(x**Integer(2)+y**Integer(2)),y/(x**Integer(2)+y**Integer(2))],...intersection_name='W',restrictions1=x**Integer(2)+y**Integer(2)!=Integer(0),...restrictions2=u**Integer(2)+v**Integer(2)!=Integer(0))>>>stereoN_to_SChange of coordinates from Chart (W, (x, y)) to Chart (W, (u, v))>>>stereoN_to_S.display()u = x/(x^2 + y^2)v = y/(x^2 + y^2)
+
+We give the name
+W
+to the Python variable representing \(W = U \cap V\):
+
+Sage
+
+sage:W=U.intersection(V)
+
+Python
+
+>>>fromsage.allimport*>>>W=U.intersection(V)
+
+The inverse of the transition map is computed by the method
+
+sage.manifolds.chart.CoordChange.inverse()
+:
+
+Sage
+
+sage:stereoN_to_S.inverse()Change of coordinates from Chart (W, (u, v)) to Chart (W, (x, y))sage:stereoN_to_S.inverse().display()x = u/(u^2 + v^2)y = v/(u^2 + v^2)
+
+Python
+
+>>>fromsage.allimport*>>>stereoN_to_S.inverse()Change of coordinates from Chart (W, (u, v)) to Chart (W, (x, y))>>>stereoN_to_S.inverse().display()x = u/(u^2 + v^2)y = v/(u^2 + v^2)
+
+At this stage, we have four open subsets on \(S^2\):
+
+Sage
+
+sage:M.subset_family()Set {S^2, U, V, W} of open subsets of the 2-dimensional topological manifold S^2
+
+Python
+
+>>>fromsage.allimport*>>>M.subset_family()Set {S^2, U, V, W} of open subsets of the 2-dimensional topological manifold S^2
+
+\(W\) is the open subset that is the complement of the two poles:
+
+Sage
+
+sage:NinWorSinWFalse
+
+Python
+
+>>>fromsage.allimport*>>>NinWorSinWFalse
+
+The North pole lies in \(V\) and the South pole in \(U\):
+
+Sage
+
+sage:NinV,NinU(True, False)sage:SinU,SinV(True, False)
+
+Python
+
+>>>fromsage.allimport*>>>NinV,NinU(True, False)>>>SinU,SinV(True, False)
+
+The manifold’s (user) atlas contains four charts, two of them
+being restrictions of charts to a smaller domain:
+
+Sage
+
+sage:M.atlas()[Chart (U, (x, y)), Chart (V, (u, v)), Chart (W, (x, y)), Chart (W, (u, v))]
+
+Python
+
+>>>fromsage.allimport*>>>M.atlas()[Chart (U, (x, y)), Chart (V, (u, v)), Chart (W, (x, y)), Chart (W, (u, v))]
+
+Let us consider the point of coordinates \((1, 2)\) in the chart
+stereoN
+:
+
+Sage
+
+sage:p=M.point((1,2),chart=stereoN,name='p');pPoint p on the 2-dimensional topological manifold S^2sage:p.parent()2-dimensional topological manifold S^2sage:pinWTrue
+
+Python
+
+>>>fromsage.allimport*>>>p=M.point((Integer(1),Integer(2)),chart=stereoN,name='p');pPoint p on the 2-dimensional topological manifold S^2>>>p.parent()2-dimensional topological manifold S^2>>>pinWTrue
+
+The coordinates of \(p\) in the chart
+stereoS
+are computed by letting
+the chart act on the point:
+
+Sage
+
+sage:stereoS(p)(1/5, 2/5)
+
+Python
+
+>>>fromsage.allimport*>>>stereoS(p)(1/5, 2/5)
+
+Given the definition of \(p\), we have of course:
+
+Sage
+
+sage:stereoN(p)(1, 2)
+
+Python
+
+>>>fromsage.allimport*>>>stereoN(p)(1, 2)
+
+Similarly:
+
+Sage
+
+sage:stereoS(N)(0, 0)sage:stereoN(S)(0, 0)
+
+Python
+
+>>>fromsage.allimport*>>>stereoS(N)(0, 0)>>>stereoN(S)(0, 0)
+
+A continuous map \(S^2 \to \RR\) (scalar field):
+
+Sage
+
+sage:f=M.scalar_field({stereoN:atan(x^2+y^2),stereoS:pi/2-atan(u^2+v^2)},....:name='f')sage:fScalar field f on the 2-dimensional topological manifold S^2sage:f.display()f: S^2 → ℝon U: (x, y) ↦ arctan(x^2 + y^2)on V: (u, v) ↦ 1/2*pi - arctan(u^2 + v^2)sage:f(p)arctan(5)sage:f(N)1/2*pisage:f(S)0sage:f.parent()Algebra of scalar fields on the 2-dimensional topological manifold S^2sage:f.parent().category()Join of Category of commutative algebras over Symbolic Ring and Category of homsets of topological spaces
+
+Python
+
+>>>fromsage.allimport*>>>f=M.scalar_field({stereoN:atan(x**Integer(2)+y**Integer(2)),stereoS:pi/Integer(2)-atan(u**Integer(2)+v**Integer(2))},...name='f')>>>fScalar field f on the 2-dimensional topological manifold S^2>>>f.display()f: S^2 → ℝon U: (x, y) ↦ arctan(x^2 + y^2)on V: (u, v) ↦ 1/2*pi - arctan(u^2 + v^2)>>>f(p)arctan(5)>>>f(N)1/2*pi>>>f(S)0>>>f.parent()Algebra of scalar fields on the 2-dimensional topological manifold S^2>>>f.parent().category()Join of Category of commutative algebras over Symbolic Ring and Category of homsets of topological spaces
+
+Example 2: the Riemann sphere as a topological manifold of
+dimension 1 over \(\CC\)
+
+We declare the Riemann sphere \(\CC^*\) as a 1-dimensional topological manifold
+over \(\CC\):
+
+Sage
+
+sage:M=Manifold(1,'ℂ*',structure='topological',field='complex');MComplex 1-dimensional topological manifold ℂ*
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(1),'ℂ*',structure='topological',field='complex');MComplex 1-dimensional topological manifold ℂ*
+
+We introduce a first open subset, which is actually
+\(\CC = \CC^*\setminus\{\infty\}\) if we interpret \(\CC^*\) as the
+Alexandroff one-point compactification of \(\CC\):
+
+Sage
+
+sage:U=M.open_subset('U')
+
+Python
+
+>>>fromsage.allimport*>>>U=M.open_subset('U')
+
+A natural chart on \(U\) is then nothing but the identity map of \(\CC\), hence
+we denote the associated coordinate by \(z\):
+
+Sage
+
+sage:Z.<z>=U.chart()
+
+Python
+
+>>>fromsage.allimport*>>>Z=U.chart(names=('z',));(z,)=Z._first_ngens(1)
+
+The origin of the complex plane is the point of coordinate \(z = 0\):
+
+Sage
+
+sage:O=U.point((0,),chart=Z,name='O');OPoint O on the Complex 1-dimensional topological manifold ℂ*
+
+Python
+
+>>>fromsage.allimport*>>>O=U.point((Integer(0),),chart=Z,name='O');OPoint O on the Complex 1-dimensional topological manifold ℂ*
+
+Another open subset of \(\CC^*\) is \(V = \CC^*\setminus\{O\}\):
+
+Sage
+
+sage:V=M.open_subset('V')
+
+Python
+
+>>>fromsage.allimport*>>>V=M.open_subset('V')
+
+We define a chart on \(V\) such that the point at infinity is the point of
+coordinate \(0\) in this chart:
+
+Sage
+
+sage:W.<w>=V.chart();WChart (V, (w,))sage:inf=M.point((0,),chart=W,name='inf',latex_name=r'\infty')sage:infPoint inf on the Complex 1-dimensional topological manifold ℂ*
+
+Python
+
+>>>fromsage.allimport*>>>W=V.chart(names=('w',));(w,)=W._first_ngens(1);WChart (V, (w,))>>>inf=M.point((Integer(0),),chart=W,name='inf',latex_name=r'\infty')>>>infPoint inf on the Complex 1-dimensional topological manifold ℂ*
+
+To fully construct the Riemann sphere, we declare that it is the union
+of \(U\) and \(V\):
+
+Sage
+
+sage:M.declare_union(U,V)
+
+Python
+
+>>>fromsage.allimport*>>>M.declare_union(U,V)
+
+and we provide the transition map between the two charts as \(w = 1 / z\)
+on \(A = U \cap V\):
+
+Sage
+
+sage:Z_to_W=Z.transition_map(W,1/z,intersection_name='A',....:restrictions1=z!=0,restrictions2=w!=0)sage:Z_to_WChange of coordinates from Chart (A, (z,)) to Chart (A, (w,))sage:Z_to_W.display()w = 1/zsage:Z_to_W.inverse()Change of coordinates from Chart (A, (w,)) to Chart (A, (z,))sage:Z_to_W.inverse().display()z = 1/w
+
+Python
+
+>>>fromsage.allimport*>>>Z_to_W=Z.transition_map(W,Integer(1)/z,intersection_name='A',...restrictions1=z!=Integer(0),restrictions2=w!=Integer(0))>>>Z_to_WChange of coordinates from Chart (A, (z,)) to Chart (A, (w,))>>>Z_to_W.display()w = 1/z>>>Z_to_W.inverse()Change of coordinates from Chart (A, (w,)) to Chart (A, (z,))>>>Z_to_W.inverse().display()z = 1/w
+
+Let consider the complex number \(i\) as a point of the Riemann sphere:
+
+Sage
+
+sage:i=M((I,),chart=Z,name='i');iPoint i on the Complex 1-dimensional topological manifold ℂ*
+
+Python
+
+>>>fromsage.allimport*>>>i=M((I,),chart=Z,name='i');iPoint i on the Complex 1-dimensional topological manifold ℂ*
+
+Its coordinates w.r.t. the charts
+Z
+and
+W
+are:
+
+Sage
+
+sage:Z(i)(I,)sage:W(i)(-I,)
+
+Python
+
+>>>fromsage.allimport*>>>Z(i)(I,)>>>W(i)(-I,)
+
+and we have:
+
+Sage
+
+sage:iinUTruesage:iinVTrue
+
+Python
+
+>>>fromsage.allimport*>>>iinUTrue>>>iinVTrue
+
+The following subsets and charts have been defined:
+
+Sage
+
+sage:M.subset_family()Set {A, U, V, ℂ*} of open subsets of the Complex 1-dimensional topological manifold ℂ*sage:M.atlas()[Chart (U, (z,)), Chart (V, (w,)), Chart (A, (z,)), Chart (A, (w,))]
+
+Python
+
+>>>fromsage.allimport*>>>M.subset_family()Set {A, U, V, ℂ*} of open subsets of the Complex 1-dimensional topological manifold ℂ*>>>M.atlas()[Chart (U, (z,)), Chart (V, (w,)), Chart (A, (z,)), Chart (A, (w,))]
+
+A constant map \(\CC^* \rightarrow \CC\):
+
+Sage
+
+sage:f=M.constant_scalar_field(3+2*I,name='f');fScalar field f on the Complex 1-dimensional topological manifold ℂ*sage:f.display()f: ℂ* → ℂon U: z ↦ 2*I + 3on V: w ↦ 2*I + 3sage:f(O)2*I + 3sage:f(i)2*I + 3sage:f(inf)2*I + 3sage:f.parent()Algebra of scalar fields on the Complex 1-dimensional topological manifold ℂ*sage:f.parent().category()Join of Category of commutative algebras over Symbolic Ring and Category of homsets of topological spaces
+
+Python
+
+>>>fromsage.allimport*>>>f=M.constant_scalar_field(Integer(3)+Integer(2)*I,name='f');fScalar field f on the Complex 1-dimensional topological manifold ℂ*>>>f.display()f: ℂ* → ℂon U: z ↦ 2*I + 3on V: w ↦ 2*I + 3>>>f(O)2*I + 3>>>f(i)2*I + 3>>>f(inf)2*I + 3>>>f.parent()Algebra of scalar fields on the Complex 1-dimensional topological manifold ℂ*>>>f.parent().category()Join of Category of commutative algebras over Symbolic Ring and Category of homsets of topological spaces
+
+AUTHORS:
+
+Eric Gourgoulhon (2015): initial version
+
+Travis Scrimshaw (2015): structure described via
+
+TopologicalStructure
+or
+
+RealTopologicalStructure
+
+Michael Jung (2020): topological vector bundles and orientability
+
+REFERENCES:
+
+[Lee2011]
+
+[Lee2013]
+
+[KN1963]
+
+[Huy2005]
+
+sage.manifolds.manifold.Manifold(dim, name, latex_name=None, field='real', structure=None, start_index=0, **extra_kwds)[source]¶
+
+Construct a manifold of a given type over a topological field.
+
+Given a topological field \(K\) (in most applications, \(K = \RR\) or
+\(K = \CC\)) and a nonnegative integer \(n\), a topological manifold of
+dimension\(n\)over K is a topological space \(M\) such that
+
+\(M\) is a Hausdorff space,
+
+\(M\) is second countable, and
+
+every point in \(M\) has a neighborhood homeomorphic to \(K^n\).
+
+A real manifold is a manifold over \(\RR\). A differentiable (resp.
+smooth, resp. analytic) manifold is a manifold such that all
+transition maps are differentiable (resp. smooth, resp. analytic). A
+pseudo-Riemannian manifold is a real differentiable manifold equipped
+with a metric tensor \(g\) (i.e. a field of non-degenerate symmetric bilinear
+forms), with the two subcases of Riemannian manifold (\(g\)
+positive-definite) and Lorentzian manifold (\(g\) has signature \(n-2\) or
+\(2-n\)).
+
+INPUT:
+
+dim
+– positive integer; dimension of the manifold
+
+name
+– string; name (symbol) given to the manifold
+
+latex_name
+– (default:
+None
+) string; LaTeX symbol to
+denote the manifold; if none are provided, it is set to
+name
+
+field
+– (default:
+'real'
+) field \(K\) on which the
+manifold is defined; allowed values are
+
+'real'
+or an object of type
+RealField
+(e.g.
+RR
+) for a
+manifold over \(\RR\)
+
+'complex'
+or an object of type
+ComplexField
+(e.g.
+CC
+)
+for a manifold over \(\CC\)
+
+an object in the category of topological fields (see
+
+Fields
+and
+
+TopologicalSpaces
+)
+for other types of manifolds
+
+structure
+– (default:
+'smooth'
+) to specify the structure or
+type of manifold; allowed values are
+
+'topological'
+or
+'top'
+for a topological manifold
+
+'differentiable'
+or
+'diff'
+for a differentiable manifold
+
+'smooth'
+for a smooth manifold
+
+'analytic'
+for an analytic manifold
+
+'pseudo-Riemannian'
+for a real differentiable manifold equipped
+with a pseudo-Riemannian metric; the signature is specified via the
+keyword argument
+signature
+(see below)
+
+'Riemannian'
+for a real differentiable manifold equipped with a
+Riemannian (i.e. positive definite) metric
+
+'Lorentzian'
+for a real differentiable manifold equipped with a
+Lorentzian metric; the signature convention is specified by the
+keyword argument
+signature='positive'
+(default) or
+'negative'
+
+start_index
+– (default: 0) integer; lower value of the range of
+indices used for “indexed objects” on the manifold, e.g. coordinates
+in a chart
+
+extra_kwds
+– keywords meaningful only for some specific types
+of manifolds:
+
+diff_degree
+– (only for differentiable manifolds; default:
+
+infinity
+): the degree of differentiability
+
+ambient
+– (only to construct a submanifold): the ambient manifold
+
+metric_name
+– (only for pseudo-Riemannian manifolds; default:
+
+'g'
+) string; name (symbol) given to the metric
+
+metric_latex_name
+– (only for pseudo-Riemannian manifolds;
+default:
+None
+) string; LaTeX symbol to denote the metric; if none
+is provided, the symbol is set to
+metric_name
+
+signature
+– (only for pseudo-Riemannian manifolds; default:
+
+None
+) signature \(S\) of the metric as a single integer:
+\(S = n_+ - n_-\), where \(n_+\) (resp. \(n_-\)) is the number of positive
+terms (resp. negative terms) in any diagonal writing of the
+metric components; if
+signature
+is not provided, \(S\) is set to the
+manifold’s dimension (Riemannian signature); for Lorentzian manifolds
+the values
+signature='positive'
+(default) or
+
+signature='negative'
+are allowed to indicate the chosen signature
+convention.
+
+OUTPUT:
+
+a manifold of the specified type, as an instance of
+
+TopologicalManifold
+or one of its
+subclasses
+
+DifferentiableManifold
+
+or
+
+PseudoRiemannianManifold
+,
+or, if the keyword
+ambient
+is used, one of the subclasses
+
+TopologicalSubmanifold
+,
+
+DifferentiableSubmanifold
+,
+or
+
+PseudoRiemannianSubmanifold
+.
+
+EXAMPLES:
+
+A 3-dimensional real topological manifold:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='topological');M3-dimensional topological manifold M
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='topological');M3-dimensional topological manifold M
+
+Given the default value of the parameter
+field
+, the above is
+equivalent to:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='topological',field='real');M3-dimensional topological manifold M
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='topological',field='real');M3-dimensional topological manifold M
+
+A complex topological manifold:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='topological',field='complex');MComplex 3-dimensional topological manifold M
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='topological',field='complex');MComplex 3-dimensional topological manifold M
+
+A topological manifold over \(\QQ\):
+
+Sage
+
+sage:M=Manifold(3,'M',structure='topological',field=QQ);M3-dimensional topological manifold M over the Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='topological',field=QQ);M3-dimensional topological manifold M over the Rational Field
+
+A 3-dimensional real differentiable manifold of class \(C^4\):
+
+Sage
+
+sage:M=Manifold(3,'M',field='real',structure='differentiable',....:diff_degree=4);M3-dimensional differentiable manifold M
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',field='real',structure='differentiable',...diff_degree=Integer(4));M3-dimensional differentiable manifold M
+
+Since the default value of the parameter
+field
+is
+'real'
+, the above
+is equivalent to:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='differentiable',diff_degree=4)sage:M3-dimensional differentiable manifold Msage:M.base_field_type()'real'
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='differentiable',diff_degree=Integer(4))>>>M3-dimensional differentiable manifold M>>>M.base_field_type()'real'
+
+A 3-dimensional real smooth manifold:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='differentiable',diff_degree=+oo)sage:M3-dimensional differentiable manifold M
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='differentiable',diff_degree=+oo)>>>M3-dimensional differentiable manifold M
+
+Instead of
+structure='differentiable',diff_degree=+oo
+, it suffices to
+use
+structure='smooth'
+to get the same result:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='smooth');M3-dimensional differentiable manifold Msage:M.diff_degree()+Infinity
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='smooth');M3-dimensional differentiable manifold M>>>M.diff_degree()+Infinity
+
+Actually, since
+'smooth'
+is the default value of the parameter
+
+structure
+, the creation of a real smooth manifold can be shortened to:
+
+Sage
+
+sage:M=Manifold(3,'M');M3-dimensional differentiable manifold Msage:M.diff_degree()+Infinity
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M');M3-dimensional differentiable manifold M>>>M.diff_degree()+Infinity
+
+Other parameters can change the default of the parameter
+structure
+:
+
+Sage
+
+sage:M=Manifold(3,'M',diff_degree=0);M3-dimensional topological manifold Msage:M=Manifold(3,'M',diff_degree=2);M3-dimensional differentiable manifold Msage:M=Manifold(3,'M',metric_name='g');M3-dimensional Riemannian manifold M
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',diff_degree=Integer(0));M3-dimensional topological manifold M>>>M=Manifold(Integer(3),'M',diff_degree=Integer(2));M3-dimensional differentiable manifold M>>>M=Manifold(Integer(3),'M',metric_name='g');M3-dimensional Riemannian manifold M
+
+For a complex smooth manifold, we have to set the parameter
+field
+:
+
+Sage
+
+sage:M=Manifold(3,'M',field='complex');M3-dimensional complex manifold Msage:M.diff_degree()+Infinity
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',field='complex');M3-dimensional complex manifold M>>>M.diff_degree()+Infinity
+
+Submanifolds are constructed by means of the keyword
+ambient
+:
+
+Sage
+
+sage:N=Manifold(2,'N',field='complex',ambient=M);N2-dimensional differentiable submanifold N immersed in the 3-dimensional complex manifold M
+
+Python
+
+>>>fromsage.allimport*>>>N=Manifold(Integer(2),'N',field='complex',ambient=M);N2-dimensional differentiable submanifold N immersed in the 3-dimensional complex manifold M
+
+The immersion \(N\to M\) has to be specified in a second stage, via the
+method
+
+set_immersion()
+
+or
+
+set_embedding()
+.
+
+For more detailed examples, see the documentation of
+
+TopologicalManifold
+,
+
+DifferentiableManifold
+
+and
+
+PseudoRiemannianManifold
+,
+or the documentation of
+
+TopologicalSubmanifold
+,
+
+DifferentiableSubmanifold
+
+and
+
+PseudoRiemannianSubmanifold
+
+for submanifolds.
+
+Uniqueness of manifold objects
+
+Suppose we construct a manifold named \(M\):
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:X.<x,y>=M.chart()
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>X=M.chart(names=('x','y',));(x,y,)=X._first_ngens(2)
+
+At some point, we change our mind and would like to restart with a new
+manifold, using the same name \(M\) and keeping the previous manifold for
+reference:
+
+Sage
+
+sage:M_old=M# for referencesage:M=Manifold(2,'M',structure='topological')
+
+Python
+
+>>>fromsage.allimport*>>>M_old=M# for reference>>>M=Manifold(Integer(2),'M',structure='topological')
+
+This results in a brand new object:
+
+Sage
+
+sage:M.atlas()[]
+
+Python
+
+>>>fromsage.allimport*>>>M.atlas()[]
+
+The object
+M_old
+is intact:
+
+Sage
+
+sage:M_old.atlas()[Chart (M, (x, y))]
+
+Python
+
+>>>fromsage.allimport*>>>M_old.atlas()[Chart (M, (x, y))]
+
+Both objects have the same display:
+
+Sage
+
+sage:M2-dimensional topological manifold Msage:M_old2-dimensional topological manifold M
+
+Python
+
+>>>fromsage.allimport*>>>M2-dimensional topological manifold M>>>M_old2-dimensional topological manifold M
+
+but they are different:
+
+Sage
+
+sage:M!=M_oldTrue
+
+Python
+
+>>>fromsage.allimport*>>>M!=M_oldTrue
+
+Let us introduce a chart on
+M
+, using the same coordinate symbols
+as for
+M_old
+:
+
+Sage
+
+sage:X.<x,y>=M.chart()
+
+Python
+
+>>>fromsage.allimport*>>>X=M.chart(names=('x','y',));(x,y,)=X._first_ngens(2)
+
+The charts are displayed in the same way:
+
+Sage
+
+sage:M.atlas()[Chart (M, (x, y))]sage:M_old.atlas()[Chart (M, (x, y))]
+
+Python
+
+>>>fromsage.allimport*>>>M.atlas()[Chart (M, (x, y))]>>>M_old.atlas()[Chart (M, (x, y))]
+
+but they are actually different:
+
+Sage
+
+sage:M.atlas()[0]!=M_old.atlas()[0]True
+
+Python
+
+>>>fromsage.allimport*>>>M.atlas()[Integer(0)]!=M_old.atlas()[Integer(0)]True
+
+Moreover, the two manifolds
+M
+and
+M_old
+are still considered
+distinct:
+
+Sage
+
+sage:M!=M_oldTrue
+
+Python
+
+>>>fromsage.allimport*>>>M!=M_oldTrue
+
+This reflects the fact that the equality of manifold objects holds only
+for identical objects, i.e. one has
+M1==M2
+if, and only if,
+
+M1isM2
+. Actually, the manifold classes inherit from
+
+WithEqualityById
+:
+
+Sage
+
+sage:isinstance(M,sage.misc.fast_methods.WithEqualityById)True
+
+Python
+
+>>>fromsage.allimport*>>>isinstance(M,sage.misc.fast_methods.WithEqualityById)True
+
+classsage.manifolds.manifold.TopologicalManifold(n, name, field, structure, base_manifold=None, latex_name=None, start_index=0, category=None, unique_tag=None)[source]¶
+
+Bases:
+ManifoldSubset
+
+Topological manifold over a topological field \(K\).
+
+Given a topological field \(K\) (in most applications, \(K = \RR\) or
+\(K = \CC\)) and a nonnegative integer \(n\), a topological manifold of
+dimension\(n\)over K is a topological space \(M\) such that
+
+\(M\) is a Hausdorff space,
+
+\(M\) is second countable, and
+
+every point in \(M\) has a neighborhood homeomorphic to \(K^n\).
+
+This is a Sage parent class, the corresponding element
+class being
+ManifoldPoint
+.
+
+INPUT:
+
+n
+– positive integer; dimension of the manifold
+
+name
+– string; name (symbol) given to the manifold
+
+field
+– field \(K\) on which the manifold is
+defined; allowed values are
+
+'real'
+or an object of type
+RealField
+(e.g.,
+RR
+) for
+a manifold over \(\RR\)
+
+'complex'
+or an object of type
+ComplexField
+(e.g.,
+CC
+)
+for a manifold over \(\CC\)
+
+an object in the category of topological fields (see
+
+Fields
+and
+
+TopologicalSpaces
+)
+for other types of manifolds
+
+structure
+– manifold structure (see
+
+TopologicalStructure
+or
+
+RealTopologicalStructure
+)
+
+base_manifold
+– (default:
+None
+) if not
+None
+, must be a
+topological manifold; the created object is then an open subset of
+
+base_manifold
+
+latex_name
+– (default:
+None
+) string; LaTeX symbol to
+denote the manifold; if none are provided, it is set to
+name
+
+start_index
+– (default: 0) integer; lower value of the range of
+indices used for “indexed objects” on the manifold, e.g., coordinates
+in a chart
+
+category
+– (default:
+None
+) to specify the category; if
+
+None
+,
+Manifolds(field)
+is assumed (see the category
+
+Manifolds
+)
+
+unique_tag
+– (default:
+None
+) tag used to force the construction
+of a new object when all the other arguments have been used previously
+(without
+unique_tag
+, the
+
+UniqueRepresentation
+
+behavior inherited from
+
+ManifoldSubset
+
+would return the previously constructed object corresponding to these
+arguments)
+
+EXAMPLES:
+
+A 4-dimensional topological manifold (over \(\RR\)):
+
+Sage
+
+sage:M=Manifold(4,'M',latex_name=r'\mathcal{M}',structure='topological')sage:M4-dimensional topological manifold Msage:latex(M)\mathcal{M}sage:type(M)<class 'sage.manifolds.manifold.TopologicalManifold_with_category'>sage:M.base_field()Real Field with 53 bits of precisionsage:dim(M)4
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(4),'M',latex_name=r'\mathcal{M}',structure='topological')>>>M4-dimensional topological manifold M>>>latex(M)\mathcal{M}>>>type(M)<class 'sage.manifolds.manifold.TopologicalManifold_with_category'>>>>M.base_field()Real Field with 53 bits of precision>>>dim(M)4
+
+The input parameter
+start_index
+defines the range of indices
+on the manifold:
+
+Sage
+
+sage:M=Manifold(4,'M',structure='topological')sage:list(M.irange())[0, 1, 2, 3]sage:M=Manifold(4,'M',structure='topological',start_index=1)sage:list(M.irange())[1, 2, 3, 4]sage:list(Manifold(4,'M',structure='topological',start_index=-2).irange())[-2, -1, 0, 1]
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(4),'M',structure='topological')>>>list(M.irange())[0, 1, 2, 3]>>>M=Manifold(Integer(4),'M',structure='topological',start_index=Integer(1))>>>list(M.irange())[1, 2, 3, 4]>>>list(Manifold(Integer(4),'M',structure='topological',start_index=-Integer(2)).irange())[-2, -1, 0, 1]
+
+A complex manifold:
+
+Sage
+
+sage:N=Manifold(3,'N',structure='topological',field='complex');NComplex 3-dimensional topological manifold N
+
+Python
+
+>>>fromsage.allimport*>>>N=Manifold(Integer(3),'N',structure='topological',field='complex');NComplex 3-dimensional topological manifold N
+
+A manifold over \(\QQ\):
+
+Sage
+
+sage:N=Manifold(6,'N',structure='topological',field=QQ);N6-dimensional topological manifold N over the Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>N=Manifold(Integer(6),'N',structure='topological',field=QQ);N6-dimensional topological manifold N over the Rational Field
+
+A manifold over \(\QQ_5\), the field of 5-adic numbers:
+
+Sage
+
+sage:N=Manifold(2,'N',structure='topological',field=Qp(5));N# needs sage.rings.padics2-dimensional topological manifold N over the 5-adic Field with capped relative precision 20
+
+Python
+
+>>>fromsage.allimport*>>>N=Manifold(Integer(2),'N',structure='topological',field=Qp(Integer(5)));N# needs sage.rings.padics2-dimensional topological manifold N over the 5-adic Field with capped relative precision 20
+
+A manifold is a Sage parent object, in the category of topological
+manifolds over a given topological field (see
+
+Manifolds
+):
+
+Sage
+
+sage:isinstance(M,Parent)Truesage:M.category()Category of manifolds over Real Field with 53 bits of precisionsage:fromsage.categories.manifoldsimportManifoldssage:M.category()isManifolds(RR)Truesage:M.category()isManifolds(M.base_field())Truesage:MinManifolds(RR)Truesage:NinManifolds(Qp(5))# needs sage.rings.padicsTrue
+
+Python
+
+>>>fromsage.allimport*>>>isinstance(M,Parent)True>>>M.category()Category of manifolds over Real Field with 53 bits of precision>>>fromsage.categories.manifoldsimportManifolds>>>M.category()isManifolds(RR)True>>>M.category()isManifolds(M.base_field())True>>>MinManifolds(RR)True>>>NinManifolds(Qp(Integer(5)))# needs sage.rings.padicsTrue
+
+The corresponding Sage elements are points:
+
+Sage
+
+sage:X.<t,x,y,z>=M.chart()sage:p=M.an_element();pPoint on the 4-dimensional topological manifold Msage:p.parent()4-dimensional topological manifold Msage:M.is_parent_of(p)Truesage:pinMTrue
+
+Python
+
+>>>fromsage.allimport*>>>X=M.chart(names=('t','x','y','z',));(t,x,y,z,)=X._first_ngens(4)>>>p=M.an_element();pPoint on the 4-dimensional topological manifold M>>>p.parent()4-dimensional topological manifold M>>>M.is_parent_of(p)True>>>pinMTrue
+
+The manifold’s points are instances of class
+
+ManifoldPoint
+:
+
+Sage
+
+sage:isinstance(p,sage.manifolds.point.ManifoldPoint)True
+
+Python
+
+>>>fromsage.allimport*>>>isinstance(p,sage.manifolds.point.ManifoldPoint)True
+
+Since an open subset of a topological manifold \(M\) is itself a
+topological manifold, open subsets of \(M\) are instances of the class
+
+TopologicalManifold
+:
+
+Sage
+
+sage:U=M.open_subset('U');UOpen subset U of the 4-dimensional topological manifold Msage:isinstance(U,sage.manifolds.manifold.TopologicalManifold)Truesage:U.base_field()==M.base_field()Truesage:dim(U)==dim(M)Truesage:U.category()Join of Category of subobjects of sets and Category of manifolds over Real Field with 53 bits of precision
+
+Python
+
+>>>fromsage.allimport*>>>U=M.open_subset('U');UOpen subset U of the 4-dimensional topological manifold M>>>isinstance(U,sage.manifolds.manifold.TopologicalManifold)True>>>U.base_field()==M.base_field()True>>>dim(U)==dim(M)True>>>U.category()Join of Category of subobjects of sets and Category of manifolds over Real Field with 53 bits of precision
+
+The manifold passes all the tests of the test suite relative to its
+category:
+
+Sage
+
+sage:TestSuite(M).run()
+
+Python
+
+>>>fromsage.allimport*>>>TestSuite(M).run()
+
+See also
+
+sage.manifolds.manifold
+
+atlas()[source]¶
+
+Return the list of charts that have been defined on the manifold.
+
+EXAMPLES:
+
+Let us consider \(\RR^2\) as a 2-dimensional manifold:
+
+Sage
+
+sage:M=Manifold(2,'R^2',structure='topological')
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'R^2',structure='topological')
+
+Immediately after the manifold creation, the atlas is empty, since no
+chart has been defined yet:
+
+Sage
+
+sage:M.atlas()[]
+
+Python
+
+>>>fromsage.allimport*>>>M.atlas()[]
+
+Let us introduce the chart of Cartesian coordinates:
+
+Sage
+
+sage:c_cart.<x,y>=M.chart()sage:M.atlas()[Chart (R^2, (x, y))]
+
+Python
+
+>>>fromsage.allimport*>>>c_cart=M.chart(names=('x','y',));(x,y,)=c_cart._first_ngens(2)>>>M.atlas()[Chart (R^2, (x, y))]
+
+The complement of the half line \(\{y = 0, x \geq 0\}\):
+
+Sage
+
+sage:U=M.open_subset('U',coord_def={c_cart:(y!=0,x<0)})sage:U.atlas()[Chart (U, (x, y))]sage:M.atlas()[Chart (R^2, (x, y)), Chart (U, (x, y))]
+
+Python
+
+>>>fromsage.allimport*>>>U=M.open_subset('U',coord_def={c_cart:(y!=Integer(0),x<Integer(0))})>>>U.atlas()[Chart (U, (x, y))]>>>M.atlas()[Chart (R^2, (x, y)), Chart (U, (x, y))]
+
+Spherical (polar) coordinates on
+U
+:
+
+Sage
+
+sage:c_spher.<r,ph>=U.chart(r'r:(0,+oo) ph:(0,2*pi):\phi')sage:U.atlas()[Chart (U, (x, y)), Chart (U, (r, ph))]sage:M.atlas()[Chart (R^2, (x, y)), Chart (U, (x, y)), Chart (U, (r, ph))]
+
+Python
+
+>>>fromsage.allimport*>>>c_spher=U.chart(r'r:(0,+oo) ph:(0,2*pi):\phi',names=('r','ph',));(r,ph,)=c_spher._first_ngens(2)>>>U.atlas()[Chart (U, (x, y)), Chart (U, (r, ph))]>>>M.atlas()[Chart (R^2, (x, y)), Chart (U, (x, y)), Chart (U, (r, ph))]
+
+See also
+
+top_charts()
+
+base_field()[source]¶
+
+Return the field on which the manifold is defined.
+
+OUTPUT: a topological field
+
+EXAMPLES:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='topological')sage:M.base_field()Real Field with 53 bits of precisionsage:M=Manifold(3,'M',structure='topological',field='complex')sage:M.base_field()Complex Field with 53 bits of precisionsage:M=Manifold(3,'M',structure='topological',field=QQ)sage:M.base_field()Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='topological')>>>M.base_field()Real Field with 53 bits of precision>>>M=Manifold(Integer(3),'M',structure='topological',field='complex')>>>M.base_field()Complex Field with 53 bits of precision>>>M=Manifold(Integer(3),'M',structure='topological',field=QQ)>>>M.base_field()Rational Field
+
+base_field_type()[source]¶
+
+Return the type of topological field on which the manifold is defined.
+
+OUTPUT:
+
+A string describing the field, with three possible values:
+
+'real'
+for the real field \(\RR\)
+
+'complex'
+for the complex field \(\CC\)
+
+'neither_real_nor_complex'
+for a field different from \(\RR\) and \(\CC\)
+
+EXAMPLES:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='topological')sage:M.base_field_type()'real'sage:M=Manifold(3,'M',structure='topological',field='complex')sage:M.base_field_type()'complex'sage:M=Manifold(3,'M',structure='topological',field=QQ)sage:M.base_field_type()'neither_real_nor_complex'
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='topological')>>>M.base_field_type()'real'>>>M=Manifold(Integer(3),'M',structure='topological',field='complex')>>>M.base_field_type()'complex'>>>M=Manifold(Integer(3),'M',structure='topological',field=QQ)>>>M.base_field_type()'neither_real_nor_complex'
+
+chart(coordinates='', names=None, calc_method=None, coord_restrictions=None)[source]¶
+
+Define a chart, the domain of which is the manifold.
+
+A chart is a pair \((U, \varphi)\), where \(U\) is the current
+manifold and \(\varphi: U \rightarrow V \subset K^n\)
+is a homeomorphism from \(U\) to an open subset \(V\) of \(K^n\), \(K\)
+being the field on which the manifold is defined.
+
+The components \((x^1, \ldots, x^n)\) of \(\varphi\), defined by
+\(\varphi(p) = (x^1(p), \ldots, x^n(p)) \in K^n\) for any point
+\(p \in U\), are called the coordinates of the chart \((U, \varphi)\).
+
+See
+Chart
+for a complete
+documentation.
+
+INPUT:
+
+coordinates
+– (default:
+''
+(empty string)) string
+defining the coordinate symbols, ranges and possible periodicities,
+see below
+
+names
+– (default:
+None
+) unused argument, except if
+
+coordinates
+is not provided; it must then be a tuple containing
+the coordinate symbols (this is guaranteed if the shortcut operator
+
+<,>
+is used)
+
+calc_method
+– (default:
+None
+) string defining the calculus
+method to be used on this chart; must be one of
+
+'SR'
+: Sage’s default symbolic engine (Symbolic Ring)
+
+'sympy'
+: SymPy
+
+None
+: the current calculus method defined on the manifold is
+used (cf.
+set_calculus_method()
+)
+
+coord_restrictions
+– additional restrictions on the coordinates.
+See below.
+
+The coordinates declared in the string
+coordinates
+are
+separated by
+''
+(whitespace) and each coordinate has at most four
+fields, separated by a colon (
+':'
+):
+
+The coordinate symbol (a letter or a few letters).
+
+(optional, only for manifolds over \(\RR\)) The interval \(I\)
+defining the coordinate range: if not provided, the coordinate
+is assumed to span all \(\RR\); otherwise \(I\) must be provided
+in the form
+(a,b)
+(or equivalently
+]a,b[
+)
+The bounds
+a
+and
+b
+can be
++/-Infinity
+,
+Inf
+,
+
+infinity
+,
+inf
+or
+oo
+. For singular coordinates,
+non-open intervals such as
+[a,b]
+and
+
+(a,b]
+(or equivalently
+]a,b]
+) are allowed. Note that
+the interval declaration must not contain any space character.
+
+(optional) Indicator of the periodic character of the coordinate,
+either as
+period=T
+, where
+T
+is the period, or, for manifolds
+over \(\RR\) only, as the keyword
+periodic
+(the value of the
+period is then deduced from the interval \(I\) declared in field 2;
+see the example below)
+
+(optional) The LaTeX spelling of the coordinate; if not provided
+the coordinate symbol given in the first field will be used.
+
+The order of fields 2 to 4 does not matter and each of them can
+be omitted. If it contains any LaTeX expression, the string
+
+coordinates
+must be declared with the prefix ‘r’ (for “raw”) to
+allow for a proper treatment of the backslash character (see
+examples below). If no interval range, no period and no LaTeX spelling
+is to be set for any coordinate, the argument
+coordinates
+can be
+omitted when the shortcut operator
+<,>
+is used to declare the
+chart (see examples below).
+
+Additional restrictions on the coordinates can be set using the
+argument
+coord_restrictions
+.
+
+A restriction can be any symbolic equality or inequality involving
+the coordinates, such as
+x>y
+or
+x^2+y^2!=0
+. The items
+of the list (or set or frozenset)
+coord_restrictions
+are combined
+with the
+and
+operator; if some restrictions are to be combined with
+the
+or
+operator instead, they have to be passed as a tuple in some
+single item of the list (or set or frozenset)
+coord_restrictions
+.
+For example:
+
+coord_restrictions=[x > y, (x != 0, y != 0), z^2 < x]
+
+means
+(x>y)and((x!=0)or(y!=0))and(z^2<x)
+.
+If the list
+coord_restrictions
+contains only one item, this
+item can be passed as such, i.e. writing
+x>y
+instead
+of the single element list
+[x>y]
+. If the chart variables have
+not been declared as variables yet,
+coord_restrictions
+must
+be
+lambda
+-quoted.
+
+OUTPUT:
+
+the created chart, as an instance of
+
+Chart
+or one of its subclasses, like
+
+RealDiffChart
+for
+differentiable manifolds over \(\RR\).
+
+EXAMPLES:
+
+Chart on a 2-dimensional manifold:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:X=M.chart('x y');XChart (M, (x, y))sage:X[0]xsage:X[1]ysage:X[:](x, y)
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>X=M.chart('x y');XChart (M, (x, y))>>>X[Integer(0)]x>>>X[Integer(1)]y>>>X[:](x, y)
+
+The declared coordinates are not known at the global level:
+
+Sage
+
+sage:yTraceback (most recent call last):...NameError: name 'y' is not defined
+
+Python
+
+>>>fromsage.allimport*>>>yTraceback (most recent call last):...NameError: name 'y' is not defined
+
+They can be recovered by the operator
+[:]
+applied to the chart:
+
+Sage
+
+sage:x,y=X[:]sage:yysage:type(y)<class 'sage.symbolic.expression.Expression'>
+
+Python
+
+>>>fromsage.allimport*>>>x,y=X[:]>>>yy>>>type(y)<class 'sage.symbolic.expression.Expression'>
+
+But a shorter way to proceed is to use the operator
+<,>
+in the
+left-hand side of the chart declaration (there is then no need to
+pass the string ‘x y’ to chart()):
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:X.<x,y>=M.chart();XChart (M, (x, y))
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>X=M.chart(names=('x','y',));(x,y,)=X._first_ngens(2);XChart (M, (x, y))
+
+Indeed, the declared coordinates are then known at the global level:
+
+Sage
+
+sage:yysage:(x,y)==X[:]True
+
+Python
+
+>>>fromsage.allimport*>>>yy>>>(x,y)==X[:]True
+
+Actually the instruction
+X.<x,y>=M.chart()
+is
+equivalent to the combination of the two instructions
+
+X=M.chart('xy')
+and
+(x,y)=X[:]
+.
+
+As an example of coordinate ranges and LaTeX symbols passed via the
+string
+coordinates
+to
+chart()
+, let us introduce polar
+coordinates:
+
+Sage
+
+sage:U=M.open_subset('U',coord_def={X:x^2+y^2!=0})sage:P.<r,ph>=U.chart(r'r:(0,+oo) ph:(0,2*pi):periodic:\phi');PChart (U, (r, ph))sage:P.coord_range()r: (0, +oo); ph: [0, 2*pi] (periodic)sage:latex(P)\left(U,(r, {\phi})\right)
+
+Python
+
+>>>fromsage.allimport*>>>U=M.open_subset('U',coord_def={X:x**Integer(2)+y**Integer(2)!=Integer(0)})>>>P=U.chart(r'r:(0,+oo) ph:(0,2*pi):periodic:\phi',names=('r','ph',));(r,ph,)=P._first_ngens(2);PChart (U, (r, ph))>>>P.coord_range()r: (0, +oo); ph: [0, 2*pi] (periodic)>>>latex(P)\left(U,(r, {\phi})\right)
+
+Using
+coord_restrictions
+:
+
+Sage
+
+sage:D=Manifold(2,'D',structure='topological')sage:X.<x,y>=D.chart(coord_restrictions=lambdax,y:[x^2+y^2<1,x>0]);XChart (D, (x, y))sage:X.valid_coordinates(0,0)Falsesage:X.valid_coordinates(1/2,0)True
+
+Python
+
+>>>fromsage.allimport*>>>D=Manifold(Integer(2),'D',structure='topological')>>>X=D.chart(coord_restrictions=lambdax,y:[x**Integer(2)+y**Integer(2)<Integer(1),x>Integer(0)],names=('x','y',));(x,y,)=X._first_ngens(2);XChart (D, (x, y))>>>X.valid_coordinates(Integer(0),Integer(0))False>>>X.valid_coordinates(Integer(1)/Integer(2),Integer(0))True
+
+See the documentation of classes
+
+Chart
+and
+
+RealChart
+for more examples,
+especially regarding the coordinates ranges and restrictions.
+
+constant_scalar_field(value, name=None, latex_name=None)[source]¶
+
+Define a constant scalar field on the manifold.
+
+INPUT:
+
+value
+– constant value of the scalar field, either a numerical
+value or a symbolic expression not involving any chart coordinates
+
+name
+– (default:
+None
+) name given to the scalar field
+
+latex_name
+– (default:
+None
+) LaTeX symbol to denote the
+scalar field; if
+None
+, the LaTeX symbol is set to
+name
+
+OUTPUT:
+
+instance of
+ScalarField
+
+representing the scalar field whose constant value is
+value
+
+EXAMPLES:
+
+A constant scalar field on the 2-sphere:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')# the 2-dimensional sphere S^2sage:U=M.open_subset('U')# complement of the North polesage:c_xy.<x,y>=U.chart()# stereographic coordinates from the North polesage:V=M.open_subset('V')# complement of the South polesage:c_uv.<u,v>=V.chart()# stereographic coordinates from the South polesage:M.declare_union(U,V)# S^2 is the union of U and Vsage:xy_to_uv=c_xy.transition_map(c_uv,(x/(x^2+y^2),y/(x^2+y^2)),....:intersection_name='W',....:restrictions1=x^2+y^2!=0,....:restrictions2=u^2+v^2!=0)sage:uv_to_xy=xy_to_uv.inverse()sage:f=M.constant_scalar_field(-1);fScalar field on the 2-dimensional topological manifold Msage:f.display()M → ℝon U: (x, y) ↦ -1on V: (u, v) ↦ -1
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')# the 2-dimensional sphere S^2>>>U=M.open_subset('U')# complement of the North pole>>>c_xy=U.chart(names=('x','y',));(x,y,)=c_xy._first_ngens(2)# stereographic coordinates from the North pole>>>V=M.open_subset('V')# complement of the South pole>>>c_uv=V.chart(names=('u','v',));(u,v,)=c_uv._first_ngens(2)# stereographic coordinates from the South pole>>>M.declare_union(U,V)# S^2 is the union of U and V>>>xy_to_uv=c_xy.transition_map(c_uv,(x/(x**Integer(2)+y**Integer(2)),y/(x**Integer(2)+y**Integer(2))),...intersection_name='W',...restrictions1=x**Integer(2)+y**Integer(2)!=Integer(0),...restrictions2=u**Integer(2)+v**Integer(2)!=Integer(0))>>>uv_to_xy=xy_to_uv.inverse()>>>f=M.constant_scalar_field(-Integer(1));fScalar field on the 2-dimensional topological manifold M>>>f.display()M → ℝon U: (x, y) ↦ -1on V: (u, v) ↦ -1
+
+We have:
+
+Sage
+
+sage:f.restrict(U)==U.constant_scalar_field(-1)Truesage:M.constant_scalar_field(0)isM.zero_scalar_field()True
+
+Python
+
+>>>fromsage.allimport*>>>f.restrict(U)==U.constant_scalar_field(-Integer(1))True>>>M.constant_scalar_field(Integer(0))isM.zero_scalar_field()True
+
+See also
+
+zero_scalar_field()
+,
+one_scalar_field()
+
+continuous_map(codomain, coord_functions=None, chart1=None, chart2=None, name=None, latex_name=None)[source]¶
+
+Define a continuous map from
+self
+to
+codomain
+.
+
+INPUT:
+
+codomain
+–
+TopologicalManifold
+; the map’s codomain
+
+coord_functions
+– (default:
+None
+) if not
+None
+,
+must be either
+
+(i) a dictionary of the coordinate expressions (as lists
+(or tuples) of the coordinates of the image expressed in
+terms of the coordinates of the considered point) with the
+pairs of charts
+(chart1,chart2)
+as keys (
+chart1
+being
+a chart on
+self
+and
+chart2
+a chart on
+codomain
+);
+
+(ii) a single coordinate expression in a given pair of charts, the
+latter being provided by the arguments
+chart1
+and
+chart2
+;
+
+in both cases, if the dimension of the codomain is \(1\), a single
+coordinate expression can be passed instead of a tuple with
+a single element
+
+chart1
+– (default:
+None
+; used only in case (ii) above)
+chart on
+self
+defining the start coordinates involved in
+
+coord_functions
+for case (ii); if
+None
+, the coordinates
+are assumed to refer to the default chart of
+self
+
+chart2
+– (default:
+None
+; used only in case (ii) above)
+chart on
+codomain
+defining the target coordinates involved in
+
+coord_functions
+for case (ii); if
+None
+, the coordinates
+are assumed to refer to the default chart of
+codomain
+
+name
+– (default:
+None
+) name given to the continuous map
+
+latex_name
+– (default:
+None
+) LaTeX symbol to denote the
+continuous map; if
+None
+, the LaTeX symbol is set to
+name
+
+OUTPUT:
+
+the continuous map as an instance of
+
+ContinuousMap
+
+EXAMPLES:
+
+A continuous map between an open subset of \(S^2\) covered by regular
+spherical coordinates and \(\RR^3\):
+
+Sage
+
+sage:M=Manifold(2,'S^2',structure='topological')sage:U=M.open_subset('U')sage:c_spher.<th,ph>=U.chart(r'th:(0,pi):\theta ph:(0,2*pi):\phi')sage:N=Manifold(3,'R^3',latex_name=r'\RR^3',structure='topological')sage:c_cart.<x,y,z>=N.chart()# Cartesian coord. on R^3sage:Phi=U.continuous_map(N,(sin(th)*cos(ph),sin(th)*sin(ph),cos(th)),....:name='Phi',latex_name=r'\Phi')sage:PhiContinuous map Phi from the Open subset U of the 2-dimensional topological manifold S^2 to the 3-dimensional topological manifold R^3
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'S^2',structure='topological')>>>U=M.open_subset('U')>>>c_spher=U.chart(r'th:(0,pi):\theta ph:(0,2*pi):\phi',names=('th','ph',));(th,ph,)=c_spher._first_ngens(2)>>>N=Manifold(Integer(3),'R^3',latex_name=r'\RR^3',structure='topological')>>>c_cart=N.chart(names=('x','y','z',));(x,y,z,)=c_cart._first_ngens(3)# Cartesian coord. on R^3>>>Phi=U.continuous_map(N,(sin(th)*cos(ph),sin(th)*sin(ph),cos(th)),...name='Phi',latex_name=r'\Phi')>>>PhiContinuous map Phi from the Open subset U of the 2-dimensional topological manifold S^2 to the 3-dimensional topological manifold R^3
+
+The same definition, but with a dictionary with pairs of charts as
+keys (case (i) above):
+
+Sage
+
+sage:Phi1=U.continuous_map(N,....:{(c_spher,c_cart):(sin(th)*cos(ph),sin(th)*sin(ph),cos(th))},....:name='Phi',latex_name=r'\Phi')sage:Phi1==PhiTrue
+
+Python
+
+>>>fromsage.allimport*>>>Phi1=U.continuous_map(N,...{(c_spher,c_cart):(sin(th)*cos(ph),sin(th)*sin(ph),cos(th))},...name='Phi',latex_name=r'\Phi')>>>Phi1==PhiTrue
+
+The continuous map acting on a point:
+
+Sage
+
+sage:p=U.point((pi/2,pi));pPoint on the 2-dimensional topological manifold S^2sage:Phi(p)Point on the 3-dimensional topological manifold R^3sage:Phi(p).coord(c_cart)(-1, 0, 0)sage:Phi1(p)==Phi(p)True
+
+Python
+
+>>>fromsage.allimport*>>>p=U.point((pi/Integer(2),pi));pPoint on the 2-dimensional topological manifold S^2>>>Phi(p)Point on the 3-dimensional topological manifold R^3>>>Phi(p).coord(c_cart)(-1, 0, 0)>>>Phi1(p)==Phi(p)True
+
+See also
+
+See
+ContinuousMap
+
+for the complete documentation and more examples.
+
+Todo
+
+Allow the construction of continuous maps from
+self
+to the
+base field (considered as a trivial 1-dimensional manifold).
+
+coord_change(chart1, chart2)[source]¶
+
+Return the change of coordinates (transition map) between two charts
+defined on the manifold.
+
+The change of coordinates must have been defined previously, for
+instance by the method
+
+transition_map()
+.
+
+INPUT:
+
+chart1
+– chart 1
+
+chart2
+– chart 2
+
+OUTPUT:
+
+instance of
+CoordChange
+
+representing the transition map from chart 1 to chart 2
+
+EXAMPLES:
+
+Change of coordinates on a 2-dimensional manifold:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:c_xy.<x,y>=M.chart()sage:c_uv.<u,v>=M.chart()sage:c_xy.transition_map(c_uv,(x+y,x-y))# defines the coord. changeChange of coordinates from Chart (M, (x, y)) to Chart (M, (u, v))sage:M.coord_change(c_xy,c_uv)# returns the coord. change defined aboveChange of coordinates from Chart (M, (x, y)) to Chart (M, (u, v))
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>c_xy=M.chart(names=('x','y',));(x,y,)=c_xy._first_ngens(2)>>>c_uv=M.chart(names=('u','v',));(u,v,)=c_uv._first_ngens(2)>>>c_xy.transition_map(c_uv,(x+y,x-y))# defines the coord. changeChange of coordinates from Chart (M, (x, y)) to Chart (M, (u, v))>>>M.coord_change(c_xy,c_uv)# returns the coord. change defined aboveChange of coordinates from Chart (M, (x, y)) to Chart (M, (u, v))
+
+coord_changes()[source]¶
+
+Return the changes of coordinates (transition maps) defined on
+subsets of the manifold.
+
+OUTPUT: dictionary of changes of coordinates, with pairs of charts as keys
+
+EXAMPLES:
+
+Various changes of coordinates on a 2-dimensional manifold:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:c_xy.<x,y>=M.chart()sage:c_uv.<u,v>=M.chart()sage:xy_to_uv=c_xy.transition_map(c_uv,[x+y,x-y])sage:M.coord_changes(){(Chart (M, (x, y)), Chart (M, (u, v))): Change of coordinates from Chart (M, (x, y)) to Chart (M, (u, v))}sage:uv_to_xy=xy_to_uv.inverse()sage:M.coord_changes()# random (dictionary output){(Chart (M, (u, v)), Chart (M, (x, y))): Change of coordinates from Chart (M, (u, v)) to Chart (M, (x, y)), (Chart (M, (x, y)), Chart (M, (u, v))): Change of coordinates from Chart (M, (x, y)) to Chart (M, (u, v))}sage:c_rs.<r,s>=M.chart()sage:uv_to_rs=c_uv.transition_map(c_rs,[-u+2*v,3*u-v])sage:M.coord_changes()# random (dictionary output){(Chart (M, (u, v)), Chart (M, (r, s))): Change of coordinates from Chart (M, (u, v)) to Chart (M, (r, s)), (Chart (M, (u, v)), Chart (M, (x, y))): Change of coordinates from Chart (M, (u, v)) to Chart (M, (x, y)), (Chart (M, (x, y)), Chart (M, (u, v))): Change of coordinates from Chart (M, (x, y)) to Chart (M, (u, v))}sage:xy_to_rs=uv_to_rs*xy_to_uvsage:M.coord_changes()# random (dictionary output){(Chart (M, (u, v)), Chart (M, (r, s))): Change of coordinates from Chart (M, (u, v)) to Chart (M, (r, s)), (Chart (M, (u, v)), Chart (M, (x, y))): Change of coordinates from Chart (M, (u, v)) to Chart (M, (x, y)), (Chart (M, (x, y)), Chart (M, (u, v))): Change of coordinates from Chart (M, (x, y)) to Chart (M, (u, v)), (Chart (M, (x, y)), Chart (M, (r, s))): Change of coordinates from Chart (M, (x, y)) to Chart (M, (r, s))}
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>c_xy=M.chart(names=('x','y',));(x,y,)=c_xy._first_ngens(2)>>>c_uv=M.chart(names=('u','v',));(u,v,)=c_uv._first_ngens(2)>>>xy_to_uv=c_xy.transition_map(c_uv,[x+y,x-y])>>>M.coord_changes(){(Chart (M, (x, y)), Chart (M, (u, v))): Change of coordinates from Chart (M, (x, y)) to Chart (M, (u, v))}>>>uv_to_xy=xy_to_uv.inverse()>>>M.coord_changes()# random (dictionary output){(Chart (M, (u, v)), Chart (M, (x, y))): Change of coordinates from Chart (M, (u, v)) to Chart (M, (x, y)), (Chart (M, (x, y)), Chart (M, (u, v))): Change of coordinates from Chart (M, (x, y)) to Chart (M, (u, v))}>>>c_rs=M.chart(names=('r','s',));(r,s,)=c_rs._first_ngens(2)>>>uv_to_rs=c_uv.transition_map(c_rs,[-u+Integer(2)*v,Integer(3)*u-v])>>>M.coord_changes()# random (dictionary output){(Chart (M, (u, v)), Chart (M, (r, s))): Change of coordinates from Chart (M, (u, v)) to Chart (M, (r, s)), (Chart (M, (u, v)), Chart (M, (x, y))): Change of coordinates from Chart (M, (u, v)) to Chart (M, (x, y)), (Chart (M, (x, y)), Chart (M, (u, v))): Change of coordinates from Chart (M, (x, y)) to Chart (M, (u, v))}>>>xy_to_rs=uv_to_rs*xy_to_uv>>>M.coord_changes()# random (dictionary output){(Chart (M, (u, v)), Chart (M, (r, s))): Change of coordinates from Chart (M, (u, v)) to Chart (M, (r, s)), (Chart (M, (u, v)), Chart (M, (x, y))): Change of coordinates from Chart (M, (u, v)) to Chart (M, (x, y)), (Chart (M, (x, y)), Chart (M, (u, v))): Change of coordinates from Chart (M, (x, y)) to Chart (M, (u, v)), (Chart (M, (x, y)), Chart (M, (r, s))): Change of coordinates from Chart (M, (x, y)) to Chart (M, (r, s))}
+
+default_chart()[source]¶
+
+Return the default chart defined on the manifold.
+
+Unless changed via
+set_default_chart()
+, the default chart
+is the first one defined on a subset of the manifold (possibly itself).
+
+OUTPUT:
+
+instance of
+Chart
+
+representing the default chart
+
+EXAMPLES:
+
+Default chart on a 2-dimensional manifold and on some subsets:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:M.chart('x y')Chart (M, (x, y))sage:M.chart('u v')Chart (M, (u, v))sage:M.default_chart()Chart (M, (x, y))sage:A=M.open_subset('A')sage:A.chart('t z')Chart (A, (t, z))sage:A.default_chart()Chart (A, (t, z))
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>M.chart('x y')Chart (M, (x, y))>>>M.chart('u v')Chart (M, (u, v))>>>M.default_chart()Chart (M, (x, y))>>>A=M.open_subset('A')>>>A.chart('t z')Chart (A, (t, z))>>>A.default_chart()Chart (A, (t, z))
+
+dim()[source]¶
+
+alias of
+dimension()
+.
+
+dimension()[source]¶
+
+Return the dimension of the manifold over its base field.
+
+EXAMPLES:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:M.dimension()2
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>M.dimension()2
+
+A shortcut is
+dim()
+:
+
+Sage
+
+sage:M.dim()2
+
+Python
+
+>>>fromsage.allimport*>>>M.dim()2
+
+The Sage global function
+dim
+can also be used:
+
+Sage
+
+sage:dim(M)2
+
+Python
+
+>>>fromsage.allimport*>>>dim(M)2
+
+get_chart(coordinates, domain=None)[source]¶
+
+Get a chart from its coordinates.
+
+The chart must have been previously created by the method
+
+chart()
+.
+
+INPUT:
+
+coordinates
+– single string composed of the coordinate symbols
+separated by a space
+
+domain
+– (default:
+None
+) string containing the name of the
+chart’s domain, which must be a subset of the current manifold; if
+
+None
+, the current manifold is assumed
+
+OUTPUT:
+
+instance of
+
+Chart
+(or of the subclass
+
+RealChart
+) representing the chart
+corresponding to the above specifications
+
+EXAMPLES:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:X.<x,y>=M.chart()sage:M.get_chart('x y')Chart (M, (x, y))sage:M.get_chart('x y')isXTruesage:U=M.open_subset('U',coord_def={X:(y!=0,x<0)})sage:Y.<r,ph>=U.chart(r'r:(0,+oo) ph:(0,2*pi):\phi')sage:M.atlas()[Chart (M, (x, y)), Chart (U, (x, y)), Chart (U, (r, ph))]sage:M.get_chart('x y',domain='U')Chart (U, (x, y))sage:M.get_chart('x y',domain='U')isX.restrict(U)Truesage:U.get_chart('r ph')Chart (U, (r, ph))sage:M.get_chart('r ph',domain='U')Chart (U, (r, ph))sage:M.get_chart('r ph',domain='U')isYTrue
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>X=M.chart(names=('x','y',));(x,y,)=X._first_ngens(2)>>>M.get_chart('x y')Chart (M, (x, y))>>>M.get_chart('x y')isXTrue>>>U=M.open_subset('U',coord_def={X:(y!=Integer(0),x<Integer(0))})>>>Y=U.chart(r'r:(0,+oo) ph:(0,2*pi):\phi',names=('r','ph',));(r,ph,)=Y._first_ngens(2)>>>M.atlas()[Chart (M, (x, y)), Chart (U, (x, y)), Chart (U, (r, ph))]>>>M.get_chart('x y',domain='U')Chart (U, (x, y))>>>M.get_chart('x y',domain='U')isX.restrict(U)True>>>U.get_chart('r ph')Chart (U, (r, ph))>>>M.get_chart('r ph',domain='U')Chart (U, (r, ph))>>>M.get_chart('r ph',domain='U')isYTrue
+
+has_orientation()[source]¶
+
+Check whether
+self
+admits an obvious or by user set orientation.
+
+See also
+
+Consult
+orientation()
+for details about orientations.
+
+Note
+
+Notice that if
+has_orientation()
+returns
+False
+this
+does not necessarily mean that the manifold admits no orientation.
+It just means that the user has to set an orientation manually
+in that case, see
+set_orientation()
+.
+
+EXAMPLES:
+
+The trivial case:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='top')sage:c.<x,y,z>=M.chart()sage:M.has_orientation()True
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='top')>>>c=M.chart(names=('x','y','z',));(x,y,z,)=c._first_ngens(3)>>>M.has_orientation()True
+
+The non-trivial case:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='top')sage:U=M.open_subset('U');V=M.open_subset('V')sage:M.declare_union(U,V)sage:c_xy.<x,y>=U.chart();c_uv.<u,v>=V.chart()sage:M.has_orientation()Falsesage:M.set_orientation([c_xy,c_uv])sage:M.has_orientation()True
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='top')>>>U=M.open_subset('U');V=M.open_subset('V')>>>M.declare_union(U,V)>>>c_xy=U.chart(names=('x','y',));(x,y,)=c_xy._first_ngens(2);c_uv=V.chart(names=('u','v',));(u,v,)=c_uv._first_ngens(2)>>>M.has_orientation()False>>>M.set_orientation([c_xy,c_uv])>>>M.has_orientation()True
+
+homeomorphism(codomain, coord_functions=None, chart1=None, chart2=None, name=None, latex_name=None)[source]¶
+
+Define a homeomorphism between the current manifold and another one.
+
+See
+ContinuousMap
+for a
+complete documentation.
+
+INPUT:
+
+codomain
+–
+TopologicalManifold
+; codomain of
+the homeomorphism
+
+coord_functions
+– (default:
+None
+) if not
+None
+,
+must be either
+
+(i) a dictionary of the coordinate expressions (as lists
+(or tuples) of the coordinates of the image expressed in
+terms of the coordinates of the considered point) with the
+pairs of charts
+(chart1,chart2)
+as keys (
+chart1
+being
+a chart on
+self
+and
+chart2
+a chart on
+codomain
+);
+
+(ii) a single coordinate expression in a given pair of charts, the
+latter being provided by the arguments
+chart1
+and
+chart2
+;
+
+in both cases, if the dimension of the codomain is \(1\), a single
+coordinate expression can be passed instead of a tuple with
+a single element
+
+chart1
+– (default:
+None
+; used only in case (ii) above)
+chart on
+self
+defining the start coordinates involved in
+
+coord_functions
+for case (ii); if
+None
+, the coordinates
+are assumed to refer to the default chart of
+self
+
+chart2
+– (default:
+None
+; used only in case (ii) above)
+chart on
+codomain
+defining the target coordinates involved in
+
+coord_functions
+for case (ii); if
+None
+, the coordinates
+are assumed to refer to the default chart of
+codomain
+
+name
+– (default:
+None
+) name given to the homeomorphism
+
+latex_name
+– (default:
+None
+) LaTeX symbol to denote the
+homeomorphism; if
+None
+, the LaTeX symbol is set to
+name
+
+OUTPUT:
+
+the homeomorphism, as an instance of
+
+ContinuousMap
+
+EXAMPLES:
+
+Homeomorphism between the open unit disk in \(\RR^2\) and \(\RR^2\):
+
+Sage
+
+sage:forget()# for doctests onlysage:M=Manifold(2,'M',structure='topological')# the open unit disksage:c_xy.<x,y>=M.chart('x:(-1,1) y:(-1,1)',coord_restrictions=lambdax,y:x^2+y^2<1)....:# Cartesian coord on Msage:N=Manifold(2,'N',structure='topological')# R^2sage:c_XY.<X,Y>=N.chart()# canonical coordinates on R^2sage:Phi=M.homeomorphism(N,[x/sqrt(1-x^2-y^2),y/sqrt(1-x^2-y^2)],....:name='Phi',latex_name=r'\Phi')sage:PhiHomeomorphism Phi from the 2-dimensional topological manifold M to the 2-dimensional topological manifold Nsage:Phi.display()Phi: M → N (x, y) ↦ (X, Y) = (x/sqrt(-x^2 - y^2 + 1), y/sqrt(-x^2 - y^2 + 1))
+
+Python
+
+>>>fromsage.allimport*>>>forget()# for doctests only>>>M=Manifold(Integer(2),'M',structure='topological')# the open unit disk>>>c_xy=M.chart('x:(-1,1) y:(-1,1)',coord_restrictions=lambdax,y:x**Integer(2)+y**Integer(2)<Integer(1),names=('x','y',));(x,y,)=c_xy._first_ngens(2)...# Cartesian coord on M>>>N=Manifold(Integer(2),'N',structure='topological')# R^2>>>c_XY=N.chart(names=('X','Y',));(X,Y,)=c_XY._first_ngens(2)# canonical coordinates on R^2>>>Phi=M.homeomorphism(N,[x/sqrt(Integer(1)-x**Integer(2)-y**Integer(2)),y/sqrt(Integer(1)-x**Integer(2)-y**Integer(2))],...name='Phi',latex_name=r'\Phi')>>>PhiHomeomorphism Phi from the 2-dimensional topological manifold M to the 2-dimensional topological manifold N>>>Phi.display()Phi: M → N (x, y) ↦ (X, Y) = (x/sqrt(-x^2 - y^2 + 1), y/sqrt(-x^2 - y^2 + 1))
+
+The inverse homeomorphism:
+
+Sage
+
+sage:Phi^(-1)Homeomorphism Phi^(-1) from the 2-dimensional topological manifold N to the 2-dimensional topological manifold Msage:(Phi^(-1)).display()Phi^(-1): N → M (X, Y) ↦ (x, y) = (X/sqrt(X^2 + Y^2 + 1), Y/sqrt(X^2 + Y^2 + 1))
+
+Python
+
+>>>fromsage.allimport*>>>Phi**(-Integer(1))Homeomorphism Phi^(-1) from the 2-dimensional topological manifold N to the 2-dimensional topological manifold M>>>(Phi**(-Integer(1))).display()Phi^(-1): N → M (X, Y) ↦ (x, y) = (X/sqrt(X^2 + Y^2 + 1), Y/sqrt(X^2 + Y^2 + 1))
+
+See the documentation of
+
+ContinuousMap
+for more
+examples.
+
+identity_map()[source]¶
+
+Identity map of
+self
+.
+
+The identity map of a topological manifold \(M\) is the trivial
+homeomorphism:
+
+\[\begin{split}\begin{array}{cccc}
+\mathrm{Id}_M: & M & \longrightarrow & M \\
+& p & \longmapsto & p
+\end{array}\end{split}\]
+
+OUTPUT:
+
+the identity map as an instance of
+
+ContinuousMap
+
+EXAMPLES:
+
+Identity map of a complex manifold:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological',field='complex')sage:X.<x,y>=M.chart()sage:id=M.identity_map();idIdentity map Id_M of the Complex 2-dimensional topological manifold Msage:id.parent()Set of Morphisms from Complex 2-dimensional topological manifold M to Complex 2-dimensional topological manifold M in Category of manifolds over Complex Field with 53 bits of precisionsage:id.display()Id_M: M → M (x, y) ↦ (x, y)
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological',field='complex')>>>X=M.chart(names=('x','y',));(x,y,)=X._first_ngens(2)>>>id=M.identity_map();idIdentity map Id_M of the Complex 2-dimensional topological manifold M>>>id.parent()Set of Morphisms from Complex 2-dimensional topological manifold M to Complex 2-dimensional topological manifold M in Category of manifolds over Complex Field with 53 bits of precision>>>id.display()Id_M: M → M (x, y) ↦ (x, y)
+
+The identity map acting on a point:
+
+Sage
+
+sage:p=M((1+I,3-I),name='p');pPoint p on the Complex 2-dimensional topological manifold Msage:id(p)Point p on the Complex 2-dimensional topological manifold Msage:id(p)==pTrue
+
+Python
+
+>>>fromsage.allimport*>>>p=M((Integer(1)+I,Integer(3)-I),name='p');pPoint p on the Complex 2-dimensional topological manifold M>>>id(p)Point p on the Complex 2-dimensional topological manifold M>>>id(p)==pTrue
+
+See also
+
+See
+ContinuousMap
+
+for the complete documentation.
+
+index_generator(nb_indices)[source]¶
+
+Generator of index series.
+
+INPUT:
+
+nb_indices
+– number of indices in a series
+
+OUTPUT:
+
+an iterable index series for a generic component with the specified
+number of indices
+
+EXAMPLES:
+
+Indices on a 2-dimensional manifold:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological',start_index=1)sage:list(M.index_generator(2))[(1, 1), (1, 2), (2, 1), (2, 2)]
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological',start_index=Integer(1))>>>list(M.index_generator(Integer(2)))[(1, 1), (1, 2), (2, 1), (2, 2)]
+
+Loops can be nested:
+
+Sage
+
+sage:forind1inM.index_generator(2):....:print("{} : {}".format(ind1,list(M.index_generator(2))))(1, 1) : [(1, 1), (1, 2), (2, 1), (2, 2)](1, 2) : [(1, 1), (1, 2), (2, 1), (2, 2)](2, 1) : [(1, 1), (1, 2), (2, 1), (2, 2)](2, 2) : [(1, 1), (1, 2), (2, 1), (2, 2)]
+
+Python
+
+>>>fromsage.allimport*>>>forind1inM.index_generator(Integer(2)):...print("{} : {}".format(ind1,list(M.index_generator(Integer(2)))))(1, 1) : [(1, 1), (1, 2), (2, 1), (2, 2)](1, 2) : [(1, 1), (1, 2), (2, 1), (2, 2)](2, 1) : [(1, 1), (1, 2), (2, 1), (2, 2)](2, 2) : [(1, 1), (1, 2), (2, 1), (2, 2)]
+
+irange(start=None, end=None)[source]¶
+
+Single index generator.
+
+INPUT:
+
+start
+– (default:
+None
+) initial value \(i_0\) of the index;
+if
+None
+, the value returned by
+start_index()
+is assumed
+
+end
+– (default:
+None
+) final value \(i_n\) of the index;
+if
+None
+, the value returned by
+start_index()
+plus
+\(n - 1\), where \(n\) is the manifold dimension, is assumed
+
+OUTPUT: an iterable index, starting from \(i_0\) and ending at \(i_0 + i_n\)
+
+EXAMPLES:
+
+Index range on a 4-dimensional manifold:
+
+Sage
+
+sage:M=Manifold(4,'M',structure='topological')sage:list(M.irange())[0, 1, 2, 3]sage:list(M.irange(start=2))[2, 3]sage:list(M.irange(end=2))[0, 1, 2]sage:list(M.irange(start=1,end=2))[1, 2]
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(4),'M',structure='topological')>>>list(M.irange())[0, 1, 2, 3]>>>list(M.irange(start=Integer(2)))[2, 3]>>>list(M.irange(end=Integer(2)))[0, 1, 2]>>>list(M.irange(start=Integer(1),end=Integer(2)))[1, 2]
+
+Index range on a 4-dimensional manifold with starting index=1:
+
+Sage
+
+sage:M=Manifold(4,'M',structure='topological',start_index=1)sage:list(M.irange())[1, 2, 3, 4]sage:list(M.irange(start=2))[2, 3, 4]sage:list(M.irange(end=2))[1, 2]sage:list(M.irange(start=2,end=3))[2, 3]
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(4),'M',structure='topological',start_index=Integer(1))>>>list(M.irange())[1, 2, 3, 4]>>>list(M.irange(start=Integer(2)))[2, 3, 4]>>>list(M.irange(end=Integer(2)))[1, 2]>>>list(M.irange(start=Integer(2),end=Integer(3)))[2, 3]
+
+In general, one has always:
+
+Sage
+
+sage:next(M.irange())==M.start_index()True
+
+Python
+
+>>>fromsage.allimport*>>>next(M.irange())==M.start_index()True
+
+is_manifestly_coordinate_domain()[source]¶
+
+Return
+True
+if the manifold is known to be the domain of some
+coordinate chart and
+False
+otherwise.
+
+If
+False
+is returned, either the manifold cannot be the domain of
+some coordinate chart or no such chart has been declared yet.
+
+EXAMPLES:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:U=M.open_subset('U')sage:X.<x,y>=U.chart()sage:U.is_manifestly_coordinate_domain()Truesage:M.is_manifestly_coordinate_domain()Falsesage:Y.<u,v>=M.chart()sage:M.is_manifestly_coordinate_domain()True
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>U=M.open_subset('U')>>>X=U.chart(names=('x','y',));(x,y,)=X._first_ngens(2)>>>U.is_manifestly_coordinate_domain()True>>>M.is_manifestly_coordinate_domain()False>>>Y=M.chart(names=('u','v',));(u,v,)=Y._first_ngens(2)>>>M.is_manifestly_coordinate_domain()True
+
+is_open()[source]¶
+
+Return if
+self
+is an open set.
+
+In the present case (manifold or open subset of it), always
+return
+True
+.
+
+one_scalar_field()[source]¶
+
+Return the constant scalar field with value the unit element
+of the base field of
+self
+.
+
+OUTPUT:
+
+a
+ScalarField
+representing
+the constant scalar field with value the unit element
+of the base field of
+self
+
+EXAMPLES:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:X.<x,y>=M.chart()sage:f=M.one_scalar_field();fScalar field 1 on the 2-dimensional topological manifold Msage:f.display()1: M → ℝ (x, y) ↦ 1sage:f.parent()Algebra of scalar fields on the 2-dimensional topological manifold Msage:fisM.scalar_field_algebra().one()True
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>X=M.chart(names=('x','y',));(x,y,)=X._first_ngens(2)>>>f=M.one_scalar_field();fScalar field 1 on the 2-dimensional topological manifold M>>>f.display()1: M → ℝ (x, y) ↦ 1>>>f.parent()Algebra of scalar fields on the 2-dimensional topological manifold M>>>fisM.scalar_field_algebra().one()True
+
+open_subset(name, latex_name=None, coord_def={}, supersets=None)[source]¶
+
+Create an open subset of the manifold.
+
+An open subset is a set that is (i) included in the manifold and (ii)
+open with respect to the manifold’s topology. It is a topological
+manifold by itself. Hence the returned object is an instance of
+
+TopologicalManifold
+.
+
+INPUT:
+
+name
+– name given to the open subset
+
+latex_name
+– (default:
+None
+) LaTeX symbol to denote
+the subset; if none are provided, it is set to
+name
+
+coord_def
+– (default: {}) definition of the subset in
+terms of coordinates;
+coord_def
+must a be dictionary with keys
+charts on the manifold and values the symbolic expressions formed
+by the coordinates to define the subset
+
+supersets
+– (default: only
+self
+) list of sets that the
+new open subset is a subset of
+
+OUTPUT: the open subset, as an instance of
+TopologicalManifold
+
+EXAMPLES:
+
+Creating an open subset of a 2-dimensional manifold:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:A=M.open_subset('A');AOpen subset A of the 2-dimensional topological manifold M
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>A=M.open_subset('A');AOpen subset A of the 2-dimensional topological manifold M
+
+As an open subset of a topological manifold,
+A
+is itself a
+topological manifold, on the same topological field and of the same
+dimension as
+M
+:
+
+Sage
+
+sage:isinstance(A,sage.manifolds.manifold.TopologicalManifold)Truesage:A.base_field()==M.base_field()Truesage:dim(A)==dim(M)Truesage:A.category()isM.category().Subobjects()True
+
+Python
+
+>>>fromsage.allimport*>>>isinstance(A,sage.manifolds.manifold.TopologicalManifold)True>>>A.base_field()==M.base_field()True>>>dim(A)==dim(M)True>>>A.category()isM.category().Subobjects()True
+
+Creating an open subset of
+A
+:
+
+Sage
+
+sage:B=A.open_subset('B');BOpen subset B of the 2-dimensional topological manifold M
+
+Python
+
+>>>fromsage.allimport*>>>B=A.open_subset('B');BOpen subset B of the 2-dimensional topological manifold M
+
+We have then:
+
+Sage
+
+sage:frozenset(A.subsets())# random (set output){Open subset B of the 2-dimensional topological manifold M, Open subset A of the 2-dimensional topological manifold M}sage:B.is_subset(A)Truesage:B.is_subset(M)True
+
+Python
+
+>>>fromsage.allimport*>>>frozenset(A.subsets())# random (set output){Open subset B of the 2-dimensional topological manifold M, Open subset A of the 2-dimensional topological manifold M}>>>B.is_subset(A)True>>>B.is_subset(M)True
+
+Defining an open subset by some coordinate restrictions: the open
+unit disk in \(\RR^2\):
+
+Sage
+
+sage:M=Manifold(2,'R^2',structure='topological')sage:c_cart.<x,y>=M.chart()# Cartesian coordinates on R^2sage:U=M.open_subset('U',coord_def={c_cart:x^2+y^2<1});UOpen subset U of the 2-dimensional topological manifold R^2
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'R^2',structure='topological')>>>c_cart=M.chart(names=('x','y',));(x,y,)=c_cart._first_ngens(2)# Cartesian coordinates on R^2>>>U=M.open_subset('U',coord_def={c_cart:x**Integer(2)+y**Integer(2)<Integer(1)});UOpen subset U of the 2-dimensional topological manifold R^2
+
+Since the argument
+coord_def
+has been set,
+U
+is automatically
+provided with a chart, which is the restriction of the Cartesian one
+to
+U
+:
+
+Sage
+
+sage:U.atlas()[Chart (U, (x, y))]
+
+Python
+
+>>>fromsage.allimport*>>>U.atlas()[Chart (U, (x, y))]
+
+Therefore, one can immediately check whether a point belongs
+to
+U
+:
+
+Sage
+
+sage:M.point((0,0))inUTruesage:M.point((1/2,1/3))inUTruesage:M.point((1,2))inUFalse
+
+Python
+
+>>>fromsage.allimport*>>>M.point((Integer(0),Integer(0)))inUTrue>>>M.point((Integer(1)/Integer(2),Integer(1)/Integer(3)))inUTrue>>>M.point((Integer(1),Integer(2)))inUFalse
+
+options=Currentoptionsformanifolds-omit_function_arguments:False-textbook_output:True[source]¶
+
+orientation()[source]¶
+
+Get the preferred orientation of
+self
+if available.
+
+An orientation of an \(n\)-dimensional topological manifold is an
+atlas of charts whose transition maps are orientation preserving. A
+homeomorphism \(f \colon U \to V\) for open subsets \(U, V \subset \RR^n\)
+is called orientation preserving if for each \(x \in U\) the
+following map between singular homologies is the identity:
+
+\[H_n(\RR^n, \RR^n - 0; \ZZ) \cong H_n(U, U - x; \ZZ)
+\xrightarrow{f_*} H_n(V, V - f(x)) \cong H_n(\RR^n, \RR^n - 0; \ZZ)\]
+
+See this link
+for details.
+
+Note
+
+Notice that for differentiable manifolds, the notion of
+orientability does not need homology theory at all. See
+
+orientation()
+
+for details
+
+The trivial case corresponds to the manifold being covered by
+one chart. In that case, if no preferred orientation has been manually
+set before, one of those charts (usually the default chart) is
+set to the preferred orientation and returned here.
+
+EXAMPLES:
+
+If the manifold is covered by only one chart, it certainly admits an
+orientation:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='top')sage:c.<x,y,z>=M.chart()sage:M.orientation()[Chart (M, (x, y, z))]
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='top')>>>c=M.chart(names=('x','y','z',));(x,y,z,)=c._first_ngens(3)>>>M.orientation()[Chart (M, (x, y, z))]
+
+Usually, an orientation cannot be obtained so easily:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='top')sage:U=M.open_subset('U');V=M.open_subset('V')sage:M.declare_union(U,V)sage:c_xy.<x,y>=U.chart();c_uv.<u,v>=V.chart()sage:M.orientation()[]
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='top')>>>U=M.open_subset('U');V=M.open_subset('V')>>>M.declare_union(U,V)>>>c_xy=U.chart(names=('x','y',));(x,y,)=c_xy._first_ngens(2);c_uv=V.chart(names=('u','v',));(u,v,)=c_uv._first_ngens(2)>>>M.orientation()[]
+
+In that case, the orientation can be set by the user manually:
+
+Sage
+
+sage:M.set_orientation([c_xy,c_uv])sage:M.orientation()[Chart (U, (x, y)), Chart (V, (u, v))]
+
+Python
+
+>>>fromsage.allimport*>>>M.set_orientation([c_xy,c_uv])>>>M.orientation()[Chart (U, (x, y)), Chart (V, (u, v))]
+
+The orientation on submanifolds are inherited from the ambient
+manifold:
+
+Sage
+
+sage:W=U.intersection(V,name='W')sage:W.orientation()[Chart (W, (x, y))]
+
+Python
+
+>>>fromsage.allimport*>>>W=U.intersection(V,name='W')>>>W.orientation()[Chart (W, (x, y))]
+
+scalar_field(coord_expression=None, chart=None, name=None, latex_name=None)[source]¶
+
+Define a scalar field on the manifold.
+
+See
+ScalarField
+(or
+
+DiffScalarField
+
+if the manifold is differentiable) for a complete documentation.
+
+INPUT:
+
+coord_expression
+– (default:
+None
+) coordinate expression(s)
+of the scalar field; this can be either
+
+a single coordinate expression; if the argument
+chart
+is
+
+'all'
+, this expression is set to all the charts defined
+on the open set; otherwise, the expression is set in the
+specific chart provided by the argument
+chart
+
+a dictionary of coordinate expressions, with the charts as keys
+
+chart
+– (default:
+None
+) chart defining the coordinates
+used in
+coord_expression
+when the latter is a single
+coordinate expression; if
+None
+, the default chart of the
+open set is assumed; if
+chart=='all'
+,
+coord_expression
+is
+assumed to be independent of the chart (constant scalar field)
+
+name
+– (default:
+None
+) name given to the scalar field
+
+latex_name
+– (default:
+None
+) LaTeX symbol to denote the
+scalar field; if
+None
+, the LaTeX symbol is set to
+name
+
+If
+coord_expression
+is
+None
+or does not fully specified the
+scalar field, other coordinate expressions can be added subsequently
+by means of the methods
+
+add_expr()
+,
+
+add_expr_by_continuation()
+,
+or
+set_expr()
+
+OUTPUT:
+
+instance of
+ScalarField
+
+(or of the subclass
+
+DiffScalarField
+
+if the manifold is differentiable) representing the defined scalar
+field
+
+EXAMPLES:
+
+A scalar field defined by its coordinate expression in the open
+set’s default chart:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='topological')sage:U=M.open_subset('U')sage:c_xyz.<x,y,z>=U.chart()sage:f=U.scalar_field(sin(x)*cos(y)+z,name='F');fScalar field F on the Open subset U of the 3-dimensional topological manifold Msage:f.display()F: U → ℝ (x, y, z) ↦ cos(y)*sin(x) + zsage:f.parent()Algebra of scalar fields on the Open subset U of the 3-dimensional topological manifold Msage:finU.scalar_field_algebra()True
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='topological')>>>U=M.open_subset('U')>>>c_xyz=U.chart(names=('x','y','z',));(x,y,z,)=c_xyz._first_ngens(3)>>>f=U.scalar_field(sin(x)*cos(y)+z,name='F');fScalar field F on the Open subset U of the 3-dimensional topological manifold M>>>f.display()F: U → ℝ (x, y, z) ↦ cos(y)*sin(x) + z>>>f.parent()Algebra of scalar fields on the Open subset U of the 3-dimensional topological manifold M>>>finU.scalar_field_algebra()True
+
+Equivalent definition with the chart specified:
+
+Sage
+
+sage:f=U.scalar_field(sin(x)*cos(y)+z,chart=c_xyz,name='F')sage:f.display()F: U → ℝ (x, y, z) ↦ cos(y)*sin(x) + z
+
+Python
+
+>>>fromsage.allimport*>>>f=U.scalar_field(sin(x)*cos(y)+z,chart=c_xyz,name='F')>>>f.display()F: U → ℝ (x, y, z) ↦ cos(y)*sin(x) + z
+
+Equivalent definition with a dictionary of coordinate expression(s):
+
+Sage
+
+sage:f=U.scalar_field({c_xyz:sin(x)*cos(y)+z},name='F')sage:f.display()F: U → ℝ (x, y, z) ↦ cos(y)*sin(x) + z
+
+Python
+
+>>>fromsage.allimport*>>>f=U.scalar_field({c_xyz:sin(x)*cos(y)+z},name='F')>>>f.display()F: U → ℝ (x, y, z) ↦ cos(y)*sin(x) + z
+
+See the documentation of class
+
+ScalarField
+for more
+examples.
+
+See also
+
+constant_scalar_field()
+,
+zero_scalar_field()
+,
+
+one_scalar_field()
+
+scalar_field_algebra()[source]¶
+
+Return the algebra of scalar fields defined the manifold.
+
+See
+ScalarFieldAlgebra
+
+for a complete documentation.
+
+OUTPUT:
+
+instance of
+
+ScalarFieldAlgebra
+
+representing the algebra \(C^0(U)\) of all scalar fields defined
+on \(U\) =
+self
+
+EXAMPLES:
+
+Scalar algebra of a 3-dimensional open subset:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='topological')sage:U=M.open_subset('U')sage:CU=U.scalar_field_algebra();CUAlgebra of scalar fields on the Open subset U of the 3-dimensional topological manifold Msage:CU.category()Join of Category of commutative algebras over Symbolic Ring and Category of homsets of topological spacessage:CU.zero()Scalar field zero on the Open subset U of the 3-dimensional topological manifold M
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='topological')>>>U=M.open_subset('U')>>>CU=U.scalar_field_algebra();CUAlgebra of scalar fields on the Open subset U of the 3-dimensional topological manifold M>>>CU.category()Join of Category of commutative algebras over Symbolic Ring and Category of homsets of topological spaces>>>CU.zero()Scalar field zero on the Open subset U of the 3-dimensional topological manifold M
+
+The output is cached:
+
+Sage
+
+sage:U.scalar_field_algebra()isCUTrue
+
+Python
+
+>>>fromsage.allimport*>>>U.scalar_field_algebra()isCUTrue
+
+set_calculus_method(method)[source]¶
+
+Set the calculus method to be used for coordinate computations on this
+manifold.
+
+The provided method is transmitted to all coordinate charts defined on
+the manifold.
+
+INPUT:
+
+method
+– string specifying the method to be used for
+coordinate computations on this manifold; one of
+
+'SR'
+: Sage’s default symbolic engine (Symbolic Ring)
+
+'sympy'
+: SymPy
+
+EXAMPLES:
+
+Let us consider a scalar field
+f
+on a 2-dimensional manifold:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:X.<x,y>=M.chart()sage:f=M.scalar_field(x^2+cos(y)*sin(x),name='F')
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>X=M.chart(names=('x','y',));(x,y,)=X._first_ngens(2)>>>f=M.scalar_field(x**Integer(2)+cos(y)*sin(x),name='F')
+
+By default, the coordinate expression of
+f
+returned by
+
+expr()
+is a Sage’s
+symbolic expression:
+
+Sage
+
+sage:f.expr()x^2 + cos(y)*sin(x)sage:type(f.expr())<class 'sage.symbolic.expression.Expression'>sage:parent(f.expr())Symbolic Ringsage:f.display()F: M → ℝ (x, y) ↦ x^2 + cos(y)*sin(x)
+
+Python
+
+>>>fromsage.allimport*>>>f.expr()x^2 + cos(y)*sin(x)>>>type(f.expr())<class 'sage.symbolic.expression.Expression'>>>>parent(f.expr())Symbolic Ring>>>f.display()F: M → ℝ (x, y) ↦ x^2 + cos(y)*sin(x)
+
+If we change the calculus method to SymPy, it becomes a SymPy object
+instead:
+
+Sage
+
+sage:M.set_calculus_method('sympy')sage:f.expr()x**2 + sin(x)*cos(y)sage:type(f.expr())<class 'sympy.core.add.Add'>sage:parent(f.expr())<class 'sympy.core.add.Add'>sage:f.display()F: M → ℝ (x, y) ↦ x**2 + sin(x)*cos(y)
+
+Python
+
+>>>fromsage.allimport*>>>M.set_calculus_method('sympy')>>>f.expr()x**2 + sin(x)*cos(y)>>>type(f.expr())<class 'sympy.core.add.Add'>>>>parent(f.expr())<class 'sympy.core.add.Add'>>>>f.display()F: M → ℝ (x, y) ↦ x**2 + sin(x)*cos(y)
+
+Back to the Symbolic Ring:
+
+Sage
+
+sage:M.set_calculus_method('SR')sage:f.display()F: M → ℝ (x, y) ↦ x^2 + cos(y)*sin(x)
+
+Python
+
+>>>fromsage.allimport*>>>M.set_calculus_method('SR')>>>f.display()F: M → ℝ (x, y) ↦ x^2 + cos(y)*sin(x)
+
+The calculus method chosen via
+set_calculus_method()
+applies to any
+chart defined subsequently on the manifold:
+
+Sage
+
+sage:M.set_calculus_method('sympy')sage:Y.<u,v>=M.chart()# a new chartsage:Y.calculus_method()Available calculus methods (* = current): - SR (default) - sympy (*)
+
+Python
+
+>>>fromsage.allimport*>>>M.set_calculus_method('sympy')>>>Y=M.chart(names=('u','v',));(u,v,)=Y._first_ngens(2)# a new chart>>>Y.calculus_method()Available calculus methods (* = current): - SR (default) - sympy (*)
+
+See also
+
+calculus_method()
+for a
+control of the calculus method chart by chart
+
+set_default_chart(chart)[source]¶
+
+Changing the default chart on
+self
+.
+
+INPUT:
+
+chart
+– a chart (must be defined on some subset
+self
+)
+
+EXAMPLES:
+
+Charts on a 2-dimensional manifold:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:c_xy.<x,y>=M.chart()sage:c_uv.<u,v>=M.chart()sage:M.default_chart()Chart (M, (x, y))sage:M.set_default_chart(c_uv)sage:M.default_chart()Chart (M, (u, v))
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>c_xy=M.chart(names=('x','y',));(x,y,)=c_xy._first_ngens(2)>>>c_uv=M.chart(names=('u','v',));(u,v,)=c_uv._first_ngens(2)>>>M.default_chart()Chart (M, (x, y))>>>M.set_default_chart(c_uv)>>>M.default_chart()Chart (M, (u, v))
+
+set_orientation(orientation)[source]¶
+
+Set the preferred orientation of
+self
+.
+
+INPUT:
+
+orientation
+– a chart or a list of charts
+
+Warning
+
+It is the user’s responsibility that the orientation set here
+is indeed an orientation. There is no check going on in the
+background. See
+orientation()
+for the definition of an
+orientation.
+
+EXAMPLES:
+
+Set an orientation on a manifold:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='top')sage:c_xy.<x,y>=M.chart();c_uv.<u,v>=M.chart()sage:M.set_orientation(c_uv)sage:M.orientation()[Chart (M, (u, v))]
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='top')>>>c_xy=M.chart(names=('x','y',));(x,y,)=c_xy._first_ngens(2);c_uv=M.chart(names=('u','v',));(u,v,)=c_uv._first_ngens(2)>>>M.set_orientation(c_uv)>>>M.orientation()[Chart (M, (u, v))]
+
+Set an orientation in the non-trivial case:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='top')sage:U=M.open_subset('U');V=M.open_subset('V')sage:M.declare_union(U,V)sage:c_xy.<x,y>=U.chart();c_uv.<u,v>=V.chart()sage:M.set_orientation([c_xy,c_uv])sage:M.orientation()[Chart (U, (x, y)), Chart (V, (u, v))]
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='top')>>>U=M.open_subset('U');V=M.open_subset('V')>>>M.declare_union(U,V)>>>c_xy=U.chart(names=('x','y',));(x,y,)=c_xy._first_ngens(2);c_uv=V.chart(names=('u','v',));(u,v,)=c_uv._first_ngens(2)>>>M.set_orientation([c_xy,c_uv])>>>M.orientation()[Chart (U, (x, y)), Chart (V, (u, v))]
+
+set_simplify_function(simplifying_func, method=None)[source]¶
+
+Set the simplifying function associated to a given coordinate
+calculus method in all the charts defined on
+self
+.
+
+INPUT:
+
+simplifying_func
+– either the string
+'default'
+for restoring
+the default simplifying function or a function
+f
+of a single
+argument
+expr
+such that
+f(expr)
+returns an object of the same
+type as
+expr
+(hopefully the simplified version of
+expr
+), this
+type being
+
+Expression
+if
+method
+=
+'SR'
+
+a SymPy type if
+method
+=
+'sympy'
+
+method
+– (default:
+None
+) string defining the calculus method
+for which
+simplifying_func
+is provided; must be one of
+
+'SR'
+: Sage’s default symbolic engine (Symbolic Ring)
+
+'sympy'
+: SymPy
+
+None
+: the currently active calculus method on each chart is
+assumed
+
+See also
+
+calculus_method()
+
+and
+sage.manifolds.calculus_method.CalculusMethod.simplify()
+
+for a control of the calculus method chart by chart
+
+EXAMPLES:
+
+Les us add two scalar fields on a 2-dimensional manifold:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:X.<x,y>=M.chart()sage:f=M.scalar_field((x+y)^2+cos(x)^2)sage:g=M.scalar_field(-x^2-2*x*y-y^2+sin(x)^2)sage:f.expr()(x + y)^2 + cos(x)^2sage:g.expr()-x^2 - 2*x*y - y^2 + sin(x)^2sage:s=f+g
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>X=M.chart(names=('x','y',));(x,y,)=X._first_ngens(2)>>>f=M.scalar_field((x+y)**Integer(2)+cos(x)**Integer(2))>>>g=M.scalar_field(-x**Integer(2)-Integer(2)*x*y-y**Integer(2)+sin(x)**Integer(2))>>>f.expr()(x + y)^2 + cos(x)^2>>>g.expr()-x^2 - 2*x*y - y^2 + sin(x)^2>>>s=f+g
+
+The outcome is automatically simplified:
+
+Sage
+
+sage:s.expr()1
+
+Python
+
+>>>fromsage.allimport*>>>s.expr()1
+
+The simplification is performed thanks to the default simplifying
+function on chart
+X
+, which is
+
+simplify_chain_real()
+in the present
+case (real manifold and
+SR
+calculus):
+
+Sage
+
+sage:X.calculus_method().simplify_function()is \
+....:sage.manifolds.utilities.simplify_chain_realTrue
+
+Python
+
+>>>fromsage.allimport*>>>X.calculus_method().simplify_function()issage.manifolds.utilities.simplify_chain_realTrue
+
+Let us change it to the generic Sage function
+
+simplify()
+:
+
+Sage
+
+sage:M.set_simplify_function(simplify)sage:X.calculus_method().simplify_function()issimplifyTrue
+
+Python
+
+>>>fromsage.allimport*>>>M.set_simplify_function(simplify)>>>X.calculus_method().simplify_function()issimplifyTrue
+
+simplify()
+is faster, but it does not
+do much:
+
+Sage
+
+sage:s=f+gsage:s.expr()(x + y)^2 - x^2 - 2*x*y - y^2 + cos(x)^2 + sin(x)^2
+
+Python
+
+>>>fromsage.allimport*>>>s=f+g>>>s.expr()(x + y)^2 - x^2 - 2*x*y - y^2 + cos(x)^2 + sin(x)^2
+
+We can replaced it by any user defined function, for instance:
+
+Sage
+
+sage:defsimpl_trig(a):....:returna.simplify_trig()sage:M.set_simplify_function(simpl_trig)sage:s=f+gsage:s.expr()1
+
+Python
+
+>>>fromsage.allimport*>>>defsimpl_trig(a):...returna.simplify_trig()>>>M.set_simplify_function(simpl_trig)>>>s=f+g>>>s.expr()1
+
+The default simplifying function is restored via:
+
+Sage
+
+sage:M.set_simplify_function('default')
+
+Python
+
+>>>fromsage.allimport*>>>M.set_simplify_function('default')
+
+Then we are back to:
+
+Sage
+
+sage:X.calculus_method().simplify_function()is \
+....:sage.manifolds.utilities.simplify_chain_realTrue
+
+Python
+
+>>>fromsage.allimport*>>>X.calculus_method().simplify_function()issage.manifolds.utilities.simplify_chain_realTrue
+
+Thanks to the argument
+method
+, one can specify a simplifying
+function for a calculus method distinct from the current one. For
+instance, let us define a simplifying function for SymPy (note that
+
+trigsimp()
+is a SymPy method only):
+
+Sage
+
+sage:defsimpl_trig_sympy(a):....:returna.trigsimp()sage:M.set_simplify_function(simpl_trig_sympy,method='sympy')
+
+Python
+
+>>>fromsage.allimport*>>>defsimpl_trig_sympy(a):...returna.trigsimp()>>>M.set_simplify_function(simpl_trig_sympy,method='sympy')
+
+Then, it becomes active as soon as we change the calculus engine to
+SymPy:
+
+Sage
+
+sage:M.set_calculus_method('sympy')sage:X.calculus_method().simplify_function()issimpl_trig_sympyTrue
+
+Python
+
+>>>fromsage.allimport*>>>M.set_calculus_method('sympy')>>>X.calculus_method().simplify_function()issimpl_trig_sympyTrue
+
+We have then:
+
+Sage
+
+sage:s=f+gsage:s.expr()1sage:type(s.expr())<class 'sympy.core.numbers.One'>
+
+Python
+
+>>>fromsage.allimport*>>>s=f+g>>>s.expr()1>>>type(s.expr())<class 'sympy.core.numbers.One'>
+
+start_index()[source]¶
+
+Return the first value of the index range used on the manifold.
+
+This is the parameter
+start_index
+passed at the construction of
+the manifold.
+
+OUTPUT:
+
+the integer \(i_0\) such that all indices of indexed objects on the
+manifold range from \(i_0\) to \(i_0 + n - 1\), where \(n\) is the
+manifold’s dimension
+
+EXAMPLES:
+
+Sage
+
+sage:M=Manifold(3,'M',structure='topological')sage:M.start_index()0sage:M=Manifold(3,'M',structure='topological',start_index=1)sage:M.start_index()1
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(3),'M',structure='topological')>>>M.start_index()0>>>M=Manifold(Integer(3),'M',structure='topological',start_index=Integer(1))>>>M.start_index()1
+
+top_charts()[source]¶
+
+Return the list of charts defined on subsets of the current manifold
+that are not subcharts of charts on larger subsets.
+
+OUTPUT:
+
+list of charts defined on open subsets of the manifold but not on
+larger subsets
+
+EXAMPLES:
+
+Charts on a 2-dimensional manifold:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:X.<x,y>=M.chart()sage:U=M.open_subset('U',coord_def={X:x>0})sage:Y.<u,v>=U.chart()sage:M.top_charts()[Chart (M, (x, y)), Chart (U, (u, v))]
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>X=M.chart(names=('x','y',));(x,y,)=X._first_ngens(2)>>>U=M.open_subset('U',coord_def={X:x>Integer(0)})>>>Y=U.chart(names=('u','v',));(u,v,)=Y._first_ngens(2)>>>M.top_charts()[Chart (M, (x, y)), Chart (U, (u, v))]
+
+Note that the (user) atlas contains one more chart:
+(U,(x,y))
+,
+which is not a “top” chart:
+
+Sage
+
+sage:M.atlas()[Chart (M, (x, y)), Chart (U, (x, y)), Chart (U, (u, v))]
+
+Python
+
+>>>fromsage.allimport*>>>M.atlas()[Chart (M, (x, y)), Chart (U, (x, y)), Chart (U, (u, v))]
+
+See also
+
+atlas()
+for the complete list of charts defined on the
+manifold.
+
+vector_bundle(rank, name, field='real', latex_name=None)[source]¶
+
+Return a topological vector bundle over the given field with given rank
+over this topological manifold.
+
+INPUT:
+
+rank
+– rank of the vector bundle
+
+name
+– name given to the total space
+
+field
+– (default:
+'real'
+) topological field giving the
+vector space structure to the fibers
+
+latex_name
+– (optional) LaTeX name for the total space
+
+OUTPUT:
+
+a topological vector bundle as an instance of
+
+TopologicalVectorBundle
+
+EXAMPLES:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='top')sage:M.vector_bundle(2,'E')Topological real vector bundle E -> M of rank 2 over the base space 2-dimensional topological manifold M
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='top')>>>M.vector_bundle(Integer(2),'E')Topological real vector bundle E -> M of rank 2 over the base space 2-dimensional topological manifold M
+
+zero_scalar_field()[source]¶
+
+Return the zero scalar field defined on
+self
+.
+
+OUTPUT:
+
+a
+ScalarField
+
+representing the constant scalar field with value \(0\)
+
+EXAMPLES:
+
+Sage
+
+sage:M=Manifold(2,'M',structure='topological')sage:X.<x,y>=M.chart()sage:f=M.zero_scalar_field();fScalar field zero on the 2-dimensional topological manifold Msage:f.display()zero: M → ℝ (x, y) ↦ 0sage:f.parent()Algebra of scalar fields on the 2-dimensional topological manifold Msage:fisM.scalar_field_algebra().zero()True
+
+Python
+
+>>>fromsage.allimport*>>>M=Manifold(Integer(2),'M',structure='topological')>>>X=M.chart(names=('x','y',));(x,y,)=X._first_ngens(2)>>>f=M.zero_scalar_field();fScalar field zero on the 2-dimensional topological manifold M>>>f.display()zero: M → ℝ (x, y) ↦ 0>>>f.parent()Algebra of scalar fields on the 2-dimensional topological manifold M>>>fisM.scalar_field_algebra().zero()True

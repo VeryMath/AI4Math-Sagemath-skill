@@ -1,0 +1,46 @@
+Dense Matrices over a general ring¶
+
+classsage.matrix.matrix_generic_dense.Matrix_generic_dense[source]¶
+
+Bases:
+Matrix_dense
+
+The
+Matrix_generic_dense
+class derives from
+
+Matrix
+, and defines functionality for dense
+matrices over any base ring. Matrices are represented by a list of
+elements in the base ring, and element access operations are
+implemented in this class.
+
+EXAMPLES:
+
+Sage
+
+sage:A=random_matrix(Integers(25)['x'],2)sage:type(A)<class 'sage.matrix.matrix_generic_dense.Matrix_generic_dense'>sage:TestSuite(A).run(skip='_test_minpoly')
+
+Python
+
+>>>fromsage.allimport*>>>A=random_matrix(Integers(Integer(25))['x'],Integer(2))>>>type(A)<class 'sage.matrix.matrix_generic_dense.Matrix_generic_dense'>>>>TestSuite(A).run(skip='_test_minpoly')
+
+Test comparisons:
+
+Sage
+
+sage:A=random_matrix(Integers(25)['x'],2)sage:A==ATruesage:A<A+1orA[0,0].coefficients()[0]==24Truesage:A+1<AandA[0,0].coefficients()[0]!=24False
+
+Python
+
+>>>fromsage.allimport*>>>A=random_matrix(Integers(Integer(25))['x'],Integer(2))>>>A==ATrue>>>A<A+Integer(1)orA[Integer(0),Integer(0)].coefficients()[Integer(0)]==Integer(24)True>>>A+Integer(1)<AandA[Integer(0),Integer(0)].coefficients()[Integer(0)]!=Integer(24)False
+
+Test hashing:
+
+Sage
+
+sage:A=random_matrix(Integers(25)['x'],2)sage:hash(A)Traceback (most recent call last):...TypeError: mutable matrices are unhashablesage:A.set_immutable()sage:H=hash(A)
+
+Python
+
+>>>fromsage.allimport*>>>A=random_matrix(Integers(Integer(25))['x'],Integer(2))>>>hash(A)Traceback (most recent call last):...TypeError: mutable matrices are unhashable>>>A.set_immutable()>>>H=hash(A)

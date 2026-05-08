@@ -1,0 +1,81 @@
+Lazy strings¶
+
+Based on speaklater: https://github.com/mitsuhiko/speaklater.
+
+A lazy string is an object that behaves almost exactly like a string
+but where the value is not computed until needed. To define a lazy
+string you specify a function that produces a string together with the
+appropriate arguments for that function.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.lazy_stringimportlazy_stringsage:L=[]sage:s=lazy_string(lambdax:str(len(x)),L)sage:L.append(5)sage:sl'1'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.lazy_stringimportlazy_string>>>L=[]>>>s=lazy_string(lambdax:str(len(x)),L)>>>L.append(Integer(5))>>>sl'1'
+
+Note that the function is recomputed each time:
+
+Sage
+
+sage:L.append(6)sage:sl'2'
+
+Python
+
+>>>fromsage.allimport*>>>L.append(Integer(6))>>>sl'2'
+
+sage.misc.lazy_string.is_lazy_string(obj)[source]¶
+
+Check if the given object is a lazy string.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.lazy_stringimportlazy_string,is_lazy_stringsage:f=lambda:"laziness"sage:s=lazy_string(f)sage:is_lazy_string(s)True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.lazy_stringimportlazy_string,is_lazy_string>>>f=lambda:"laziness">>>s=lazy_string(f)>>>is_lazy_string(s)True
+
+sage.misc.lazy_string.lazy_string(f, *args, **kwargs)[source]¶
+
+Create a lazy string.
+
+INPUT:
+
+f
+– either a callable or a (format) string
+
+positional arguments that are given to
+f
+, either by calling or by
+applying it as a format string
+
+named arguments that are forwarded to
+f
+if it is not a string
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.lazy_stringimportlazy_stringsage:f=lambdax:"laziness in "+str(x)sage:s=lazy_string(f,ZZ);sl'laziness in Integer Ring'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.lazy_stringimportlazy_string>>>f=lambdax:"laziness in "+str(x)>>>s=lazy_string(f,ZZ);sl'laziness in Integer Ring'
+
+Here, we demonstrate that the evaluation is postponed until the value is
+needed, and that the result is not cached:
+
+Sage
+
+sage:classC:....:def__repr__(self):....:print("determining string representation")....:return"a test"sage:c=C()sage:s=lazy_string("this is %s",c)sage:sdetermining string representationl'this is a test'sage:s=='this is a test'determining string representationTrue
+
+Python
+
+>>>fromsage.allimport*>>>classC:...def__repr__(self):...print("determining string representation")...return"a test">>>c=C()>>>s=lazy_string("this is %s",c)>>>sdetermining string representationl'this is a test'>>>s=='this is a test'determining string representationTrue

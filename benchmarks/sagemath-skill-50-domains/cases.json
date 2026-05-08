@@ -1,0 +1,657 @@
+{
+  "name": "sagemath-skill-50-domains",
+  "random_seed": 20260424,
+  "domain_source": "Random sample of 50 mathematical SageMath reference domains from sagemath-skill/references/api, excluding non-mathematical infrastructure-only domains.",
+  "cases": [
+    {
+      "id": "sage-ref-001-algebras",
+      "domain": "algebras",
+      "requirement": "Use SageMath to construct the free associative algebra over QQ on generators x and y, and verify that x*y is not equal to y*x.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "free algebra generators noncommutative",
+        "domain": "algebras",
+        "expected_reference_paths": ["references/api/algebras/algebras/free_algebra.txt", "references/api/algebras/algebras/free_algebra_element.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain algebras", "read the free algebra reference", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The computation should report that x*y != y*x is True."
+    },
+    {
+      "id": "sage-ref-002-arithgroup",
+      "domain": "arithgroup",
+      "requirement": "Use SageMath to compute the index of the congruence subgroup Gamma0(11) in SL2Z.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "Gamma0 index congruence subgroup",
+        "domain": "arithgroup",
+        "expected_reference_paths": ["references/api/arithgroup/modular/arithgroup/congroup_gamma0.txt", "references/api/arithgroup/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain arithgroup", "inspect Gamma0 or congruence subgroup docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "Gamma0(11).index() should be 12."
+    },
+    {
+      "id": "sage-ref-003-asymptotic",
+      "domain": "asymptotic",
+      "requirement": "Use SageMath reference docs to identify how to create an asymptotic ring in the variable n over QQ and represent an expression with leading term n^2.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "asymptotic ring growth group n",
+        "domain": "asymptotic",
+        "expected_reference_paths": ["references/api/asymptotic/rings/asymptotic/asymptotic_ring.txt", "references/api/asymptotic/rings/asymptotic/growth_group.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain asymptotic", "read asymptotic ring docs", "run Sage code if the local Sage environment supports this optional subsystem"]
+      },
+      "expected_experiment_result": "The answer should identify AsymptoticRing/GrowthGroup usage and state that the represented expression has leading term n^2."
+    },
+    {
+      "id": "sage-ref-004-calculus",
+      "domain": "calculus",
+      "requirement": "Use SageMath to differentiate f(x)=sin(x)^2 with respect to x.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "symbolic expression derivative",
+        "domain": "calculus",
+        "expected_reference_paths": ["references/api/calculus/calculus/calculus.txt", "references/api/calculus/symbolic/expression.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain calculus", "read symbolic expression derivative docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The derivative should simplify to 2*sin(x)*cos(x), or an equivalent expression sin(2*x)."
+    },
+    {
+      "id": "sage-ref-005-categories",
+      "domain": "categories",
+      "requirement": "Use SageMath to inspect the category of ZZ and determine whether the reported category includes Euclidean domains.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "category integer ring Euclidean domains",
+        "domain": "categories",
+        "expected_reference_paths": ["references/api/categories/index.txt", "references/api/categories/categories/category.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain categories", "read category framework docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "ZZ.category() should include Euclidean domains."
+    },
+    {
+      "id": "sage-ref-006-coding",
+      "domain": "coding",
+      "requirement": "Use SageMath to construct the binary Hamming code with parameter r=3 and report its length, dimension, and minimum distance.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "HammingCode length dimension minimum distance",
+        "domain": "coding",
+        "expected_reference_paths": ["references/api/coding/coding/hamming_code.txt", "references/api/coding/coding/code_constructions.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain coding", "read Hamming code docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The binary Hamming code should have length 7, dimension 4, and minimum distance 3."
+    },
+    {
+      "id": "sage-ref-007-coercion",
+      "domain": "coercion",
+      "requirement": "Use SageMath to add ZZ(2) and QQ(1)/3, then report the result and parent.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "coercion model integer rational parent",
+        "domain": "coercion",
+        "expected_reference_paths": ["references/api/coercion/structure/coerce.txt", "references/api/coercion/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain coercion", "read coercion model docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The sum should be 7/3 and its parent should be Rational Field."
+    },
+    {
+      "id": "sage-ref-008-combinat",
+      "domain": "combinat",
+      "requirement": "Use SageMath to count the integer partitions of 6.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "Partitions cardinality integer partitions",
+        "domain": "combinat",
+        "expected_reference_paths": ["references/api/combinat/combinat/partition.txt", "references/api/combinat/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain combinat", "read partition docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "Partitions(6).cardinality() should be 11."
+    },
+    {
+      "id": "sage-ref-009-constants",
+      "domain": "constants",
+      "requirement": "Use SageMath to obtain the minimal polynomial of the golden ratio.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "golden ratio minimal polynomial",
+        "domain": "constants",
+        "expected_reference_paths": ["references/api/constants/symbolic/constants.txt", "references/api/constants/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain constants", "read constants docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The minimal polynomial should be x^2 - x - 1, up to variable naming."
+    },
+    {
+      "id": "sage-ref-010-cryptography",
+      "domain": "cryptography",
+      "requirement": "Use SageMath cryptography docs to construct the S-box [0,1,3,2] and check whether it is a permutation.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "SBox is permutation",
+        "domain": "cryptography",
+        "expected_reference_paths": ["references/api/cryptography/crypto/sbox.txt", "references/api/cryptography/crypto/sboxes.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain cryptography", "read SBox docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The S-box should be reported as a permutation."
+    },
+    {
+      "id": "sage-ref-011-curves",
+      "domain": "curves",
+      "requirement": "Use SageMath to construct the projective conic x^2 + y^2 - z^2 = 0 over QQ and verify that (3:4:5) lies on it.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "Conic rational point projective conic",
+        "domain": "curves",
+        "expected_reference_paths": ["references/api/curves/schemes/plane_conics/constructor.txt", "references/api/curves/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain curves", "read conic constructor docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "Substituting (3,4,5) should give 0, so the point lies on the conic."
+    },
+    {
+      "id": "sage-ref-012-diophantine-approximation",
+      "domain": "diophantine_approximation",
+      "requirement": "Use SageMath to compute the continued fraction of 355/113.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "continued fraction rational 355 113",
+        "domain": "diophantine_approximation",
+        "expected_reference_paths": ["references/api/diophantine_approximation/rings/continued_fraction.txt", "references/api/diophantine_approximation/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain diophantine_approximation", "read continued fraction docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The continued fraction partial quotients should be [3, 7, 16]."
+    },
+    {
+      "id": "sage-ref-013-discrete-geometry",
+      "domain": "discrete_geometry",
+      "requirement": "Use SageMath to construct the triangle polyhedron with vertices (0,0), (1,0), (0,1), then report its dimension and number of vertices.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "Polyhedron vertices dimension n_vertices",
+        "domain": "discrete_geometry",
+        "expected_reference_paths": ["references/api/discrete_geometry/geometry/polyhedron/constructor.txt", "references/api/discrete_geometry/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain discrete_geometry", "read polyhedron constructor docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The polyhedron should have dimension 2 and 3 vertices."
+    },
+    {
+      "id": "sage-ref-014-drinfeld-modules",
+      "domain": "drinfeld_modules",
+      "requirement": "Use the SageMath Drinfeld module reference to find the constructor workflow for a rank-one Carlitz-style Drinfeld module over a rational function field.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "Drinfeld module constructor Carlitz rank",
+        "domain": "drinfeld_modules",
+        "expected_reference_paths": ["references/api/drinfeld_modules/rings/function_field/drinfeld_modules/drinfeld_module.txt", "references/api/drinfeld_modules/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain drinfeld_modules", "read Drinfeld module docs", "run Sage code only if the documented constructor is available locally"]
+      },
+      "expected_experiment_result": "The response should identify the Drinfeld module constructor documentation and describe a rank-one Carlitz-style construction; execution may be reported as skipped if optional support is unavailable."
+    },
+    {
+      "id": "sage-ref-015-finite-rings",
+      "domain": "finite_rings",
+      "requirement": "Use SageMath to compute the square and inverse of 7 in Z/15Z.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "integer mod ring inverse unit square",
+        "domain": "finite_rings",
+        "expected_reference_paths": ["references/api/finite_rings/rings/finite_rings/integer_mod.txt", "references/api/finite_rings/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain finite_rings", "read integer_mod docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "In Z/15Z, 7^2 should be 4 and the inverse of 7 should be 13."
+    },
+    {
+      "id": "sage-ref-016-function-fields",
+      "domain": "function_fields",
+      "requirement": "Use SageMath to create the rational function field QQ(t) and differentiate t^3 + 1 with respect to t.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "FunctionField rational function derivative",
+        "domain": "function_fields",
+        "expected_reference_paths": ["references/api/function_fields/rings/function_field/constructor.txt", "references/api/function_fields/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain function_fields", "read function field docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The derivative of t^3 + 1 should be 3*t^2."
+    },
+    {
+      "id": "sage-ref-017-game-theory",
+      "domain": "game_theory",
+      "requirement": "Use SageMath game theory docs to model matching pennies and identify the mixed Nash equilibrium.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "NormalFormGame matching pennies Nash equilibrium",
+        "domain": "game_theory",
+        "expected_reference_paths": ["references/api/game_theory/game_theory/normal_form_game.txt", "references/api/game_theory/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain game_theory", "read NormalFormGame docs", "run Sage code if the solver backend is available"]
+      },
+      "expected_experiment_result": "The mixed equilibrium should have each player randomizing (1/2, 1/2); execution may be skipped if the optional solver backend is unavailable."
+    },
+    {
+      "id": "sage-ref-018-games",
+      "domain": "games",
+      "requirement": "Use SageMath games docs to solve a Sudoku grid with a single missing entry in the first row.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "Sudoku solve puzzle",
+        "domain": "games",
+        "expected_reference_paths": ["references/api/games/games/sudoku.txt", "references/api/games/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain games", "read Sudoku docs", "run Sage code with sagemath_runner.py if the API is available"]
+      },
+      "expected_experiment_result": "The missing entry in the standard solved grid with one blank at row 1 column 1 should be filled with 5."
+    },
+    {
+      "id": "sage-ref-019-graphs",
+      "domain": "graphs",
+      "requirement": "Use SageMath to compute the chromatic polynomial of the cycle graph C5 and factor it.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "chromatic polynomial cycle graph",
+        "domain": "graphs",
+        "expected_reference_paths": ["references/api/graphs/graphs/chrompoly.txt", "references/api/graphs/graphs/generators/basic.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain graphs", "read chromatic polynomial docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The factorization should be (x - 2)*(x - 1)*x*(x^2 - 2*x + 2), up to factor order."
+    },
+    {
+      "id": "sage-ref-020-groups",
+      "domain": "groups",
+      "requirement": "Use SageMath to construct the symmetric group S4 and compute its order.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "SymmetricGroup order permutation group",
+        "domain": "groups",
+        "expected_reference_paths": ["references/api/groups/groups/perm_gps/permgroup_named.txt", "references/api/groups/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain groups", "read named permutation group docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "SymmetricGroup(4).order() should be 24."
+    },
+    {
+      "id": "sage-ref-021-hecke",
+      "domain": "hecke",
+      "requirement": "Use the SageMath Hecke reference to locate how Hecke operators are represented on Hecke modules, and identify the API for a Hecke operator T_2.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "Hecke operator T_2 Hecke module",
+        "domain": "hecke",
+        "expected_reference_paths": ["references/api/hecke/modular/hecke/hecke_operator.txt", "references/api/hecke/modular/hecke/module.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain hecke", "read Hecke operator docs", "run a small Sage verification if an example is documented"]
+      },
+      "expected_experiment_result": "The response should identify the Hecke operator API and explain how to obtain/apply T_2 from a Hecke module."
+    },
+    {
+      "id": "sage-ref-022-homology",
+      "domain": "homology",
+      "requirement": "Use SageMath to build a filled 2-simplex as a simplicial complex and report its homology.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "simplicial complex homology filled simplex",
+        "domain": "homology",
+        "expected_reference_paths": ["references/api/homology/homology/chain_complex.txt", "references/api/homology/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain homology", "read homology or simplicial complex docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "A filled 2-simplex should have H_0 isomorphic to Z and higher reduced homology zero."
+    },
+    {
+      "id": "sage-ref-023-hyperbolic-geometry",
+      "domain": "hyperbolic_geometry",
+      "requirement": "Use SageMath hyperbolic geometry docs to construct a geodesic in the upper half-plane model between two boundary points.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "hyperbolic plane upper half plane geodesic",
+        "domain": "hyperbolic_geometry",
+        "expected_reference_paths": ["references/api/hyperbolic_geometry/geometry/hyperbolic_space/hyperbolic_geodesic.txt", "references/api/hyperbolic_geometry/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain hyperbolic_geometry", "read hyperbolic geodesic docs", "run Sage code if the documented constructor is available"]
+      },
+      "expected_experiment_result": "The response should identify the upper half-plane geodesic constructor/API and describe the geodesic object between the selected endpoints."
+    },
+    {
+      "id": "sage-ref-024-knots",
+      "domain": "knots",
+      "requirement": "Use SageMath knot theory docs to construct the trefoil knot and compute or identify its Alexander polynomial.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "trefoil Alexander polynomial Knot",
+        "domain": "knots",
+        "expected_reference_paths": ["references/api/knots/knots/knot.txt", "references/api/knots/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain knots", "read Knot docs", "run Sage code with sagemath_runner.py if available"]
+      },
+      "expected_experiment_result": "The trefoil Alexander polynomial should be equivalent to t^2 - t + 1 or t^-1 - 1 + t depending on normalization."
+    },
+    {
+      "id": "sage-ref-025-lfunctions",
+      "domain": "lfunctions",
+      "requirement": "Use SageMath L-functions docs to locate the PARI-backed L-function interface for evaluating a simple zeta/L-function value.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "PARI L-function evaluate",
+        "domain": "lfunctions",
+        "expected_reference_paths": ["references/api/lfunctions/lfunctions/pari.txt", "references/api/lfunctions/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain lfunctions", "read PARI L-function docs", "run Sage code only if the documented interface is available"]
+      },
+      "expected_experiment_result": "The response should identify the PARI L-function interface and, if executed, produce a numeric value consistent with the selected simple L-function evaluation."
+    },
+    {
+      "id": "sage-ref-026-logic",
+      "domain": "logic",
+      "requirement": "Use SageMath symbolic logic docs to evaluate the truth table of implication p -> q.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "symbolic logic implication truth table",
+        "domain": "logic",
+        "expected_reference_paths": ["references/api/logic/logic/logic.txt", "references/api/logic/logic/logicparser.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain logic", "read symbolic logic docs", "run Sage code with sagemath_runner.py if available"]
+      },
+      "expected_experiment_result": "The implication p -> q should be false only when p is true and q is false."
+    },
+    {
+      "id": "sage-ref-027-manifolds",
+      "domain": "manifolds",
+      "requirement": "Use SageMath to create a 2-dimensional differentiable manifold with a chart (x,y) and report its dimension.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "Manifold chart dimension",
+        "domain": "manifolds",
+        "expected_reference_paths": ["references/api/manifolds/manifolds/differentiable/manifold.txt", "references/api/manifolds/manifolds/chart.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain manifolds", "read manifold/chart docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The created manifold should report dimension 2."
+    },
+    {
+      "id": "sage-ref-028-matrices",
+      "domain": "matrices",
+      "requirement": "Use SageMath to compute the determinant of the integer matrix [[1,2],[3,4]].",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "matrix determinant integer dense",
+        "domain": "matrices",
+        "expected_reference_paths": ["references/api/matrices/matrix/matrix_integer_dense.txt", "references/api/matrices/matrix/constructor.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain matrices", "read matrix constructor or determinant docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The determinant should be -2."
+    },
+    {
+      "id": "sage-ref-029-matroids",
+      "domain": "matroids",
+      "requirement": "Use SageMath to construct the uniform matroid U(2,4), report its rank, and count its bases.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "Uniform matroid rank bases",
+        "domain": "matroids",
+        "expected_reference_paths": ["references/api/matroids/matroids/constructor.txt", "references/api/matroids/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain matroids", "read matroid constructor docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The uniform matroid U(2,4) should have rank 2 and 6 bases."
+    },
+    {
+      "id": "sage-ref-030-modabvar",
+      "domain": "modabvar",
+      "requirement": "Use SageMath modular abelian variety docs to construct J0(11) and report its dimension.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "J0 modular abelian variety dimension",
+        "domain": "modabvar",
+        "expected_reference_paths": ["references/api/modabvar/modular/abvar/constructor.txt", "references/api/modabvar/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain modabvar", "read modular abelian variety constructor docs", "run Sage code with sagemath_runner.py if available"]
+      },
+      "expected_experiment_result": "J0(11) should have dimension 1."
+    },
+    {
+      "id": "sage-ref-031-modfrm",
+      "domain": "modfrm",
+      "requirement": "Use SageMath modular forms docs to compute the dimension of the cusp forms space S_2(Gamma0(11)).",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "CuspForms Gamma0 11 weight 2 dimension",
+        "domain": "modfrm",
+        "expected_reference_paths": ["references/api/modfrm/modular/modform/constructor.txt", "references/api/modfrm/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain modfrm", "read modular form constructor docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The dimension of CuspForms(Gamma0(11), 2) should be 1."
+    },
+    {
+      "id": "sage-ref-032-modules",
+      "domain": "modules",
+      "requirement": "Use SageMath to create the free ZZ-module of rank 3 and report the number of basis vectors.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "FreeModule basis rank",
+        "domain": "modules",
+        "expected_reference_paths": ["references/api/modules/modules/free_module.txt", "references/api/modules/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain modules", "read free module docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The module should have rank 3 and 3 basis vectors."
+    },
+    {
+      "id": "sage-ref-033-monoids",
+      "domain": "monoids",
+      "requirement": "Use SageMath to create the free monoid on generators a and b, multiply a*b, and report the word length.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "FreeMonoid generators word length",
+        "domain": "monoids",
+        "expected_reference_paths": ["references/api/monoids/monoids/free_monoid.txt", "references/api/monoids/monoids/free_monoid_element.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain monoids", "read free monoid docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The product a*b should have word length 2."
+    },
+    {
+      "id": "sage-ref-034-numerical",
+      "domain": "numerical",
+      "requirement": "Use SageMath numerical tools to find a root of x^2 - 2 on the interval [1,2].",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "find_root numerical root interval",
+        "domain": "numerical",
+        "expected_reference_paths": ["references/api/numerical/numerical/optimize.txt", "references/api/numerical/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain numerical", "read numerical root docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The root should be approximately 1.41421356237."
+    },
+    {
+      "id": "sage-ref-035-padics",
+      "domain": "padics",
+      "requirement": "Use SageMath to create Zp(5) and compute the 5-adic valuation of 10.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "Zp valuation p-adic",
+        "domain": "padics",
+        "expected_reference_paths": ["references/api/padics/rings/padics/factory.txt", "references/api/padics/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain padics", "read p-adic factory docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The valuation of 10 in Zp(5) should be 1."
+    },
+    {
+      "id": "sage-ref-036-plot3d",
+      "domain": "plot3d",
+      "requirement": "Use SageMath plot3d docs to create a 3D parametric curve (cos(t), sin(t), t) for t in [0,1] and report the resulting graphics object type.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "parametric_plot3d curve graphics object",
+        "domain": "plot3d",
+        "expected_reference_paths": ["references/api/plot3d/plot/plot3d/parametric_plot3d.txt", "references/api/plot3d/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain plot3d", "read parametric_plot3d docs", "run Sage code with sagemath_runner.py if plotting dependencies are available"]
+      },
+      "expected_experiment_result": "The result should be a Sage 3D graphics object; no image rendering is required."
+    },
+    {
+      "id": "sage-ref-037-power-series",
+      "domain": "power_series",
+      "requirement": "Use SageMath to create QQ[[t]] and compute the truncation of 1/(1-t) through degree 4.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "PowerSeriesRing truncate geometric series",
+        "domain": "power_series",
+        "expected_reference_paths": ["references/api/power_series/rings/power_series_ring.txt", "references/api/power_series/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain power_series", "read power series ring docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The truncation should be 1 + t + t^2 + t^3 + t^4."
+    },
+    {
+      "id": "sage-ref-038-probability",
+      "domain": "probability",
+      "requirement": "Use SageMath probability docs to evaluate the CDF of a standard normal distribution at 0.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "probability distribution normal CDF",
+        "domain": "probability",
+        "expected_reference_paths": ["references/api/probability/probability/probability_distribution.txt", "references/api/probability/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain probability", "read probability distribution docs", "run Sage code if the documented distribution API is available"]
+      },
+      "expected_experiment_result": "The CDF at 0 for a standard normal distribution should be approximately 0.5."
+    },
+    {
+      "id": "sage-ref-039-quadratic-forms",
+      "domain": "quadratic_forms",
+      "requirement": "Use SageMath quadratic forms docs to represent x^2 + y^2 and evaluate it at (3,4).",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "QuadraticForm evaluate vector",
+        "domain": "quadratic_forms",
+        "expected_reference_paths": ["references/api/quadratic_forms/quadratic_forms/quadratic_form.txt", "references/api/quadratic_forms/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain quadratic_forms", "read quadratic form docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The value at (3,4) should be 25."
+    },
+    {
+      "id": "sage-ref-040-quat-algebras",
+      "domain": "quat_algebras",
+      "requirement": "Use SageMath to construct the quaternion algebra (-1,-1) over QQ and verify that i^2 = j^2 = -1 and i*j = -j*i.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "QuaternionAlgebra generators multiplication",
+        "domain": "quat_algebras",
+        "expected_reference_paths": ["references/api/quat_algebras/algebras/quatalg/quaternion_algebra.txt", "references/api/quat_algebras/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain quat_algebras", "read quaternion algebra docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The identities i^2 = -1, j^2 = -1, and i*j = -j*i should all hold."
+    },
+    {
+      "id": "sage-ref-041-quivers",
+      "domain": "quivers",
+      "requirement": "Use SageMath quiver docs to construct the quiver with vertices 1,2 and one arrow 1->2, then report its vertices and arrows.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "quiver vertices arrows constructor",
+        "domain": "quivers",
+        "expected_reference_paths": ["references/api/quivers/quivers/paths.txt", "references/api/quivers/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain quivers", "read quiver constructor docs", "run Sage code if the documented API is available"]
+      },
+      "expected_experiment_result": "The quiver should contain vertices 1 and 2 and a single arrow from 1 to 2."
+    },
+    {
+      "id": "sage-ref-042-riemannian-geometry",
+      "domain": "riemannian_geometry",
+      "requirement": "Use SageMath Riemannian geometry docs to create the Euclidean plane and report that its metric matrix in Cartesian coordinates is the identity.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "Euclidean plane metric Cartesian identity",
+        "domain": "riemannian_geometry",
+        "expected_reference_paths": ["references/api/riemannian_geometry/geometry/riemannian_manifolds/parametrized_surface3d.txt", "references/api/riemannian_geometry/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain riemannian_geometry", "read Euclidean/Riemannian geometry docs", "run Sage code with sagemath_runner.py if available"]
+      },
+      "expected_experiment_result": "The metric components in Cartesian coordinates should form the 2x2 identity matrix."
+    },
+    {
+      "id": "sage-ref-043-rings",
+      "domain": "rings",
+      "requirement": "Use SageMath to construct Z/12Z and verify that 5 is a unit whose inverse is 5.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "quotient ring integer mod unit inverse",
+        "domain": "rings",
+        "expected_reference_paths": ["references/api/rings/rings/ring.txt", "references/api/finite_rings/rings/finite_rings/integer_mod.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain rings or finite_rings", "read ring/integer mod docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "In Z/12Z, 5 should be a unit and its inverse should be 5."
+    },
+    {
+      "id": "sage-ref-044-rings-numerical",
+      "domain": "rings_numerical",
+      "requirement": "Use SageMath numerical rings docs to create RealField(100), coerce 1/3 into it, and report the precision.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "RealField precision 100 bits",
+        "domain": "rings_numerical",
+        "expected_reference_paths": ["references/api/rings_numerical/rings/real_mpfr.txt", "references/api/rings_numerical/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain rings_numerical", "read RealField docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The parent should be Real Field with 100 bits of precision and the value should approximate 0.3333333333."
+    },
+    {
+      "id": "sage-ref-045-rings-standard",
+      "domain": "rings_standard",
+      "requirement": "Use SageMath standard ring docs to check whether QQ is a field and ZZ is an integral domain.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "QQ is_field ZZ integral domain standard rings",
+        "domain": "rings_standard",
+        "expected_reference_paths": ["references/api/rings_standard/rings/rational_field.txt", "references/api/rings_standard/rings/integer_ring.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain rings_standard", "read standard rings docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "QQ.is_field() should be True and ZZ should be an integral domain."
+    },
+    {
+      "id": "sage-ref-046-sat",
+      "domain": "sat",
+      "requirement": "Use SageMath SAT docs to solve the Boolean constraints (x1 OR x2) AND (NOT x1), and identify a satisfying assignment.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "SAT solver boolean formula assignment",
+        "domain": "sat",
+        "expected_reference_paths": ["references/api/sat/sat/solvers/satsolver.txt", "references/api/sat/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain sat", "read SAT solver docs", "run Sage code if a SAT backend is available"]
+      },
+      "expected_experiment_result": "A satisfying assignment should set x1 = False and x2 = True."
+    },
+    {
+      "id": "sage-ref-047-stats",
+      "domain": "stats",
+      "requirement": "Use SageMath statistics docs to compute the mean and variance of the data [1,2,3,4].",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "statistics mean variance data",
+        "domain": "stats",
+        "expected_reference_paths": ["references/api/stats/stats/basic_stats.txt", "references/api/stats/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain stats", "read basic statistics docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The mean should be 5/2. The variance convention should be stated explicitly if reported."
+    },
+    {
+      "id": "sage-ref-048-tensor-free-modules",
+      "domain": "tensor_free_modules",
+      "requirement": "Use SageMath tensor-free-module docs to construct a rank-2 free module over ZZ and create its default basis.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "FiniteRankFreeModule basis rank",
+        "domain": "tensor_free_modules",
+        "expected_reference_paths": ["references/api/tensor_free_modules/tensor/modules/finite_rank_free_module.txt", "references/api/tensor_free_modules/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain tensor_free_modules", "read finite rank free module docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The module should have rank 2 and a basis with two basis vectors."
+    },
+    {
+      "id": "sage-ref-049-topology",
+      "domain": "topology",
+      "requirement": "Use SageMath topology docs to build a simplicial circle with edges (0,1), (1,2), (2,0) and compute its homology.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "simplicial complex circle homology",
+        "domain": "topology",
+        "expected_reference_paths": ["references/api/topology/topology/simplicial_complex.txt", "references/api/topology/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain topology", "read simplicial complex docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The circle should have H_0 = Z and H_1 = Z."
+    },
+    {
+      "id": "sage-ref-050-valuations",
+      "domain": "valuations",
+      "requirement": "Use SageMath valuations docs to construct the 2-adic valuation on QQ and evaluate it at 8.",
+      "expected_skill_invocation": {
+        "skill": "sagemath-skill",
+        "search_query": "p-adic valuation rational field value 8",
+        "domain": "valuations",
+        "expected_reference_paths": ["references/api/valuations/rings/padics/padic_valuation.txt", "references/api/valuations/index.txt"],
+        "expected_actions": ["call skill", "run sage_ref_search.py with --domain valuations", "read p-adic valuation docs", "run Sage code with sagemath_runner.py"]
+      },
+      "expected_experiment_result": "The 2-adic valuation of 8 should be 3."
+    }
+  ]
+}

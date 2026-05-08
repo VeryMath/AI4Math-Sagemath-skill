@@ -1,0 +1,33 @@
+Utility functions for GAP¶
+
+exceptionsage.libs.gap.util.GAPError[source]¶
+
+Bases:
+ValueError
+
+Exceptions raised by the GAP library
+
+classsage.libs.gap.util.ObjWrapper[source]¶
+
+Bases:
+object
+
+Wrapper for GAP master pointers.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.libs.gap.utilimportObjWrappersage:x=ObjWrapper()sage:y=ObjWrapper()sage:x==yTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.libs.gap.utilimportObjWrapper>>>x=ObjWrapper()>>>y=ObjWrapper()>>>x==yTrue
+
+sage.libs.gap.util.gap_sig_off()[source]¶
+
+sage.libs.gap.util.gap_sig_on()[source]¶
+
+sage.libs.gap.util.get_owned_objects()[source]¶
+
+Helper to access the refcount dictionary from Python code

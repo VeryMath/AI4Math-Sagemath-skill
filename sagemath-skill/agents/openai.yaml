@@ -1,0 +1,4 @@
+interface:
+  display_name: "SageMath"
+  short_description: "Search SageMath docs and write verified code"
+  default_prompt: "Use $sagemath-skill to find the right SageMath API and run a verified Python example."

@@ -1,0 +1,98 @@
+Semisimple Algebras¶
+
+classsage.categories.semisimple_algebras.SemisimpleAlgebras(base, name=None)[source]¶
+
+Bases:
+Category_over_base_ring
+
+The category of semisimple algebras over a given base ring.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.semisimple_algebrasimportSemisimpleAlgebrassage:C=SemisimpleAlgebras(QQ);CCategory of semisimple algebras over Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.semisimple_algebrasimportSemisimpleAlgebras>>>C=SemisimpleAlgebras(QQ);CCategory of semisimple algebras over Rational Field
+
+This category is best constructed as:
+
+Sage
+
+sage:D=Algebras(QQ).Semisimple();DCategory of semisimple algebras over Rational Fieldsage:DisCTruesage:C.super_categories()[Category of algebras over Rational Field]
+
+Python
+
+>>>fromsage.allimport*>>>D=Algebras(QQ).Semisimple();DCategory of semisimple algebras over Rational Field>>>DisCTrue>>>C.super_categories()[Category of algebras over Rational Field]
+
+Typically, finite group algebras are semisimple:
+
+Sage
+
+sage:DihedralGroup(5).algebra(QQ)inSemisimpleAlgebras# needs sage.groupsTrue
+
+Python
+
+>>>fromsage.allimport*>>>DihedralGroup(Integer(5)).algebra(QQ)inSemisimpleAlgebras# needs sage.groupsTrue
+
+Unless the characteristic of the field divides the order of the group:
+
+Sage
+
+sage:DihedralGroup(5).algebra(IntegerModRing(5))inSemisimpleAlgebras# needs sage.groupsFalsesage:DihedralGroup(5).algebra(IntegerModRing(7))inSemisimpleAlgebras# needs sage.groupsTrue
+
+Python
+
+>>>fromsage.allimport*>>>DihedralGroup(Integer(5)).algebra(IntegerModRing(Integer(5)))inSemisimpleAlgebras# needs sage.groupsFalse>>>DihedralGroup(Integer(5)).algebra(IntegerModRing(Integer(7)))inSemisimpleAlgebras# needs sage.groupsTrue
+
+See also
+
+Wikipedia article Semisimple_algebra
+
+classFiniteDimensional(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_over_base_ring
+
+WithBasis[source]¶
+
+alias of
+FiniteDimensionalSemisimpleAlgebrasWithBasis
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+radical_basis(**keywords)[source]¶
+
+Return a basis of the Jacobson radical of this algebra.
+
+keywords
+– for compatibility; ignored
+
+OUTPUT: the empty list since this algebra is semisimple
+
+EXAMPLES:
+
+Sage
+
+sage:A=SymmetricGroup(4).algebra(QQ)# needs sage.combinat sage.groupssage:A.radical_basis()# needs sage.combinat sage.groups()
+
+Python
+
+>>>fromsage.allimport*>>>A=SymmetricGroup(Integer(4)).algebra(QQ)# needs sage.combinat sage.groups>>>A.radical_basis()# needs sage.combinat sage.groups()
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:Algebras(QQ).Semisimple().super_categories()[Category of algebras over Rational Field]
+
+Python
+
+>>>fromsage.allimport*>>>Algebras(QQ).Semisimple().super_categories()[Category of algebras over Rational Field]

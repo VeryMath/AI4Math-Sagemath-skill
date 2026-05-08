@@ -1,0 +1,27 @@
+Monoid algebras¶
+
+sage.categories.monoid_algebras.MonoidAlgebras(base_ring)[source]¶
+
+The category of monoid algebras over
+base_ring
+.
+
+EXAMPLES:
+
+Sage
+
+sage:C=MonoidAlgebras(QQ);CCategory of monoid algebras over Rational Fieldsage:sorted(C.super_categories(),key=str)[Category of bialgebras with basis over Rational Field, Category of semigroup algebras over Rational Field, Category of unital magma algebras over Rational Field]
+
+Python
+
+>>>fromsage.allimport*>>>C=MonoidAlgebras(QQ);CCategory of monoid algebras over Rational Field>>>sorted(C.super_categories(),key=str)[Category of bialgebras with basis over Rational Field, Category of semigroup algebras over Rational Field, Category of unital magma algebras over Rational Field]
+
+This is just an alias for:
+
+Sage
+
+sage:CisMonoids().Algebras(QQ)True
+
+Python
+
+>>>fromsage.allimport*>>>CisMonoids().Algebras(QQ)True

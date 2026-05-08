@@ -1,0 +1,320 @@
+Non-unital non-associative algebras¶
+
+classsage.categories.magmatic_algebras.MagmaticAlgebras(base, name=None)[source]¶
+
+Bases:
+Category_over_base_ring
+
+The category of algebras over a given base ring.
+
+An algebra over a ring \(R\) is a module over \(R\) endowed with a
+bilinear multiplication.
+
+Warning
+
+MagmaticAlgebras
+will eventually replace the current
+
+Algebras
+for consistency with
+e.g. Wikipedia article Algebras which assumes neither associativity
+nor the existence of a unit (see Issue #15043).
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.magmatic_algebrasimportMagmaticAlgebrassage:C=MagmaticAlgebras(ZZ);CCategory of magmatic algebras over Integer Ringsage:C.super_categories()[Category of additive commutative additive associative additive unital distributive magmas and additive magmas, Category of modules over Integer Ring]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.magmatic_algebrasimportMagmaticAlgebras>>>C=MagmaticAlgebras(ZZ);CCategory of magmatic algebras over Integer Ring>>>C.super_categories()[Category of additive commutative additive associative additive unital distributive magmas and additive magmas, Category of modules over Integer Ring]
+
+Associative[source]¶
+
+alias of
+AssociativeAlgebras
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+algebra_generators()[source]¶
+
+Return a family of generators of this algebra.
+
+EXAMPLES:
+
+Sage
+
+sage:F=AlgebrasWithBasis(QQ).example();F# needs sage.combinat sage.modulesAn example of an algebra with basis: the free algebra on the generators ('a', 'b', 'c') over Rational Fieldsage:F.algebra_generators()# needs sage.combinat sage.modulesFamily (B[word: a], B[word: b], B[word: c])
+
+Python
+
+>>>fromsage.allimport*>>>F=AlgebrasWithBasis(QQ).example();F# needs sage.combinat sage.modulesAn example of an algebra with basis: the free algebra on the generators ('a', 'b', 'c') over Rational Field>>>F.algebra_generators()# needs sage.combinat sage.modulesFamily (B[word: a], B[word: b], B[word: c])
+
+Unital[source]¶
+
+alias of
+UnitalAlgebras
+
+classWithBasis(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_over_base_ring
+
+classFiniteDimensional(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_over_base_ring
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+derivations_basis()[source]¶
+
+Return a basis for the Lie algebra of derivations
+of
+self
+as matrices.
+
+A derivation \(D\) of an algebra is an endomorphism of \(A\)
+such that
+
+\[D(ab) = D(a) b + a D(b)\]
+
+for all \(a, b \in A\). The set of all derivations
+form a Lie algebra.
+
+EXAMPLES:
+
+We construct the Heisenberg Lie algebra as a
+multiplicative algebra:
+
+Sage
+
+sage:# needs sage.combinat sage.modulessage:p_mult=matrix([[0,0,0],[0,0,-1],[0,0,0]])sage:q_mult=matrix([[0,0,1],[0,0,0],[0,0,0]])sage:A=algebras.FiniteDimensional(QQ,....:[p_mult,q_mult,matrix(QQ,3,3)],'p,q,z')sage:A.inject_variables()Defining p, q, zsage:p*qzsage:q*p-zsage:A.derivations_basis()([1 0 0] [0 1 0] [0 0 0] [0 0 0] [0 0 0] [0 0 0][0 0 0] [0 0 0] [1 0 0] [0 1 0] [0 0 0] [0 0 0][0 0 1], [0 0 0], [0 0 0], [0 0 1], [1 0 0], [0 1 0])
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.combinat sage.modules>>>p_mult=matrix([[Integer(0),Integer(0),Integer(0)],[Integer(0),Integer(0),-Integer(1)],[Integer(0),Integer(0),Integer(0)]])>>>q_mult=matrix([[Integer(0),Integer(0),Integer(1)],[Integer(0),Integer(0),Integer(0)],[Integer(0),Integer(0),Integer(0)]])>>>A=algebras.FiniteDimensional(QQ,...[p_mult,q_mult,matrix(QQ,Integer(3),Integer(3))],'p,q,z')>>>A.inject_variables()Defining p, q, z>>>p*qz>>>q*p-z>>>A.derivations_basis()([1 0 0] [0 1 0] [0 0 0] [0 0 0] [0 0 0] [0 0 0][0 0 0] [0 0 0] [1 0 0] [0 1 0] [0 0 0] [0 0 0][0 0 1], [0 0 0], [0 0 0], [0 0 1], [1 0 0], [0 1 0])
+
+We construct another example using the exterior algebra
+and verify we obtain a derivation:
+
+Sage
+
+sage:# needs sage.combinat sage.modulessage:A=algebras.Exterior(QQ,1)sage:A.derivations_basis()([0 0][0 1])sage:D=A.module_morphism(matrix=A.derivations_basis()[0],....:codomain=A)sage:one,e=A.basis()sage:all(D(a*b)==D(a)*b+a*D(b)....:forainA.basis()forbinA.basis())True
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.combinat sage.modules>>>A=algebras.Exterior(QQ,Integer(1))>>>A.derivations_basis()([0 0][0 1])>>>D=A.module_morphism(matrix=A.derivations_basis()[Integer(0)],...codomain=A)>>>one,e=A.basis()>>>all(D(a*b)==D(a)*b+a*D(b)...forainA.basis()forbinA.basis())True
+
+REFERENCES:
+
+Wikipedia article Derivation_(differential_algebra)
+
+to_finite_dimensional_algebra(names='e', assume_associative=True, assume_unital=True)[source]¶
+
+Return
+self
+as a
+sage.algebras.finite_dimensional_algebra.FiniteDimensionalAlgebra
+.
+
+This forgets the indexing of the basis, flattening the
+elements into vectors.
+The name of the vectors can be passed via the
+names
+
+parameter.
+
+To convert an element \(v\) of
+self
+into the
+
+FiniteDimensionalAlgebra
+
+F
+returned by this method,
+use
+F(v.to_vector())
+. For the inverse direction,
+use
+self.from_vector(v.vector())
+.
+
+INPUT:
+
+names
+– string (default:
+'e'
+); names for the basis
+elements
+
+assume_associative
+– boolean (default:
+False
+); if
+
+True
+, then the category is set to
+category.Associative()
+
+and methods requiring associativity assume this
+
+assume_unital
+– boolean (default:
+False
+); if
+
+True
+, then the category is set to
+category.Unital()
+
+and methods requiring unitality assume this
+
+EXAMPLES:
+
+Sage
+
+sage:B=DescentAlgebra(QQ,3).B()sage:list(B.basis())[B[1, 1, 1], B[1, 2], B[2, 1], B[3]]sage:B_fda=B.to_finite_dimensional_algebra();B_fdaFinite-dimensional algebra of degree 4 over Rational Fieldsage:e=B_fda.basis();eFinite family {0: e0, 1: e1, 2: e2, 3: e3}sage:x=e[1]*e[2];xe0 + e1sage:y=B[1,2]*B[2,1];yB[1, 1, 1] + B[1, 2]sage:B_fda(y.to_vector())==xTruesage:B.from_vector(x.vector())==yTrue
+
+Python
+
+>>>fromsage.allimport*>>>B=DescentAlgebra(QQ,Integer(3)).B()>>>list(B.basis())[B[1, 1, 1], B[1, 2], B[2, 1], B[3]]>>>B_fda=B.to_finite_dimensional_algebra();B_fdaFinite-dimensional algebra of degree 4 over Rational Field>>>e=B_fda.basis();eFinite family {0: e0, 1: e1, 2: e2, 3: e3}>>>x=e[Integer(1)]*e[Integer(2)];xe0 + e1>>>y=B[Integer(1),Integer(2)]*B[Integer(2),Integer(1)];yB[1, 1, 1] + B[1, 2]>>>B_fda(y.to_vector())==xTrue>>>B.from_vector(x.vector())==yTrue
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+algebra_generators()[source]¶
+
+Return generators for this algebra.
+
+This default implementation returns the basis of this algebra.
+
+OUTPUT: a family
+
+See also
+
+basis()
+
+MagmaticAlgebras.ParentMethods.algebra_generators()
+
+EXAMPLES:
+
+Sage
+
+sage:D4=DescentAlgebra(QQ,4).B()# needs sage.combinat sage.groups sage.modulessage:D4.algebra_generators()# needs sage.combinat sage.groups sage.modulesLazy family (...)_{i in Compositions of 4}sage:R.<x>=ZZ[]sage:P=PartitionAlgebra(1,x,R)# needs sage.combinat sage.modulessage:P.algebra_generators()# needs sage.combinat sage.modulesLazy family (Term map from Partition diagrams of order 1 to Partition Algebra of rank 1 with parameter x over Univariate Polynomial Ring in x over Integer Ring(i))_{i in Partition diagrams of order 1}
+
+Python
+
+>>>fromsage.allimport*>>>D4=DescentAlgebra(QQ,Integer(4)).B()# needs sage.combinat sage.groups sage.modules>>>D4.algebra_generators()# needs sage.combinat sage.groups sage.modulesLazy family (...)_{i in Compositions of 4}>>>R=ZZ['x'];(x,)=R._first_ngens(1)>>>P=PartitionAlgebra(Integer(1),x,R)# needs sage.combinat sage.modules>>>P.algebra_generators()# needs sage.combinat sage.modulesLazy family (Term map from Partition diagrams of order 1 to Partition Algebra of rank 1 with parameter x over Univariate Polynomial Ring in x over Integer Ring(i))_{i in Partition diagrams of order 1}
+
+product()[source]¶
+
+The product of the algebra, as per
+
+Magmas.ParentMethods.product()
+
+By default, this is implemented using one of the following
+methods, in the specified order:
+
+product_on_basis()
+
+product_by_coercion()
+
+EXAMPLES:
+
+Sage
+
+sage:A=AlgebrasWithBasis(QQ).example()# needs sage.combinat sage.modulessage:a,b,c=A.algebra_generators()# needs sage.combinat sage.modulessage:A.product(a+2*b,3*c)# needs sage.combinat sage.modules3*B[word: ac] + 6*B[word: bc]
+
+Python
+
+>>>fromsage.allimport*>>>A=AlgebrasWithBasis(QQ).example()# needs sage.combinat sage.modules>>>a,b,c=A.algebra_generators()# needs sage.combinat sage.modules>>>A.product(a+Integer(2)*b,Integer(3)*c)# needs sage.combinat sage.modules3*B[word: ac] + 6*B[word: bc]
+
+product_on_basis(i, j)[source]¶
+
+The product of the algebra on the basis (optional).
+
+INPUT:
+
+i
+,
+j
+– the indices of two elements of the
+basis of
+self
+
+Return the product of the two corresponding basis elements
+indexed by
+i
+and
+j
+.
+
+If implemented,
+product()
+is defined from
+it by bilinearity.
+
+EXAMPLES:
+
+Sage
+
+sage:A=AlgebrasWithBasis(QQ).example()# needs sage.combinat sage.modulessage:Word=A.basis().keys()# needs sage.combinat sage.modulessage:A.product_on_basis(Word("abc"),Word("cba"))# needs sage.combinat sage.modulesB[word: abccba]
+
+Python
+
+>>>fromsage.allimport*>>>A=AlgebrasWithBasis(QQ).example()# needs sage.combinat sage.modules>>>Word=A.basis().keys()# needs sage.combinat sage.modules>>>A.product_on_basis(Word("abc"),Word("cba"))# needs sage.combinat sage.modulesB[word: abccba]
+
+additional_structure()[source]¶
+
+Return
+None
+.
+
+Indeed, the category of (magmatic) algebras defines no new
+structure: a morphism of modules and of magmas between two
+(magmatic) algebras is a (magmatic) algebra morphism.
+
+See also
+
+Category.additional_structure()
+
+Todo
+
+This category should be a
+
+CategoryWithAxiom
+,
+the axiom specifying the compatibility between the magma and
+module structure.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.magmatic_algebrasimportMagmaticAlgebrassage:MagmaticAlgebras(ZZ).additional_structure()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.magmatic_algebrasimportMagmaticAlgebras>>>MagmaticAlgebras(ZZ).additional_structure()
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.magmatic_algebrasimportMagmaticAlgebrassage:MA=MagmaticAlgebras(ZZ)sage:MA.super_categories()[Category of additive commutative additive associative additive unital distributive magmas and additive magmas, Category of modules over Integer Ring]sage:fromsage.categories.additive_semigroupsimportAdditiveSemigroupssage:MA.is_subcategory((AdditiveSemigroups()&Magmas()).Distributive())True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.magmatic_algebrasimportMagmaticAlgebras>>>MA=MagmaticAlgebras(ZZ)>>>MA.super_categories()[Category of additive commutative additive associative additive unital distributive magmas and additive magmas, Category of modules over Integer Ring]>>>fromsage.categories.additive_semigroupsimportAdditiveSemigroups>>>MA.is_subcategory((AdditiveSemigroups()&Magmas()).Distributive())True

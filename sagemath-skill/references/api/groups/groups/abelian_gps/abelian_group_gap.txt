@@ -1,0 +1,554 @@
+Finitely generated abelian groups with GAP.¶
+
+This module provides a python wrapper for abelian groups in GAP.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:AbelianGroupGap([3,5])Abelian group with gap, generator orders (3, 5)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>AbelianGroupGap([Integer(3),Integer(5)])Abelian group with gap, generator orders (3, 5)
+
+For infinite abelian groups we use the GAP package
+Polycyclic
+:
+
+Sage
+
+sage:AbelianGroupGap([3,0])# optional - gap_package_polycyclicAbelian group with gap, generator orders (3, 0)
+
+Python
+
+>>>fromsage.allimport*>>>AbelianGroupGap([Integer(3),Integer(0)])# optional - gap_package_polycyclicAbelian group with gap, generator orders (3, 0)
+
+AUTHORS:
+
+Simon Brandhorst (2018-01-17): initial version
+
+classsage.groups.abelian_gps.abelian_group_gap.AbelianGroupElement_gap(parent, x, check=True)[source]¶
+
+Bases:
+ElementLibGAP
+
+An element of an abelian group via libgap.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([3,6])sage:G.gens()(f1, f2)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(3),Integer(6)])>>>G.gens()(f1, f2)
+
+exponents()[source]¶
+
+Return the tuple of exponents of this element.
+
+OUTPUT: tuple of integers
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([4,7,9])sage:gens=G.gens()sage:g=gens[0]^2*gens[1]^4*gens[2]^8sage:g.exponents()(2, 4, 8)sage:S=G.subgroup(G.gens()[:1])sage:s=S.gens()[0]sage:sf1sage:s.exponents()(1,)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(4),Integer(7),Integer(9)])>>>gens=G.gens()>>>g=gens[Integer(0)]**Integer(2)*gens[Integer(1)]**Integer(4)*gens[Integer(2)]**Integer(8)>>>g.exponents()(2, 4, 8)>>>S=G.subgroup(G.gens()[:Integer(1)])>>>s=S.gens()[Integer(0)]>>>sf1>>>s.exponents()(1,)
+
+It can handle quite large groups too:
+
+Sage
+
+sage:G=AbelianGroupGap([2^10,5^10])sage:f1,f2=G.gens()sage:g=f1^123*f2^789sage:g.exponents()(123, 789)
+
+Python
+
+>>>fromsage.allimport*>>>G=AbelianGroupGap([Integer(2)**Integer(10),Integer(5)**Integer(10)])>>>f1,f2=G.gens()>>>g=f1**Integer(123)*f2**Integer(789)>>>g.exponents()(123, 789)
+
+Warning
+
+Crashes for very large groups.
+
+Todo
+
+Make exponents work for very large groups.
+This could be done by using Pcgs in gap.
+
+order()[source]¶
+
+Return the order of this element.
+
+OUTPUT: integer or infinity
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([4])sage:g=G.gens()[0]sage:g.order()4sage:G=AbelianGroupGap([0])# optional - gap_package_polycyclicsage:g=G.gens()[0]# optional - gap_package_polycyclicsage:g.order()# optional - gap_package_polycyclic+Infinity
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(4)])>>>g=G.gens()[Integer(0)]>>>g.order()4>>>G=AbelianGroupGap([Integer(0)])# optional - gap_package_polycyclic>>>g=G.gens()[Integer(0)]# optional - gap_package_polycyclic>>>g.order()# optional - gap_package_polycyclic+Infinity
+
+classsage.groups.abelian_gps.abelian_group_gap.AbelianGroupElement_polycyclic(parent, x, check=True)[source]¶
+
+Bases:
+AbelianGroupElement_gap
+
+An element of an abelian group using the GAP package
+Polycyclic
+.
+
+exponents()[source]¶
+
+Return the tuple of exponents of
+self
+.
+
+OUTPUT: tuple of integers
+
+EXAMPLES:
+
+Sage
+
+sage:# optional - gap_package_polycyclicsage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([4,7,0])sage:gens=G.gens()sage:g=gens[0]^2*gens[1]^4*gens[2]^8sage:g.exponents()(2, 4, 8)
+
+Python
+
+>>>fromsage.allimport*>>># optional - gap_package_polycyclic>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(4),Integer(7),Integer(0)])>>>gens=G.gens()>>>g=gens[Integer(0)]**Integer(2)*gens[Integer(1)]**Integer(4)*gens[Integer(2)]**Integer(8)>>>g.exponents()(2, 4, 8)
+
+Efficiently handles very large groups:
+
+Sage
+
+sage:# optional - gap_package_polycyclicsage:G=AbelianGroupGap([2^30,5^30,0])sage:f1,f2,f3=G.gens()sage:(f1^12345*f2^123456789).exponents()(12345, 123456789, 0)
+
+Python
+
+>>>fromsage.allimport*>>># optional - gap_package_polycyclic>>>G=AbelianGroupGap([Integer(2)**Integer(30),Integer(5)**Integer(30),Integer(0)])>>>f1,f2,f3=G.gens()>>>(f1**Integer(12345)*f2**Integer(123456789)).exponents()(12345, 123456789, 0)
+
+classsage.groups.abelian_gps.abelian_group_gap.AbelianGroupGap(generator_orders)[source]¶
+
+Bases:
+AbelianGroup_gap
+
+Abelian groups implemented using GAP.
+
+INPUT:
+
+generator_orders
+– list of nonnegative integers where \(0\)
+gives a factor isomorphic to \(\ZZ\)
+
+OUTPUT: an abelian group
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:AbelianGroupGap([3,6])Abelian group with gap, generator orders (3, 6)sage:AbelianGroupGap([3,6,5])Abelian group with gap, generator orders (3, 6, 5)sage:AbelianGroupGap([3,6,0])# optional - gap_package_polycyclicAbelian group with gap, generator orders (3, 6, 0)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>AbelianGroupGap([Integer(3),Integer(6)])Abelian group with gap, generator orders (3, 6)>>>AbelianGroupGap([Integer(3),Integer(6),Integer(5)])Abelian group with gap, generator orders (3, 6, 5)>>>AbelianGroupGap([Integer(3),Integer(6),Integer(0)])# optional - gap_package_polycyclicAbelian group with gap, generator orders (3, 6, 0)
+
+Warning
+
+Needs the GAP package
+Polycyclic
+in case the group is infinite.
+
+classsage.groups.abelian_gps.abelian_group_gap.AbelianGroupQuotient_gap(G, N)[source]¶
+
+Bases:
+AbelianGroup_gap
+
+Quotients of abelian groups by a subgroup.
+
+Note
+
+Do not call this directly. Instead use
+quotient()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:A=AbelianGroupGap([4,3])sage:N=A.subgroup([A.gen(0)^2])sage:Q1=A.quotient(N)sage:Q1Quotient abelian group with generator orders (2, 3)sage:Q2=Q1.quotient(Q1.subgroup(Q1.gens()[:1]))sage:Q2Quotient abelian group with generator orders (1, 3)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>A=AbelianGroupGap([Integer(4),Integer(3)])>>>N=A.subgroup([A.gen(Integer(0))**Integer(2)])>>>Q1=A.quotient(N)>>>Q1Quotient abelian group with generator orders (2, 3)>>>Q2=Q1.quotient(Q1.subgroup(Q1.gens()[:Integer(1)]))>>>Q2Quotient abelian group with generator orders (1, 3)
+
+cover()[source]¶
+
+Return the covering group of this quotient group.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([2,3,4,5])sage:gen=G.gens()[:2]sage:S=G.subgroup(gen)sage:Q=G.quotient(S)sage:Q.cover()isGTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(2),Integer(3),Integer(4),Integer(5)])>>>gen=G.gens()[:Integer(2)]>>>S=G.subgroup(gen)>>>Q=G.quotient(S)>>>Q.cover()isGTrue
+
+lift(x)[source]¶
+
+Lift an element to the cover.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:A=AbelianGroupGap([4])sage:N=A.subgroup([A.gen(0)^2])sage:Q=A.quotient(N)sage:Q.lift(Q.0)f1
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>A=AbelianGroupGap([Integer(4)])>>>N=A.subgroup([A.gen(Integer(0))**Integer(2)])>>>Q=A.quotient(N)>>>Q.lift(Q.gen(0))f1
+
+natural_homomorphism()[source]¶
+
+Return the defining homomorphism into
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:A=AbelianGroupGap([4])sage:N=A.subgroup([A.gen(0)^2])sage:Q=A.quotient(N)sage:Q.natural_homomorphism()Group morphism:From: Abelian group with gap, generator orders (4,)To: Quotient abelian group with generator orders (2,)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>A=AbelianGroupGap([Integer(4)])>>>N=A.subgroup([A.gen(Integer(0))**Integer(2)])>>>Q=A.quotient(N)>>>Q.natural_homomorphism()Group morphism:From: Abelian group with gap, generator orders (4,)To: Quotient abelian group with generator orders (2,)
+
+relations()[source]¶
+
+Return the relations of this quotient group.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([2,3,4,5])sage:gen=G.gens()[:2]sage:S=G.subgroup(gen)sage:Q=G.quotient(S)sage:Q.relations()isSTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(2),Integer(3),Integer(4),Integer(5)])>>>gen=G.gens()[:Integer(2)]>>>S=G.subgroup(gen)>>>Q=G.quotient(S)>>>Q.relations()isSTrue
+
+classsage.groups.abelian_gps.abelian_group_gap.AbelianGroupSubgroup_gap(ambient, gens)[source]¶
+
+Bases:
+AbelianGroup_gap
+
+Subgroups of abelian groups with GAP.
+
+INPUT:
+
+ambient
+– the ambient group
+
+gens
+– generators of the subgroup
+
+Note
+
+Do not construct this class directly. Instead use
+
+subgroup()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([2,3,4,5])sage:gen=G.gens()[:2]sage:S=G.subgroup(gen)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(2),Integer(3),Integer(4),Integer(5)])>>>gen=G.gens()[:Integer(2)]>>>S=G.subgroup(gen)
+
+lift(x)[source]¶
+
+Coerce to the ambient group.
+
+The terminology comes from the category framework and the more general notion of a subquotient.
+
+INPUT:
+
+x
+– an element of this subgroup
+
+OUTPUT: the corresponding element of the ambient group
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([4])sage:g=G.gen(0)sage:H=G.subgroup([g^2])sage:h=H.gen(0);hf2sage:h.parent()Subgroup of Abelian group with gap, generator orders (4,) generated by (f2,)sage:H.lift(h)f2sage:H.lift(h).parent()Abelian group with gap, generator orders (4,)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(4)])>>>g=G.gen(Integer(0))>>>H=G.subgroup([g**Integer(2)])>>>h=H.gen(Integer(0));hf2>>>h.parent()Subgroup of Abelian group with gap, generator orders (4,) generated by (f2,)>>>H.lift(h)f2>>>H.lift(h).parent()Abelian group with gap, generator orders (4,)
+
+retract(x)[source]¶
+
+Convert an element of the ambient group into this subgroup.
+
+The terminology comes from the category framework and the more general
+notion of a subquotient.
+
+INPUT:
+
+x
+– an element of the ambient group that actually lies in this subgroup
+
+OUTPUT: the corresponding element of this subgroup
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([4])sage:g=G.gen(0)sage:H=G.subgroup([g^2])sage:H.retract(g^2)f2sage:H.retract(g^2).parent()Subgroup of Abelian group with gap, generator orders (4,) generated by (f2,)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(4)])>>>g=G.gen(Integer(0))>>>H=G.subgroup([g**Integer(2)])>>>H.retract(g**Integer(2))f2>>>H.retract(g**Integer(2)).parent()Subgroup of Abelian group with gap, generator orders (4,) generated by (f2,)
+
+classsage.groups.abelian_gps.abelian_group_gap.AbelianGroup_gap(G, category, ambient=None)[source]¶
+
+Bases:
+UniqueRepresentation
+,
+GroupMixinLibGAP
+,
+ParentLibGAP
+,
+AbelianGroup
+
+Finitely generated abelian groups implemented in GAP.
+
+Needs the gap package
+Polycyclic
+in case the group is infinite.
+
+INPUT:
+
+G
+– a GAP group
+
+category
+– a category
+
+ambient
+– (optional) an
+AbelianGroupGap
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([3,2,5])sage:GAbelian group with gap, generator orders (3, 2, 5)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(3),Integer(2),Integer(5)])>>>GAbelian group with gap, generator orders (3, 2, 5)
+
+Element[source]¶
+
+alias of
+AbelianGroupElement_gap
+
+all_subgroups()[source]¶
+
+Return the list of all subgroups of this group.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([2,3])sage:G.all_subgroups()[Subgroup of Abelian group with gap, generator orders (2, 3) generated by (), Subgroup of Abelian group with gap, generator orders (2, 3) generated by (f1,), Subgroup of Abelian group with gap, generator orders (2, 3) generated by (f2,), Subgroup of Abelian group with gap, generator orders (2, 3) generated by (f2, f1)]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(2),Integer(3)])>>>G.all_subgroups()[Subgroup of Abelian group with gap, generator orders (2, 3) generated by (), Subgroup of Abelian group with gap, generator orders (2, 3) generated by (f1,), Subgroup of Abelian group with gap, generator orders (2, 3) generated by (f2,), Subgroup of Abelian group with gap, generator orders (2, 3) generated by (f2, f1)]
+
+aut()[source]¶
+
+alias of
+automorphism_group()
+.
+
+automorphism_group()[source]¶
+
+Return the group of automorphisms of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([2,3])sage:G.aut()Full group of automorphisms of Abelian group with gap, generator orders (2, 3)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(2),Integer(3)])>>>G.aut()Full group of automorphisms of Abelian group with gap, generator orders (2, 3)
+
+elementary_divisors()[source]¶
+
+Return the elementary divisors of this group.
+
+See
+sage.groups.abelian_gps.abelian_group_gap.elementary_divisors()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([2,3,4,5])sage:G.elementary_divisors()(2, 60)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(2),Integer(3),Integer(4),Integer(5)])>>>G.elementary_divisors()(2, 60)
+
+exponent()[source]¶
+
+Return the exponent of this abelian group.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([2,3,7])sage:GAbelian group with gap, generator orders (2, 3, 7)sage:G=AbelianGroupGap([2,4,6])sage:GAbelian group with gap, generator orders (2, 4, 6)sage:G.exponent()12
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(2),Integer(3),Integer(7)])>>>GAbelian group with gap, generator orders (2, 3, 7)>>>G=AbelianGroupGap([Integer(2),Integer(4),Integer(6)])>>>GAbelian group with gap, generator orders (2, 4, 6)>>>G.exponent()12
+
+gens_orders()[source]¶
+
+Return the orders of the generators.
+
+Use
+elementary_divisors()
+if you are looking for an
+invariant of the group.
+
+OUTPUT: tuple of integers
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:Z2xZ3=AbelianGroupGap([2,3])sage:Z2xZ3.gens_orders()(2, 3)sage:Z2xZ3.elementary_divisors()(6,)sage:Z6=AbelianGroupGap([6])sage:Z6.gens_orders()(6,)sage:Z6.elementary_divisors()(6,)sage:Z2xZ3.is_isomorphic(Z6)Truesage:Z2xZ3isZ6False
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>Z2xZ3=AbelianGroupGap([Integer(2),Integer(3)])>>>Z2xZ3.gens_orders()(2, 3)>>>Z2xZ3.elementary_divisors()(6,)>>>Z6=AbelianGroupGap([Integer(6)])>>>Z6.gens_orders()(6,)>>>Z6.elementary_divisors()(6,)>>>Z2xZ3.is_isomorphic(Z6)True>>>Z2xZ3isZ6False
+
+identity()[source]¶
+
+Return the identity element of this group.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([4,10])sage:G.identity()1
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(4),Integer(10)])>>>G.identity()1
+
+is_subgroup_of(G)[source]¶
+
+Return if
+self
+is a subgroup of
+G
+considered in
+the same ambient group.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([2,3,4,5])sage:gen=G.gens()[:2]sage:S1=G.subgroup(gen)sage:S1.is_subgroup_of(G)Truesage:S2=G.subgroup(G.gens()[1:])sage:S2.is_subgroup_of(S1)False
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(2),Integer(3),Integer(4),Integer(5)])>>>gen=G.gens()[:Integer(2)]>>>S1=G.subgroup(gen)>>>S1.is_subgroup_of(G)True>>>S2=G.subgroup(G.gens()[Integer(1):])>>>S2.is_subgroup_of(S1)False
+
+is_trivial()[source]¶
+
+Return
+True
+if this group is the trivial group.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([])sage:GAbelian group with gap, generator orders ()sage:G.is_trivial()Truesage:AbelianGroupGap([1]).is_trivial()Truesage:AbelianGroupGap([1,1,1]).is_trivial()Truesage:AbelianGroupGap([2]).is_trivial()Falsesage:AbelianGroupGap([2,1]).is_trivial()False
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([])>>>GAbelian group with gap, generator orders ()>>>G.is_trivial()True>>>AbelianGroupGap([Integer(1)]).is_trivial()True>>>AbelianGroupGap([Integer(1),Integer(1),Integer(1)]).is_trivial()True>>>AbelianGroupGap([Integer(2)]).is_trivial()False>>>AbelianGroupGap([Integer(2),Integer(1)]).is_trivial()False
+
+quotient(N)[source]¶
+
+Return the quotient of this group by the normal subgroup \(N\).
+
+INPUT:
+
+N
+– a subgroup
+
+check
+– boolean (default:
+True
+); check if \(N\) is normal
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:A=AbelianGroupGap([2,3,4,5])sage:S=A.subgroup(A.gens()[:1])sage:A.quotient(S)Quotient abelian group with generator orders (1, 3, 4, 5)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>A=AbelianGroupGap([Integer(2),Integer(3),Integer(4),Integer(5)])>>>S=A.subgroup(A.gens()[:Integer(1)])>>>A.quotient(S)Quotient abelian group with generator orders (1, 3, 4, 5)
+
+subgroup(gens)[source]¶
+
+Return the subgroup of this group generated by
+gens
+.
+
+INPUT:
+
+gens
+– list of elements coercible into this group
+
+OUTPUT: a subgroup
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGapsage:G=AbelianGroupGap([2,3,4,5])sage:gen=G.gens()[:2]sage:S=G.subgroup(gen)sage:SSubgroup of Abelian group with gap, generator orders (2, 3, 4, 5) generated by (f1, f2)sage:g=G.an_element()sage:s=S.an_element()sage:g*sf2^2*f3*f5sage:# optional - gap_package_polycyclicsage:G=AbelianGroupGap([3,4,0,2])sage:gen=G.gens()[:2]sage:S=G.subgroup(gen)sage:g=G.an_element()sage:s=S.an_element()sage:g*sg1^2*g2^2*g3*g4
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.groups.abelian_gps.abelian_group_gapimportAbelianGroupGap>>>G=AbelianGroupGap([Integer(2),Integer(3),Integer(4),Integer(5)])>>>gen=G.gens()[:Integer(2)]>>>S=G.subgroup(gen)>>>SSubgroup of Abelian group with gap, generator orders (2, 3, 4, 5) generated by (f1, f2)>>>g=G.an_element()>>>s=S.an_element()>>>g*sf2^2*f3*f5>>># optional - gap_package_polycyclic>>>G=AbelianGroupGap([Integer(3),Integer(4),Integer(0),Integer(2)])>>>gen=G.gens()[:Integer(2)]>>>S=G.subgroup(gen)>>>g=G.an_element()>>>s=S.an_element()>>>g*sg1^2*g2^2*g3*g4

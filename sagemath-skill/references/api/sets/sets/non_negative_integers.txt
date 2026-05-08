@@ -1,0 +1,133 @@
+Non Negative Integers¶
+
+classsage.sets.non_negative_integers.NonNegativeIntegers(category=None)[source]¶
+
+Bases:
+UniqueRepresentation
+,
+Parent
+
+The enumerated set of nonnegative integers.
+
+This class implements the set of nonnegative integers, as an
+enumerated set (see
+InfiniteEnumeratedSets
+).
+
+EXAMPLES:
+
+Sage
+
+sage:NN=NonNegativeIntegers()sage:NNNon negative integerssage:NN.cardinality()+Infinitysage:TestSuite(NN).run()sage:NN.list()Traceback (most recent call last):...NotImplementedError: cannot list an infinite setsage:NN.element_class<... 'sage.rings.integer.Integer'>sage:it=iter(NN)sage:[next(it),next(it),next(it),next(it),next(it)][0, 1, 2, 3, 4]sage:NN.first()0
+
+Python
+
+>>>fromsage.allimport*>>>NN=NonNegativeIntegers()>>>NNNon negative integers>>>NN.cardinality()+Infinity>>>TestSuite(NN).run()>>>NN.list()Traceback (most recent call last):...NotImplementedError: cannot list an infinite set>>>NN.element_class<... 'sage.rings.integer.Integer'>>>>it=iter(NN)>>>[next(it),next(it),next(it),next(it),next(it)][0, 1, 2, 3, 4]>>>NN.first()0
+
+Currently, this is just a “facade” parent; namely its elements are
+plain Sage
+Integers
+with
+IntegerRing
+as parent:
+
+Sage
+
+sage:x=NN(15);type(x)<... 'sage.rings.integer.Integer'>sage:x.parent()Integer Ringsage:x+318
+
+Python
+
+>>>fromsage.allimport*>>>x=NN(Integer(15));type(x)<... 'sage.rings.integer.Integer'>>>>x.parent()Integer Ring>>>x+Integer(3)18
+
+In a later version, there will be an option to specify whether the
+elements should have
+IntegerRing
+or
+Nonnegativeintegers
+
+as parent:
+
+Sage
+
+sage:NN=NonNegativeIntegers(facade=False)# todo: not implementedsage:x=NN(5)# todo: not implementedsage:x.parent()# todo: not implementedNon negative integers
+
+Python
+
+>>>fromsage.allimport*>>>NN=NonNegativeIntegers(facade=False)# todo: not implemented>>>x=NN(Integer(5))# todo: not implemented>>>x.parent()# todo: not implementedNon negative integers
+
+This runs generic sanity checks on
+NN
+:
+
+Sage
+
+sage:TestSuite(NN).run()
+
+Python
+
+>>>fromsage.allimport*>>>TestSuite(NN).run()
+
+TODO: do not use
+NN
+any more in the doctests for
+
+NonNegativeIntegers
+.
+
+Element[source]¶
+
+alias of
+Integer
+
+an_element()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:NonNegativeIntegers().an_element()42
+
+Python
+
+>>>fromsage.allimport*>>>NonNegativeIntegers().an_element()42
+
+from_integer[source]¶
+
+alias of
+Integer
+
+next(o)[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:NN=NonNegativeIntegers()sage:NN.next(3)4
+
+Python
+
+>>>fromsage.allimport*>>>NN=NonNegativeIntegers()>>>NN.next(Integer(3))4
+
+some_elements()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:NonNegativeIntegers().some_elements()[0, 1, 3, 42]
+
+Python
+
+>>>fromsage.allimport*>>>NonNegativeIntegers().some_elements()[0, 1, 3, 42]
+
+unrank(rnk)[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:NN=NonNegativeIntegers()sage:NN.unrank(100)100
+
+Python
+
+>>>fromsage.allimport*>>>NN=NonNegativeIntegers()>>>NN.unrank(Integer(100))100

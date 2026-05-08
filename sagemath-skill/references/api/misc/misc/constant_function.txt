@@ -1,0 +1,45 @@
+Constant functions¶
+
+classsage.misc.constant_function.ConstantFunction[source]¶
+
+Bases:
+SageObject
+
+A class for function objects implementing constant functions.
+
+EXAMPLES:
+
+Sage
+
+sage:f=ConstantFunction(3)sage:fThe constant function (...) -> 3sage:f()3sage:f(5)3
+
+Python
+
+>>>fromsage.allimport*>>>f=ConstantFunction(Integer(3))>>>fThe constant function (...) -> 3>>>f()3>>>f(Integer(5))3
+
+Such a function could be implemented as a lambda expression, but
+this is not (currently) picklable:
+
+Sage
+
+sage:g=lambdax:3sage:try:....:loads(dumps(g))....:exceptExceptionase:....:if'PicklingError'instr(type(e).__name__):....:print('PicklingError Caught')PicklingError Caughtsage:f==loads(dumps(f))True
+
+Python
+
+>>>fromsage.allimport*>>>g=lambdax:Integer(3)>>>try:...loads(dumps(g))...exceptExceptionase:...if'PicklingError'instr(type(e).__name__):...print('PicklingError Caught')PicklingError Caught>>>f==loads(dumps(f))True
+
+Also, in the long run, the information that this function is
+constant could be used by some algorithms.
+
+Todo
+
+Should constant functions have unique representation?
+
+Should the number of arguments be specified in the input?
+
+Should this go into
+sage.categories.maps
+?
+Then what should be the parent (e.g. for
+lambdax:True
+)?

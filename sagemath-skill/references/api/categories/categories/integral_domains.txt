@@ -1,0 +1,80 @@
+Integral domains¶
+
+classsage.categories.integral_domains.IntegralDomains(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+The category of integral domains.
+
+An integral domain is commutative ring with no zero divisors, or
+equivalently a commutative domain.
+
+EXAMPLES:
+
+Sage
+
+sage:C=IntegralDomains();CCategory of integral domainssage:sorted(C.super_categories(),key=str)[Category of commutative rings, Category of domains]sage:CisDomains().Commutative()Truesage:CisRings().Commutative().NoZeroDivisors()True
+
+Python
+
+>>>fromsage.allimport*>>>C=IntegralDomains();CCategory of integral domains>>>sorted(C.super_categories(),key=str)[Category of commutative rings, Category of domains]>>>CisDomains().Commutative()True>>>CisRings().Commutative().NoZeroDivisors()True
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+is_field(proof=True)[source]¶
+
+Return
+True
+if this ring is a field.
+
+EXAMPLES:
+
+Sage
+
+sage:ZZ['x'].is_field()False
+
+Python
+
+>>>fromsage.allimport*>>>ZZ['x'].is_field()False
+
+is_integral_domain(proof=True)[source]¶
+
+Return
+True
+, since this in an object of the category
+of integral domains.
+
+EXAMPLES:
+
+Sage
+
+sage:ZZ.is_integral_domain()Truesage:QQ.is_integral_domain()Truesage:Parent(QQ,category=IntegralDomains()).is_integral_domain()Truesage:L.<z>=LazyLaurentSeriesRing(QQ)# needs sage.combinatsage:L.is_integral_domain()# needs sage.combinatTruesage:L.is_integral_domain(proof=True)# needs sage.combinatTruesage:ZZ['x'].is_integral_domain()True
+
+Python
+
+>>>fromsage.allimport*>>>ZZ.is_integral_domain()True>>>QQ.is_integral_domain()True>>>Parent(QQ,category=IntegralDomains()).is_integral_domain()True>>>L=LazyLaurentSeriesRing(QQ,names=('z',));(z,)=L._first_ngens(1)# needs sage.combinat>>>L.is_integral_domain()# needs sage.combinatTrue>>>L.is_integral_domain(proof=True)# needs sage.combinatTrue>>>ZZ['x'].is_integral_domain()True
+
+localization(additional_units, names=None, normalize=True, category=None)[source]¶
+
+Return the localization of
+self
+at the given additional units.
+
+EXAMPLES:
+
+Sage
+
+sage:R.<x,y>=GF(3)[]sage:R.localization((x*y,x**2+y**2))# needs sage.rings.finite_ringsMultivariate Polynomial Ring in x, y over Finite Field of size 3 localized at (y, x, x^2 + y^2)sage:~yin_# needs sage.rings.finite_ringsTrue
+
+Python
+
+>>>fromsage.allimport*>>>R=GF(Integer(3))['x, y'];(x,y,)=R._first_ngens(2)>>>R.localization((x*y,x**Integer(2)+y**Integer(2)))# needs sage.rings.finite_ringsMultivariate Polynomial Ring in x, y over Finite Field of size 3 localized at (y, x, x^2 + y^2)>>>~yin_# needs sage.rings.finite_ringsTrue

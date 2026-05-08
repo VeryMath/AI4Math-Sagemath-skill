@@ -1,0 +1,30 @@
+Shephard Groups¶
+
+classsage.categories.shephard_groups.ShephardGroups[source]¶
+
+Bases:
+Category_singleton
+
+The category of Shephard groups.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.shephard_groupsimportShephardGroupssage:C=ShephardGroups();CCategory of shephard groups
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.shephard_groupsimportShephardGroups>>>C=ShephardGroups();CCategory of shephard groups
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.shephard_groupsimportShephardGroupssage:ShephardGroups().super_categories()[Category of finite generalized Coxeter groups]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.shephard_groupsimportShephardGroups>>>ShephardGroups().super_categories()[Category of finite generalized Coxeter groups]

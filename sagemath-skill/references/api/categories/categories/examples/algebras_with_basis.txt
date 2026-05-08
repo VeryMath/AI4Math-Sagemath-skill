@@ -1,0 +1,65 @@
+Examples of algebras with basis¶
+
+sage.categories.examples.algebras_with_basis.Example[source]¶
+
+alias of
+FreeAlgebra
+
+classsage.categories.examples.algebras_with_basis.FreeAlgebra(R, alphabet=('a','b','c'))[source]¶
+
+Bases:
+CombinatorialFreeModule
+
+An example of an algebra with basis: the free algebra.
+
+This class illustrates a minimal implementation of an algebra with basis.
+
+algebra_generators()[source]¶
+
+Return the generators of this algebra, as per
+algebra_generators()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:A=AlgebrasWithBasis(QQ).example();A# needs sage.modulesAn example of an algebra with basis: the free algebra on the generators ('a', 'b', 'c') over Rational Fieldsage:A.algebra_generators()# needs sage.modulesFamily (B[word: a], B[word: b], B[word: c])
+
+Python
+
+>>>fromsage.allimport*>>>A=AlgebrasWithBasis(QQ).example();A# needs sage.modulesAn example of an algebra with basis: the free algebra on the generators ('a', 'b', 'c') over Rational Field>>>A.algebra_generators()# needs sage.modulesFamily (B[word: a], B[word: b], B[word: c])
+
+one_basis()[source]¶
+
+Return the empty word, which index the one of this algebra,
+as per
+AlgebrasWithBasis.ParentMethods.one_basis()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:A=AlgebrasWithBasis(QQ).example()# needs sage.modulessage:A.one_basis()# needs sage.modulesword:sage:A.one()# needs sage.modulesB[word: ]
+
+Python
+
+>>>fromsage.allimport*>>>A=AlgebrasWithBasis(QQ).example()# needs sage.modules>>>A.one_basis()# needs sage.modulesword:>>>A.one()# needs sage.modulesB[word: ]
+
+product_on_basis(w1, w2)[source]¶
+
+Product of basis elements, as per
+
+AlgebrasWithBasis.ParentMethods.product_on_basis()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.modulessage:A=AlgebrasWithBasis(QQ).example()sage:Words=A.basis().keys()sage:A.product_on_basis(Words("acb"),Words("cba"))B[word: acbcba]sage:a,b,c=A.algebra_generators()sage:a*(1-b)^2*cB[word: abbc] - 2*B[word: abc] + B[word: ac]
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.modules>>>A=AlgebrasWithBasis(QQ).example()>>>Words=A.basis().keys()>>>A.product_on_basis(Words("acb"),Words("cba"))B[word: acbcba]>>>a,b,c=A.algebra_generators()>>>a*(Integer(1)-b)**Integer(2)*cB[word: abbc] - 2*B[word: abc] + B[word: ac]
