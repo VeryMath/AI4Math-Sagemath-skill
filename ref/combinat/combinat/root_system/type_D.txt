@@ -1,0 +1,180 @@
+Root system data for type D¶
+
+classsage.combinat.root_system.type_D.AmbientSpace(root_system, base_ring, index_set=None)[source]¶
+
+Bases:
+AmbientSpace
+
+dimension()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:e=RootSystem(['D',3]).ambient_space()sage:e.dimension()3
+
+Python
+
+>>>fromsage.allimport*>>>e=RootSystem(['D',Integer(3)]).ambient_space()>>>e.dimension()3
+
+fundamental_weight(i)[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:RootSystem(['D',4]).ambient_space().fundamental_weights()Finite family {1: (1, 0, 0, 0), 2: (1, 1, 0, 0), 3: (1/2, 1/2, 1/2, -1/2), 4: (1/2, 1/2, 1/2, 1/2)}
+
+Python
+
+>>>fromsage.allimport*>>>RootSystem(['D',Integer(4)]).ambient_space().fundamental_weights()Finite family {1: (1, 0, 0, 0), 2: (1, 1, 0, 0), 3: (1/2, 1/2, 1/2, -1/2), 4: (1/2, 1/2, 1/2, 1/2)}
+
+negative_roots()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:RootSystem(['D',4]).ambient_space().negative_roots()[(-1, 1, 0, 0), (-1, 0, 1, 0), (0, -1, 1, 0), (-1, 0, 0, 1), (0, -1, 0, 1), (0, 0, -1, 1), (-1, -1, 0, 0), (-1, 0, -1, 0), (0, -1, -1, 0), (-1, 0, 0, -1), (0, -1, 0, -1), (0, 0, -1, -1)]
+
+Python
+
+>>>fromsage.allimport*>>>RootSystem(['D',Integer(4)]).ambient_space().negative_roots()[(-1, 1, 0, 0), (-1, 0, 1, 0), (0, -1, 1, 0), (-1, 0, 0, 1), (0, -1, 0, 1), (0, 0, -1, 1), (-1, -1, 0, 0), (-1, 0, -1, 0), (0, -1, -1, 0), (-1, 0, 0, -1), (0, -1, 0, -1), (0, 0, -1, -1)]
+
+positive_roots()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:RootSystem(['D',4]).ambient_space().positive_roots()[(1, 1, 0, 0), (1, 0, 1, 0), (0, 1, 1, 0), (1, 0, 0, 1), (0, 1, 0, 1), (0, 0, 1, 1), (1, -1, 0, 0), (1, 0, -1, 0), (0, 1, -1, 0), (1, 0, 0, -1), (0, 1, 0, -1), (0, 0, 1, -1)]
+
+Python
+
+>>>fromsage.allimport*>>>RootSystem(['D',Integer(4)]).ambient_space().positive_roots()[(1, 1, 0, 0), (1, 0, 1, 0), (0, 1, 1, 0), (1, 0, 0, 1), (0, 1, 0, 1), (0, 0, 1, 1), (1, -1, 0, 0), (1, 0, -1, 0), (0, 1, -1, 0), (1, 0, 0, -1), (0, 1, 0, -1), (0, 0, 1, -1)]
+
+root(i, j, p1, p2)[source]¶
+
+Note that indexing starts at 0.
+
+EXAMPLES:
+
+Sage
+
+sage:e=RootSystem(['D',3]).ambient_space()sage:e.root(0,1,1,1)(-1, -1, 0)sage:e.root(0,0,1,1)(-1, 0, 0)
+
+Python
+
+>>>fromsage.allimport*>>>e=RootSystem(['D',Integer(3)]).ambient_space()>>>e.root(Integer(0),Integer(1),Integer(1),Integer(1))(-1, -1, 0)>>>e.root(Integer(0),Integer(0),Integer(1),Integer(1))(-1, 0, 0)
+
+simple_root(i)[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:RootSystem(['D',4]).ambient_space().simple_roots()Finite family {1: (1, -1, 0, 0), 2: (0, 1, -1, 0), 3: (0, 0, 1, -1), 4: (0, 0, 1, 1)}
+
+Python
+
+>>>fromsage.allimport*>>>RootSystem(['D',Integer(4)]).ambient_space().simple_roots()Finite family {1: (1, -1, 0, 0), 2: (0, 1, -1, 0), 3: (0, 0, 1, -1), 4: (0, 0, 1, 1)}
+
+classsage.combinat.root_system.type_D.CartanType(n)[source]¶
+
+Bases:
+CartanType_standard_finite
+,
+CartanType_simply_laced
+
+EXAMPLES:
+
+Sage
+
+sage:ct=CartanType(['D',4])sage:ct['D', 4]sage:ct._repr_(compact=True)'D4'sage:ct.is_irreducible()Truesage:ct.is_finite()Truesage:ct.is_crystallographic()Truesage:ct.is_simply_laced()Truesage:ct.dual()['D', 4]sage:ct.affine()['D', 4, 1]sage:ct=CartanType(['D',2])sage:ct.is_irreducible()Falsesage:ct.dual()['D', 2]sage:ct.affine()Traceback (most recent call last):...ValueError: ['D', 2, 1] is not a valid Cartan type
+
+Python
+
+>>>fromsage.allimport*>>>ct=CartanType(['D',Integer(4)])>>>ct['D', 4]>>>ct._repr_(compact=True)'D4'>>>ct.is_irreducible()True>>>ct.is_finite()True>>>ct.is_crystallographic()True>>>ct.is_simply_laced()True>>>ct.dual()['D', 4]>>>ct.affine()['D', 4, 1]>>>ct=CartanType(['D',Integer(2)])>>>ct.is_irreducible()False>>>ct.dual()['D', 2]>>>ct.affine()Traceback (most recent call last):...ValueError: ['D', 2, 1] is not a valid Cartan type
+
+AmbientSpace[source]¶
+
+alias of
+AmbientSpace
+
+ascii_art(label=None, node=None)[source]¶
+
+Return a ascii art representation of the extended Dynkin diagram.
+
+EXAMPLES:
+
+Sage
+
+sage:print(CartanType(['D',3]).ascii_art())O 3||O---O1 2sage:print(CartanType(['D',4]).ascii_art()) O 4 | |O---O---O1 2 3sage:print(CartanType(['D',4]).ascii_art(label=lambdax:x+2)) O 6 | |O---O---O3 4 5sage:print(CartanType(['D',6]).ascii_art(label=lambdax:x+2)) O 8 | |O---O---O---O---O3 4 5 6 7
+
+Python
+
+>>>fromsage.allimport*>>>print(CartanType(['D',Integer(3)]).ascii_art())O 3||O---O1 2>>>print(CartanType(['D',Integer(4)]).ascii_art()) O 4 | |O---O---O1 2 3>>>print(CartanType(['D',Integer(4)]).ascii_art(label=lambdax:x+Integer(2))) O 6 | |O---O---O3 4 5>>>print(CartanType(['D',Integer(6)]).ascii_art(label=lambdax:x+Integer(2))) O 8 | |O---O---O---O---O3 4 5 6 7
+
+coxeter_number()[source]¶
+
+Return the Coxeter number associated with
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:CartanType(['D',4]).coxeter_number()6
+
+Python
+
+>>>fromsage.allimport*>>>CartanType(['D',Integer(4)]).coxeter_number()6
+
+dual_coxeter_number()[source]¶
+
+Return the dual Coxeter number associated with
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:CartanType(['D',4]).dual_coxeter_number()6
+
+Python
+
+>>>fromsage.allimport*>>>CartanType(['D',Integer(4)]).dual_coxeter_number()6
+
+dynkin_diagram()[source]¶
+
+Return a Dynkin diagram for type D.
+
+EXAMPLES:
+
+Sage
+
+sage:d=CartanType(['D',5]).dynkin_diagram();d# needs sage.graphs O 5 | |O---O---O---O1 2 3 4D5sage:d.edges(sort=True)# needs sage.graphs[(1, 2, 1), (2, 1, 1), (2, 3, 1), (3, 2, 1), (3, 4, 1), (3, 5, 1), (4, 3, 1), (5, 3, 1)]sage:d=CartanType(['D',4]).dynkin_diagram();d# needs sage.graphs O 4 | |O---O---O1 2 3D4sage:d.edges(sort=True)# needs sage.graphs[(1, 2, 1), (2, 1, 1), (2, 3, 1), (2, 4, 1), (3, 2, 1), (4, 2, 1)]sage:d=CartanType(['D',3]).dynkin_diagram();d# needs sage.graphsO 3||O---O1 2D3sage:d.edges(sort=True)# needs sage.graphs[(1, 2, 1), (1, 3, 1), (2, 1, 1), (3, 1, 1)]sage:d=CartanType(['D',2]).dynkin_diagram();d# needs sage.graphsO O1 2D2sage:d.edges(sort=True)# needs sage.graphs[]
+
+Python
+
+>>>fromsage.allimport*>>>d=CartanType(['D',Integer(5)]).dynkin_diagram();d# needs sage.graphs O 5 | |O---O---O---O1 2 3 4D5>>>d.edges(sort=True)# needs sage.graphs[(1, 2, 1), (2, 1, 1), (2, 3, 1), (3, 2, 1), (3, 4, 1), (3, 5, 1), (4, 3, 1), (5, 3, 1)]>>>d=CartanType(['D',Integer(4)]).dynkin_diagram();d# needs sage.graphs O 4 | |O---O---O1 2 3D4>>>d.edges(sort=True)# needs sage.graphs[(1, 2, 1), (2, 1, 1), (2, 3, 1), (2, 4, 1), (3, 2, 1), (4, 2, 1)]>>>d=CartanType(['D',Integer(3)]).dynkin_diagram();d# needs sage.graphsO 3||O---O1 2D3>>>d.edges(sort=True)# needs sage.graphs[(1, 2, 1), (1, 3, 1), (2, 1, 1), (3, 1, 1)]>>>d=CartanType(['D',Integer(2)]).dynkin_diagram();d# needs sage.graphsO O1 2D2>>>d.edges(sort=True)# needs sage.graphs[]
+
+is_atomic()[source]¶
+
+Implement
+CartanType_abstract.is_atomic()
+.
+
+\(D_2\) is atomic, like all \(D_n\), despite being non irreducible.
+
+EXAMPLES:
+
+Sage
+
+sage:CartanType(["D",2]).is_atomic()Truesage:CartanType(["D",2]).is_irreducible()False
+
+Python
+
+>>>fromsage.allimport*>>>CartanType(["D",Integer(2)]).is_atomic()True>>>CartanType(["D",Integer(2)]).is_irreducible()False

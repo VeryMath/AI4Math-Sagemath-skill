@@ -1,0 +1,77 @@
+Distributive Magmas and Additive Magmas¶
+
+classsage.categories.distributive_magmas_and_additive_magmas.DistributiveMagmasAndAdditiveMagmas(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+The category of sets \((S, +, *)\) with \(*\) distributing on \(+\).
+
+This is similar to a ring, but \(+\) and \(*\) are only required to be
+(additive) magmas.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.distributive_magmas_and_additive_magmasimportDistributiveMagmasAndAdditiveMagmassage:C=DistributiveMagmasAndAdditiveMagmas();CCategory of distributive magmas and additive magmassage:C.super_categories()[Category of magmas and additive magmas]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.distributive_magmas_and_additive_magmasimportDistributiveMagmasAndAdditiveMagmas>>>C=DistributiveMagmasAndAdditiveMagmas();CCategory of distributive magmas and additive magmas>>>C.super_categories()[Category of magmas and additive magmas]
+
+classAdditiveAssociative(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+classAdditiveCommutative(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+classAdditiveUnital(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+classAssociative(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_singleton
+
+AdditiveInverse[source]¶
+
+alias of
+Rngs
+
+Unital[source]¶
+
+alias of
+Semirings
+
+classCartesianProducts(category, *args)[source]¶
+
+Bases:
+CartesianProductsCategory
+
+extra_super_categories()[source]¶
+
+Implement the fact that a Cartesian product of magmas distributing
+over additive magmas is a magma distributing over an
+additive magma.
+
+EXAMPLES:
+
+Sage
+
+sage:C=(Magmas()&AdditiveMagmas()).Distributive().CartesianProducts()sage:C.extra_super_categories()[Category of distributive magmas and additive magmas]sage:C.axioms()frozenset({'Distributive'})
+
+Python
+
+>>>fromsage.allimport*>>>C=(Magmas()&AdditiveMagmas()).Distributive().CartesianProducts()>>>C.extra_super_categories()[Category of distributive magmas and additive magmas]>>>C.axioms()frozenset({'Distributive'})
+
+classParentMethods[source]¶
+
+Bases:
+object

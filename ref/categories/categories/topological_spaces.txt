@@ -1,0 +1,145 @@
+Topological Spaces¶
+
+classsage.categories.topological_spaces.TopologicalSpaces(category, *args)[source]¶
+
+Bases:
+TopologicalSpacesCategory
+
+The category of topological spaces.
+
+EXAMPLES:
+
+Sage
+
+sage:Sets().Topological()Category of topological spacessage:Sets().Topological().super_categories()[Category of sets]
+
+Python
+
+>>>fromsage.allimport*>>>Sets().Topological()Category of topological spaces>>>Sets().Topological().super_categories()[Category of sets]
+
+The category of topological spaces defines the topological structure,
+which shall be preserved by morphisms:
+
+Sage
+
+sage:Sets().Topological().additional_structure()Category of topological spaces
+
+Python
+
+>>>fromsage.allimport*>>>Sets().Topological().additional_structure()Category of topological spaces
+
+classCartesianProducts(category, *args)[source]¶
+
+Bases:
+CartesianProductsCategory
+
+extra_super_categories()[source]¶
+
+Implement the fact that a (finite) Cartesian product of topological spaces is
+a topological space.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.topological_spacesimportTopologicalSpacessage:C=TopologicalSpaces().CartesianProducts()sage:C.extra_super_categories()[Category of topological spaces]sage:C.super_categories()[Category of Cartesian products of sets, Category of topological spaces]sage:C.axioms()frozenset()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.topological_spacesimportTopologicalSpaces>>>C=TopologicalSpaces().CartesianProducts()>>>C.extra_super_categories()[Category of topological spaces]>>>C.super_categories()[Category of Cartesian products of sets, Category of topological spaces]>>>C.axioms()frozenset()
+
+classCompact(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom
+
+The category of compact topological spaces.
+
+classCartesianProducts(category, *args)[source]¶
+
+Bases:
+CartesianProductsCategory
+
+extra_super_categories()[source]¶
+
+Implement the fact that a (finite) Cartesian product of compact
+topological spaces is compact.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.topological_spacesimportTopologicalSpacessage:C=TopologicalSpaces().Compact().CartesianProducts()sage:C.extra_super_categories()[Category of compact topological spaces]sage:C.super_categories()[Category of Cartesian products of topological spaces, Category of compact topological spaces]sage:C.axioms()frozenset({'Compact'})
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.topological_spacesimportTopologicalSpaces>>>C=TopologicalSpaces().Compact().CartesianProducts()>>>C.extra_super_categories()[Category of compact topological spaces]>>>C.super_categories()[Category of Cartesian products of topological spaces, Category of compact topological spaces]>>>C.axioms()frozenset({'Compact'})
+
+classConnected(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom
+
+The category of connected topological spaces.
+
+classCartesianProducts(category, *args)[source]¶
+
+Bases:
+CartesianProductsCategory
+
+extra_super_categories()[source]¶
+
+Implement the fact that a (finite) Cartesian product of connected
+topological spaces is connected.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.topological_spacesimportTopologicalSpacessage:C=TopologicalSpaces().Connected().CartesianProducts()sage:C.extra_super_categories()[Category of connected topological spaces]sage:C.super_categories()[Category of Cartesian products of topological spaces, Category of connected topological spaces]sage:C.axioms()frozenset({'Connected'})
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.topological_spacesimportTopologicalSpaces>>>C=TopologicalSpaces().Connected().CartesianProducts()>>>C.extra_super_categories()[Category of connected topological spaces]>>>C.super_categories()[Category of Cartesian products of topological spaces, Category of connected topological spaces]>>>C.axioms()frozenset({'Connected'})
+
+classSubcategoryMethods[source]¶
+
+Bases:
+object
+
+Compact()[source]¶
+
+Return the subcategory of the compact objects of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:Sets().Topological().Compact()Category of compact topological spaces
+
+Python
+
+>>>fromsage.allimport*>>>Sets().Topological().Compact()Category of compact topological spaces
+
+Connected()[source]¶
+
+Return the full subcategory of the connected objects of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:Sets().Topological().Connected()Category of connected topological spaces
+
+Python
+
+>>>fromsage.allimport*>>>Sets().Topological().Connected()Category of connected topological spaces
+
+classsage.categories.topological_spaces.TopologicalSpacesCategory(category, *args)[source]¶
+
+Bases:
+RegressiveCovariantConstructionCategory

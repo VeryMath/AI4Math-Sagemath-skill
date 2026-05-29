@@ -1,0 +1,263 @@
+Schemes¶
+
+classsage.categories.schemes.AbelianVarieties(base)[source]¶
+
+Bases:
+Schemes_over_base
+
+The category of abelian varieties over a given field.
+
+EXAMPLES:
+
+Sage
+
+sage:AbelianVarieties(QQ)Category of abelian varieties over Rational Fieldsage:AbelianVarieties(ZZ)Traceback (most recent call last):...ValueError: category of abelian varieties is only defined over fields
+
+Python
+
+>>>fromsage.allimport*>>>AbelianVarieties(QQ)Category of abelian varieties over Rational Field>>>AbelianVarieties(ZZ)Traceback (most recent call last):...ValueError: category of abelian varieties is only defined over fields
+
+classHomsets(category, *args)[source]¶
+
+Bases:
+HomsetsCategory
+
+Overloaded
+Homsets
+class to register the homset
+as an additive abelian group.
+
+EXAMPLES:
+
+Sage
+
+sage:AbelianVarieties(QQ).Homsets().is_subcategory(CommutativeAdditiveGroups())True
+
+Python
+
+>>>fromsage.allimport*>>>AbelianVarieties(QQ).Homsets().is_subcategory(CommutativeAdditiveGroups())True
+
+classEndset(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom
+
+Overloaded
+Endset
+class to register the endset
+as a ring.
+
+sage: AbelianVarieties(QQ).Endsets().is_subcategory(Rings())
+True
+
+extra_super_categories()[source]¶
+
+Register the endset as a ring.
+
+EXAMPLES:
+
+Sage
+
+sage:End(EllipticCurve(j=1))inRings()True
+
+Python
+
+>>>fromsage.allimport*>>>End(EllipticCurve(j=Integer(1)))inRings()True
+
+extra_super_categories()[source]¶
+
+Register the homset as an additive abelian group.
+
+EXAMPLES:
+
+Sage
+
+sage:Hom(EllipticCurve(j=1),EllipticCurve(j=2))inCommutativeAdditiveGroups()True
+
+Python
+
+>>>fromsage.allimport*>>>Hom(EllipticCurve(j=Integer(1)),EllipticCurve(j=Integer(2)))inCommutativeAdditiveGroups()True
+
+base_scheme()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:Schemes(Spec(ZZ)).base_scheme()Spectrum of Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>Schemes(Spec(ZZ)).base_scheme()Spectrum of Integer Ring
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:AbelianVarieties(QQ).super_categories()[Category of schemes over Rational Field, Category of commutative additive groups]
+
+Python
+
+>>>fromsage.allimport*>>>AbelianVarieties(QQ).super_categories()[Category of schemes over Rational Field, Category of commutative additive groups]
+
+classsage.categories.schemes.Jacobians(base)[source]¶
+
+Bases:
+Schemes_over_base
+
+The category of Jacobians attached to curves or function fields.
+
+EXAMPLES:
+
+Sage
+
+sage:Jacobians(QQ)Category of Jacobians over Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>Jacobians(QQ)Category of Jacobians over Rational Field
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+base_curve()[source]¶
+
+Return the curve to which this Jacobian is attached.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.rings.function_fieldsage:K.<x>=FunctionField(GF(2))sage:J=K.jacobian()sage:J.base_curve()Rational function field in x over Finite Field of size 2
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.function_field>>>K=FunctionField(GF(Integer(2)),names=('x',));(x,)=K._first_ngens(1)>>>J=K.jacobian()>>>J.base_curve()Rational function field in x over Finite Field of size 2
+
+base_scheme()[source]¶
+
+Return the base scheme of this Jacobians category.
+
+EXAMPLES:
+
+Sage
+
+sage:Jacobians(QQ).base_scheme()Spectrum of Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>Jacobians(QQ).base_scheme()Spectrum of Rational Field
+
+super_categories()[source]¶
+
+Return the super categories of this Jacobians category.
+
+EXAMPLES:
+
+Sage
+
+sage:Jacobians(QQ).super_categories()[Category of abelian varieties over Rational Field]
+
+Python
+
+>>>fromsage.allimport*>>>Jacobians(QQ).super_categories()[Category of abelian varieties over Rational Field]
+
+classsage.categories.schemes.Schemes[source]¶
+
+Bases:
+Category
+
+The category of all schemes.
+
+EXAMPLES:
+
+Sage
+
+sage:Schemes()Category of schemes
+
+Python
+
+>>>fromsage.allimport*>>>Schemes()Category of schemes
+
+Schemes
+can also be used to construct the category of schemes
+over a given base:
+
+Sage
+
+sage:Schemes(Spec(ZZ))Category of schemes over Integer Ringsage:Schemes(ZZ)Category of schemes over Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>Schemes(Spec(ZZ))Category of schemes over Integer Ring>>>Schemes(ZZ)Category of schemes over Integer Ring
+
+Todo
+
+Make
+Schemes()
+a singleton category (and remove
+
+Schemes
+from the workaround in
+
+category_types.Category_over_base._test_category_over_bases()
+).
+
+This is currently incompatible with the dispatching below.
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:Schemes().super_categories()[Category of sets]
+
+Python
+
+>>>fromsage.allimport*>>>Schemes().super_categories()[Category of sets]
+
+classsage.categories.schemes.Schemes_over_base(base, name=None)[source]¶
+
+Bases:
+Category_over_base
+
+The category of schemes over a given base scheme.
+
+EXAMPLES:
+
+Sage
+
+sage:Schemes(Spec(ZZ))Category of schemes over Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>Schemes(Spec(ZZ))Category of schemes over Integer Ring
+
+base_scheme()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:Schemes(Spec(ZZ)).base_scheme()Spectrum of Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>Schemes(Spec(ZZ)).base_scheme()Spectrum of Integer Ring
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:Schemes(Spec(ZZ)).super_categories()[Category of schemes]
+
+Python
+
+>>>fromsage.allimport*>>>Schemes(Spec(ZZ)).super_categories()[Category of schemes]

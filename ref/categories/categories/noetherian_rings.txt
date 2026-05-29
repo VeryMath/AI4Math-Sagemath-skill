@@ -1,0 +1,72 @@
+Noetherian rings¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.noetherian_ringsimportNoetherianRingssage:GF(4,"a")inNoetherianRings()# needs sage.rings.finite_ringsTruesage:QQinNoetherianRings()Truesage:ZZinNoetherianRings()Truesage:IntegerModRing(4)inNoetherianRings()Truesage:IntegerModRing(5)inNoetherianRings()True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.noetherian_ringsimportNoetherianRings>>>GF(Integer(4),"a")inNoetherianRings()# needs sage.rings.finite_ringsTrue>>>QQinNoetherianRings()True>>>ZZinNoetherianRings()True>>>IntegerModRing(Integer(4))inNoetherianRings()True>>>IntegerModRing(Integer(5))inNoetherianRings()True
+
+classsage.categories.noetherian_rings.NoetherianRings[source]¶
+
+Bases:
+Category
+
+The category of Noetherian rings.
+
+A Noetherian ring is a commutative ring in which
+every ideal is finitely generated.
+
+See Wikipedia article Noetherian ring
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.noetherian_ringsimportNoetherianRingssage:C=NoetherianRings();CCategory of noetherian ringssage:sorted(C.super_categories(),key=str)[Category of commutative rings]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.noetherian_ringsimportNoetherianRings>>>C=NoetherianRings();CCategory of noetherian rings>>>sorted(C.super_categories(),key=str)[Category of commutative rings]
+
+classElementMethods[source]¶
+
+Bases:
+object
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+is_noetherian(proof=True)[source]¶
+
+Return
+True
+, since this in an object of the category
+of Noetherian rings.
+
+EXAMPLES:
+
+Sage
+
+sage:ZZ.is_noetherian()Truesage:QQ.is_noetherian()Truesage:ZZ['x'].is_noetherian()Truesage:R.<x>=PolynomialRing(QQ)sage:R.is_noetherian()Truesage:L.<z>=LazyLaurentSeriesRing(QQ)# needs sage.combinatsage:L.is_noetherian()# needs sage.combinatTrue
+
+Python
+
+>>>fromsage.allimport*>>>ZZ.is_noetherian()True>>>QQ.is_noetherian()True>>>ZZ['x'].is_noetherian()True>>>R=PolynomialRing(QQ,names=('x',));(x,)=R._first_ngens(1)>>>R.is_noetherian()True>>>L=LazyLaurentSeriesRing(QQ,names=('z',));(z,)=L._first_ngens(1)# needs sage.combinat>>>L.is_noetherian()# needs sage.combinatTrue
+
+super_categories()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.noetherian_ringsimportNoetherianRingssage:NoetherianRings().super_categories()[Category of commutative rings]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.noetherian_ringsimportNoetherianRings>>>NoetherianRings().super_categories()[Category of commutative rings]

@@ -1,0 +1,1104 @@
+Double precision floating point real numbers¶
+
+EXAMPLES:
+
+We create the real double vector space of dimension \(3\):
+
+Sage
+
+sage:V=RDF^3;VVector space of dimension 3 over Real Double Field
+
+Python
+
+>>>fromsage.allimport*>>>V=RDF**Integer(3);VVector space of dimension 3 over Real Double Field
+
+Notice that this space is unique:
+
+Sage
+
+sage:VisRDF^3Truesage:VisFreeModule(RDF,3)Truesage:VisVectorSpace(RDF,3)True
+
+Python
+
+>>>fromsage.allimport*>>>VisRDF**Integer(3)True>>>VisFreeModule(RDF,Integer(3))True>>>VisVectorSpace(RDF,Integer(3))True
+
+Also, you can instantly create a space of large dimension:
+
+Sage
+
+sage:V=RDF^10000
+
+Python
+
+>>>fromsage.allimport*>>>V=RDF**Integer(10000)
+
+classsage.rings.real_double.RealDoubleElement[source]¶
+
+Bases:
+FieldElement
+
+An approximation to a real number using double precision floating
+point numbers. Answers derived from calculations with such
+approximations may differ from what they would be if those
+calculations were performed with true real numbers. This is due to
+the rounding errors inherent to finite precision calculations.
+
+NaN()[source]¶
+
+Return Not-a-Number
+NaN
+.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.NaN()NaN
+
+Python
+
+>>>fromsage.allimport*>>>RDF.NaN()NaN
+
+abs()[source]¶
+
+Return the absolute value of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(1e10).abs()10000000000.0sage:RDF(-1e10).abs()10000000000.0
+
+Python
+
+>>>fromsage.allimport*>>>RDF(RealNumber('1e10')).abs()10000000000.0>>>RDF(-RealNumber('1e10')).abs()10000000000.0
+
+agm(other)[source]¶
+
+Return the arithmetic-geometric mean of
+self
+and
+other
+. The
+arithmetic-geometric mean is the common limit of the sequences
+\(u_n\) and \(v_n\), where \(u_0\) is
+self
+,
+\(v_0\) is other, \(u_{n+1}\) is the arithmetic mean
+of \(u_n\) and \(v_n\), and \(v_{n+1}\) is the
+geometric mean of \(u_n\) and \(v_n\). If any operand is negative, the
+return value is
+NaN
+.
+
+EXAMPLES:
+
+Sage
+
+sage:a=RDF(1.5)sage:b=RDF(2.3)sage:a.agm(b)1.8786484558146697
+
+Python
+
+>>>fromsage.allimport*>>>a=RDF(RealNumber('1.5'))>>>b=RDF(RealNumber('2.3'))>>>a.agm(b)1.8786484558146697
+
+The arithmetic-geometric mean always lies between the geometric and
+arithmetic mean:
+
+Sage
+
+sage:sqrt(a*b)<a.agm(b)<(a+b)/2True
+
+Python
+
+>>>fromsage.allimport*>>>sqrt(a*b)<a.agm(b)<(a+b)/Integer(2)True
+
+algdep(n)[source]¶
+
+alias of
+algebraic_dependency()
+.
+
+algebraic_dependency(n)[source]¶
+
+Return a polynomial of degree at most \(n\) which is
+approximately satisfied by this number.
+
+Note
+
+The resulting polynomial need not be irreducible, and indeed
+usually won’t be if this number is a good approximation to an
+algebraic number of degree less than \(n\).
+
+ALGORITHM:
+
+Uses the PARI C-library pari:algdep command.
+
+EXAMPLES:
+
+Sage
+
+sage:r=sqrt(RDF(2));r1.4142135623730951sage:r.algebraic_dependency(5)x^2 - 2
+
+Python
+
+>>>fromsage.allimport*>>>r=sqrt(RDF(Integer(2)));r1.4142135623730951>>>r.algebraic_dependency(Integer(5))x^2 - 2
+
+as_integer_ratio()[source]¶
+
+Return a coprime pair of integers
+(a,b)
+such that
+self
+
+equals
+a/b
+exactly.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(0).as_integer_ratio()(0, 1)sage:RDF(1/3).as_integer_ratio()(6004799503160661, 18014398509481984)sage:RDF(37/16).as_integer_ratio()(37, 16)sage:RDF(3^60).as_integer_ratio()(42391158275216203520420085760, 1)
+
+Python
+
+>>>fromsage.allimport*>>>RDF(Integer(0)).as_integer_ratio()(0, 1)>>>RDF(Integer(1)/Integer(3)).as_integer_ratio()(6004799503160661, 18014398509481984)>>>RDF(Integer(37)/Integer(16)).as_integer_ratio()(37, 16)>>>RDF(Integer(3)**Integer(60)).as_integer_ratio()(42391158275216203520420085760, 1)
+
+ceil()[source]¶
+
+Return the ceiling of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(2.99).ceil()3sage:RDF(2.00).ceil()2sage:RDF(-5/2).ceil()-2
+
+Python
+
+>>>fromsage.allimport*>>>RDF(RealNumber('2.99')).ceil()3>>>RDF(RealNumber('2.00')).ceil()2>>>RDF(-Integer(5)/Integer(2)).ceil()-2
+
+ceiling()[source]¶
+
+alias of
+ceil()
+.
+
+conjugate()[source]¶
+
+Return the complex conjugate of this real number, which is
+the real number itself.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(4).conjugate()4.0
+
+Python
+
+>>>fromsage.allimport*>>>RDF(Integer(4)).conjugate()4.0
+
+cube_root()[source]¶
+
+Return the cubic root (defined over the real numbers) of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:r=RDF(125.0);r.cube_root()5.000000000000001sage:r=RDF(-119.0)sage:r.cube_root()^3-r# rel tol 1-1.4210854715202004e-14
+
+Python
+
+>>>fromsage.allimport*>>>r=RDF(RealNumber('125.0'));r.cube_root()5.000000000000001>>>r=RDF(-RealNumber('119.0'))>>>r.cube_root()**Integer(3)-r# rel tol 1-1.4210854715202004e-14
+
+floor()[source]¶
+
+Return the floor of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(2.99).floor()2sage:RDF(2.00).floor()2sage:RDF(-5/2).floor()-3
+
+Python
+
+>>>fromsage.allimport*>>>RDF(RealNumber('2.99')).floor()2>>>RDF(RealNumber('2.00')).floor()2>>>RDF(-Integer(5)/Integer(2)).floor()-3
+
+frac()[source]¶
+
+Return a real number in \((-1, 1)\). It satisfies the relation:
+
+x=x.trunc()+x.frac()
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(2.99).frac()0.9900000000000002sage:RDF(2.50).frac()0.5sage:RDF(-2.79).frac()-0.79
+
+Python
+
+>>>fromsage.allimport*>>>RDF(RealNumber('2.99')).frac()0.9900000000000002>>>RDF(RealNumber('2.50')).frac()0.5>>>RDF(-RealNumber('2.79')).frac()-0.79
+
+imag()[source]¶
+
+Return the imaginary part of this number, which is zero.
+
+EXAMPLES:
+
+Sage
+
+sage:a=RDF(3)sage:a.imag()0.0
+
+Python
+
+>>>fromsage.allimport*>>>a=RDF(Integer(3))>>>a.imag()0.0
+
+integer_part()[source]¶
+
+If in decimal this number is written
+n.defg
+, returns
+n
+.
+
+EXAMPLES:
+
+Sage
+
+sage:r=RDF('-1.6')sage:a=r.integer_part();a-1sage:type(a)<class 'sage.rings.integer.Integer'>sage:r=RDF(0.0/0.0)sage:a=r.integer_part()Traceback (most recent call last):...TypeError: Attempt to get integer part of NaN
+
+Python
+
+>>>fromsage.allimport*>>>r=RDF('-1.6')>>>a=r.integer_part();a-1>>>type(a)<class 'sage.rings.integer.Integer'>>>>r=RDF(RealNumber('0.0')/RealNumber('0.0'))>>>a=r.integer_part()Traceback (most recent call last):...TypeError: Attempt to get integer part of NaN
+
+is_NaN()[source]¶
+
+Check if
+self
+is
+NaN
+.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(1).is_NaN()Falsesage:a=RDF(0)/RDF(0)sage:a.is_NaN()True
+
+Python
+
+>>>fromsage.allimport*>>>RDF(Integer(1)).is_NaN()False>>>a=RDF(Integer(0))/RDF(Integer(0))>>>a.is_NaN()True
+
+is_infinity()[source]¶
+
+Check if
+self
+is \(\infty\).
+
+EXAMPLES:
+
+Sage
+
+sage:a=RDF(2);b=RDF(0)sage:(a/b).is_infinity()Truesage:(b/a).is_infinity()False
+
+Python
+
+>>>fromsage.allimport*>>>a=RDF(Integer(2));b=RDF(Integer(0))>>>(a/b).is_infinity()True>>>(b/a).is_infinity()False
+
+is_integer()[source]¶
+
+Return
+True
+if this number is a integer.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(3.5).is_integer()Falsesage:RDF(3).is_integer()True
+
+Python
+
+>>>fromsage.allimport*>>>RDF(RealNumber('3.5')).is_integer()False>>>RDF(Integer(3)).is_integer()True
+
+is_negative_infinity()[source]¶
+
+Check if
+self
+is \(-\infty\).
+
+EXAMPLES:
+
+Sage
+
+sage:a=RDF(2)/RDF(0)sage:a.is_negative_infinity()Falsesage:a=RDF(-3)/RDF(0)sage:a.is_negative_infinity()True
+
+Python
+
+>>>fromsage.allimport*>>>a=RDF(Integer(2))/RDF(Integer(0))>>>a.is_negative_infinity()False>>>a=RDF(-Integer(3))/RDF(Integer(0))>>>a.is_negative_infinity()True
+
+is_positive_infinity()[source]¶
+
+Check if
+self
+is \(+\infty\).
+
+EXAMPLES:
+
+Sage
+
+sage:a=RDF(1)/RDF(0)sage:a.is_positive_infinity()Truesage:a=RDF(-1)/RDF(0)sage:a.is_positive_infinity()False
+
+Python
+
+>>>fromsage.allimport*>>>a=RDF(Integer(1))/RDF(Integer(0))>>>a.is_positive_infinity()True>>>a=RDF(-Integer(1))/RDF(Integer(0))>>>a.is_positive_infinity()False
+
+is_square()[source]¶
+
+Return whether or not this number is a square in this field. For
+the real numbers, this is
+True
+if and only if
+self
+is
+nonnegative.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(3.5).is_square()Truesage:RDF(0).is_square()Truesage:RDF(-4).is_square()False
+
+Python
+
+>>>fromsage.allimport*>>>RDF(RealNumber('3.5')).is_square()True>>>RDF(Integer(0)).is_square()True>>>RDF(-Integer(4)).is_square()False
+
+multiplicative_order()[source]¶
+
+Return \(n\) such that
+self^n==1
+.
+
+Only \(\pm 1\) have finite multiplicative order.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(1).multiplicative_order()1sage:RDF(-1).multiplicative_order()2sage:RDF(3).multiplicative_order()+Infinity
+
+Python
+
+>>>fromsage.allimport*>>>RDF(Integer(1)).multiplicative_order()1>>>RDF(-Integer(1)).multiplicative_order()2>>>RDF(Integer(3)).multiplicative_order()+Infinity
+
+nan()[source]¶
+
+alias of
+NaN()
+.
+
+prec()[source]¶
+
+Return the precision of this number in bits.
+
+Always returns 53.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(0).prec()53
+
+Python
+
+>>>fromsage.allimport*>>>RDF(Integer(0)).prec()53
+
+real()[source]¶
+
+Return
+self
+- we are already real.
+
+EXAMPLES:
+
+Sage
+
+sage:a=RDF(3)sage:a.real()3.0
+
+Python
+
+>>>fromsage.allimport*>>>a=RDF(Integer(3))>>>a.real()3.0
+
+round()[source]¶
+
+Round
+self
+to the nearest integer.
+
+This uses the convention of rounding half to even
+(i.e., if the fractional part of
+self
+is \(0.5\), then it
+is rounded to the nearest even integer).
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(0.49).round()0sage:a=RDF(0.51).round();a1sage:RDF(0.5).round()0sage:RDF(1.5).round()2
+
+Python
+
+>>>fromsage.allimport*>>>RDF(RealNumber('0.49')).round()0>>>a=RDF(RealNumber('0.51')).round();a1>>>RDF(RealNumber('0.5')).round()0>>>RDF(RealNumber('1.5')).round()2
+
+sign()[source]¶
+
+Return -1, 0, or 1 if
+self
+is negative, zero, or positive;
+respectively.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(-1.5).sign()-1sage:RDF(0).sign()0sage:RDF(2.5).sign()1
+
+Python
+
+>>>fromsage.allimport*>>>RDF(-RealNumber('1.5')).sign()-1>>>RDF(Integer(0)).sign()0>>>RDF(RealNumber('2.5')).sign()1
+
+sign_mantissa_exponent()[source]¶
+
+Return the sign, mantissa, and exponent of
+self
+.
+
+In Sage (as in MPFR), floating-point numbers of precision \(p\)
+are of the form \(s m 2^{e-p}\), where \(s \in \{-1, 1\}\),
+\(2^{p-1} \leq m < 2^p\), and \(-2^{30} + 1 \leq e \leq 2^{30} -
+1\); plus the special values
++0
+,
+-0
+,
++infinity
+,
+
+-infinity
+, and
+NaN
+(which stands for Not-a-Number).
+
+This function returns \(s\), \(m\), and \(e-p\). For the special values:
+
++0
+returns
+(1,0,0)
+
+-0
+returns
+(-1,0,0)
+
+the return values for
++infinity
+,
+-infinity
+, and
+NaN
+are
+not specified.
+
+EXAMPLES:
+
+Sage
+
+sage:a=RDF(exp(1.0));a2.718281828459045sage:sign,mantissa,exponent=RDF(exp(1.0)).sign_mantissa_exponent()sage:sign,mantissa,exponent(1, 6121026514868073, -51)sage:sign*mantissa*(2**exponent)==aTrue
+
+Python
+
+>>>fromsage.allimport*>>>a=RDF(exp(RealNumber('1.0')));a2.718281828459045>>>sign,mantissa,exponent=RDF(exp(RealNumber('1.0'))).sign_mantissa_exponent()>>>sign,mantissa,exponent(1, 6121026514868073, -51)>>>sign*mantissa*(Integer(2)**exponent)==aTrue
+
+The mantissa is always a nonnegative number:
+
+Sage
+
+sage:RDF(-1).sign_mantissa_exponent()(-1, 4503599627370496, -52)
+
+Python
+
+>>>fromsage.allimport*>>>RDF(-Integer(1)).sign_mantissa_exponent()(-1, 4503599627370496, -52)
+
+sqrt(extend=True, all=False)[source]¶
+
+The square root function.
+
+INPUT:
+
+extend
+– boolean (default:
+True
+); if
+True
+, return a
+square root in a complex field if necessary if
+self
+is negative.
+Otherwise raise a
+ValueError
+.
+
+all
+– boolean (default:
+False
+); if
+True
+, return a
+list of all square roots
+
+EXAMPLES:
+
+Sage
+
+sage:r=RDF(4.0)sage:r.sqrt()2.0sage:r.sqrt()^2==rTrue
+
+Python
+
+>>>fromsage.allimport*>>>r=RDF(RealNumber('4.0'))>>>r.sqrt()2.0>>>r.sqrt()**Integer(2)==rTrue
+
+Sage
+
+sage:r=RDF(4344)sage:r.sqrt()65.90902821313632sage:r.sqrt()^2-r0.0
+
+Python
+
+>>>fromsage.allimport*>>>r=RDF(Integer(4344))>>>r.sqrt()65.90902821313632>>>r.sqrt()**Integer(2)-r0.0
+
+Sage
+
+sage:r=RDF(-2.0)sage:r.sqrt()1.4142135623730951*I
+
+Python
+
+>>>fromsage.allimport*>>>r=RDF(-RealNumber('2.0'))>>>r.sqrt()1.4142135623730951*I
+
+Sage
+
+sage:RDF(2).sqrt(all=True)[1.4142135623730951, -1.4142135623730951]sage:RDF(0).sqrt(all=True)[0.0]sage:RDF(-2).sqrt(all=True)[1.4142135623730951*I, -1.4142135623730951*I]
+
+Python
+
+>>>fromsage.allimport*>>>RDF(Integer(2)).sqrt(all=True)[1.4142135623730951, -1.4142135623730951]>>>RDF(Integer(0)).sqrt(all=True)[0.0]>>>RDF(-Integer(2)).sqrt(all=True)[1.4142135623730951*I, -1.4142135623730951*I]
+
+str()[source]¶
+
+Return the informal string representation of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:a=RDF('4.5');a.str()'4.5'sage:a=RDF('49203480923840.2923904823048');a.str()'49203480923840.29'sage:a=RDF(1)/RDF(0);a.str()'+infinity'sage:a=-RDF(1)/RDF(0);a.str()'-infinity'sage:a=RDF(0)/RDF(0);a.str()'NaN'
+
+Python
+
+>>>fromsage.allimport*>>>a=RDF('4.5');a.str()'4.5'>>>a=RDF('49203480923840.2923904823048');a.str()'49203480923840.29'>>>a=RDF(Integer(1))/RDF(Integer(0));a.str()'+infinity'>>>a=-RDF(Integer(1))/RDF(Integer(0));a.str()'-infinity'>>>a=RDF(Integer(0))/RDF(Integer(0));a.str()'NaN'
+
+We verify consistency with
+RR
+(mpfr reals):
+
+Sage
+
+sage:str(RR(RDF(1)/RDF(0)))==str(RDF(1)/RDF(0))Truesage:str(RR(-RDF(1)/RDF(0)))==str(-RDF(1)/RDF(0))Truesage:str(RR(RDF(0)/RDF(0)))==str(RDF(0)/RDF(0))True
+
+Python
+
+>>>fromsage.allimport*>>>str(RR(RDF(Integer(1))/RDF(Integer(0))))==str(RDF(Integer(1))/RDF(Integer(0)))True>>>str(RR(-RDF(Integer(1))/RDF(Integer(0))))==str(-RDF(Integer(1))/RDF(Integer(0)))True>>>str(RR(RDF(Integer(0))/RDF(Integer(0))))==str(RDF(Integer(0))/RDF(Integer(0)))True
+
+trunc()[source]¶
+
+Truncates this number (returns integer part).
+
+EXAMPLES:
+
+Sage
+
+sage:RDF(2.99).trunc()2sage:RDF(-2.00).trunc()-2sage:RDF(0.00).trunc()0
+
+Python
+
+>>>fromsage.allimport*>>>RDF(RealNumber('2.99')).trunc()2>>>RDF(-RealNumber('2.00')).trunc()-2>>>RDF(RealNumber('0.00')).trunc()0
+
+ulp()[source]¶
+
+Return the unit of least precision of
+self
+, which is the
+weight of the least significant bit of
+self
+. This is always
+a strictly positive number. It is also the gap between this
+number and the closest number with larger absolute value that
+can be represented.
+
+EXAMPLES:
+
+Sage
+
+sage:a=RDF(pi)sage:a.ulp()4.440892098500626e-16sage:b=a+a.ulp()
+
+Python
+
+>>>fromsage.allimport*>>>a=RDF(pi)>>>a.ulp()4.440892098500626e-16>>>b=a+a.ulp()
+
+Adding or subtracting an ulp always gives a different number:
+
+Sage
+
+sage:a+a.ulp()==aFalsesage:a-a.ulp()==aFalsesage:b+b.ulp()==bFalsesage:b-b.ulp()==bFalse
+
+Python
+
+>>>fromsage.allimport*>>>a+a.ulp()==aFalse>>>a-a.ulp()==aFalse>>>b+b.ulp()==bFalse>>>b-b.ulp()==bFalse
+
+Since the default rounding mode is round-to-nearest, adding or
+subtracting something less than half an ulp always gives the
+same number, unless the result has a smaller ulp. The latter
+can only happen if the input number is (up to sign) exactly a
+power of 2:
+
+Sage
+
+sage:a-a.ulp()/3==aTruesage:a+a.ulp()/3==aTruesage:b-b.ulp()/3==bTruesage:b+b.ulp()/3==bTruesage:c=RDF(1)sage:c-c.ulp()/3==cFalsesage:c.ulp()2.220446049250313e-16sage:(c-c.ulp()).ulp()1.1102230246251565e-16
+
+Python
+
+>>>fromsage.allimport*>>>a-a.ulp()/Integer(3)==aTrue>>>a+a.ulp()/Integer(3)==aTrue>>>b-b.ulp()/Integer(3)==bTrue>>>b+b.ulp()/Integer(3)==bTrue>>>c=RDF(Integer(1))>>>c-c.ulp()/Integer(3)==cFalse>>>c.ulp()2.220446049250313e-16>>>(c-c.ulp()).ulp()1.1102230246251565e-16
+
+The ulp is always positive:
+
+Sage
+
+sage:RDF(-1).ulp()2.220446049250313e-16
+
+Python
+
+>>>fromsage.allimport*>>>RDF(-Integer(1)).ulp()2.220446049250313e-16
+
+The ulp of zero is the smallest positive number in RDF:
+
+Sage
+
+sage:RDF(0).ulp()5e-324sage:RDF(0).ulp()/20.0
+
+Python
+
+>>>fromsage.allimport*>>>RDF(Integer(0)).ulp()5e-324>>>RDF(Integer(0)).ulp()/Integer(2)0.0
+
+Some special values:
+
+Sage
+
+sage:a=RDF(1)/RDF(0);a+infinitysage:a.ulp()+infinitysage:(-a).ulp()+infinitysage:a=RDF('nan')sage:a.ulp()isaTrue
+
+Python
+
+>>>fromsage.allimport*>>>a=RDF(Integer(1))/RDF(Integer(0));a+infinity>>>a.ulp()+infinity>>>(-a).ulp()+infinity>>>a=RDF('nan')>>>a.ulp()isaTrue
+
+The ulp method works correctly with small numbers:
+
+Sage
+
+sage:u=RDF(0).ulp()sage:u.ulp()==uTruesage:x=u*(2^52-1)# largest denormal numbersage:x.ulp()==uTruesage:x=u*2^52# smallest normal numbersage:x.ulp()==uTrue
+
+Python
+
+>>>fromsage.allimport*>>>u=RDF(Integer(0)).ulp()>>>u.ulp()==uTrue>>>x=u*(Integer(2)**Integer(52)-Integer(1))# largest denormal number>>>x.ulp()==uTrue>>>x=u*Integer(2)**Integer(52)# smallest normal number>>>x.ulp()==uTrue
+
+sage.rings.real_double.RealDoubleField()[source]¶
+
+Return the unique instance of the
+
+realdoublefield
+.
+
+EXAMPLES:
+
+Sage
+
+sage:RealDoubleField()isRealDoubleField()True
+
+Python
+
+>>>fromsage.allimport*>>>RealDoubleField()isRealDoubleField()True
+
+classsage.rings.real_double.RealDoubleField_class[source]¶
+
+Bases:
+RealDoubleField
+
+An approximation to the field of real numbers using double
+precision floating point numbers. Answers derived from calculations
+in this approximation may differ from what they would be if those
+calculations were performed in the true field of real numbers. This
+is due to the rounding errors inherent to finite precision
+calculations.
+
+EXAMPLES:
+
+Sage
+
+sage:RR==RDFFalsesage:RDF==RealDoubleField()# RDF is the shorthandTrue
+
+Python
+
+>>>fromsage.allimport*>>>RR==RDFFalse>>>RDF==RealDoubleField()# RDF is the shorthandTrue
+
+Sage
+
+sage:RDF(1)1.0sage:RDF(2/3)0.6666666666666666
+
+Python
+
+>>>fromsage.allimport*>>>RDF(Integer(1))1.0>>>RDF(Integer(2)/Integer(3))0.6666666666666666
+
+A
+TypeError
+is raised if the coercion doesn’t make sense:
+
+Sage
+
+sage:RDF(QQ['x'].0)Traceback (most recent call last):...TypeError: cannot convert nonconstant polynomialsage:RDF(QQ['x'](3))3.0
+
+Python
+
+>>>fromsage.allimport*>>>RDF(QQ['x'].gen(0))Traceback (most recent call last):...TypeError: cannot convert nonconstant polynomial>>>RDF(QQ['x'](Integer(3)))3.0
+
+One can convert back and forth between double precision real
+numbers and higher-precision ones, though of course there may be
+loss of precision:
+
+Sage
+
+sage:a=RealField(200)(2).sqrt();a1.4142135623730950488016887242096980785696718753769480731767sage:b=RDF(a);b1.4142135623730951sage:a.parent()(b)1.4142135623730951454746218587388284504413604736328125000000sage:a.parent()(b)==bTruesage:b==RR(a)True
+
+Python
+
+>>>fromsage.allimport*>>>a=RealField(Integer(200))(Integer(2)).sqrt();a1.4142135623730950488016887242096980785696718753769480731767>>>b=RDF(a);b1.4142135623730951>>>a.parent()(b)1.4142135623730951454746218587388284504413604736328125000000>>>a.parent()(b)==bTrue>>>b==RR(a)True
+
+NaN()[source]¶
+
+Return Not-a-Number
+NaN
+.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.NaN()NaN
+
+Python
+
+>>>fromsage.allimport*>>>RDF.NaN()NaN
+
+algebraic_closure()[source]¶
+
+Return the algebraic closure of
+self
+, i.e., the complex double
+field.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.algebraic_closure()Complex Double Field
+
+Python
+
+>>>fromsage.allimport*>>>RDF.algebraic_closure()Complex Double Field
+
+characteristic()[source]¶
+
+Return 0, since the field of real numbers has characteristic 0.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.characteristic()0
+
+Python
+
+>>>fromsage.allimport*>>>RDF.characteristic()0
+
+complex_field()[source]¶
+
+Return the complex field with the same precision as
+self
+, i.e.,
+the complex double field.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.complex_field()Complex Double Field
+
+Python
+
+>>>fromsage.allimport*>>>RDF.complex_field()Complex Double Field
+
+construction()[source]¶
+
+Return the functorial construction of
+self
+, namely, completion of
+the rational numbers with respect to the prime at \(\infty\).
+
+Also preserves other information that makes this field unique (i.e.
+the Real Double Field).
+
+EXAMPLES:
+
+Sage
+
+sage:c,S=RDF.construction();SRational Fieldsage:RDF==c(S)True
+
+Python
+
+>>>fromsage.allimport*>>>c,S=RDF.construction();SRational Field>>>RDF==c(S)True
+
+euler_constant()[source]¶
+
+Return Euler’s gamma constant to double precision.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.euler_constant()0.5772156649015329
+
+Python
+
+>>>fromsage.allimport*>>>RDF.euler_constant()0.5772156649015329
+
+factorial(n)[source]¶
+
+Return the factorial of the integer \(n\) as a real number.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.factorial(100)9.332621544394415e+157
+
+Python
+
+>>>fromsage.allimport*>>>RDF.factorial(Integer(100))9.332621544394415e+157
+
+gen(n=0)[source]¶
+
+Return the generator of the real double field.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.01.0sage:RDF.gens()(1.0,)
+
+Python
+
+>>>fromsage.allimport*>>>RDF.gen(0)1.0>>>RDF.gens()(1.0,)
+
+is_exact()[source]¶
+
+Return
+False
+, because doubles are not exact.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.is_exact()False
+
+Python
+
+>>>fromsage.allimport*>>>RDF.is_exact()False
+
+log2()[source]¶
+
+Return \(\log(2)\) to the precision of this field.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.log2()0.6931471805599453sage:RDF(2).log()0.6931471805599453
+
+Python
+
+>>>fromsage.allimport*>>>RDF.log2()0.6931471805599453>>>RDF(Integer(2)).log()0.6931471805599453
+
+name()[source]¶
+
+The name of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.name()'RealDoubleField'
+
+Python
+
+>>>fromsage.allimport*>>>RDF.name()'RealDoubleField'
+
+nan()[source]¶
+
+alias of
+NaN()
+.
+
+ngens()[source]¶
+
+Return the number of generators which is always 1.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.ngens()1
+
+Python
+
+>>>fromsage.allimport*>>>RDF.ngens()1
+
+pi()[source]¶
+
+Return \(\pi\) to double-precision.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.pi()3.141592653589793sage:RDF.pi().sqrt()/20.8862269254527579
+
+Python
+
+>>>fromsage.allimport*>>>RDF.pi()3.141592653589793>>>RDF.pi().sqrt()/Integer(2)0.8862269254527579
+
+prec()[source]¶
+
+alias of
+precision()
+.
+
+precision()[source]¶
+
+Return the precision of this real double field in bits.
+
+Always returns 53.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.precision()53
+
+Python
+
+>>>fromsage.allimport*>>>RDF.precision()53
+
+random_element(min=-1, max=1)[source]¶
+
+Return a random element of this real double field in the interval
+
+[min,max]
+.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.random_element().parent()isRDFTruesage:-1<=RDF.random_element()<=1Truesage:100<=RDF.random_element(min=100,max=110)<=110True
+
+Python
+
+>>>fromsage.allimport*>>>RDF.random_element().parent()isRDFTrue>>>-Integer(1)<=RDF.random_element()<=Integer(1)True>>>Integer(100)<=RDF.random_element(min=Integer(100),max=Integer(110))<=Integer(110)True
+
+to_prec(prec)[source]¶
+
+Return the real field to the specified precision. As doubles have
+fixed precision, this will only return a real double field if
+prec
+
+is exactly 53.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.to_prec(52)Real Field with 52 bits of precisionsage:RDF.to_prec(53)Real Double Field
+
+Python
+
+>>>fromsage.allimport*>>>RDF.to_prec(Integer(52))Real Field with 52 bits of precision>>>RDF.to_prec(Integer(53))Real Double Field
+
+zeta(n=2)[source]¶
+
+Return an \(n\)-th root of unity in the real field, if one
+exists, or raise a
+ValueError
+otherwise.
+
+EXAMPLES:
+
+Sage
+
+sage:RDF.zeta()-1.0sage:RDF.zeta(1)1.0sage:RDF.zeta(5)Traceback (most recent call last):...ValueError: No 5th root of unity in self
+
+Python
+
+>>>fromsage.allimport*>>>RDF.zeta()-1.0>>>RDF.zeta(Integer(1))1.0>>>RDF.zeta(Integer(5))Traceback (most recent call last):...ValueError: No 5th root of unity in self
+
+classsage.rings.real_double.ToRDF[source]¶
+
+Bases:
+Morphism
+
+Fast morphism from anything with a
+__float__
+method to an
+RDF
+
+element.
+
+EXAMPLES:
+
+Sage
+
+sage:f=RDF.coerce_map_from(ZZ);fNative morphism: From: Integer Ring To: Real Double Fieldsage:f(4)4.0sage:f=RDF.coerce_map_from(QQ);fNative morphism: From: Rational Field To: Real Double Fieldsage:f(1/2)0.5sage:f=RDF.coerce_map_from(int);fNative morphism: From: Set of Python objects of class 'int' To: Real Double Fieldsage:f(3r)3.0sage:f=RDF.coerce_map_from(float);fNative morphism: From: Set of Python objects of class 'float' To: Real Double Fieldsage:f(3.5)3.5
+
+Python
+
+>>>fromsage.allimport*>>>f=RDF.coerce_map_from(ZZ);fNative morphism: From: Integer Ring To: Real Double Field>>>f(Integer(4))4.0>>>f=RDF.coerce_map_from(QQ);fNative morphism: From: Rational Field To: Real Double Field>>>f(Integer(1)/Integer(2))0.5>>>f=RDF.coerce_map_from(int);fNative morphism: From: Set of Python objects of class 'int' To: Real Double Field>>>f(3)3.0>>>f=RDF.coerce_map_from(float);fNative morphism: From: Set of Python objects of class 'float' To: Real Double Field>>>f(RealNumber('3.5'))3.5

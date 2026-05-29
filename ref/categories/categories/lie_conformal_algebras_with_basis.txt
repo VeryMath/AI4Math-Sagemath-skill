@@ -1,0 +1,150 @@
+Lie Conformal Algebras With Basis¶
+
+AUTHORS:
+
+Reimundo Heluani (2019-10-05): Initial implementation.
+
+classsage.categories.lie_conformal_algebras_with_basis.LieConformalAlgebrasWithBasis(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_over_base_ring
+
+The category of Lie conformal algebras with basis.
+
+EXAMPLES:
+
+Sage
+
+sage:LieConformalAlgebras(QQbar).WithBasis()# needs sage.rings.number_fieldCategory of Lie conformal algebras with basis over Algebraic Field
+
+Python
+
+>>>fromsage.allimport*>>>LieConformalAlgebras(QQbar).WithBasis()# needs sage.rings.number_fieldCategory of Lie conformal algebras with basis over Algebraic Field
+
+classFinitelyGeneratedAsLambdaBracketAlgebra(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom_over_base_ring
+
+The category of finitely generated Lie conformal
+algebras with basis.
+
+EXAMPLES:
+
+Sage
+
+sage:C=LieConformalAlgebras(QQbar)# needs sage.rings.number_fieldsage:CWF=C.WithBasis().FinitelyGenerated();CWF# needs sage.rings.number_fieldCategory of finitely generated Lie conformal algebras with basis over Algebraic Fieldsage:CWFisC.FinitelyGenerated().WithBasis()# needs sage.rings.number_fieldTrue
+
+Python
+
+>>>fromsage.allimport*>>>C=LieConformalAlgebras(QQbar)# needs sage.rings.number_field>>>CWF=C.WithBasis().FinitelyGenerated();CWF# needs sage.rings.number_fieldCategory of finitely generated Lie conformal algebras with basis over Algebraic Field>>>CWFisC.FinitelyGenerated().WithBasis()# needs sage.rings.number_fieldTrue
+
+classGraded(base_category)[source]¶
+
+Bases:
+GradedLieConformalAlgebrasCategory
+
+The category of H-graded finitely generated Lie conformal
+algebras with basis.
+
+EXAMPLES:
+
+Sage
+
+sage:LieConformalAlgebras(QQbar).WithBasis().FinitelyGenerated().Graded()# needs sage.rings.number_fieldCategory of H-graded finitely generated Lie conformal algebras with basis over Algebraic Field
+
+Python
+
+>>>fromsage.allimport*>>>LieConformalAlgebras(QQbar).WithBasis().FinitelyGenerated().Graded()# needs sage.rings.number_fieldCategory of H-graded finitely generated Lie conformal algebras with basis over Algebraic Field
+
+classSuper(base_category)[source]¶
+
+Bases:
+SuperModulesCategory
+
+The category of super finitely generated Lie conformal
+algebras with basis.
+
+EXAMPLES:
+
+Sage
+
+sage:LieConformalAlgebras(AA).WithBasis().FinitelyGenerated().Super()# needs sage.rings.number_fieldCategory of super finitely generated Lie conformal algebras with basis over Algebraic Real Field
+
+Python
+
+>>>fromsage.allimport*>>>LieConformalAlgebras(AA).WithBasis().FinitelyGenerated().Super()# needs sage.rings.number_fieldCategory of super finitely generated Lie conformal algebras with basis over Algebraic Real Field
+
+classGraded(base_category)[source]¶
+
+Bases:
+GradedModulesCategory
+
+The category of H-graded super finitely generated Lie
+conformal algebras with basis.
+
+EXAMPLES:
+
+Sage
+
+sage:C=LieConformalAlgebras(QQbar).WithBasis().FinitelyGenerated()# needs sage.rings.number_fieldsage:C.Graded().Super()# needs sage.rings.number_fieldCategory of H-graded super finitely generated Lie conformal algebras with basis over Algebraic Fieldsage:C.Graded().Super()isC.Super().Graded()# needs sage.rings.number_fieldTrue
+
+Python
+
+>>>fromsage.allimport*>>>C=LieConformalAlgebras(QQbar).WithBasis().FinitelyGenerated()# needs sage.rings.number_field>>>C.Graded().Super()# needs sage.rings.number_fieldCategory of H-graded super finitely generated Lie conformal algebras with basis over Algebraic Field>>>C.Graded().Super()isC.Super().Graded()# needs sage.rings.number_fieldTrue
+
+classGraded(base_category)[source]¶
+
+Bases:
+GradedLieConformalAlgebrasCategory
+
+The category of H-graded Lie conformal algebras with basis.
+
+EXAMPLES:
+
+Sage
+
+sage:LieConformalAlgebras(QQbar).WithBasis().Graded()# needs sage.rings.number_fieldCategory of H-graded Lie conformal algebras with basis over Algebraic Field
+
+Python
+
+>>>fromsage.allimport*>>>LieConformalAlgebras(QQbar).WithBasis().Graded()# needs sage.rings.number_fieldCategory of H-graded Lie conformal algebras with basis over Algebraic Field
+
+classSuper(base_category)[source]¶
+
+Bases:
+SuperModulesCategory
+
+The category of super Lie conformal algebras with basis.
+
+EXAMPLES:
+
+Sage
+
+sage:LieConformalAlgebras(AA).WithBasis().Super()# needs sage.rings.number_fieldCategory of super Lie conformal algebras with basis over Algebraic Real Field
+
+Python
+
+>>>fromsage.allimport*>>>LieConformalAlgebras(AA).WithBasis().Super()# needs sage.rings.number_fieldCategory of super Lie conformal algebras with basis over Algebraic Real Field
+
+classGraded(base_category)[source]¶
+
+Bases:
+GradedLieConformalAlgebrasCategory
+
+The category of H-graded super Lie conformal algebras with basis.
+
+EXAMPLES:
+
+Sage
+
+sage:LieConformalAlgebras(QQbar).WithBasis().Super().Graded()# needs sage.rings.number_fieldCategory of H-graded super Lie conformal algebras with basis over Algebraic Field
+
+Python
+
+>>>fromsage.allimport*>>>LieConformalAlgebras(QQbar).WithBasis().Super().Graded()# needs sage.rings.number_fieldCategory of H-graded super Lie conformal algebras with basis over Algebraic Field
+
+classParentMethods[source]¶
+
+Bases:
+object

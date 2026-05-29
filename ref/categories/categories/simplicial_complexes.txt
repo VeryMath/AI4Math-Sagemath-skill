@@ -1,0 +1,155 @@
+Simplicial Complexes¶
+
+classsage.categories.simplicial_complexes.SimplicialComplexes[source]¶
+
+Bases:
+Category_singleton
+
+The category of abstract simplicial complexes.
+
+An abstract simplicial complex \(A\) is a collection of sets \(X\)
+such that:
+
+\(\emptyset \in A\),
+
+if \(X \subset Y \in A\), then \(X \in A\).
+
+Todo
+
+Implement the category of simplicial complexes considered
+as
+CWcomplexes
+
+and rename this to the category of
+AbstractSimplicialComplexes
+
+with appropriate functors.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.simplicial_complexesimportSimplicialComplexessage:C=SimplicialComplexes();CCategory of simplicial complexes
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.simplicial_complexesimportSimplicialComplexes>>>C=SimplicialComplexes();CCategory of simplicial complexes
+
+classConnected(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom
+
+The category of connected simplicial complexes.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.simplicial_complexesimportSimplicialComplexessage:C=SimplicialComplexes().Connected()sage:TestSuite(C).run()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.simplicial_complexesimportSimplicialComplexes>>>C=SimplicialComplexes().Connected()>>>TestSuite(C).run()
+
+classFinite(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom
+
+Category of finite simplicial complexes.
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+dimension()[source]¶
+
+Return the dimension of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:S=SimplicialComplex([[1,3,4],[1,2],[2,5],[4,5]])# needs sage.graphssage:S.dimension()# needs sage.graphs2
+
+Python
+
+>>>fromsage.allimport*>>>S=SimplicialComplex([[Integer(1),Integer(3),Integer(4)],[Integer(1),Integer(2)],[Integer(2),Integer(5)],[Integer(4),Integer(5)]])# needs sage.graphs>>>S.dimension()# needs sage.graphs2
+
+classParentMethods[source]¶
+
+Bases:
+object
+
+faces()[source]¶
+
+Return the faces of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:S=SimplicialComplex([[1,3,4],[1,2],[2,5],[4,5]])# needs sage.graphssage:S.faces()# needs sage.graphs{-1: {()}, 0: {(1,), (2,), (3,), (4,), (5,)}, 1: {(1, 2), (1, 3), (1, 4), (2, 5), (3, 4), (4, 5)}, 2: {(1, 3, 4)}}
+
+Python
+
+>>>fromsage.allimport*>>>S=SimplicialComplex([[Integer(1),Integer(3),Integer(4)],[Integer(1),Integer(2)],[Integer(2),Integer(5)],[Integer(4),Integer(5)]])# needs sage.graphs>>>S.faces()# needs sage.graphs{-1: {()}, 0: {(1,), (2,), (3,), (4,), (5,)}, 1: {(1, 2), (1, 3), (1, 4), (2, 5), (3, 4), (4, 5)}, 2: {(1, 3, 4)}}
+
+facets()[source]¶
+
+Return the facets of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:S=SimplicialComplex([[1,3,4],[1,2],[2,5],[4,5]])# needs sage.graphssage:sorted(S.facets())# needs sage.graphs[(1, 2), (1, 3, 4), (2, 5), (4, 5)]
+
+Python
+
+>>>fromsage.allimport*>>>S=SimplicialComplex([[Integer(1),Integer(3),Integer(4)],[Integer(1),Integer(2)],[Integer(2),Integer(5)],[Integer(4),Integer(5)]])# needs sage.graphs>>>sorted(S.facets())# needs sage.graphs[(1, 2), (1, 3, 4), (2, 5), (4, 5)]
+
+classSubcategoryMethods[source]¶
+
+Bases:
+object
+
+Connected()[source]¶
+
+Return the full subcategory of the connected objects of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.simplicial_complexesimportSimplicialComplexessage:SimplicialComplexes().Connected()Category of connected simplicial complexes
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.simplicial_complexesimportSimplicialComplexes>>>SimplicialComplexes().Connected()Category of connected simplicial complexes
+
+super_categories()[source]¶
+
+Return the super categories of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.categories.simplicial_complexesimportSimplicialComplexessage:SimplicialComplexes().super_categories()[Category of sets]
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.categories.simplicial_complexesimportSimplicialComplexes>>>SimplicialComplexes().super_categories()[Category of sets]

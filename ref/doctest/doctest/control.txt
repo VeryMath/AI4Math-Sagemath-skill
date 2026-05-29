@@ -1,0 +1,612 @@
+Classes involved in doctesting¶
+
+This module controls the various classes involved in doctesting.
+
+AUTHORS:
+
+David Roe (2012-03-27) – initial version, based on Robert Bradshaw’s code.
+
+classsage.doctest.control.DocTestController(options, args)[source]¶
+
+Bases:
+SageObject
+
+This class controls doctesting of files.
+
+After creating it with appropriate options, call the
+run()
+method to run the doctests.
+
+add_files()[source]¶
+
+Check for the flags ‘–all’ and ‘–new’.
+
+For each one present, this function adds the appropriate directories and files to the todo list.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimport(DocTestDefaults,....:DocTestController)sage:fromsage.envimportSAGE_SRCsage:importtempfilesage:withtempfile.NamedTemporaryFile()asf:....:DD=DocTestDefaults(all=True,logfile=f.name)....:DC=DocTestController(DD,[])....:DC.add_files()Doctesting ...sage:os.path.join(SAGE_SRC,'sage')inDC.filesTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimport(DocTestDefaults,...DocTestController)>>>fromsage.envimportSAGE_SRC>>>importtempfile>>>withtempfile.NamedTemporaryFile()asf:...DD=DocTestDefaults(all=True,logfile=f.name)...DC=DocTestController(DD,[])...DC.add_files()Doctesting ...>>>os.path.join(SAGE_SRC,'sage')inDC.filesTrue
+
+Sage
+
+sage:DD=DocTestDefaults(new=True)sage:DC=DocTestController(DD,[])sage:DC.add_files()Doctesting ...
+
+Python
+
+>>>fromsage.allimport*>>>DD=DocTestDefaults(new=True)>>>DC=DocTestController(DD,[])>>>DC.add_files()Doctesting ...
+
+cleanup(final=True)[source]¶
+
+Run cleanup activities after actually running doctests.
+
+In particular, saves the stats to disk and closes the logfile.
+
+INPUT:
+
+final
+– whether to close the logfile
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:fromsage.envimportSAGE_SRCsage:importossage:dirname=os.path.join(SAGE_SRC,'sage','rings','all.py')sage:DD=DocTestDefaults()sage:DC=DocTestController(DD,[dirname])sage:DC.expand_files_into_sources()sage:DC.sources.sort(key=lambdas:s.basename)sage:fori,sourceinenumerate(DC.sources):....:DC.stats[source.basename]={'walltime':0.1r*(i+1)}....:sage:DC.run()Running doctests with ID ...Doctesting 1 file..../rings/all.py [... tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...0sage:DC.cleanup()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>fromsage.envimportSAGE_SRC>>>importos>>>dirname=os.path.join(SAGE_SRC,'sage','rings','all.py')>>>DD=DocTestDefaults()>>>DC=DocTestController(DD,[dirname])>>>DC.expand_files_into_sources()>>>DC.sources.sort(key=lambdas:s.basename)>>>fori,sourceinenumerate(DC.sources):...DC.stats[source.basename]={'walltime':0.1*(i+Integer(1))}....:>>>DC.run()Running doctests with ID ...Doctesting 1 file..../rings/all.py [... tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...0>>>DC.cleanup()
+
+create_run_id()[source]¶
+
+Create the run id.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:DC=DocTestController(DocTestDefaults(),[])sage:DC.create_run_id()Running doctests with ID ...
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>DC=DocTestController(DocTestDefaults(),[])>>>DC.create_run_id()Running doctests with ID ...
+
+expand_files_into_sources()[source]¶
+
+Expand
+self.files
+, which may include directories, into a
+list of
+sage.doctest.FileDocTestSource
+
+This function also handles the optional command line option.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:fromsage.envimportSAGE_SRCsage:importossage:dirname=os.path.join(SAGE_SRC,'sage','doctest')sage:DD=DocTestDefaults(optional='all')sage:DC=DocTestController(DD,[dirname])sage:DC.expand_files_into_sources()sage:len(DC.sources)15sage:DC.sources[0].options.optionalTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>fromsage.envimportSAGE_SRC>>>importos>>>dirname=os.path.join(SAGE_SRC,'sage','doctest')>>>DD=DocTestDefaults(optional='all')>>>DC=DocTestController(DD,[dirname])>>>DC.expand_files_into_sources()>>>len(DC.sources)15>>>DC.sources[Integer(0)].options.optionalTrue
+
+Sage
+
+sage:DD=DocTestDefaults(optional='magma,guava')sage:DC=DocTestController(DD,[dirname])sage:DC.expand_files_into_sources()sage:all(tinDC.sources[0].options.optionalfortin['magma','guava'])True
+
+Python
+
+>>>fromsage.allimport*>>>DD=DocTestDefaults(optional='magma,guava')>>>DC=DocTestController(DD,[dirname])>>>DC.expand_files_into_sources()>>>all(tinDC.sources[Integer(0)].options.optionalfortin['magma','guava'])True
+
+We check that files are skipped appropriately:
+
+Sage
+
+sage:dirname=tmp_dir()sage:filename=os.path.join(dirname,'not_tested.py')sage:withopen(filename,'w')asf:....:_=f.write("#"*80+"\n\n\n\n## nodoctest\n sage: 1+1\n 4")sage:DC=DocTestController(DD,[dirname])sage:DC.expand_files_into_sources()sage:DC.sources[]
+
+Python
+
+>>>fromsage.allimport*>>>dirname=tmp_dir()>>>filename=os.path.join(dirname,'not_tested.py')>>>withopen(filename,'w')asf:..._=f.write("#"*Integer(80)+"\n\n\n\n## nodoctest\n sage: 1+1\n 4")>>>DC=DocTestController(DD,[dirname])>>>DC.expand_files_into_sources()>>>DC.sources[]
+
+The directory
+sage/doctest/tests
+contains
+nodoctest.py
+
+but the files should still be tested when that directory is
+explicitly given (as opposed to being recursed into):
+
+Sage
+
+sage:DC=DocTestController(DD,[os.path.join(SAGE_SRC,'sage','doctest','tests')])sage:DC.expand_files_into_sources()sage:len(DC.sources)>=10True
+
+Python
+
+>>>fromsage.allimport*>>>DC=DocTestController(DD,[os.path.join(SAGE_SRC,'sage','doctest','tests')])>>>DC.expand_files_into_sources()>>>len(DC.sources)>=Integer(10)True
+
+filter_sources()[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:fromsage.envimportSAGE_SRCsage:importossage:dirname=os.path.join(SAGE_SRC,'sage','doctest')sage:DD=DocTestDefaults(failed=True)sage:DC=DocTestController(DD,[dirname])sage:DC.expand_files_into_sources()sage:fori,sourceinenumerate(DC.sources):....:DC.stats[source.basename]={'walltime':0.1r*(i+1)}sage:DC.stats['sage.doctest.control']={'failed':True,'walltime':1.0r}sage:DC.filter_sources()Only doctesting files that failed last test.sage:len(DC.sources)1
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>fromsage.envimportSAGE_SRC>>>importos>>>dirname=os.path.join(SAGE_SRC,'sage','doctest')>>>DD=DocTestDefaults(failed=True)>>>DC=DocTestController(DD,[dirname])>>>DC.expand_files_into_sources()>>>fori,sourceinenumerate(DC.sources):...DC.stats[source.basename]={'walltime':0.1*(i+Integer(1))}>>>DC.stats['sage.doctest.control']={'failed':True,'walltime':1.0}>>>DC.filter_sources()Only doctesting files that failed last test.>>>len(DC.sources)1
+
+load_baseline_stats(filename)[source]¶
+
+Load baseline stats.
+
+This must be a JSON file in the same format that
+load_stats()
+
+expects.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:DC=DocTestController(DocTestDefaults(),[])sage:importjsonsage:filename=tmp_filename()sage:withopen(filename,'w')asstats_file:....:json.dump({'sage.doctest.control':{'failed':True}},stats_file)sage:DC.load_baseline_stats(filename)sage:DC.baseline_stats['sage.doctest.control']{'failed': True}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>DC=DocTestController(DocTestDefaults(),[])>>>importjson>>>filename=tmp_filename()>>>withopen(filename,'w')asstats_file:...json.dump({'sage.doctest.control':{'failed':True}},stats_file)>>>DC.load_baseline_stats(filename)>>>DC.baseline_stats['sage.doctest.control']{'failed': True}
+
+If the file doesn’t exist, nothing happens. If there is an
+error, print a message. In any case, leave the stats alone:
+
+Sage
+
+sage:d=tmp_dir()sage:DC.load_baseline_stats(os.path.join(d))# Cannot read a directoryError loading baseline stats from ...sage:DC.load_baseline_stats(os.path.join(d,"no_such_file"))sage:DC.baseline_stats['sage.doctest.control']{'failed': True}
+
+Python
+
+>>>fromsage.allimport*>>>d=tmp_dir()>>>DC.load_baseline_stats(os.path.join(d))# Cannot read a directoryError loading baseline stats from ...>>>DC.load_baseline_stats(os.path.join(d,"no_such_file"))>>>DC.baseline_stats['sage.doctest.control']{'failed': True}
+
+load_environment()[source]¶
+
+Return the module that provides the global environment.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:DC=DocTestController(DocTestDefaults(),[])sage:'BipartiteGraph'inDC.load_environment().__dict__Truesage:DC=DocTestController(DocTestDefaults(environment='sage.doctest.all'),[])sage:'BipartiteGraph'inDC.load_environment().__dict__Falsesage:'run_doctests'inDC.load_environment().__dict__True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>DC=DocTestController(DocTestDefaults(),[])>>>'BipartiteGraph'inDC.load_environment().__dict__True>>>DC=DocTestController(DocTestDefaults(environment='sage.doctest.all'),[])>>>'BipartiteGraph'inDC.load_environment().__dict__False>>>'run_doctests'inDC.load_environment().__dict__True
+
+load_stats(filename)[source]¶
+
+Load stats from the most recent run(s).
+
+Stats are stored as a JSON file, and include information on
+which files failed tests and the walltime used for execution
+of the doctests.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:DC=DocTestController(DocTestDefaults(),[])sage:importjsonsage:filename=tmp_filename()sage:withopen(filename,'w')asstats_file:....:json.dump({'sage.doctest.control':{'walltime':1.0r}},stats_file)sage:DC.load_stats(filename)sage:DC.stats['sage.doctest.control']{'walltime': 1.0}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>DC=DocTestController(DocTestDefaults(),[])>>>importjson>>>filename=tmp_filename()>>>withopen(filename,'w')asstats_file:...json.dump({'sage.doctest.control':{'walltime':1.0}},stats_file)>>>DC.load_stats(filename)>>>DC.stats['sage.doctest.control']{'walltime': 1.0}
+
+If the file doesn’t exist, nothing happens. If there is an
+error, print a message. In any case, leave the stats alone:
+
+Sage
+
+sage:d=tmp_dir()sage:DC.load_stats(os.path.join(d))# Cannot read a directoryError loading stats from ...sage:DC.load_stats(os.path.join(d,"no_such_file"))sage:DC.stats['sage.doctest.control']{'walltime': 1.0}
+
+Python
+
+>>>fromsage.allimport*>>>d=tmp_dir()>>>DC.load_stats(os.path.join(d))# Cannot read a directoryError loading stats from ...>>>DC.load_stats(os.path.join(d,"no_such_file"))>>>DC.stats['sage.doctest.control']{'walltime': 1.0}
+
+log(s, end='\n')[source]¶
+
+Log the string
+s+end
+(where
+end
+is a newline by default)
+to the logfile and print it to the standard output.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:DD=DocTestDefaults(logfile=tmp_filename())sage:DC=DocTestController(DD,[])sage:DC.log("hello world")hello worldsage:DC.logfile.close()sage:withopen(DD.logfile)asf:....:print(f.read())hello world
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>DD=DocTestDefaults(logfile=tmp_filename())>>>DC=DocTestController(DD,[])>>>DC.log("hello world")hello world>>>DC.logfile.close()>>>withopen(DD.logfile)asf:...print(f.read())hello world
+
+In serial mode, check that logging works even if
+stdout
+is
+redirected:
+
+Sage
+
+sage:DD=DocTestDefaults(logfile=tmp_filename(),serial=True)sage:DC=DocTestController(DD,[])sage:fromsage.doctest.forkerimportSageSpoofInOutsage:withopen(os.devnull,'w')asdevnull:....:S=SageSpoofInOut(devnull)....:S.start_spoofing()....:DC.log("hello world")....:S.stop_spoofing()hello worldsage:DC.logfile.close()sage:withopen(DD.logfile)asf:....:print(f.read())hello world
+
+Python
+
+>>>fromsage.allimport*>>>DD=DocTestDefaults(logfile=tmp_filename(),serial=True)>>>DC=DocTestController(DD,[])>>>fromsage.doctest.forkerimportSageSpoofInOut>>>withopen(os.devnull,'w')asdevnull:...S=SageSpoofInOut(devnull)...S.start_spoofing()...DC.log("hello world")...S.stop_spoofing()hello world>>>DC.logfile.close()>>>withopen(DD.logfile)asf:...print(f.read())hello world
+
+Check that no duplicate logs appear, even when forking (Issue #15244):
+
+Sage
+
+sage:DD=DocTestDefaults(logfile=tmp_filename())sage:DC=DocTestController(DD,[])sage:DC.log("hello world")hello worldsage:ifos.fork()==0:....:DC.logfile.close()....:os._exit(0)sage:DC.logfile.close()sage:withopen(DD.logfile)asf:....:print(f.read())hello world
+
+Python
+
+>>>fromsage.allimport*>>>DD=DocTestDefaults(logfile=tmp_filename())>>>DC=DocTestController(DD,[])>>>DC.log("hello world")hello world>>>ifos.fork()==Integer(0):...DC.logfile.close()...os._exit(Integer(0))>>>DC.logfile.close()>>>withopen(DD.logfile)asf:...print(f.read())hello world
+
+run()[source]¶
+
+This function is called after initialization to set up and run all doctests.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:fromsage.envimportSAGE_SRCsage:importossage:DD=DocTestDefaults()sage:filename=os.path.join(SAGE_SRC,"sage","sets","non_negative_integers.py")sage:DC=DocTestController(DD,[filename])sage:DC.run()Running doctests with ID ...Doctesting 1 file..../sage/sets/non_negative_integers.py [... tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...0
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>fromsage.envimportSAGE_SRC>>>importos>>>DD=DocTestDefaults()>>>filename=os.path.join(SAGE_SRC,"sage","sets","non_negative_integers.py")>>>DC=DocTestController(DD,[filename])>>>DC.run()Running doctests with ID ...Doctesting 1 file..../sage/sets/non_negative_integers.py [... tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...0
+
+We check that Issue #25378 is fixed (testing external packages
+while providing a logfile does not raise a ValueError: I/O
+operation on closed file):
+
+Sage
+
+sage:logfile=tmp_filename(ext='.log')sage:DD=DocTestDefaults(optional=set(['sage','external']),logfile=logfile)sage:filename=tmp_filename(ext='.py')sage:DC=DocTestController(DD,[filename])sage:DC.run()Running doctests with ID ...Using --optional=external,sageFeatures to be detected: ...Doctesting 1 file.....py [0 tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...0
+
+Python
+
+>>>fromsage.allimport*>>>logfile=tmp_filename(ext='.log')>>>DD=DocTestDefaults(optional=set(['sage','external']),logfile=logfile)>>>filename=tmp_filename(ext='.py')>>>DC=DocTestController(DD,[filename])>>>DC.run()Running doctests with ID ...Using --optional=external,sageFeatures to be detected: ...Doctesting 1 file.....py [0 tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...0
+
+We test the
+--hide
+option (Issue #34185):
+
+Sage
+
+sage:fromsage.doctest.controlimporttest_hidesage:filename=tmp_filename(ext='.py')sage:withopen(filename,'w')asf:....:f.write(test_hide)....:f.close()714sage:DF=DocTestDefaults(hide='buckygen,all')sage:DC=DocTestController(DF,[filename])sage:DC.run()Running doctests with ID ...Using --optional=sage...Features to be detected: ...Doctesting 1 file.....py [4 tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...0sage:DF=DocTestDefaults(hide='benzene,optional')sage:DC=DocTestController(DF,[filename])sage:DC.run()Running doctests with ID ...Using --optional=sageFeatures to be detected: ...Doctesting 1 file.....py [4 tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...0
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimporttest_hide>>>filename=tmp_filename(ext='.py')>>>withopen(filename,'w')asf:...f.write(test_hide)...f.close()714>>>DF=DocTestDefaults(hide='buckygen,all')>>>DC=DocTestController(DF,[filename])>>>DC.run()Running doctests with ID ...Using --optional=sage...Features to be detected: ...Doctesting 1 file.....py [4 tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...0>>>DF=DocTestDefaults(hide='benzene,optional')>>>DC=DocTestController(DF,[filename])>>>DC.run()Running doctests with ID ...Using --optional=sageFeatures to be detected: ...Doctesting 1 file.....py [4 tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...0
+
+Test Features that have been hidden message:
+
+Sage
+
+sage:DC.run()# optional - meataxeRunning doctests with ID ...Using --optional=sageFeatures to be detected: ...Doctesting 1 file.....py [4 tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...Featuresthathavebeenhidden:...meataxe...0
+
+Python
+
+>>>fromsage.allimport*>>>DC.run()# optional - meataxeRunning doctests with ID ...Using --optional=sageFeatures to be detected: ...Doctesting 1 file.....py [4 tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...Featuresthathavebeenhidden:...meataxe...0
+
+run_doctests()[source]¶
+
+Actually run the doctests.
+
+This function is called by
+run()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:fromsage.envimportSAGE_SRCsage:importossage:dirname=os.path.join(SAGE_SRC,'sage','rings','homset.py')sage:DD=DocTestDefaults()sage:DC=DocTestController(DD,[dirname])sage:DC.expand_files_into_sources()sage:DC.run_doctests()Doctesting 1 file..../sage/rings/homset.py [... tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...seconds...
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>fromsage.envimportSAGE_SRC>>>importos>>>dirname=os.path.join(SAGE_SRC,'sage','rings','homset.py')>>>DD=DocTestDefaults()>>>DC=DocTestController(DD,[dirname])>>>DC.expand_files_into_sources()>>>DC.run_doctests()Doctesting 1 file..../sage/rings/homset.py [... tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...seconds...
+
+run_val_gdb(testing=False)[source]¶
+
+Spawns a subprocess to run tests under the control of gdb, lldb, or valgrind.
+
+INPUT:
+
+testing
+– boolean (default:
+False
+); if
+True
+then the
+command to be run will be printed rather than a subprocess started
+
+EXAMPLES:
+
+Note that the command lines include unexpanded environment
+variables. It is safer to let the shell expand them than to
+expand them here and risk insufficient quoting.
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:DD=DocTestDefaults(gdb=True)sage:DC=DocTestController(DD,["hello_world.py"])sage:DC.run_val_gdb(testing=True)exec gdb --eval-command="run" --args ...python... -m sage.doctest --serial... --timeout=0... hello_world.py
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>DD=DocTestDefaults(gdb=True)>>>DC=DocTestController(DD,["hello_world.py"])>>>DC.run_val_gdb(testing=True)exec gdb --eval-command="run" --args ...python... -m sage.doctest --serial... --timeout=0... hello_world.py
+
+Sage
+
+sage:DD=DocTestDefaults(valgrind=True,optional='all',timeout=172800)sage:DC=DocTestController(DD,["hello_world.py"])sage:DC.run_val_gdb(testing=True)exec valgrind --tool=memcheck --leak-resolution=high --leak-check=full --num-callers=25 --suppressions=.../valgrind/pyalloc.supp --suppressions=.../valgrind/sage.supp --suppressions=.../valgrind/sage-additional.supp --suppressions=.../valgrind/valgrind-python.supp --log-file=.../valgrind/sage-memcheck.%p ...python... -m sage.doctest --serial... --timeout=172800... --optional=all hello_world.py
+
+Python
+
+>>>fromsage.allimport*>>>DD=DocTestDefaults(valgrind=True,optional='all',timeout=Integer(172800))>>>DC=DocTestController(DD,["hello_world.py"])>>>DC.run_val_gdb(testing=True)exec valgrind --tool=memcheck --leak-resolution=high --leak-check=full --num-callers=25 --suppressions=.../valgrind/pyalloc.supp --suppressions=.../valgrind/sage.supp --suppressions=.../valgrind/sage-additional.supp --suppressions=.../valgrind/valgrind-python.supp --log-file=.../valgrind/sage-memcheck.%p ...python... -m sage.doctest --serial... --timeout=172800... --optional=all hello_world.py
+
+save_stats(filename)[source]¶
+
+Save stats from the most recent run as a JSON file.
+
+WARNING: This function overwrites the file.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:DC=DocTestController(DocTestDefaults(),[])sage:DC.stats['sage.doctest.control']={'walltime':1.0r}sage:filename=tmp_filename()sage:DC.save_stats(filename)sage:importjsonsage:withopen(filename)asf:....:D=json.load(f)sage:D['sage.doctest.control']{'walltime': 1.0}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>DC=DocTestController(DocTestDefaults(),[])>>>DC.stats['sage.doctest.control']={'walltime':1.0}>>>filename=tmp_filename()>>>DC.save_stats(filename)>>>importjson>>>withopen(filename)asf:...D=json.load(f)>>>D['sage.doctest.control']{'walltime': 1.0}
+
+sort_sources()[source]¶
+
+This function sorts the sources so that slower doctests are run first.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:fromsage.envimportSAGE_SRCsage:importossage:dirname=os.path.join(SAGE_SRC,'sage','doctest')sage:DD=DocTestDefaults(nthreads=2)sage:DC=DocTestController(DD,[dirname])sage:DC.expand_files_into_sources()sage:DC.sources.sort(key=lambdas:s.basename)sage:fori,sourceinenumerate(DC.sources):....:DC.stats[source.basename]={'walltime':0.1r*(i+1)}sage:DC.sort_sources()Sorting sources by runtime so that slower doctests are run first....sage:print("\n".join(source.basenameforsourceinDC.sources))sage.doctest.utilsage.doctest.testsage.doctest.sourcessage.doctest.rif_tolsage.doctest.reportingsage.doctest.parsing_testsage.doctest.parsingsage.doctest.marked_outputsage.doctest.forkersage.doctest.fixturessage.doctest.externalsage.doctest.controlsage.doctest.check_tolerancesage.doctest.allsage.doctest
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>fromsage.envimportSAGE_SRC>>>importos>>>dirname=os.path.join(SAGE_SRC,'sage','doctest')>>>DD=DocTestDefaults(nthreads=Integer(2))>>>DC=DocTestController(DD,[dirname])>>>DC.expand_files_into_sources()>>>DC.sources.sort(key=lambdas:s.basename)>>>fori,sourceinenumerate(DC.sources):...DC.stats[source.basename]={'walltime':0.1*(i+Integer(1))}>>>DC.sort_sources()Sorting sources by runtime so that slower doctests are run first....>>>print("\n".join(source.basenameforsourceinDC.sources))sage.doctest.utilsage.doctest.testsage.doctest.sourcessage.doctest.rif_tolsage.doctest.reportingsage.doctest.parsing_testsage.doctest.parsingsage.doctest.marked_outputsage.doctest.forkersage.doctest.fixturessage.doctest.externalsage.doctest.controlsage.doctest.check_tolerancesage.doctest.allsage.doctest
+
+source_baseline(source)[source]¶
+
+Return the
+baseline_stats
+value of
+source
+.
+
+INPUT:
+
+source
+– a
+DocTestSource
+instance
+
+OUTPUT: a dictionary
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaults,DocTestControllersage:filename=sage.doctest.util.__file__sage:DD=DocTestDefaults()sage:DC=DocTestController(DD,[filename])sage:DC.expand_files_into_sources()sage:DC.source_baseline(DC.sources[0]){}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults,DocTestController>>>filename=sage.doctest.util.__file__>>>DD=DocTestDefaults()>>>DC=DocTestController(DD,[filename])>>>DC.expand_files_into_sources()>>>DC.source_baseline(DC.sources[Integer(0)]){}
+
+classsage.doctest.control.DocTestDefaults(runtest_default=False, **kwds)[source]¶
+
+Bases:
+SageObject
+
+This class is used for doctesting the Sage doctest module.
+
+The interface of this object should be compatible with the
+options
+input
+to
+DocTestController
+, that is, the same interface as the
+argument object parsed by the
+argparse.ArgumentParser
+in
+
+sage.doctest.__main__._make_parser()
+.
+
+INPUT:
+
+runtest_default
+– boolean (default:
+False
+); if
+True
+,
+fills in attribute to be the same as the defaults defined in
+
+sage-runtests
+. If
+False
+, change defaults in a few places
+for use in doctests of the doctester, which is mostly to make
+doctesting more predictable.
+
+**kwds
+– attributes to override defaults
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaultssage:D=DocTestDefaults();DDocTestDefaults()sage:D.timeout-1
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults>>>D=DocTestDefaults();DDocTestDefaults()>>>D.timeout-1
+
+Keyword arguments become attributes:
+
+Sage
+
+sage:D=DocTestDefaults(timeout=100);DDocTestDefaults(timeout=100)sage:D.timeout100
+
+Python
+
+>>>fromsage.allimport*>>>D=DocTestDefaults(timeout=Integer(100));DDocTestDefaults(timeout=100)>>>D.timeout100
+
+The defaults for
+sage-runtests
+:
+
+Sage
+
+sage:D=DocTestDefaults(runtest_default=True);DDocTestDefaults(abspath=False, file_iterations=0, global_iterations=0, optional='sage,optional', random_seed=None, stats_path='.../timings2.json')
+
+Python
+
+>>>fromsage.allimport*>>>D=DocTestDefaults(runtest_default=True);DDocTestDefaults(abspath=False, file_iterations=0, global_iterations=0, optional='sage,optional', random_seed=None, stats_path='.../timings2.json')
+
+classsage.doctest.control.Logger(*files)[source]¶
+
+Bases:
+object
+
+File-like object which implements writing to multiple files at
+once.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportLoggersage:withopen(tmp_filename(),"w+")ast:....:L=Logger(sys.stdout,t)....:_=L.write("hello world\n")....:_=t.seek(0)....:t.read()hello world'hello world\n'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportLogger>>>withopen(tmp_filename(),"w+")ast:...L=Logger(sys.stdout,t)..._=L.write("hello world\n")..._=t.seek(Integer(0))...t.read()hello world'hello world\n'
+
+flush()[source]¶
+
+Flush all files.
+
+write(x)[source]¶
+
+Write
+x
+to all files.
+
+sage.doctest.control.run_doctests(module, options=None)[source]¶
+
+Run the doctests in a given file.
+
+INPUT:
+
+module
+– a Sage module, a string, or a list of such
+
+options
+– a DocTestDefaults object or
+None
+
+EXAMPLES:
+
+Sage
+
+sage:run_doctests(sage.rings.all)Running doctests with ID ...Doctesting 1 file..../sage/rings/all.py [... tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...
+
+Python
+
+>>>fromsage.allimport*>>>run_doctests(sage.rings.all)Running doctests with ID ...Doctesting 1 file..../sage/rings/all.py [... tests, ...s wall]----------------------------------------------------------------------Alltestspassed!----------------------------------------------------------------------Totaltimeforalltests:...secondscputime:...secondscumulativewalltime:...secondsFeaturesdetected...
+
+sage.doctest.control.skipdir(dirname)[source]¶
+
+Return
+True
+if and only if the directory
+dirname
+should not be
+doctested.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportskipdirsage:skipdir(sage.env.SAGE_SRC)Falsesage:skipdir(os.path.join(sage.env.SAGE_SRC,"sage","doctest","tests"))True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportskipdir>>>skipdir(sage.env.SAGE_SRC)False>>>skipdir(os.path.join(sage.env.SAGE_SRC,"sage","doctest","tests"))True
+
+sage.doctest.control.skipfile(filename, tested_optional_tags, if_installed, log=False)[source]¶
+
+Return
+True
+if and only if the file
+filename
+should not be doctested.
+
+INPUT:
+
+filename
+– name of a file
+
+tested_optional_tags
+– list or tuple or set of optional tags to test,
+or
+False
+(no optional test) or
+True
+(all optional tests)
+
+if_installed
+– boolean (default:
+False
+); whether to skip Python/Cython files
+that are not installed as modules
+
+log
+– function to call with log messages, or
+None
+
+If
+filename
+contains a line of the form
+"#sage.doctest:optional-xyz")
+, then this will return
+False
+if “xyz” is in
+
+tested_optional_tags
+. Otherwise, it returns the matching tag
+(“optional - xyz”).
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.controlimportskipfilesage:skipfile("skipme.c")Truesage:filename=tmp_filename(ext='.pyx')sage:skipfile(filename)Falsesage:withopen(filename,"w")asf:....:_=f.write("# nodoctest")sage:skipfile(filename)Truesage:withopen(filename,"w")asf:....:_=f.write("# sage.doctest: "# broken in two source lines to avoid the pattern....:"optional - xyz")# of relint (multiline_doctest_comment)sage:skipfile(filename,False)'optional - xyz'sage:bool(skipfile(filename,False))Truesage:skipfile(filename,['abc'])'optional - xyz'sage:skipfile(filename,['abc','xyz'])Falsesage:skipfile(filename,True)False
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportskipfile>>>skipfile("skipme.c")True>>>filename=tmp_filename(ext='.pyx')>>>skipfile(filename)False>>>withopen(filename,"w")asf:..._=f.write("# nodoctest")>>>skipfile(filename)True>>>withopen(filename,"w")asf:..._=f.write("# sage.doctest: "# broken in two source lines to avoid the pattern..."optional - xyz")# of relint (multiline_doctest_comment)>>>skipfile(filename,False)'optional - xyz'>>>bool(skipfile(filename,False))True>>>skipfile(filename,['abc'])'optional - xyz'>>>skipfile(filename,['abc','xyz'])False>>>skipfile(filename,True)False

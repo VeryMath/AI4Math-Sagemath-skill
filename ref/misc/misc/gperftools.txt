@@ -1,0 +1,194 @@
+C Function Profiler Using Google Perftools¶
+
+Note that the profiler samples 100x per second by default. In
+particular, you cannot profile anything shorter than 10ms. You can
+adjust the rate with the
+CPUPROFILE_FREQUENCY
+environment variable
+if you want to change it.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.gperftoolsimportProfiler,run_100mssage:prof=Profiler()sage:prof.start()# optional - gperftoolssage:run_100ms()sage:prof.stop()# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.gperftoolsimportProfiler,run_100ms>>>prof=Profiler()>>>prof.start()# optional - gperftools>>>run_100ms()>>>prof.stop()# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...
+
+REFERENCE:
+
+This uses the Google performance analysis tools. Note that they are not
+included in Sage, you have to install them yourself on your system.
+
+AUTHORS:
+
+Volker Braun (2014-03-31): initial version
+
+classsage.misc.gperftools.Profiler(filename=None)[source]¶
+
+Bases:
+SageObject
+
+Interface to the gperftools profiler.
+
+INPUT:
+
+filename
+– string or
+None
+(default). The file name
+to log to. By default, a new temporary file is created.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.gperftoolsimportProfilersage:Profiler()Profiler logging to ...
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.gperftoolsimportProfiler>>>Profiler()Profiler logging to ...
+
+filename()[source]¶
+
+Return the file name.
+
+OUTPUT: string
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.gperftoolsimportProfilersage:prof=Profiler()sage:prof.filename()'.../tmp_....perf'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.gperftoolsimportProfiler>>>prof=Profiler()>>>prof.filename()'.../tmp_....perf'
+
+save(filename, cumulative=True, verbose=True)[source]¶
+
+Save report to disk.
+
+INPUT:
+
+filename
+– string; the filename to save at. Must end
+with one of
+.dot
+,
+.ps
+,
+.pdf
+,
+.svg
+,
+.gif
+,
+or
+.txt
+to specify the output file format.
+
+cumulative
+– boolean (default:
+True
+); whether to return
+cumulative timings
+
+verbose
+– boolean (default:
+True
+); whether to print
+informational messages
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.gperftoolsimportProfiler,run_100mssage:prof=Profiler()sage:prof.start()# optional - gperftoolssage:run_100ms()# optional - gperftoolssage:prof.stop()# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...sage:f=tmp_filename(ext='.txt')# optional - gperftoolssage:prof.save(f,verbose=False)# optional - gperftools
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.gperftoolsimportProfiler,run_100ms>>>prof=Profiler()>>>prof.start()# optional - gperftools>>>run_100ms()# optional - gperftools>>>prof.stop()# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...>>>f=tmp_filename(ext='.txt')# optional - gperftools>>>prof.save(f,verbose=False)# optional - gperftools
+
+start()[source]¶
+
+Start profiling.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.gperftoolsimportProfiler,run_100mssage:prof=Profiler()sage:prof.start()# optional - gperftoolssage:run_100ms()sage:prof.stop()# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.gperftoolsimportProfiler,run_100ms>>>prof=Profiler()>>>prof.start()# optional - gperftools>>>run_100ms()>>>prof.stop()# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...
+
+stop()[source]¶
+
+Stop the CPU profiler.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.gperftoolsimportProfiler,run_100mssage:prof=Profiler()sage:prof.start()# optional - gperftoolssage:run_100ms()sage:prof.stop()# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.gperftoolsimportProfiler,run_100ms>>>prof=Profiler()>>>prof.start()# optional - gperftools>>>run_100ms()>>>prof.stop()# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...
+
+top(cumulative=True)[source]¶
+
+Print text report.
+
+OUTPUT: nothing; a textual report is printed to stdout
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.gperftoolsimportProfilersage:prof=Profiler()sage:prof.start()# optional - gperftoolssage:# do somethingsage:prof.stop()# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...sage:prof.top()# optional - gperftoolsUsing local file ...Using local file ...
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.gperftoolsimportProfiler>>>prof=Profiler()>>>prof.start()# optional - gperftools>>># do something>>>prof.stop()# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...>>>prof.top()# optional - gperftoolsUsing local file ...Using local file ...
+
+sage.misc.gperftools.crun(s, evaluator)[source]¶
+
+Profile single statement.
+
+s
+– string; Sage code to profile
+
+evaluator
+– callable to evaluate
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.misc.gperftoolsasgperfsage:ev=lambdaex:eval(ex,globals(),locals())sage:gperf.crun('gperf.run_100ms()',evaluator=ev)# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...Using local file ...Using local file ...
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.gperftoolsasgperf>>>ev=lambdaex:eval(ex,globals(),locals())>>>gperf.crun('gperf.run_100ms()',evaluator=ev)# optional - gperftoolsPROFILE: interrupts/evictions/bytes = ...Using local file ...Using local file ...
+
+sage.misc.gperftools.run_100ms()[source]¶
+
+Used for doctesting.
+
+A function that performs some computation for more than (but not
+that much more than) 100ms.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.gperftoolsimportrun_100mssage:run_100ms()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.gperftoolsimportrun_100ms>>>run_100ms()

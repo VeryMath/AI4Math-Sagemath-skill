@@ -1,0 +1,202 @@
+Output Buffer¶
+
+This is the fundamental unit of rich output, a single immutable buffer
+(either in-memory or as a file). Rich output always consists of one or
+more buffers. Ideally, the Sage library always uses the buffer object
+as an in-memory buffer. But you can also ask it for a filename, and it
+will save the data to a file if necessary. Either way, the buffer
+object presents the same interface for getting the content of an
+in-memory buffer or a temporary file. So any rich output backends do
+not need to know where the buffer content is actually stored.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.bufferimportOutputBuffersage:buf=OutputBuffer('this is the buffer content');bufbuffer containing 26 bytessage:buf.get().decode('ascii')'this is the buffer content'sage:type(buf.get())isbytesTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.bufferimportOutputBuffer>>>buf=OutputBuffer('this is the buffer content');bufbuffer containing 26 bytes>>>buf.get().decode('ascii')'this is the buffer content'>>>type(buf.get())isbytesTrue
+
+classsage.repl.rich_output.buffer.OutputBuffer(data)[source]¶
+
+Bases:
+SageObject
+
+Data stored either in memory or as a file.
+
+This class is an abstraction for “files”, in that they can
+either be defined by a bytes array (Python 3) or string
+(Python 2) or by a file (see
+from_file()
+).
+
+INPUT:
+
+data
+– bytes; the data that is stored in the buffer
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.bufferimportOutputBuffersage:buf=OutputBuffer('this is the buffer content');bufbuffer containing 26 bytessage:buf2=OutputBuffer(buf);buf2buffer containing 26 bytessage:buf.get_str()'this is the buffer content'sage:buf.filename(ext='.txt')'/....txt'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.bufferimportOutputBuffer>>>buf=OutputBuffer('this is the buffer content');bufbuffer containing 26 bytes>>>buf2=OutputBuffer(buf);buf2buffer containing 26 bytes>>>buf.get_str()'this is the buffer content'>>>buf.filename(ext='.txt')'/....txt'
+
+filename(ext=None)[source]¶
+
+Return the filename.
+
+INPUT:
+
+ext
+– string; the file extension
+
+OUTPUT:
+
+Name of a file, most likely a temporary file. If
+ext
+is
+specified, the filename will have that extension.
+
+You must not modify the returned file. Its permissions are set
+to readonly to help with that.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.bufferimportOutputBuffersage:buf=OutputBuffer('test')sage:buf.filename()# random output'/home/user/.sage/temp/hostname/26085/tmp_RNSfAc'sage:os.path.isfile(buf.filename())Truesage:buf.filename(ext='txt')# random output'/home/user/.sage/temp/hostname/26085/tmp_Rjjp4V.txt'sage:buf.filename(ext='txt').endswith('.txt')True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.bufferimportOutputBuffer>>>buf=OutputBuffer('test')>>>buf.filename()# random output'/home/user/.sage/temp/hostname/26085/tmp_RNSfAc'>>>os.path.isfile(buf.filename())True>>>buf.filename(ext='txt')# random output'/home/user/.sage/temp/hostname/26085/tmp_Rjjp4V.txt'>>>buf.filename(ext='txt').endswith('.txt')True
+
+classmethodfrom_file(filename)[source]¶
+
+Construct buffer from data in file.
+
+Warning
+
+The buffer assumes that the file content remains the same
+during the lifetime of the Sage session. To communicate
+this to the user, the file permissions will be changed to
+read only.
+
+INPUT:
+
+filename
+– string; the filename under which the data is
+stored
+
+OUTPUT: string containing the buffer data
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.bufferimportOutputBuffersage:name=sage.misc.temporary_file.tmp_filename()sage:withopen(name,'wb')asf:....:_=f.write(b'file content')sage:buf=OutputBuffer.from_file(name);bufbuffer containing 12 bytessage:buf.filename()==nameTruesage:buf.get_str()'file content'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.bufferimportOutputBuffer>>>name=sage.misc.temporary_file.tmp_filename()>>>withopen(name,'wb')asf:..._=f.write(b'file content')>>>buf=OutputBuffer.from_file(name);bufbuffer containing 12 bytes>>>buf.filename()==nameTrue>>>buf.get_str()'file content'
+
+get()[source]¶
+
+Return the buffer content.
+
+OUTPUT: bytes; string in Python 2.x
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.bufferimportOutputBuffersage:c=OutputBuffer('test1234').get();c.decode('ascii')'test1234'sage:type(c)isbytesTruesage:c=OutputBuffer('été').get()sage:type(c)isbytesTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.bufferimportOutputBuffer>>>c=OutputBuffer('test1234').get();c.decode('ascii')'test1234'>>>type(c)isbytesTrue>>>c=OutputBuffer('été').get()>>>type(c)isbytesTrue
+
+get_str()[source]¶
+
+Return the buffer content as a
+str
+object for the current Python
+version.
+
+That is, returns a Python 2-style encoding-agnostic
+str
+on Python
+2, and returns a unicode
+str
+on Python 3 with the buffer content
+decoded from UTF-8. In other words, this is equivalent to
+
+OutputBuffer.get
+on Python 2 and
+OutputBuffer.get_unicode
+on
+Python 3. This is useful in some cases for cross-compatible code.
+
+OUTPUT: a
+str
+object
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.bufferimportOutputBuffersage:c=OutputBuffer('test1234').get_str();c'test1234'sage:type(c)isstrTruesage:c=OutputBuffer('été').get_str()sage:type(c)isstrTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.bufferimportOutputBuffer>>>c=OutputBuffer('test1234').get_str();c'test1234'>>>type(c)isstrTrue>>>c=OutputBuffer('été').get_str()>>>type(c)isstrTrue
+
+get_unicode()[source]¶
+
+Return the buffer content as string.
+
+OUTPUT:
+
+String. Unicode in Python 2.x. Raises a
+UnicodeEncodeError
+
+if the data is not valid utf-8.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.bufferimportOutputBuffersage:OutputBuffer('test1234').get().decode('ascii')'test1234'sage:OutputBuffer('test1234').get_unicode()'test1234'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.bufferimportOutputBuffer>>>OutputBuffer('test1234').get().decode('ascii')'test1234'>>>OutputBuffer('test1234').get_unicode()'test1234'
+
+save_as(filename)[source]¶
+
+Save a copy of the buffer content.
+
+You may edit the returned file, unlike the file returned by
+
+filename()
+.
+
+INPUT:
+
+filename
+– string; the file name to save under
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.repl.rich_output.bufferimportOutputBuffersage:buf=OutputBuffer('test')sage:buf.filename(ext='txt')# random outputsage:tmp=tmp_dir()sage:filename=os.path.join(tmp,'foo.txt')sage:buf.save_as(filename)sage:withopen(filename,'r')asf:....:f.read()'test'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.repl.rich_output.bufferimportOutputBuffer>>>buf=OutputBuffer('test')>>>buf.filename(ext='txt')# random output>>>tmp=tmp_dir()>>>filename=os.path.join(tmp,'foo.txt')>>>buf.save_as(filename)>>>withopen(filename,'r')asf:...f.read()'test'

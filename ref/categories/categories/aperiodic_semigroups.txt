@@ -1,0 +1,20 @@
+Aperiodic semigroups¶
+
+classsage.categories.aperiodic_semigroups.AperiodicSemigroups(base_category)[source]¶
+
+Bases:
+CategoryWithAxiom
+
+extra_super_categories()[source]¶
+
+Implement the fact that an aperiodic semigroup is \(H\)-trivial.
+
+EXAMPLES:
+
+Sage
+
+sage:Semigroups().Aperiodic().extra_super_categories()[Category of h trivial semigroups]
+
+Python
+
+>>>fromsage.allimport*>>>Semigroups().Aperiodic().extra_super_categories()[Category of h trivial semigroups]

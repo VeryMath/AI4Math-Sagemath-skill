@@ -1,0 +1,12 @@
+libSingular: Function Factory¶
+
+AUTHORS:
+
+Martin Albrecht (2010-01): initial version
+
+classsage.libs.singular.function_factory.SingularFunctionFactory[source]¶
+
+Bases:
+object
+
+A convenient interface to libsingular functions.

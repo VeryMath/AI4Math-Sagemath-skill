@@ -1,0 +1,689 @@
+Invariant modules¶
+
+classsage.modules.with_basis.invariant.FiniteDimensionalInvariantModule(M, S, action=<built-infunctionmul>, side='left', *args, **kwargs)[source]¶
+
+Bases:
+SubmoduleWithBasis
+
+The invariant submodule under a semigroup action.
+
+When a semigroup \(S\) acts on a module \(M\), the invariant module is the
+set of elements \(m \in M\) such that \(s \cdot m = m\) for all \(s \in S\):
+
+\[M^S := \{m \in M : s \cdot m = m,\, \forall s \in S \}.\]
+
+INPUT:
+
+M
+– a module in the category of
+
+FiniteDimensionalModulesWithBasis
+
+S
+– a semigroup in the category of
+
+FinitelyGeneratedSemigroups
+
+action
+– (default:
+operator.mul
+) the action of
+S
+on
+M
+
+side
+– (default:
+'left'
+) the side on which
+S
+acts
+
+EXAMPLES:
+
+First, we create the invariant defined by the cyclic group action on the
+free module with basis \(\{1,2,3\}\):
+
+Sage
+
+sage:G=CyclicPermutationGroup(3)sage:M=CombinatorialFreeModule(QQ,[1,2,3],prefix='M')sage:action=lambdag,m:M.monomial(g(m))# cyclically permute coordinates
+
+Python
+
+>>>fromsage.allimport*>>>G=CyclicPermutationGroup(Integer(3))>>>M=CombinatorialFreeModule(QQ,[Integer(1),Integer(2),Integer(3)],prefix='M')>>>action=lambdag,m:M.monomial(g(m))# cyclically permute coordinates
+
+In order to give the module an action of
+G
+, we create a
+
+Representation
+:
+
+Sage
+
+sage:fromsage.modules.with_basis.representationimportRepresentationsage:R=Representation(G,M,action)sage:I=R.invariant_module()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.modules.with_basis.representationimportRepresentation>>>R=Representation(G,M,action)>>>I=R.invariant_module()
+
+Then we can lift the basis from the invariant to the original module:
+
+Sage
+
+sage:[I.lift(b)forbinI.basis()][M[1] + M[2] + M[3]]
+
+Python
+
+>>>fromsage.allimport*>>>[I.lift(b)forbinI.basis()][M[1] + M[2] + M[3]]
+
+The we could also have the action be a right-action, instead of the
+default left-action:
+
+Sage
+
+sage:defrt_action(g,m):returnM.monomial(g(m))# cyclically permute coordinatessage:R=Representation(G,M,rt_action,side='right')# same as last but on rightsage:g=G.an_element();g(1,2,3)sage:r=R.an_element();r2*M[1] + 2*M[2] + 3*M[3]sage:R.side()'right'
+
+Python
+
+>>>fromsage.allimport*>>>defrt_action(g,m):returnM.monomial(g(m))# cyclically permute coordinates>>>R=Representation(G,M,rt_action,side='right')# same as last but on right>>>g=G.an_element();g(1,2,3)>>>r=R.an_element();r2*M[1] + 2*M[2] + 3*M[3]>>>R.side()'right'
+
+So now we can see that multiplication with
+g
+on the right sends
+
+M[1]
+to
+M[2]
+and so on:
+
+Sage
+
+sage:r*g3*M[1] + 2*M[2] + 2*M[3]sage:I=R.invariant_module()sage:[I.lift(b)forbinI.basis()][M[1] + M[2] + M[3]]
+
+Python
+
+>>>fromsage.allimport*>>>r*g3*M[1] + 2*M[2] + 2*M[3]>>>I=R.invariant_module()>>>[I.lift(b)forbinI.basis()][M[1] + M[2] + M[3]]
+
+Now we will take the regular representation of the symmetric group on
+three elements to be the module, and compute its invariant submodule:
+
+Sage
+
+sage:G=SymmetricGroup(3)sage:R=G.regular_representation(QQ)sage:I=R.invariant_module()sage:[I.lift(b).to_vector()forbinI.basis()][(1, 1, 1, 1, 1, 1)]
+
+Python
+
+>>>fromsage.allimport*>>>G=SymmetricGroup(Integer(3))>>>R=G.regular_representation(QQ)>>>I=R.invariant_module()>>>[I.lift(b).to_vector()forbinI.basis()][(1, 1, 1, 1, 1, 1)]
+
+We can also check the scalar multiplication by elements of the base ring
+(for this example, the rational field):
+
+Sage
+
+sage:[I.lift(3*b).to_vector()forbinI.basis()][(3, 3, 3, 3, 3, 3)]
+
+Python
+
+>>>fromsage.allimport*>>>[I.lift(Integer(3)*b).to_vector()forbinI.basis()][(3, 3, 3, 3, 3, 3)]
+
+A more subtle example is the invariant submodule of a skew-commutative
+module, for example the exterior algebra \(E[x_0,x_1,x_2]\) generated
+by three elements:
+
+Sage
+
+sage:G=CyclicPermutationGroup(3)sage:M=algebras.Exterior(QQ,'x',3)sage:defcyclic_ext_action(g,m):....:# cyclically permute generators....:returnM.prod([M.monomial(FrozenBitset([g(j+1)-1]))forjinm])
+
+Python
+
+>>>fromsage.allimport*>>>G=CyclicPermutationGroup(Integer(3))>>>M=algebras.Exterior(QQ,'x',Integer(3))>>>defcyclic_ext_action(g,m):...# cyclically permute generators...returnM.prod([M.monomial(FrozenBitset([g(j+Integer(1))-Integer(1)]))forjinm])
+
+If you care about being able to exploit the algebra structure of the
+exterior algebra (i.e. if you want to multiply elements together), you
+should make sure the representation knows it is also an algebra with
+the semigroup action being by algebra endomorphisms:
+
+Sage
+
+sage:cat=Algebras(QQ).WithBasis().FiniteDimensional()sage:R=Representation(G,M,cyclic_ext_action,category=cat)sage:I=R.invariant_module()
+
+Python
+
+>>>fromsage.allimport*>>>cat=Algebras(QQ).WithBasis().FiniteDimensional()>>>R=Representation(G,M,cyclic_ext_action,category=cat)>>>I=R.invariant_module()
+
+We can express the basis in the ambient algebra (\(E[x_0,x_1,x_2]\)):
+
+Sage
+
+sage:[I.lift(b)forbinI.basis()][1, x0 + x1 + x2, x0*x1 - x0*x2 + x1*x2, x0*x1*x2]
+
+Python
+
+>>>fromsage.allimport*>>>[I.lift(b)forbinI.basis()][1, x0 + x1 + x2, x0*x1 - x0*x2 + x1*x2, x0*x1*x2]
+
+or we can express the basis intrinsicallly to the invariant
+I
+:
+
+Sage
+
+sage:B=I.basis()sage:m=3*B[0]+2*B[1]+7*B[3]
+
+Python
+
+>>>fromsage.allimport*>>>B=I.basis()>>>m=Integer(3)*B[Integer(0)]+Integer(2)*B[Integer(1)]+Integer(7)*B[Integer(3)]
+
+This lifts to the exterior algebra:
+
+Sage
+
+sage:I.lift(m)3 + 2*x0 + 7*x0*x1*x2 + 2*x1 + 2*x2
+
+Python
+
+>>>fromsage.allimport*>>>I.lift(m)3 + 2*x0 + 7*x0*x1*x2 + 2*x1 + 2*x2
+
+We can also check using the invariant element
+m
+that arithmetic works:
+
+Sage
+
+sage:m^29*B[0] + 12*B[1] + 42*B[3]sage:m+m6*B[0] + 4*B[1] + 14*B[3]
+
+Python
+
+>>>fromsage.allimport*>>>m**Integer(2)9*B[0] + 12*B[1] + 42*B[3]>>>m+m6*B[0] + 4*B[1] + 14*B[3]
+
+To see the actual elements expressed in the exterior algebra, we lift them
+again:
+
+Sage
+
+sage:I.lift(m+m)6 + 4*x0 + 14*x0*x1*x2 + 4*x1 + 4*x2sage:7*m21*B[0] + 14*B[1] + 49*B[3]sage:I.lift(7*m)21 + 14*x0 + 49*x0*x1*x2 + 14*x1 + 14*x2
+
+Python
+
+>>>fromsage.allimport*>>>I.lift(m+m)6 + 4*x0 + 14*x0*x1*x2 + 4*x1 + 4*x2>>>Integer(7)*m21*B[0] + 14*B[1] + 49*B[3]>>>I.lift(Integer(7)*m)21 + 14*x0 + 49*x0*x1*x2 + 14*x1 + 14*x2
+
+The classic example of an invariant module is the module of symmetric
+functions, which is the invariant module of polynomials whose variables
+are acted upon by permutation. We can create a module isomorphic to the
+homogeneous component of a a polynomial ring in \(n\) variable of a fixed
+degree \(d\) by looking at weak compositions of \(d\) of length \(n\), which
+we consider as the exponent vector. For example, \(x^2yz \in \QQ[x,y,z]\)
+would have the exponent vector \((2,1,1)\). The vector \((2,1,1)\) is a
+weak composition of \(4\), with length \(3\), and so we can think of it as
+being in the degree-\(4\) homogeneous component of a polynomial ring
+in three variables:
+
+Sage
+
+sage:C=IntegerVectors(4,length=3,min_part=0)# representing degree-4 monomialssage:M=CombinatorialFreeModule(QQ,C)# isomorphic to deg-4 homog. polynomialssage:G=SymmetricGroup(3)sage:defperm_action(g,x):returnM.monomial(C(g(list(x))))sage:perm_action(G((1,2,3)),C([4,3,2]))B[[3, 2, 4]]sage:R=Representation(G,M,perm_action)sage:I=R.invariant_module()sage:[I.lift(b)forbinI.basis()][B[[0, 0, 4]] + B[[0, 4, 0]] + B[[4, 0, 0]], B[[0, 1, 3]] + B[[0, 3, 1]] + B[[1, 0, 3]] + B[[1, 3, 0]] + B[[3, 0, 1]] + B[[3, 1, 0]], B[[0, 2, 2]] + B[[2, 0, 2]] + B[[2, 2, 0]], B[[1, 1, 2]] + B[[1, 2, 1]] + B[[2, 1, 1]]]
+
+Python
+
+>>>fromsage.allimport*>>>C=IntegerVectors(Integer(4),length=Integer(3),min_part=Integer(0))# representing degree-4 monomials>>>M=CombinatorialFreeModule(QQ,C)# isomorphic to deg-4 homog. polynomials>>>G=SymmetricGroup(Integer(3))>>>defperm_action(g,x):returnM.monomial(C(g(list(x))))>>>perm_action(G((Integer(1),Integer(2),Integer(3))),C([Integer(4),Integer(3),Integer(2)]))B[[3, 2, 4]]>>>R=Representation(G,M,perm_action)>>>I=R.invariant_module()>>>[I.lift(b)forbinI.basis()][B[[0, 0, 4]] + B[[0, 4, 0]] + B[[4, 0, 0]], B[[0, 1, 3]] + B[[0, 3, 1]] + B[[1, 0, 3]] + B[[1, 3, 0]] + B[[3, 0, 1]] + B[[3, 1, 0]], B[[0, 2, 2]] + B[[2, 0, 2]] + B[[2, 2, 0]], B[[1, 1, 2]] + B[[1, 2, 1]] + B[[2, 1, 1]]]
+
+These are the monomial symmetric functions, which are a well-known
+basis for the symmetric functions. For comparison:
+
+Sage
+
+sage:Sym=SymmetricFunctions(QQ)sage:m=Sym.monomial()sage:[m[mu].expand(3)formuinPartitions(4)][x0^4 + x1^4 + x2^4, x0^3*x1 + x0*x1^3 + x0^3*x2 + x1^3*x2 + x0*x2^3 + x1*x2^3, x0^2*x1^2 + x0^2*x2^2 + x1^2*x2^2, x0^2*x1*x2 + x0*x1^2*x2 + x0*x1*x2^2, 0]
+
+Python
+
+>>>fromsage.allimport*>>>Sym=SymmetricFunctions(QQ)>>>m=Sym.monomial()>>>[m[mu].expand(Integer(3))formuinPartitions(Integer(4))][x0^4 + x1^4 + x2^4, x0^3*x1 + x0*x1^3 + x0^3*x2 + x1^3*x2 + x0*x2^3 + x1*x2^3, x0^2*x1^2 + x0^2*x2^2 + x1^2*x2^2, x0^2*x1*x2 + x0*x1^2*x2 + x0*x1*x2^2, 0]
+
+Note
+
+The current implementation works when \(S\) is a finitely-generated
+semigroup, and when \(M\) is a finite-dimensional free module with
+a distinguished basis.
+
+Todo
+
+Extend this to have multiple actions, including actions on both sides.
+
+Todo
+
+Extend when \(M\) does not have a basis and \(S\) is a permutation
+group using:
+
+arXiv 0812.3082
+
+https://www.dmtcs.org/pdfpapers/dmAA0123.pdf
+
+classElement[source]¶
+
+Bases:
+IndexedFreeModuleElement
+
+construction()[source]¶
+
+Return the functorial construction of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:G=CyclicPermutationGroup(3)sage:R=G.regular_representation();RLeft Regular Representation of Cyclic group of order 3 as a permutation group over Integer Ringsage:I=R.invariant_module()sage:I.construction()(EquivariantSubobjectConstructionFunctor,Left Regular Representation of Cyclic group of order 3 as a permutation group over Integer Ring)
+
+Python
+
+>>>fromsage.allimport*>>>G=CyclicPermutationGroup(Integer(3))>>>R=G.regular_representation();RLeft Regular Representation of Cyclic group of order 3 as a permutation group over Integer Ring>>>I=R.invariant_module()>>>I.construction()(EquivariantSubobjectConstructionFunctor,Left Regular Representation of Cyclic group of order 3 as a permutation group over Integer Ring)
+
+semigroup()[source]¶
+
+Return the semigroup \(S\) whose action
+self
+is invariant under.
+
+EXAMPLES:
+
+Sage
+
+sage:G=SymmetricGroup(3)sage:M=CombinatorialFreeModule(QQ,[1,2,3],prefix='M')sage:defaction(g,x):returnM.monomial(g(x))sage:I=M.invariant_module(G,action_on_basis=action)sage:I.semigroup()Symmetric group of order 3! as a permutation group
+
+Python
+
+>>>fromsage.allimport*>>>G=SymmetricGroup(Integer(3))>>>M=CombinatorialFreeModule(QQ,[Integer(1),Integer(2),Integer(3)],prefix='M')>>>defaction(g,x):returnM.monomial(g(x))>>>I=M.invariant_module(G,action_on_basis=action)>>>I.semigroup()Symmetric group of order 3! as a permutation group
+
+semigroup_representation()[source]¶
+
+alias of
+ambient()
+.
+
+classsage.modules.with_basis.invariant.FiniteDimensionalTwistedInvariantModule(M, G, chi, action=<built-infunctionmul>, side='left', **kwargs)[source]¶
+
+Bases:
+SubmoduleWithBasis
+
+Construct the \(\chi\)-twisted invariant submodule of \(M\).
+
+When a group \(G\) acts on a module \(M\), the \(\chi\)-twisted invariant
+submodule of \(M\) is the isotypic component of the representation \(M\)
+corresponding to the irreducible character \(\chi\).
+
+For more information, see [Sta1979].
+
+INPUT:
+
+M
+– a module in the category of
+
+FiniteDimensionalModulesWithBasis
+
+and whose base ring contains all the values passed to
+chi
+and \(1/|G|\)
+
+G
+– a finitely generated group
+
+chi
+– list/tuple of the character values of the irreducible representation
+onto which you want to project. The order of values of \(chi\) must
+agree with the order of
+G.conjugacy_classes()
+
+action
+– (default:
+operator.mul
+) the action of
+G
+on
+M
+
+side
+– (default:
+'left'
+) the side on which
+G
+acts
+
+Warning
+
+The current implementation does not check if
+chi
+is irreducible.
+Passing character values of non-irreducible representations may lead
+to mathematically incorrect results.
+
+EXAMPLES:
+
+Suppose that the symmetric group \(S_3\) acts on a four dimensional
+vector space by permuting the first three coordinates only:
+
+Sage
+
+sage:M=CombinatorialFreeModule(QQ,[1,2,3,4],prefix='M')sage:G=SymmetricGroup(3)sage:action=lambdag,x:M.term(g(x))
+
+Python
+
+>>>fromsage.allimport*>>>M=CombinatorialFreeModule(QQ,[Integer(1),Integer(2),Integer(3),Integer(4)],prefix='M')>>>G=SymmetricGroup(Integer(3))>>>action=lambdag,x:M.term(g(x))
+
+The trivial representation corresponds to the usual invariant module,
+so trying to create the twisted invariant module when there is no twist
+returns a
+FiniteDimensionalInvariantModule
+:
+
+Sage
+
+sage:chi=ClassFunction(G,(1,1,1))sage:T=M.twisted_invariant_module(G,chi,action_on_basis=action)sage:type(T)<class 'sage.modules.with_basis.invariant.FiniteDimensionalInvariantModule_with_category'>
+
+Python
+
+>>>fromsage.allimport*>>>chi=ClassFunction(G,(Integer(1),Integer(1),Integer(1)))>>>T=M.twisted_invariant_module(G,chi,action_on_basis=action)>>>type(T)<class 'sage.modules.with_basis.invariant.FiniteDimensionalInvariantModule_with_category'>
+
+In this case, there are two copies of the trivial representation, one
+coming from the first three coordinates and the other coming from the
+fact that \(S_3\) does not touch the fourth coordinate:
+
+Sage
+
+sage:T.basis()Finite family {0: B[0], 1: B[1]}sage:[T.lift(b)forbinT.basis()][M[1] + M[2] + M[3], M[4]]
+
+Python
+
+>>>fromsage.allimport*>>>T.basis()Finite family {0: B[0], 1: B[1]}>>>[T.lift(b)forbinT.basis()][M[1] + M[2] + M[3], M[4]]
+
+The character values of the standard representation are \(2,0,-1\):
+
+Sage
+
+sage:chi=ClassFunction(G,[2,0,-1])sage:T=M.twisted_invariant_module(G,chi,action_on_basis=action)sage:type(T)<class 'sage.modules.with_basis.invariant.FiniteDimensionalTwistedInvariantModule_with_category'>sage:T.basis()Finite family {0: B[0], 1: B[1]}sage:[T.lift(b)forbinT.basis()][M[1] - M[3], M[2] - M[3]]
+
+Python
+
+>>>fromsage.allimport*>>>chi=ClassFunction(G,[Integer(2),Integer(0),-Integer(1)])>>>T=M.twisted_invariant_module(G,chi,action_on_basis=action)>>>type(T)<class 'sage.modules.with_basis.invariant.FiniteDimensionalTwistedInvariantModule_with_category'>>>>T.basis()Finite family {0: B[0], 1: B[1]}>>>[T.lift(b)forbinT.basis()][M[1] - M[3], M[2] - M[3]]
+
+The permutation representation is the direct sum of the standard
+representation with the trivial representation, and the action on the
+basis element
+B[4]
+is itself a copy of the trivial representation,
+so the sign representation does not appear in the decomposition:
+
+Sage
+
+sage:T=M.twisted_invariant_module(G,[1,-1,1],action_on_basis=action)sage:T.basis()Finite family {}
+
+Python
+
+>>>fromsage.allimport*>>>T=M.twisted_invariant_module(G,[Integer(1),-Integer(1),Integer(1)],action_on_basis=action)>>>T.basis()Finite family {}
+
+We can also get two copies of the standard representation by looking at
+two copies of the permutation representation, found by reduction modulo
+three on the indices of a six-dimensional module:
+
+Sage
+
+sage:M=CombinatorialFreeModule(QQ,[0,1,2,3,4,5],prefix='M')sage:action=lambdag,x:M.term(g(x%3 + 1)-1 + (x>=3)*3)
+sage:T=M.twisted_invariant_module(G,[2,0,-1],action_on_basis=action)sage:T.basis()Finite family {0: B[0], 1: B[1], 2: B[2], 3: B[3]}sage:[T.lift(b)forbinT.basis()][M[0] - M[2], M[1] - M[2], M[3] - M[5], M[4] - M[5]]sage:T=M.twisted_invariant_module(G,[1,1,1],action_on_basis=action)sage:T.basis()Finite family {0: B[0], 1: B[1]}sage:[T.lift(b)forbinT.basis()][M[0] + M[1] + M[2], M[3] + M[4] + M[5]]
+
+Python
+
+>>>fromsage.allimport*>>>M=CombinatorialFreeModule(QQ,[Integer(0),Integer(1),Integer(2),Integer(3),Integer(4),Integer(5)],prefix='M')>>>action=lambdag,x:M.term(g(x%Integer(3) + Integer(1))-Integer(1) + (x>=Integer(3))*Integer(3))
+>>>T=M.twisted_invariant_module(G,[Integer(2),Integer(0),-Integer(1)],action_on_basis=action)>>>T.basis()Finite family {0: B[0], 1: B[1], 2: B[2], 3: B[3]}>>>[T.lift(b)forbinT.basis()][M[0] - M[2], M[1] - M[2], M[3] - M[5], M[4] - M[5]]>>>T=M.twisted_invariant_module(G,[Integer(1),Integer(1),Integer(1)],action_on_basis=action)>>>T.basis()Finite family {0: B[0], 1: B[1]}>>>[T.lift(b)forbinT.basis()][M[0] + M[1] + M[2], M[3] + M[4] + M[5]]
+
+There are still no copies of the sign representation:
+
+Sage
+
+sage:T=M.twisted_invariant_module(G,[1,-1,1],action_on_basis=action)sage:T.basis()Finite family {}
+
+Python
+
+>>>fromsage.allimport*>>>T=M.twisted_invariant_module(G,[Integer(1),-Integer(1),Integer(1)],action_on_basis=action)>>>T.basis()Finite family {}
+
+The trivial representation also contains no copies of the sign
+representation:
+
+Sage
+
+sage:R=G.trivial_representation(QQ)sage:T=R.twisted_invariant_module([1,-1,1])sage:T.basis()Finite family {}
+
+Python
+
+>>>fromsage.allimport*>>>R=G.trivial_representation(QQ)>>>T=R.twisted_invariant_module([Integer(1),-Integer(1),Integer(1)])>>>T.basis()Finite family {}
+
+The regular representation contains two copies of the standard
+representation and one copy each of the trivial and the sign:
+
+Sage
+
+sage:R=G.regular_representation(QQ)sage:std=R.twisted_invariant_module([2,0,-1])sage:std.basis()Finite family {0: B[0], 1: B[1], 2: B[2], 3: B[3]}sage:[std.lift(b)forbinstd.basis()][() - (1,2,3), -(1,2,3) + (1,3,2), (2,3) - (1,2), -(1,2) + (1,3)]sage:triv=R.twisted_invariant_module([1,1,1])sage:triv.basis()Finite family {0: B[0]}sage:[triv.lift(b)forbintriv.basis()][() + (2,3) + (1,2) + (1,2,3) + (1,3,2) + (1,3)]sage:sgn=R.twisted_invariant_module([1,-1,1])sage:sgn.basis()Finite family {0: B[0]}sage:[sgn.lift(b)forbinsgn.basis()][() - (2,3) - (1,2) + (1,2,3) + (1,3,2) - (1,3)]
+
+Python
+
+>>>fromsage.allimport*>>>R=G.regular_representation(QQ)>>>std=R.twisted_invariant_module([Integer(2),Integer(0),-Integer(1)])>>>std.basis()Finite family {0: B[0], 1: B[1], 2: B[2], 3: B[3]}>>>[std.lift(b)forbinstd.basis()][() - (1,2,3), -(1,2,3) + (1,3,2), (2,3) - (1,2), -(1,2) + (1,3)]>>>triv=R.twisted_invariant_module([Integer(1),Integer(1),Integer(1)])>>>triv.basis()Finite family {0: B[0]}>>>[triv.lift(b)forbintriv.basis()][() + (2,3) + (1,2) + (1,2,3) + (1,3,2) + (1,3)]>>>sgn=R.twisted_invariant_module([Integer(1),-Integer(1),Integer(1)])>>>sgn.basis()Finite family {0: B[0]}>>>[sgn.lift(b)forbinsgn.basis()][() - (2,3) - (1,2) + (1,2,3) + (1,3,2) - (1,3)]
+
+For the next example, we construct a twisted invariant by the character
+for the 2 dimensional representation of \(S_3\) on the natural action on
+the exterior algebra. While \(S_3\) acts by automorphisms, the twisted
+invariants do not form an algebra in this case:
+
+Sage
+
+sage:G=SymmetricGroup(3);G.rename('S3')sage:E=algebras.Exterior(QQ,'x',3);E.rename('E')sage:defaction(g,m):returnE.prod([E.monomial(FrozenBitset([g(j+1)-1]))forjinm])sage:fromsage.modules.with_basis.representationimportRepresentationsage:EA=Representation(G,E,action,category=Algebras(QQ).WithBasis().FiniteDimensional())sage:T=EA.twisted_invariant_module([2,0,-1])sage:t=T.an_element();t2*B[0] + 2*B[1] + 3*B[2]
+
+Python
+
+>>>fromsage.allimport*>>>G=SymmetricGroup(Integer(3));G.rename('S3')>>>E=algebras.Exterior(QQ,'x',Integer(3));E.rename('E')>>>defaction(g,m):returnE.prod([E.monomial(FrozenBitset([g(j+Integer(1))-Integer(1)]))forjinm])>>>fromsage.modules.with_basis.representationimportRepresentation>>>EA=Representation(G,E,action,category=Algebras(QQ).WithBasis().FiniteDimensional())>>>T=EA.twisted_invariant_module([Integer(2),Integer(0),-Integer(1)])>>>t=T.an_element();t2*B[0] + 2*B[1] + 3*B[2]
+
+We can still get meaningful information about the product
+by taking the product in the ambient space:
+
+Sage
+
+sage:T.lift(t)*T.lift(t)-36*x0*x1*x2
+
+Python
+
+>>>fromsage.allimport*>>>T.lift(t)*T.lift(t)-36*x0*x1*x2
+
+We can see this does not lie in this twisted invariant algebra:
+
+Sage
+
+sage:T.retract(T.lift(t)*T.lift(t))Traceback (most recent call last):...ValueError: -36*x0*x1*x2 is not in the imagesage:[T.lift(b)forbinT.basis()][x0 - x2, x1 - x2, x0*x1 - x1*x2, x0*x2 + x1*x2]
+
+Python
+
+>>>fromsage.allimport*>>>T.retract(T.lift(t)*T.lift(t))Traceback (most recent call last):...ValueError: -36*x0*x1*x2 is not in the image>>>[T.lift(b)forbinT.basis()][x0 - x2, x1 - x2, x0*x1 - x1*x2, x0*x2 + x1*x2]
+
+It happens to be in the trivial isotypic component (equivalently in
+the usual invariant algebra) but Sage does not know this.
+
+Sage
+
+sage:G.rename();E.rename()# reset the names
+
+Python
+
+>>>fromsage.allimport*>>>G.rename();E.rename()# reset the names
+
+Todo
+
+Replace
+G
+by
+S
+in
+FinitelyGeneratedSemigroups
+
+Allow for
+chi
+to be a
+Representation
+
+Add check for irreducibility of
+chi
+
+classElement[source]¶
+
+Bases:
+IndexedFreeModuleElement
+
+project(x)[source]¶
+
+Project
+x
+in the ambient module onto
+self
+.
+
+EXAMPLES:
+
+The standard representation is the orthogonal complement
+of the trivial representation inside of the permutation
+representation, so the basis for the trivial representation
+projects to \(0\):
+
+Sage
+
+sage:M=CombinatorialFreeModule(QQ,[1,2,3]);M.rename('M')sage:B=M.basis()sage:G=SymmetricGroup(3);G.rename('S3')sage:defaction(g,x):returnM.term(g(x))sage:T=M.twisted_invariant_module(G,[2,0,-1],action_on_basis=action)sage:m=B[1]+B[2]+B[3]sage:parent(m)Msage:t=T.project(m);t0sage:parent(t)Twist of (S3)-invariant submodule of M by character [2, 0, -1]sage:G.rename();M.rename()# reset names
+
+Python
+
+>>>fromsage.allimport*>>>M=CombinatorialFreeModule(QQ,[Integer(1),Integer(2),Integer(3)]);M.rename('M')>>>B=M.basis()>>>G=SymmetricGroup(Integer(3));G.rename('S3')>>>defaction(g,x):returnM.term(g(x))>>>T=M.twisted_invariant_module(G,[Integer(2),Integer(0),-Integer(1)],action_on_basis=action)>>>m=B[Integer(1)]+B[Integer(2)]+B[Integer(3)]>>>parent(m)M>>>t=T.project(m);t0>>>parent(t)Twist of (S3)-invariant submodule of M by character [2, 0, -1]>>>G.rename();M.rename()# reset names
+
+project_ambient(x)[source]¶
+
+Project
+x
+in the ambient representation onto the submodule of the
+ambient representation to which
+self
+is isomorphic as a module.
+
+Note
+
+The image of
+self.project_ambient
+is not in
+self
+but
+rather is in
+self.ambient()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:M=CombinatorialFreeModule(QQ,[1,2,3]);M.rename('M')sage:B=M.basis()sage:G=SymmetricGroup(3);G.rename('S3')sage:defaction(g,x):returnM.term(g(x))sage:T=M.twisted_invariant_module(G,[2,0,-1],action_on_basis=action)
+
+Python
+
+>>>fromsage.allimport*>>>M=CombinatorialFreeModule(QQ,[Integer(1),Integer(2),Integer(3)]);M.rename('M')>>>B=M.basis()>>>G=SymmetricGroup(Integer(3));G.rename('S3')>>>defaction(g,x):returnM.term(g(x))>>>T=M.twisted_invariant_module(G,[Integer(2),Integer(0),-Integer(1)],action_on_basis=action)
+
+To compare with
+self.project
+, we can inspect the parents.
+The image of
+self.project
+is in
+self
+, while the image
+of
+self.project_ambient
+is in
+self._ambient
+:
+
+Sage
+
+sage:t=T.project(B[1]+B[2]+B[3]);t0sage:parent(t)Twist of (S3)-invariant submodule of M by character [2, 0, -1]sage:s=T.project_ambient(B[1]+B[2]+B[3]);s0sage:parent(s)Representation of S3 indexed by {1, 2, 3} over Rational Field
+
+Python
+
+>>>fromsage.allimport*>>>t=T.project(B[Integer(1)]+B[Integer(2)]+B[Integer(3)]);t0>>>parent(t)Twist of (S3)-invariant submodule of M by character [2, 0, -1]>>>s=T.project_ambient(B[Integer(1)]+B[Integer(2)]+B[Integer(3)]);s0>>>parent(s)Representation of S3 indexed by {1, 2, 3} over Rational Field
+
+Note that because of the construction of
+T
+,
+self._ambient
+
+is an instance of
+
+Representation
+,
+but you still may pass elements of
+M
+, which is an instance of
+
+CombinatorialFreeModule
+,
+because the underlying
+Representation
+is built off of
+M
+
+and we can canonically construct elements of the
+Representation
+
+from elements of
+M
+.
+
+Sage
+
+sage:G.rename();M.rename()# reset names
+
+Python
+
+>>>fromsage.allimport*>>>G.rename();M.rename()# reset names
+
+projection_matrix()[source]¶
+
+Return the matrix defining the projection map from
+the ambient representation onto
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:M=CombinatorialFreeModule(QQ,[1,2,3])sage:defaction(g,x):return(M.term(g(x)))sage:G=SymmetricGroup(3)
+
+Python
+
+>>>fromsage.allimport*>>>M=CombinatorialFreeModule(QQ,[Integer(1),Integer(2),Integer(3)])>>>defaction(g,x):return(M.term(g(x)))>>>G=SymmetricGroup(Integer(3))
+
+If the matrix \(A\) has columns form a basis for
+the subspace onto which we are trying to project,
+then we can find the projection matrix via the
+formula \(P = A (A^T A)^{-1} A^T\). Recall that the
+standard representation twisted invariant has basis
+
+(B[1]-B[3],B[2]-B[3])
+, hence:
+
+Sage
+
+sage:A=Matrix([[1,0],[0,1],[-1,-1]])sage:P=A*(A.transpose()*A).inverse()*A.transpose()sage:T=M.twisted_invariant_module(G,[2,0,-1],action_on_basis=action)sage:P==T.projection_matrix()True
+
+Python
+
+>>>fromsage.allimport*>>>A=Matrix([[Integer(1),Integer(0)],[Integer(0),Integer(1)],[-Integer(1),-Integer(1)]])>>>P=A*(A.transpose()*A).inverse()*A.transpose()>>>T=M.twisted_invariant_module(G,[Integer(2),Integer(0),-Integer(1)],action_on_basis=action)>>>P==T.projection_matrix()True
+
+Moreover, since there is no component of the sign
+representation in this representation, the projection
+matrix is just the zero matrix:
+
+Sage
+
+sage:T=M.twisted_invariant_module(G,[1,-1,1],action_on_basis=action)sage:T.projection_matrix()[0 0 0][0 0 0][0 0 0]
+
+Python
+
+>>>fromsage.allimport*>>>T=M.twisted_invariant_module(G,[Integer(1),-Integer(1),Integer(1)],action_on_basis=action)>>>T.projection_matrix()[0 0 0][0 0 0][0 0 0]

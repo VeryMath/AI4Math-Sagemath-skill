@@ -1,0 +1,163 @@
+Examples of semirings¶
+
+sage.categories.examples.semirings.Example[source]¶
+
+alias of
+TernaryLogic
+
+classsage.categories.examples.semirings.Ternary(parent, n)[source]¶
+
+Bases:
+Element
+
+Elements of the ternary-logic ring.
+
+The semantic is as follows:
+
+0 – the integer 0
+
+1 – the integer 1
+
+2 – some integer greater than 1
+
+An alternative semantic is:
+
+0 – an empty set
+
+1 – a connected set
+
+2 – a disconnected set
+
+The same semantic works for graphs instead of sets.
+
+classsage.categories.examples.semirings.TernaryLogic[source]¶
+
+Bases:
+UniqueRepresentation
+,
+Parent
+
+An example of a semiring.
+
+This class illustrates a minimal implementation of a semiring.
+
+EXAMPLES:
+
+Sage
+
+sage:S=Semirings().example();SAn example of a semiring: the ternary-logic semiring
+
+Python
+
+>>>fromsage.allimport*>>>S=Semirings().example();SAn example of a semiring: the ternary-logic semiring
+
+This is the semiring that contains 3 objects:
+
+Sage
+
+sage:S.some_elements()[0, 1, many]
+
+Python
+
+>>>fromsage.allimport*>>>S.some_elements()[0, 1, many]
+
+The product rule is as expected:
+
+Sage
+
+sage:S(1)*S(1)1sage:S(1)+S(1)many
+
+Python
+
+>>>fromsage.allimport*>>>S(Integer(1))*S(Integer(1))1>>>S(Integer(1))+S(Integer(1))many
+
+Element[source]¶
+
+alias of
+Ternary
+
+an_element()[source]¶
+
+Return an element of the semiring.
+
+EXAMPLES:
+
+Sage
+
+sage:Semirings().example().an_element()many
+
+Python
+
+>>>fromsage.allimport*>>>Semirings().example().an_element()many
+
+one()[source]¶
+
+Return the unit of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:S=Semirings().example()sage:S.one()1
+
+Python
+
+>>>fromsage.allimport*>>>S=Semirings().example()>>>S.one()1
+
+product(x, y)[source]¶
+
+Return the product of
+x
+and
+y
+in the semiring as per
+
+Semirings.ParentMethods.product()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:S=Semirings().example()sage:S(1)*S(2)many
+
+Python
+
+>>>fromsage.allimport*>>>S=Semirings().example()>>>S(Integer(1))*S(Integer(2))many
+
+some_elements()[source]¶
+
+Return a list of some elements of the semiring.
+
+EXAMPLES:
+
+Sage
+
+sage:Semirings().example().some_elements()[0, 1, many]
+
+Python
+
+>>>fromsage.allimport*>>>Semirings().example().some_elements()[0, 1, many]
+
+summation(x, y)[source]¶
+
+Return the sum of
+x
+and
+y
+in the semiring as per
+
+Semirings.ParentMethods.summation()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:S=Semirings().example()sage:S(1)+S(1)many
+
+Python
+
+>>>fromsage.allimport*>>>S=Semirings().example()>>>S(Integer(1))+S(Integer(1))many

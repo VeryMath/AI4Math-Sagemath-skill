@@ -1,0 +1,615 @@
+Factory for cached representations¶
+
+Using a
+UniqueFactory
+is one way of implementing a cached
+representation behaviour. In spite of its name, using a
+
+UniqueFactory
+is not enough to ensure the unique representation
+behaviour. See
+unique_representation
+for a
+detailed explanation.
+
+With a
+UniqueFactory
+, one can preprocess the given arguments. There
+is special support for specifying a subset of the arguments that serve as the
+unique key, so that still all given arguments are used to create a new
+instance, but only the specified subset is used to look up in the
+cache. Typically, this is used to construct objects that accept an optional
+
+check=[True|False]
+argument, but whose result should be unique
+regardless of said optional argument. (This use case should be handled with
+care, though: Any checking which isn’t done in the
+create_key
+or
+
+create_key_and_extra_args
+method will be done only when a new object is
+generated, but not when a cached object is retrieved from cache.
+Consequently, if the factory is once called with
+check=False
+, a
+subsequent call with
+check=True
+cannot be expected to perform all checks
+unless these checks are all in the
+create_key
+or
+
+create_key_and_extra_args
+method.)
+
+For a class derived from
+
+CachedRepresentation
+, argument
+preprocessing can be obtained by providing a custom static
+__classcall__
+
+or
+__classcall_private__
+method, but this seems less transparent. When
+argument preprocessing is not needed or the preprocess is not very
+sophisticated, then generally
+
+CachedRepresentation
+is much
+easier to use than a factory.
+
+See also
+
+sage.structure.unique_representation
+
+AUTHORS:
+
+Robert Bradshaw (2008): initial version
+
+Simon King (2013): extended documentation
+
+Julian Rueth (2014-05-09): use
+_cache_key
+if parameters are unhashable
+
+Kwankyu Lee (2025-10): added support for
+do_pickle=True
+for cached methods
+
+classsage.structure.factory.UniqueFactory[source]¶
+
+Bases:
+SageObject
+
+This class is intended to make it easy to cache objects.
+
+It is based on the idea that the object is uniquely defined by a set of
+defining data (the key). There is also the possibility of some
+non-defining data (extra args) which will be used in initial creation,
+but not affect the caching.
+
+Warning
+
+This class only provides cached representation behaviour. Hence,
+using
+UniqueFactory
+, it is still possible to create distinct
+objects that evaluate equal. Unique representation behaviour can be
+added, for example, by additionally inheriting from
+
+sage.misc.fast_methods.WithEqualityById
+.
+
+The objects created are cached (using weakrefs) based on their key and
+returned directly rather than re-created if requested again. Pickling is
+taken care of by the factory, and will return the same object for the same
+version of Sage, and distinct (but hopefully equal) objects for different
+versions of Sage.
+
+Warning
+
+The objects returned by a
+UniqueFactory
+must be instances of
+new style classes (hence, they must be instances of
+object
+)
+that must not only allow a weak reference, but must accept general
+attribute assignment. Otherwise, pickling won’t work.
+
+USAGE:
+
+A unique factory provides a way to create objects from parameters
+(the type of these objects can depend on the parameters, and is often
+determined only at runtime) and to cache them by a certain key
+derived from these parameters, so that when the factory is being
+called again with the same parameters (or just with parameters which
+yield the same key), the object is being returned from cache rather
+than constructed anew.
+
+An implementation of a unique factory consists of a factory class and
+an instance of this factory class.
+
+The factory class has to be a class inheriting from
+UniqueFactory
+.
+Typically it only needs to implement
+create_key()
+(a method that
+creates a key from the given parameters, under which key the object
+will be stored in the cache) and
+create_object()
+(a method that
+returns the actual object from the key). Sometimes, one would also
+implement
+create_key_and_extra_args()
+(this differs from
+
+create_key()
+in allowing to also create some additional
+arguments from the given parameters, which arguments then get passed
+to
+create_object()
+and thus can have an effect on the initial
+creation of the object, but do not affect the key) or
+
+other_keys()
+. Other methods are not supposed to be overloaded.
+
+The factory class itself cannot be called to create objects. Instead,
+an instance of the factory class has to be created first. For
+technical reasons, this instance has to be provided with a name that
+allows Sage to find its definition. Specifically, the name of the
+factory instance (or the full path to it, if it is not in the global
+namespace) has to be passed to the factory class as a string variable.
+So, if our factory class has been called
+A
+and is located in
+
+sage/spam/battletoads.py
+, then we need to define an instance (say,
+
+B
+) of
+A
+by writing
+B=A("sage.spam.battletoads.B")
+
+(or
+B=A("B")
+if this
+B
+will be imported into global
+namespace). This instance can then be used to create objects (by
+calling
+B(*parameters)
+).
+
+Notice that the objects created by the factory don’t inherit from the
+factory class. They do know about the factory that created them (this
+information, along with the keys under which this factory caches them,
+is stored in the
+_factory_data
+attributes of the objects), but not
+via inheritance.
+
+EXAMPLES:
+
+The below examples are rather artificial and illustrate particular
+aspects. For a “real-life” usage case of
+UniqueFactory
+, see
+the finite field factory in
+sage.rings.finite_rings.finite_field_constructor
+.
+
+In many cases, a factory class is implemented by providing the two
+methods
+create_key()
+and
+create_object()
+. In our example,
+we want to demonstrate how to use “extra arguments” to choose a specific
+implementation, with preference given to an instance found in the cache,
+even if its implementation is different. Hence, we implement
+
+create_key_and_extra_args()
+rather than
+create_key()
+, putting
+the chosen implementation into the extra arguments. Then, in the
+
+create_object()
+method, we create and return instances of the
+specified implementation.
+
+Sage
+
+sage:fromsage.structure.factoryimportUniqueFactorysage:classMyFactory(UniqueFactory):....:defcreate_key_and_extra_args(self,*args,**kwds):....:returnargs,{'impl':kwds.get('impl',None)}....:defcreate_object(self,version,key,**extra_args):....:impl=extra_args['impl']....:ifimpl=='C':....:returnC(*key)....:returnD(*key)....:
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.factoryimportUniqueFactory>>>classMyFactory(UniqueFactory):...defcreate_key_and_extra_args(self,*args,**kwds):...returnargs,{'impl':kwds.get('impl',None)}...defcreate_object(self,version,key,**extra_args):...impl=extra_args['impl']...ifimpl=='C':...returnC(*key)...returnD(*key)....:
+
+Now we can create a factory instance. It is supposed to be found under the
+name
+'F'
+in the
+__main__
+module. Note that in an interactive
+session,
+F
+would automatically be in the
+__main__
+module. Hence,
+the second and third of the following four lines are only needed in
+doctests.
+
+Sage
+
+sage:F=MyFactory("__main__.F")sage:import__main__sage:__main__.F=Fsage:loads(dumps(F))isFTrue
+
+Python
+
+>>>fromsage.allimport*>>>F=MyFactory("__main__.F")>>>import__main__>>>__main__.F=F>>>loads(dumps(F))isFTrue
+
+Now we create two classes
+C
+and
+D
+. The first is a Cython
+extension-type class that does not allow weak references nor attribute
+assignment. The second is a Python class, that is derived from
+
+object
+.
+
+Sage
+
+sage:cython("cdef class C: pass")# needs sage.misc.cythonsage:classD:....:def__init__(self,*args):....:self.t=args....:def__repr__(self):....:return"D%s"%repr(self.t)
+....:
+
+Python
+
+>>>fromsage.allimport*>>>cython("cdef class C: pass")# needs sage.misc.cython>>>classD:...def__init__(self,*args):...self.t=args...def__repr__(self):...return"D%s"%repr(self.t)
+....:
+
+Again, being in a doctest, we need to put the class
+D
+into the
+
+__main__
+module, so that Python can find it:
+
+Sage
+
+sage:import__main__sage:__main__.D=D
+
+Python
+
+>>>fromsage.allimport*>>>import__main__>>>__main__.D=D
+
+It is impossible to create an instance of
+C
+with our factory, since it
+does not allow weak references:
+
+Sage
+
+sage:F(1,impl='C')# needs sage.misc.cythonTraceback (most recent call last):...TypeError: cannot create weak reference to '....C' object
+
+Python
+
+>>>fromsage.allimport*>>>F(Integer(1),impl='C')# needs sage.misc.cythonTraceback (most recent call last):...TypeError: cannot create weak reference to '....C' object
+
+Let us try again, with a Cython class that does allow weak
+references. Now, creation of an instance using the factory works:
+
+Sage
+
+sage:cython(# needs sage.misc.cython....:'''....: cdef class C:....: cdef __weakref__....: ''')....:sage:c=F(1,impl='C')# needs sage.misc.cythonsage:isinstance(c,C)# needs sage.misc.cythonTrue
+
+Python
+
+>>>fromsage.allimport*>>>cython(# needs sage.misc.cython...'''... cdef class C:... cdef __weakref__... ''')....:>>>c=F(Integer(1),impl='C')# needs sage.misc.cython>>>isinstance(c,C)# needs sage.misc.cythonTrue
+
+The cache is used when calling the factory again—even if it is suggested
+to use a different implementation. This is because the implementation is
+only considered an “extra argument” that does not count for the key.
+
+Sage
+
+sage:cisF(1,impl='C')isF(1,impl='D')isF(1)# needs sage.misc.cythonTrue
+
+Python
+
+>>>fromsage.allimport*>>>cisF(Integer(1),impl='C')isF(Integer(1),impl='D')isF(Integer(1))# needs sage.misc.cythonTrue
+
+However, pickling and unpickling does not use the cache. This is because
+the factory has tried to assign an attribute to the instance that provides
+information on the key used to create the instance, but failed:
+
+Sage
+
+sage:loads(dumps(c))isc# needs sage.misc.cythonFalsesage:hasattr(c,'_factory_data')# needs sage.misc.cythonFalse
+
+Python
+
+>>>fromsage.allimport*>>>loads(dumps(c))isc# needs sage.misc.cythonFalse>>>hasattr(c,'_factory_data')# needs sage.misc.cythonFalse
+
+We have already seen that our factory will only take the requested
+implementation into account if the arguments used as key have not been used
+yet. So, we use other arguments to create an instance of class
+D
+. As
+the class can be weak-referenced and allows for attribute assignment,
+everything works:
+
+Sage
+
+sage:d=F(2,impl='D')sage:isinstance(d,D)Truesage:loads(dumps(d))isdTruesage:d._factory_data(<__main__.MyFactory object at ...>, (...), (2,), {'impl': 'D'})
+
+Python
+
+>>>fromsage.allimport*>>>d=F(Integer(2),impl='D')>>>isinstance(d,D)True>>>loads(dumps(d))isdTrue>>>d._factory_data(<__main__.MyFactory object at ...>, (...), (2,), {'impl': 'D'})
+
+When an object constructed by a factory is pickled, the content of
+
+__dict__
+is not put into the pickle since unpickling either restores
+the object from the cache or reconstructs the object afresh. This defeats
+methods decorated with
+@cached_method(do_pickle=True)
+. Hence
+
+UniqueFactory
+makes exceptions to the placeholders for such methods:
+
+Sage
+
+sage:# needs sage.rings.function_fieldsage:K.<x>=FunctionField(QQ);R.<y>=K[]sage:F=K.extension(y^5-x^3-3*x+x*y)sage:F.genus()4sage:type(F.genus)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>sage:F.genus.is_pickled_with_cache()Truesage:s=dumps(F)sage:F.genus.clear_cache()sage:Fp=loads(s)sage:FpisFTruesage:Fp.genus.cache4
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.rings.function_field>>>K=FunctionField(QQ,names=('x',));(x,)=K._first_ngens(1);R=K['y'];(y,)=R._first_ngens(1)>>>F=K.extension(y**Integer(5)-x**Integer(3)-Integer(3)*x+x*y)>>>F.genus()4>>>type(F.genus)<class 'sage.misc.cachefunc.CachedMethodCallerNoArgs'>>>>F.genus.is_pickled_with_cache()True>>>s=dumps(F)>>>F.genus.clear_cache()>>>Fp=loads(s)>>>FpisFTrue>>>Fp.genus.cache4
+
+create_key(*args, **kwds)[source]¶
+
+Given the parameters (arguments and keywords), create a key
+that uniquely determines this object.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.structure.test_factoryimporttest_factorysage:test_factory.create_key(1,2,key=5)(1, 2)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.test_factoryimporttest_factory>>>test_factory.create_key(Integer(1),Integer(2),key=Integer(5))(1, 2)
+
+create_key_and_extra_args(*args, **kwds)[source]¶
+
+Return a tuple containing the key (uniquely defining data)
+and any extra arguments (empty by default).
+
+Defaults to
+create_key()
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.structure.test_factoryimporttest_factorysage:test_factory.create_key_and_extra_args(1,2,key=5)((1, 2), {})sage:GF.create_key_and_extra_args(3)((3, ('x',), None, 'modn', 3, 1, True, None, None, None, True, False), {})
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.test_factoryimporttest_factory>>>test_factory.create_key_and_extra_args(Integer(1),Integer(2),key=Integer(5))((1, 2), {})>>>GF.create_key_and_extra_args(Integer(3))((3, ('x',), None, 'modn', 3, 1, True, None, None, None, True, False), {})
+
+create_object(version, key, **extra_args)[source]¶
+
+Create the object from the key and extra arguments. This is only
+called if the object was not found in the cache.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.structure.test_factoryimporttest_factorysage:test_factory.create_object(0,(1,2,3))Making object (1, 2, 3)<sage.structure.test_factory.A object at ...>sage:test_factory('a')Making object ('a',)<sage.structure.test_factory.A object at ...>sage:test_factory('a')# NOT called again<sage.structure.test_factory.A object at ...>
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.test_factoryimporttest_factory>>>test_factory.create_object(Integer(0),(Integer(1),Integer(2),Integer(3)))Making object (1, 2, 3)<sage.structure.test_factory.A object at ...>>>>test_factory('a')Making object ('a',)<sage.structure.test_factory.A object at ...>>>>test_factory('a')# NOT called again<sage.structure.test_factory.A object at ...>
+
+get_object(version, key, extra_args)[source]¶
+
+Return the object corresponding to
+key
+, creating it with
+
+extra_args
+if necessary (for example, it isn’t in the cache
+or it is unpickling from an older version of Sage).
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.structure.test_factoryimporttest_factorysage:a=test_factory.get_object(3.0,'a',{});aMaking object a<sage.structure.test_factory.A object at ...>sage:test_factory.get_object(3.0,'a',{})istest_factory.get_object(3.0,'a',{})Truesage:test_factory.get_object(3.0,'a',{})istest_factory.get_object(3.1,'a',{})Making object aFalsesage:test_factory.get_object(3.0,'a',{})istest_factory.get_object(3.0,'b',{})Making object bFalse
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.test_factoryimporttest_factory>>>a=test_factory.get_object(RealNumber('3.0'),'a',{});aMaking object a<sage.structure.test_factory.A object at ...>>>>test_factory.get_object(RealNumber('3.0'),'a',{})istest_factory.get_object(RealNumber('3.0'),'a',{})True>>>test_factory.get_object(RealNumber('3.0'),'a',{})istest_factory.get_object(RealNumber('3.1'),'a',{})Making object aFalse>>>test_factory.get_object(RealNumber('3.0'),'a',{})istest_factory.get_object(RealNumber('3.0'),'b',{})Making object bFalse
+
+get_version(sage_version)[source]¶
+
+This is provided to allow more or less granular control over
+pickle versioning. Objects pickled in the same version of Sage
+will unpickle to the same rather than simply equal objects. This
+can provide significant gains as arithmetic must be performed on
+objects with identical parents. However, if there has been an
+incompatible change (e.g. in element representation) we want the
+version number to change so coercion is forced between the two
+parents.
+
+Defaults to the Sage version that is passed in, but coarser
+granularity can be provided.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.structure.test_factoryimporttest_factorysage:test_factory.get_version((3,1,0))(3, 1, 0)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.test_factoryimporttest_factory>>>test_factory.get_version((Integer(3),Integer(1),Integer(0)))(3, 1, 0)
+
+other_keys(key, obj)[source]¶
+
+Sometimes during object creation, certain defaults are chosen which
+may result in a new (more specific) key. This allows the more specific
+key to be regarded as equivalent to the original key returned by
+
+create_key()
+for the purpose of lookup in the cache, and is used
+for pickling.
+
+EXAMPLES:
+
+The
+GF
+factory used to have a custom
+other_keys()
+
+method, but this was removed in Issue #16934:
+
+Sage
+
+sage:# needs sage.libs.linbox sage.rings.finite_ringssage:key,_=GF.create_key_and_extra_args(27,'k');key(27, ('k',), x^3 + 2*x + 1, 'givaro', 3, 3, True, None, 'poly', True, True, True)sage:K=GF.create_object(0,key);KFinite Field in k of size 3^3sage:GF.other_keys(key,K)[]sage:K=GF(7^40,'a')# needs sage.rings.finite_ringssage:loads(dumps(K))isK# needs sage.rings.finite_ringsTrue
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.libs.linbox sage.rings.finite_rings>>>key,_=GF.create_key_and_extra_args(Integer(27),'k');key(27, ('k',), x^3 + 2*x + 1, 'givaro', 3, 3, True, None, 'poly', True, True, True)>>>K=GF.create_object(Integer(0),key);KFinite Field in k of size 3^3>>>GF.other_keys(key,K)[]>>>K=GF(Integer(7)**Integer(40),'a')# needs sage.rings.finite_rings>>>loads(dumps(K))isK# needs sage.rings.finite_ringsTrue
+
+reduce_data(obj)[source]¶
+
+The results of this function can be returned from
+
+__reduce__()
+. This is here so the factory internals can
+change without having to re-write
+__reduce__()
+methods
+that use it.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.modulessage:fromsage.modules.free_moduleimportFreeModuleFactory_with_standard_basisasFsage:V=F(ZZ,5)sage:factory,data=F.reduce_data(V)sage:factory(*data)Ambient free module of rank 5 over the principal ideal domain Integer Ringsage:factory(*data)isVTruesage:fromsage.structure.test_factoryimporttest_factorysage:a=test_factory(1,2)Making object (1, 2)sage:test_factory.reduce_data(a)(<cyfunction generic_factory_unpickle at ...>, (<sage.structure.test_factory.UniqueFactoryTester object at ...>, (...), (1, 2), {}))
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.modules>>>fromsage.modules.free_moduleimportFreeModuleFactory_with_standard_basisasF>>>V=F(ZZ,Integer(5))>>>factory,data=F.reduce_data(V)>>>factory(*data)Ambient free module of rank 5 over the principal ideal domain Integer Ring>>>factory(*data)isVTrue>>>fromsage.structure.test_factoryimporttest_factory>>>a=test_factory(Integer(1),Integer(2))Making object (1, 2)>>>test_factory.reduce_data(a)(<cyfunction generic_factory_unpickle at ...>, (<sage.structure.test_factory.UniqueFactoryTester object at ...>, (...), (1, 2), {}))
+
+Note that the ellipsis
+(...)
+here stands for the Sage
+version.
+
+sage.structure.factory.generic_factory_getstate(obj)[source]¶
+
+Used for pickling
+UniqueFactory
+objects.
+
+The cached value of the method with
+do_pickle=True
+is pickled
+along with the object.
+
+sage.structure.factory.generic_factory_reduce(self, proto)[source]¶
+
+Used to provide a
+__reduce__
+method if one does not already exist.
+
+INPUT:
+
+proto
+– positive integer; protocol number
+
+EXAMPLES:
+
+Sage
+
+sage:V=QQ^6# needs sage.modulessage:sage.structure.factory.generic_factory_reduce(V,1)==V.__reduce_ex__(1)# needs sage.modulesTrue
+
+Python
+
+>>>fromsage.allimport*>>>V=QQ**Integer(6)# needs sage.modules>>>sage.structure.factory.generic_factory_reduce(V,Integer(1))==V.__reduce_ex__(Integer(1))# needs sage.modulesTrue
+
+sage.structure.factory.generic_factory_setstate(self, d)[source]¶
+
+Used for unpickling
+UniqueFactory
+objects.
+
+sage.structure.factory.generic_factory_unpickle(factory, *args)[source]¶
+
+Method used for unpickling the object.
+
+The unpickling mechanism needs a plain Python function to call.
+It takes a factory as the first argument, passes the rest of the
+arguments onto the factory’s
+UniqueFactory.get_object()
+method.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.modulessage:fromsage.modules.free_moduleimportFreeModuleFactory_with_standard_basisasFsage:V=F(ZZ,5)sage:func,data=F.reduce_data(V)sage:funcissage.structure.factory.generic_factory_unpickleTruesage:sage.structure.factory.generic_factory_unpickle(*data)isVTrue
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.modules>>>fromsage.modules.free_moduleimportFreeModuleFactory_with_standard_basisasF>>>V=F(ZZ,Integer(5))>>>func,data=F.reduce_data(V)>>>funcissage.structure.factory.generic_factory_unpickleTrue>>>sage.structure.factory.generic_factory_unpickle(*data)isVTrue
+
+sage.structure.factory.lookup_global(name)[source]¶
+
+Used in unpickling the factory itself.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.structure.factoryimportlookup_globalsage:lookup_global('ZZ')Integer Ringsage:lookup_global('sage.rings.integer_ring.ZZ')Integer Ring
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.structure.factoryimportlookup_global>>>lookup_global('ZZ')Integer Ring>>>lookup_global('sage.rings.integer_ring.ZZ')Integer Ring
+
+sage.structure.factory.register_factory_unpickle(name, callable)[source]¶
+
+Register a callable to handle the unpickling from an old
+
+UniqueFactory
+object.
+
+UniqueFactory
+pickles use a global name through
+
+generic_factory_unpickle()
+, so the usual
+
+register_unpickle_override()
+
+cannot be used here.
+
+See also
+
+generic_factory_unpickle()

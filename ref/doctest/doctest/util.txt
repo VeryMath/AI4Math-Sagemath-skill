@@ -1,0 +1,239 @@
+Utility functions¶
+
+This module contains various utility functions and classes used in doctesting.
+
+AUTHORS:
+
+David Roe (2012-03-27) – initial version, based on Robert Bradshaw’s code.
+
+classsage.doctest.util.NestedName(base)[source]¶
+
+Bases:
+object
+
+Class used to construct fully qualified names based on indentation level.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportNestedNamesage:qname=NestedName('sage.categories.algebras')sage:qname[0]='Algebras';qnamesage.categories.algebras.Algebrassage:qname[4]='__contains__';qnamesage.categories.algebras.Algebras.__contains__sage:qname[4]='ParentMethods'sage:qname[8]='from_base_ring';qnamesage.categories.algebras.Algebras.ParentMethods.from_base_ring
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportNestedName>>>qname=NestedName('sage.categories.algebras')>>>qname[Integer(0)]='Algebras';qnamesage.categories.algebras.Algebras>>>qname[Integer(4)]='__contains__';qnamesage.categories.algebras.Algebras.__contains__>>>qname[Integer(4)]='ParentMethods'>>>qname[Integer(8)]='from_base_ring';qnamesage.categories.algebras.Algebras.ParentMethods.from_base_ring
+
+classsage.doctest.util.RecordingDict(*args, **kwds)[source]¶
+
+Bases:
+dict
+
+This dictionary is used for tracking the dependencies of an example.
+
+This feature allows examples in different doctests to be grouped
+for better timing data. It’s obtained by recording whenever
+anything is set or retrieved from this dictionary.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportRecordingDictsage:D=RecordingDict(test=17)sage:D.gotset()sage:D['test']17sage:D.got{'test'}sage:D.setset()sage:D['a']=1sage:D['a']1sage:D.set{'a'}sage:D.got{'test'}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportRecordingDict>>>D=RecordingDict(test=Integer(17))>>>D.gotset()>>>D['test']17>>>D.got{'test'}>>>D.setset()>>>D['a']=Integer(1)>>>D['a']1>>>D.set{'a'}>>>D.got{'test'}
+
+copy()[source]¶
+
+Note that set and got are not copied.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportRecordingDictsage:D=RecordingDict(d=42)sage:D['a']=4sage:D.set{'a'}sage:E=D.copy()sage:E.setset()sage:sorted(E.keys())['a', 'd']
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportRecordingDict>>>D=RecordingDict(d=Integer(42))>>>D['a']=Integer(4)>>>D.set{'a'}>>>E=D.copy()>>>E.setset()>>>sorted(E.keys())['a', 'd']
+
+get(name, default=None)[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportRecordingDictsage:D=RecordingDict(d=42)sage:D.get('d')42sage:D.got{'d'}sage:D.get('not_here')sage:sorted(list(D.got))['d', 'not_here']
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportRecordingDict>>>D=RecordingDict(d=Integer(42))>>>D.get('d')42>>>D.got{'d'}>>>D.get('not_here')>>>sorted(list(D.got))['d', 'not_here']
+
+start()[source]¶
+
+We track which variables have been set or retrieved.
+This function initializes these lists to be empty.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportRecordingDictsage:D=RecordingDict(d=42)sage:D.setset()sage:D['a']=4sage:D.set{'a'}sage:D.start();D.setset()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportRecordingDict>>>D=RecordingDict(d=Integer(42))>>>D.setset()>>>D['a']=Integer(4)>>>D.set{'a'}>>>D.start();D.setset()
+
+classsage.doctest.util.Timer[source]¶
+
+Bases:
+object
+
+A simple timer.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportTimersage:Timer(){}sage:TestSuite(Timer()).run()
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportTimer>>>Timer(){}>>>TestSuite(Timer()).run()
+
+annotate(object)[source]¶
+
+Annotates the given object with the cputime and walltime
+stored in this timer.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportTimersage:Timer().start().annotate(EllipticCurve)sage:EllipticCurve.cputime# random2.817255sage:EllipticCurve.walltime# random1332649288.410404
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportTimer>>>Timer().start().annotate(EllipticCurve)>>>EllipticCurve.cputime# random2.817255>>>EllipticCurve.walltime# random1332649288.410404
+
+start()[source]¶
+
+Start the timer.
+
+Can be called multiple times to reset the timer.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportTimersage:Timer().start(){'cputime': ..., 'walltime': ...}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportTimer>>>Timer().start(){'cputime': ..., 'walltime': ...}
+
+stop()[source]¶
+
+Stops the timer, recording the time that has passed since it
+was started.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportTimersage:importtimesage:timer=Timer().start()sage:time.sleep(float(0.5))sage:timer.stop(){'cputime': ..., 'walltime': ...}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportTimer>>>importtime>>>timer=Timer().start()>>>time.sleep(float(RealNumber('0.5')))>>>timer.stop(){'cputime': ..., 'walltime': ...}
+
+sage.doctest.util.count_noun(number, noun, plural=None, pad_number=False, pad_noun=False)[source]¶
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportcount_nounsage:count_noun(1,"apple")'1 apple'sage:count_noun(1,"apple",pad_noun=True)'1 apple 'sage:count_noun(1,"apple",pad_number=3)' 1 apple'sage:count_noun(2,"orange")'2 oranges'sage:count_noun(3,"peach","peaches")'3 peaches'sage:count_noun(1,"peach",plural='peaches',pad_noun=True)'1 peach '
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportcount_noun>>>count_noun(Integer(1),"apple")'1 apple'>>>count_noun(Integer(1),"apple",pad_noun=True)'1 apple '>>>count_noun(Integer(1),"apple",pad_number=Integer(3))' 1 apple'>>>count_noun(Integer(2),"orange")'2 oranges'>>>count_noun(Integer(3),"peach","peaches")'3 peaches'>>>count_noun(Integer(1),"peach",plural='peaches',pad_noun=True)'1 peach '
+
+sage.doctest.util.dict_difference(self, other)[source]¶
+
+Return a dict with all key-value pairs occurring in
+self
+but not
+in
+other
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportdict_differencesage:d1={1:'a',2:'b',3:'c'}sage:d2={1:'a',2:'x',4:'c'}sage:dict_difference(d2,d1){2: 'x', 4: 'c'}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportdict_difference>>>d1={Integer(1):'a',Integer(2):'b',Integer(3):'c'}>>>d2={Integer(1):'a',Integer(2):'x',Integer(4):'c'}>>>dict_difference(d2,d1){2: 'x', 4: 'c'}
+
+Sage
+
+sage:fromsage.doctest.controlimportDocTestDefaultssage:D1=DocTestDefaults()sage:D2=DocTestDefaults(foobar='hello',timeout=100)sage:dict_difference(D2.__dict__,D1.__dict__){'foobar': 'hello', 'timeout': 100}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.controlimportDocTestDefaults>>>D1=DocTestDefaults()>>>D2=DocTestDefaults(foobar='hello',timeout=Integer(100))>>>dict_difference(D2.__dict__,D1.__dict__){'foobar': 'hello', 'timeout': 100}
+
+sage.doctest.util.ensure_interruptible_after(*args, **kwds)[source]¶
+
+Helper function for doctesting to ensure that the code is interruptible after a certain amount of time.
+This should only be used for internal doctesting purposes.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportensure_interruptible_aftersage:withensure_interruptible_after(1)asdata:sleep(3)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportensure_interruptible_after>>>withensure_interruptible_after(Integer(1))asdata:sleep(Integer(3))
+
+asdata
+is optional, but if it is used, it will contain a few useful values:
+
+Sage
+
+sage:data# abs tol 1{'alarm_raised': True, 'elapsed': 1.0}
+
+Python
+
+>>>fromsage.allimport*>>>data# abs tol 1{'alarm_raised': True, 'elapsed': 1.0}
+
+max_wait_after_interrupt
+can be passed if the function may take longer than usual to be interrupted:
+
+Sage
+
+sage:# needs sage.misc.cythonsage:cython(r'''....: from posix.time cimport clock_gettime, CLOCK_REALTIME, timespec, time_t....: from cysignals.signals cimport sig_check....:....:cpdefvoiduninterruptible_sleep(doubleseconds):....:cdeftimespecstart_time,target_time....:clock_gettime(CLOCK_REALTIME,&start_time)....:....:cdeftime_tfloor_seconds=<time_t>seconds....:target_time.tv_sec=start_time.tv_sec+floor_seconds....:target_time.tv_nsec=start_time.tv_nsec+<long>((seconds-floor_seconds)*1e9)....:iftarget_time.tv_nsec>=1000000000:....:target_time.tv_nsec-=1000000000....:target_time.tv_sec+=1....:....:whileTrue:....:clock_gettime(CLOCK_REALTIME,&start_time)....:ifstart_time.tv_sec>target_time.tv_secor(start_time.tv_sec==target_time.tv_secandstart_time.tv_nsec>=target_time.tv_nsec):....:break....:....:cpdefvoidcheck_interrupt_only_occasionally():....:foriinrange(10):....:uninterruptible_sleep(0.8)....:sig_check()....:''')sage: with ensure_interruptible_after(1): # not passing max_wait_after_interrupt will raise an error....: check_interrupt_only_occasionally()Traceback (most recent call last):...RuntimeError: Function is not interruptible within 1.0000 seconds, only after 1.6... secondssage:withensure_interruptible_after(1,max_wait_after_interrupt=0.9):....:check_interrupt_only_occasionally()
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.misc.cython>>>cython(r'''... from posix.time cimport clock_gettime, CLOCK_REALTIME, timespec, time_t... from cysignals.signals cimport sig_check....:>>>cpdefvoiduninterruptible_sleep(doubleseconds):...cdeftimespecstart_time,target_time...clock_gettime(CLOCK_REALTIME,&start_time)....:>>>cdeftime_tfloor_seconds=<time_t>seconds...target_time.tv_sec=start_time.tv_sec+floor_seconds...target_time.tv_nsec=start_time.tv_nsec+<long>((seconds-floor_seconds)*RealNumber('1e9'))...iftarget_time.tv_nsec>=Integer(1000000000):...target_time.tv_nsec-=Integer(1000000000)...target_time.tv_sec+=Integer(1)....:>>>whileTrue:...clock_gettime(CLOCK_REALTIME,&start_time)...ifstart_time.tv_sec>target_time.tv_secor(start_time.tv_sec==target_time.tv_secandstart_time.tv_nsec>=target_time.tv_nsec):...break....:>>>cpdefvoidcheck_interrupt_only_occasionally():...foriinrange(Integer(10)):...uninterruptible_sleep(RealNumber('0.8'))...sig_check()...''')>>> with ensure_interruptible_after(Integer(1)): # not passing max_wait_after_interrupt will raise an error... check_interrupt_only_occasionally()Traceback (most recent call last):...RuntimeError: Function is not interruptible within 1.0000 seconds, only after 1.6... seconds>>>withensure_interruptible_after(Integer(1),max_wait_after_interrupt=RealNumber('0.9')):...check_interrupt_only_occasionally()
+
+sage.doctest.util.make_recording_dict(D, st, gt)[source]¶
+
+Auxiliary function for pickling.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.utilimportmake_recording_dictsage:D=make_recording_dict({'a':4,'d':42},set(),set(['not_here']))sage:sorted(D.items())[('a', 4), ('d', 42)]sage:D.got{'not_here'}
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.utilimportmake_recording_dict>>>D=make_recording_dict({'a':Integer(4),'d':Integer(42)},set(),set(['not_here']))>>>sorted(D.items())[('a', 4), ('d', 42)]>>>D.got{'not_here'}

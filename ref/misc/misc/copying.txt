@@ -1,0 +1,6 @@
+License¶
+
+classsage.misc.copying.License[source]¶
+
+Bases:
+object

@@ -1,0 +1,242 @@
+Edit the source code of Sage interactively¶
+
+AUTHORS:
+
+Nils Bruin
+
+William Stein – touch up for inclusion in Sage.
+
+Simon King: Make it usable on extension classes that do not have
+a docstring; include this module into the reference manual and
+fix some syntax errors in the doc strings.
+
+This module provides a routine to open the source file of a python
+object in an editor of your choice, if the source file can be figured
+out. For files that appear to be from the sage library, the path name
+gets modified to the corresponding file in the current branch, i.e.,
+the file that gets copied into the library upon ‘sage -br’.
+
+The editor to be run, and the way it should be called to open the
+requested file at the right line number, can be supplied via a
+template. For a limited number of editors, templates are already known
+to the system. In those cases it suffices to give the editor name.
+
+In fact, if the environment variable
+EDITOR
+is set to a known editor,
+then the system will use that if no template has been set explicitly.
+
+sage.misc.edit_module.edit(obj, editor=None, bg=None)[source]¶
+
+Open source code of
+obj
+in editor of your choice.
+
+INPUT:
+
+editor – string (default:
+None
+); if given, use specified editor.
+Choice is stored for next time.
+
+AUTHOR:
+
+Nils Bruin (2007-10-03)
+
+EXAMPLES:
+
+This is a typical example of how to use this routine:
+
+# make some object objsage:edit(obj)# not tested
+
+Now for more details and customization:
+
+Sage
+
+sage:importsage.misc.edit_moduleasmsage:m.set_edit_template("vi -c ${line} ${file}")
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.edit_moduleasm>>>m.set_edit_template("vi -c ${line} ${file}")
+
+In fact, since
+vi
+is a well-known editor, you could also just use:
+
+Sage
+
+sage:m.set_editor("vi")
+
+Python
+
+>>>fromsage.allimport*>>>m.set_editor("vi")
+
+To illustrate:
+
+Sage
+
+sage:m.edit_template.template'vi -c ${line} ${file}'
+
+Python
+
+>>>fromsage.allimport*>>>m.edit_template.template'vi -c ${line} ${file}'
+
+And if your environment variable
+EDITOR
+is set to a recognised
+editor, you would not have to set anything.
+
+To edit the source of an object, just type something like:
+
+Sage
+
+sage:edit(edit)# not tested
+
+Python
+
+>>>fromsage.allimport*>>>edit(edit)# not tested
+
+sage.misc.edit_module.edit_devel(self, filename, linenum)[source]¶
+
+This function is for internal use and is called by IPython when you use
+the IPython commands
+%edit
+or
+%ed
+.
+
+This hook calls the default implementation, but changes the filename for
+files that appear to be from the sage library: if the filename begins with
+‘SAGE_LOCAL/lib/python…/site-packages’, it replaces this by
+‘SAGE_ROOT/src’.
+
+EXAMPLES:
+
+Sage
+
+sage:%edit gcd # indirect doctest, not tested
+sage:%ed gcd # indirect doctest, not tested
+
+Python
+
+>>>fromsage.allimport*>>>%edit gcd # indirect doctest, not tested
+>>>%ed gcd # indirect doctest, not tested
+
+The above should open your favorite editor (as stored in the environment
+variable
+EDITOR
+) with the file in which gcd is defined, and when your
+editor supports it, also at the line in which gcd is defined.
+
+sage.misc.edit_module.file_and_line(obj)[source]¶
+
+Look up source file and line number of
+obj
+.
+
+If the file lies in the Sage library, the path name of the
+corresponding file in the current branch (i.e., the file that gets
+copied into the Sage library upon running ‘sage -br’). Note that
+the first line of a file is considered to be 1 rather than 0
+because most editors think that this is the case.
+
+AUTHORS:
+
+Nils Bruin (2007-10-03)
+
+Simon King (2011-05): Use
+sageinspect
+to get the file
+and the line.
+
+EXAMPLES:
+
+Sage
+
+sage:importsage.misc.edit_moduleasedit_modulesage:edit_module.file_and_line(sage.cpython)('...sage/cpython/__init__.py', 0)
+
+Python
+
+>>>fromsage.allimport*>>>importsage.misc.edit_moduleasedit_module>>>edit_module.file_and_line(sage.cpython)('...sage/cpython/__init__.py', 0)
+
+The following tests against a bug that was fixed in Issue #11298:
+
+Sage
+
+sage:edit_module.file_and_line(x)# needs sage.symbolic('...sage/symbolic/expression...pyx', ...)
+
+Python
+
+>>>fromsage.allimport*>>>edit_module.file_and_line(x)# needs sage.symbolic('...sage/symbolic/expression...pyx', ...)
+
+sage.misc.edit_module.set_edit_template(template_string)[source]¶
+
+Set the default edit template string.
+
+It should reference
+${file}
+and
+${line}
+. This routine normally
+needs to be called prior to using ‘edit’. However, if the editor
+set in the shell variable
+EDITOR
+is known, then the system will
+substitute an appropriate template for you. See
+edit_module.template_defaults for the recognised templates.
+
+AUTHOR:
+
+Nils Bruin (2007-10-03)
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.edit_moduleimportset_edit_templatesage:set_edit_template("echo EDIT ${file}:${line}")sage:edit(sage)# not testedEDIT /usr/local/sage/src/sage/__init__.py:1
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.edit_moduleimportset_edit_template>>>set_edit_template("echo EDIT ${file}:${line}")>>>edit(sage)# not testedEDIT /usr/local/sage/src/sage/__init__.py:1
+
+sage.misc.edit_module.set_editor(editor_name, opts='')[source]¶
+
+Set the editor to be used by the edit command by basic editor name.
+
+Currently, the system only knows appropriate call strings for a
+limited number of editors. If you want to use another editor, you
+should set the whole edit template via
+set_edit_template()
+.
+
+AUTHOR:
+
+Nils Bruin (2007-10-05)
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.edit_moduleimportset_editorsage:set_editor('vi')sage:sage.misc.edit_module.edit_template.template'vi -c ${line} ${file}'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.edit_moduleimportset_editor>>>set_editor('vi')>>>sage.misc.edit_module.edit_template.template'vi -c ${line} ${file}'
+
+sage.misc.edit_module.template_fields(template)[source]¶
+
+Given a String.Template object, returns the fields.
+
+AUTHOR:
+
+Nils Bruin (2007-10-22)
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.misc.edit_moduleimporttemplate_fieldssage:fromstringimportTemplatesage:t=Template("Template ${one} with ${two} and ${three}")sage:sorted(template_fields(t))['one', 'three', 'two']
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.misc.edit_moduleimporttemplate_fields>>>fromstringimportTemplate>>>t=Template("Template ${one} with ${two} and ${three}")>>>sorted(template_fields(t))['one', 'three', 'two']

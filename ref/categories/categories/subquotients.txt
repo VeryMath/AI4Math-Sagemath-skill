@@ -1,0 +1,10 @@
+Subquotient Functorial Construction¶
+
+AUTHORS:
+
+Nicolas M. Thiery (2010): initial revision
+
+classsage.categories.subquotients.SubquotientsCategory(category, *args)[source]¶
+
+Bases:
+RegressiveCovariantConstructionCategory

@@ -1,0 +1,81 @@
+Symbolic Integration via External Software¶
+
+sage.symbolic.integration.external.fricas_integrator(expression, v, a=None, b=None, noPole=True)[source]¶
+
+Integration using FriCAS.
+
+EXAMPLES:
+
+Sage
+
+sage:# optional - fricassage:fromsage.symbolic.integration.externalimportfricas_integratorsage:fricas_integrator(sin(x),x)-cos(x)sage:fricas_integrator(cos(x),x)sin(x)sage:fricas_integrator(1/(x^2-2),x,0,1)-1/8*sqrt(2)*(log(2) - log(-24*sqrt(2) + 34))sage:fricas_integrator(1/(x^2+6),x,-oo,oo)1/6*sqrt(6)*pi
+
+Python
+
+>>>fromsage.allimport*>>># optional - fricas>>>fromsage.symbolic.integration.externalimportfricas_integrator>>>fricas_integrator(sin(x),x)-cos(x)>>>fricas_integrator(cos(x),x)sin(x)>>>fricas_integrator(Integer(1)/(x**Integer(2)-Integer(2)),x,Integer(0),Integer(1))-1/8*sqrt(2)*(log(2) - log(-24*sqrt(2) + 34))>>>fricas_integrator(Integer(1)/(x**Integer(2)+Integer(6)),x,-oo,oo)1/6*sqrt(6)*pi
+
+sage.symbolic.integration.external.libgiac_integrator(expression, v, a=None, b=None)[source]¶
+
+Integration using libgiac.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs sage.libs.giacsage:importsage.libs.giac...sage:fromsage.symbolic.integration.externalimportlibgiac_integratorsage:libgiac_integrator(sin(x),x)-cos(x)sage:libgiac_integrator(1/(x^2+6),x,-oo,oo)1/6*sqrt(6)*pi
+
+Python
+
+>>>fromsage.allimport*>>># needs sage.libs.giac>>>importsage.libs.giac...>>>fromsage.symbolic.integration.externalimportlibgiac_integrator>>>libgiac_integrator(sin(x),x)-cos(x)>>>libgiac_integrator(Integer(1)/(x**Integer(2)+Integer(6)),x,-oo,oo)1/6*sqrt(6)*pi
+
+sage.symbolic.integration.external.maxima_integrator(expression, v, a=None, b=None)[source]¶
+
+Integration using Maxima.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.symbolic.integration.externalimportmaxima_integratorsage:maxima_integrator(sin(x),x)-cos(x)sage:maxima_integrator(cos(x),x)sin(x)sage:f(x)=function('f')(x)sage:maxima_integrator(f(x),x)integrate(f(x), x)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.symbolic.integration.externalimportmaxima_integrator>>>maxima_integrator(sin(x),x)-cos(x)>>>maxima_integrator(cos(x),x)sin(x)>>>__tmp__=var("x");f=symbolic_expression(function('f')(x)).function(x)>>>maxima_integrator(f(x),x)integrate(f(x), x)
+
+sage.symbolic.integration.external.mma_free_integrator(expression, v, a=None, b=None)[source]¶
+
+Integration using Mathematica’s online integrator.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.symbolic.integration.externalimportmma_free_integratorsage:mma_free_integrator(sin(x),x)# optional - internet-cos(x)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.symbolic.integration.externalimportmma_free_integrator>>>mma_free_integrator(sin(x),x)# optional - internet-cos(x)
+
+A definite integral:
+
+Sage
+
+sage:mma_free_integrator(e^(-x),x,a=0,b=oo)# optional - internet1
+
+Python
+
+>>>fromsage.allimport*>>>mma_free_integrator(e**(-x),x,a=Integer(0),b=oo)# optional - internet1
+
+sage.symbolic.integration.external.sympy_integrator(expression, v, a=None, b=None)[source]¶
+
+Integration using SymPy.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.symbolic.integration.externalimportsympy_integratorsage:sympy_integrator(sin(x),x)# needs sympy-cos(x)sage:sympy_integrator(cos(x),x)# needs sympysin(x)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.symbolic.integration.externalimportsympy_integrator>>>sympy_integrator(sin(x),x)# needs sympy-cos(x)>>>sympy_integrator(cos(x),x)# needs sympysin(x)

@@ -1,0 +1,428 @@
+Detecting external software¶
+
+This module makes up a list of external software that Sage interfaces. Availability
+of each software is tested only when necessary. This is mainly used for the doctests
+which require certain external software installed on the system.
+
+Even though the functions in this module should also work when an external
+software is not present, most doctests in this module are only tested if
+testing of external software is explicitly enabled in order to avoid invoking
+external software otherwise. See Issue #28819 for details.
+
+AUTHORS:
+
+Kwankyu Lee (2016-03-09) – initial version, based on code by Robert Bradshaw and Nathann Cohen
+
+classsage.doctest.external.AvailableSoftware[source]¶
+
+Bases:
+object
+
+This class keeps the set of available software whose availability is detected lazily
+from the list of external software.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimportexternal_software,available_softwaresage:external_software['cplex', 'dvips', 'ffmpeg', 'gurobi', 'internet', 'latex', 'latex_package_tkz_graph', 'lualatex', 'macaulay2', 'magma', 'maple', 'mathematica', 'matlab', 'octave', 'pdflatex', 'scilab', 'xelatex']sage:'internet'inavailable_software# random, optional - internetTruesage:available_software.issuperset(set(['internet','latex']))# random, optional - internet latexTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimportexternal_software,available_software>>>external_software['cplex', 'dvips', 'ffmpeg', 'gurobi', 'internet', 'latex', 'latex_package_tkz_graph', 'lualatex', 'macaulay2', 'magma', 'maple', 'mathematica', 'matlab', 'octave', 'pdflatex', 'scilab', 'xelatex']>>>'internet'inavailable_software# random, optional - internetTrue>>>available_software.issuperset(set(['internet','latex']))# random, optional - internet latexTrue
+
+detectable()[source]¶
+
+Return the list of names of those features for which testing their presence is allowed.
+
+hidden()[source]¶
+
+Return the list of detected hidden external software.
+
+EXAMPLES:
+
+Sage
+
+sage:# needs conway_polynomials database_cremona_mini_ellcurve database_ellcurves database_graphssage:fromsage.doctest.externalimportavailable_softwaresage:fromsage.features.databasesimportall_featuressage:forfinall_features():....:f.hide()....:iff._spkg_type()=='standard':....:test=f.nameinavailable_software....:f.unhide()sage:sorted(available_software.hidden())[...'conway_polynomials',... 'database_cremona_mini_ellcurve',... 'database_ellcurves',... 'database_graphs'...]
+
+Python
+
+>>>fromsage.allimport*>>># needs conway_polynomials database_cremona_mini_ellcurve database_ellcurves database_graphs>>>fromsage.doctest.externalimportavailable_software>>>fromsage.features.databasesimportall_features>>>forfinall_features():...f.hide()...iff._spkg_type()=='standard':...test=f.nameinavailable_software...f.unhide()>>>sorted(available_software.hidden())[...'conway_polynomials',... 'database_cremona_mini_ellcurve',... 'database_ellcurves',... 'database_graphs'...]
+
+issuperset(other)[source]¶
+
+Return
+True
+if
+other
+is a subset of
+self
+.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimportavailable_softwaresage:available_software.issuperset(set(['internet','latex','magma']))# random, optional - internet latex magmaTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimportavailable_software>>>available_software.issuperset(set(['internet','latex','magma']))# random, optional - internet latex magmaTrue
+
+seen()[source]¶
+
+Return the list of detected external software.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimportavailable_softwaresage:available_software.seen()# random['internet', 'latex', 'magma']
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimportavailable_software>>>available_software.seen()# random['internet', 'latex', 'magma']
+
+sage.doctest.external.external_features()[source]¶
+
+Generate the features that are only to be tested if
+--optional=external
+is used.
+
+See also
+
+sage.features.all.all_features()
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimportexternal_featuressage:next(external_features())Feature('internet')
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimportexternal_features>>>next(external_features())Feature('internet')
+
+sage.doctest.external.has_4ti2()[source]¶
+
+Test if the 4ti2 package is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_4ti2sage:has_4ti2()# optional -- 4ti2FeatureTestResult('4ti2', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_4ti2>>>has_4ti2()# optional -- 4ti2FeatureTestResult('4ti2', True)
+
+sage.doctest.external.has_cplex()[source]¶
+
+Test if CPLEX is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_cplexsage:has_cplex()# random, optional - CPLEXFeatureTestResult('cplex', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_cplex>>>has_cplex()# random, optional - CPLEXFeatureTestResult('cplex', True)
+
+sage.doctest.external.has_dvipng()[source]¶
+
+Test if dvipng is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_dvipngsage:has_dvipng()# optional -- dvipngFeatureTestResult('dvipng', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_dvipng>>>has_dvipng()# optional -- dvipngFeatureTestResult('dvipng', True)
+
+sage.doctest.external.has_ffmpeg()[source]¶
+
+Test if ffmpeg is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_ffmpegsage:has_ffmpeg()# optional -- ffmpegFeatureTestResult('ffmpeg', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_ffmpeg>>>has_ffmpeg()# optional -- ffmpegFeatureTestResult('ffmpeg', True)
+
+sage.doctest.external.has_graphviz()[source]¶
+
+Test if graphviz (dot, twopi, neato) are available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_graphvizsage:has_graphviz()# optional -- graphvizFeatureTestResult('graphviz', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_graphviz>>>has_graphviz()# optional -- graphvizFeatureTestResult('graphviz', True)
+
+sage.doctest.external.has_gurobi()[source]¶
+
+Test if Gurobi is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_gurobisage:has_gurobi()# random, optional - GurobiFeatureTestResult('gurobi', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_gurobi>>>has_gurobi()# random, optional - GurobiFeatureTestResult('gurobi', True)
+
+sage.doctest.external.has_imagemagick()[source]¶
+
+Test if ImageMagick (command magick or convert) is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_imagemagicksage:has_imagemagick()# optional -- imagemagickFeatureTestResult('imagemagick', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_imagemagick>>>has_imagemagick()# optional -- imagemagickFeatureTestResult('imagemagick', True)
+
+sage.doctest.external.has_internet()[source]¶
+
+Test if Internet is available.
+
+Failure of connecting to the site “https://www.sagemath.org” within a second
+is regarded as internet being not available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_internetsage:has_internet()# random, optional -- internetFeatureTestResult('internet', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_internet>>>has_internet()# random, optional -- internetFeatureTestResult('internet', True)
+
+sage.doctest.external.has_latex()[source]¶
+
+Test if Latex is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_latexsage:has_latex()# optional - latexFeatureTestResult('latex', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_latex>>>has_latex()# optional - latexFeatureTestResult('latex', True)
+
+sage.doctest.external.has_lualatex()[source]¶
+
+Test if lualatex is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_lualatexsage:has_lualatex()# optional - lualatexFeatureTestResult('lualatex', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_lualatex>>>has_lualatex()# optional - lualatexFeatureTestResult('lualatex', True)
+
+sage.doctest.external.has_macaulay2()[source]¶
+
+Test if Macaulay2 is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_macaulay2sage:has_macaulay2()# random, optional - macaulay2True
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_macaulay2>>>has_macaulay2()# random, optional - macaulay2True
+
+sage.doctest.external.has_magma()[source]¶
+
+Test if Magma is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_magmasage:has_magma()# random, optional - magmaTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_magma>>>has_magma()# random, optional - magmaTrue
+
+sage.doctest.external.has_maple()[source]¶
+
+Test if Maple is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_maplesage:has_maple()# random, optional - mapleTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_maple>>>has_maple()# random, optional - mapleTrue
+
+sage.doctest.external.has_mathematica()[source]¶
+
+Test if Mathematica is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_mathematicasage:has_mathematica()# random, optional - mathematicaTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_mathematica>>>has_mathematica()# random, optional - mathematicaTrue
+
+sage.doctest.external.has_matlab()[source]¶
+
+Test if Matlab is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_matlabsage:has_matlab()# random, optional - matlabTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_matlab>>>has_matlab()# random, optional - matlabTrue
+
+sage.doctest.external.has_octave()[source]¶
+
+Test if Octave is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_octavesage:has_octave()# random, optional - octaveTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_octave>>>has_octave()# random, optional - octaveTrue
+
+sage.doctest.external.has_pandoc()[source]¶
+
+Test if pandoc is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_pandocsage:has_pandoc()# optional -- pandocFeatureTestResult('pandoc', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_pandoc>>>has_pandoc()# optional -- pandocFeatureTestResult('pandoc', True)
+
+sage.doctest.external.has_pdf2svg()[source]¶
+
+Test if pdf2svg is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_pdf2svgsage:has_pdf2svg()# optional -- pdf2svgFeatureTestResult('pdf2svg', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_pdf2svg>>>has_pdf2svg()# optional -- pdf2svgFeatureTestResult('pdf2svg', True)
+
+sage.doctest.external.has_pdflatex()[source]¶
+
+Test if pdflatex is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_pdflatexsage:has_pdflatex()# optional - pdflatexFeatureTestResult('pdflatex', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_pdflatex>>>has_pdflatex()# optional - pdflatexFeatureTestResult('pdflatex', True)
+
+sage.doctest.external.has_rubiks()[source]¶
+
+Test if the rubiks package (
+cu2
+,
+cubex
+,
+dikcube
+,
+
+mcube
+,
+optimal
+, and
+size222
+) is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_rubikssage:has_rubiks()# optional -- rubiksFeatureTestResult('rubiks', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_rubiks>>>has_rubiks()# optional -- rubiksFeatureTestResult('rubiks', True)
+
+sage.doctest.external.has_scilab()[source]¶
+
+Test if Scilab is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_scilabsage:has_scilab()# random, optional - scilabTrue
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_scilab>>>has_scilab()# random, optional - scilabTrue
+
+sage.doctest.external.has_xelatex()[source]¶
+
+Test if xelatex is available.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.externalimporthas_xelatexsage:has_xelatex()# optional - xelatexFeatureTestResult('xelatex', True)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.externalimporthas_xelatex>>>has_xelatex()# optional - xelatexFeatureTestResult('xelatex', True)

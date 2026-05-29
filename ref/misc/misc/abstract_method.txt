@@ -1,0 +1,185 @@
+Abstract methods¶
+
+classsage.misc.abstract_method.AbstractMethod(f, optional=False)[source]¶
+
+Bases:
+object
+
+Constructor for abstract methods.
+
+EXAMPLES:
+
+Sage
+
+sage:deff(x):....:"doc of f"....:return1sage:x=abstract_method(f);x<abstract method f at ...>sage:x.__doc__'doc of f'sage:x.__name__'f'sage:x.__module__'__main__'
+
+Python
+
+>>>fromsage.allimport*>>>deff(x):..."doc of f"...returnInteger(1)>>>x=abstract_method(f);x<abstract method f at ...>>>>x.__doc__'doc of f'>>>x.__name__'f'>>>x.__module__'__main__'
+
+is_optional()[source]¶
+
+Return whether an abstract method is optional or not.
+
+EXAMPLES:
+
+Sage
+
+sage:classAbstractClass:....:@abstract_method....:defrequired():pass....:....:@abstract_method(optional=True)....:defoptional():passsage:AbstractClass.required.is_optional()Falsesage:AbstractClass.optional.is_optional()True
+
+Python
+
+>>>fromsage.allimport*>>>classAbstractClass:...@abstract_method...defrequired():pass....:>>>@abstract_method(optional=True)...defoptional():pass>>>AbstractClass.required.is_optional()False>>>AbstractClass.optional.is_optional()True
+
+sage.misc.abstract_method.abstract_method(f=None, optional=False)[source]¶
+
+Abstract methods.
+
+INPUT:
+
+f
+– a function
+
+optional
+– boolean (default:
+False
+)
+
+The decorator
+abstract_method
+can be used to declare
+methods that should be implemented by all concrete derived
+classes. This declaration should typically include documentation
+for the specification for this method.
+
+The purpose is to enforce a consistent and visual syntax for such
+declarations. It is used by the Sage categories for automated
+tests (see
+Sets.Parent.test_not_implemented
+).
+
+EXAMPLES:
+
+We create a class with an abstract method:
+
+Sage
+
+sage:classA():....:....:@abstract_method....:defmy_method(self):....:'''....: The method :meth:`my_method` computes my_method....:....:EXAMPLES::....:....:'''....: passsage:A.my_method<abstract method my_method at ...>
+
+Python
+
+>>>fromsage.allimport*>>>classA():....:>>>@abstract_method...defmy_method(self):...'''... The method :meth:`my_method` computes my_method....:>>>EXAMPLES::....:>>>'''... pass>>>A.my_method<abstract method my_method at ...>
+
+The current policy is that a
+NotImplementedError
+is raised
+when accessing the method through an instance, even before the
+method is called:
+
+Sage
+
+sage:x=A()sage:x.my_methodTraceback (most recent call last):...NotImplementedError: <abstract method my_method at ...>
+
+Python
+
+>>>fromsage.allimport*>>>x=A()>>>x.my_methodTraceback (most recent call last):...NotImplementedError: <abstract method my_method at ...>
+
+It is also possible to mark abstract methods as optional:
+
+Sage
+
+sage:classA():....:....:@abstract_method(optional=True)....:defmy_method(self):....:'''....: The method :meth:`my_method` computes my_method....:....:EXAMPLES::....:....:'''....: passsage:A.my_method<optional abstract method my_method at ...>sage:x=A()sage:x.my_methodNotImplemented
+
+Python
+
+>>>fromsage.allimport*>>>classA():....:>>>@abstract_method(optional=True)...defmy_method(self):...'''... The method :meth:`my_method` computes my_method....:>>>EXAMPLES::....:>>>'''... pass>>>A.my_method<optional abstract method my_method at ...>>>>x=A()>>>x.my_methodNotImplemented
+
+The official mantra for testing whether an optional abstract
+method is implemented is:
+
+Sage
+
+sage:ifx.my_methodisnotNotImplemented:....:x.my_method()....:else:....:print("x.my_method is not available.")x.my_method is not available.
+
+Python
+
+>>>fromsage.allimport*>>>ifx.my_methodisnotNotImplemented:...x.my_method()...else:...print("x.my_method is not available.")x.my_method is not available.
+
+Discussion
+
+The policy details are not yet fixed. The purpose of this first
+implementation is to let developers experiment with it and give
+feedback on what’s most practical.
+
+The advantage of the current policy is that attempts at using a
+non implemented methods are caught as early as possible. On the
+other hand, one cannot use introspection directly to fetch the
+documentation:
+
+Sage
+
+sage:x.my_method?# todo: not implemented
+
+Python
+
+>>>fromsage.allimport*>>>x.my_method?# todo: not implemented
+
+Instead one needs to do:
+
+Sage
+
+sage:A._my_method?# todo: not implemented
+
+Python
+
+>>>fromsage.allimport*>>>A._my_method?# todo: not implemented
+
+This could probably be fixed in
+sage.misc.sageinspect
+.
+
+Todo
+
+what should be the recommended mantra for existence testing from the class?
+
+Todo
+
+should extra information appear in the output? The name of the
+class? That of the super class where the abstract method is
+defined?
+
+Todo
+
+look for similar decorators on the web, and merge
+
+Implementation details
+
+Technically, an abstract_method is a non-data descriptor (see
+Invoking Descriptors in the Python reference manual).
+
+The syntax
+@abstract_method
+w.r.t. @abstract_method(optional = True)
+is achieved by a little trick which we test here:
+
+Sage
+
+sage:abstract_method(optional=True)<function abstract_method.<locals>.<lambda> at ...>sage:abstract_method(optional=True)(version)<optional abstract method version at ...>sage:abstract_method(version,optional=True)<optional abstract method version at ...>
+
+Python
+
+>>>fromsage.allimport*>>>abstract_method(optional=True)<function abstract_method.<locals>.<lambda> at ...>>>>abstract_method(optional=True)(version)<optional abstract method version at ...>>>>abstract_method(version,optional=True)<optional abstract method version at ...>
+
+sage.misc.abstract_method.abstract_methods_of_class(cls)[source]¶
+
+Return the required and optional abstract methods of the class.
+
+EXAMPLES:
+
+Sage
+
+sage:classAbstractClass:....:@abstract_method....:defrequired1():pass....:....:@abstract_method(optional=True)....:defoptional2():pass....:....:@abstract_method(optional=True)....:defoptional1():pass....:....:@abstract_method....:defrequired2():passsage:sage.misc.abstract_method.abstract_methods_of_class(AbstractClass){'optional': ['optional1', 'optional2'], 'required': ['required1', 'required2']}
+
+Python
+
+>>>fromsage.allimport*>>>classAbstractClass:...@abstract_method...defrequired1():pass....:>>>@abstract_method(optional=True)...defoptional2():pass....:>>>@abstract_method(optional=True)...defoptional1():pass....:>>>@abstract_method...defrequired2():pass>>>sage.misc.abstract_method.abstract_methods_of_class(AbstractClass){'optional': ['optional1', 'optional2'], 'required': ['required1', 'required2']}

@@ -1,0 +1,48 @@
+Unicode Characters¶
+
+This module provides Python identifiers for Unicode characters corresponding
+to various mathematical symbols.
+
+The syntax is
+unicode_XXX
+, where
+XXX
+is the LaTeX name of the symbol,
+stripped of any backslash or any curly brace (e.g.
+unicode_mathbbR
+for
+
+ℝ
+).
+
+EXAMPLES:
+
+Operators:
+
+Sage
+
+sage:fromsage.typeset.unicode_charactersimportunicode_otimessage:unicode_otimes'⊗'sage:hex(ord(_))'0x2297'sage:fromsage.typeset.unicode_charactersimportunicode_bigotimessage:unicode_bigotimes'⨂'sage:hex(ord(_))'0x2a02'sage:fromsage.typeset.unicode_charactersimportunicode_wedgesage:unicode_wedge'∧'sage:hex(ord(_))'0x2227'sage:fromsage.typeset.unicode_charactersimportunicode_bigwedgesage:unicode_bigwedge'⋀'sage:hex(ord(_))'0x22c0'sage:fromsage.typeset.unicode_charactersimportunicode_partialsage:unicode_partial'∂'sage:hex(ord(_))'0x2202'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.typeset.unicode_charactersimportunicode_otimes>>>unicode_otimes'⊗'>>>hex(ord(_))'0x2297'>>>fromsage.typeset.unicode_charactersimportunicode_bigotimes>>>unicode_bigotimes'⨂'>>>hex(ord(_))'0x2a02'>>>fromsage.typeset.unicode_charactersimportunicode_wedge>>>unicode_wedge'∧'>>>hex(ord(_))'0x2227'>>>fromsage.typeset.unicode_charactersimportunicode_bigwedge>>>unicode_bigwedge'⋀'>>>hex(ord(_))'0x22c0'>>>fromsage.typeset.unicode_charactersimportunicode_partial>>>unicode_partial'∂'>>>hex(ord(_))'0x2202'
+
+Arrows:
+
+Sage
+
+sage:fromsage.typeset.unicode_charactersimportunicode_tosage:unicode_to'→'sage:hex(ord(_))'0x2192'sage:fromsage.typeset.unicode_charactersimportunicode_mapstosage:unicode_mapsto'↦'sage:hex(ord(_))'0x21a6'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.typeset.unicode_charactersimportunicode_to>>>unicode_to'→'>>>hex(ord(_))'0x2192'>>>fromsage.typeset.unicode_charactersimportunicode_mapsto>>>unicode_mapsto'↦'>>>hex(ord(_))'0x21a6'
+
+Letters:
+
+Sage
+
+sage:fromsage.typeset.unicode_charactersimportunicode_mathbbRsage:unicode_mathbbR'ℝ'sage:hex(ord(_))'0x211d'sage:fromsage.typeset.unicode_charactersimportunicode_mathbbCsage:unicode_mathbbC'ℂ'sage:hex(ord(_))'0x2102'
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.typeset.unicode_charactersimportunicode_mathbbR>>>unicode_mathbbR'ℝ'>>>hex(ord(_))'0x211d'>>>fromsage.typeset.unicode_charactersimportunicode_mathbbC>>>unicode_mathbbC'ℂ'>>>hex(ord(_))'0x2102'

@@ -1,0 +1,347 @@
+Reporting doctest results¶
+
+This module determines how doctest results are reported to the user.
+
+It also computes the exit status in the
+error_status
+attribute of
+
+DocTestReporter
+. This is a bitwise OR of the following bits:
+
+1: Doctest failure
+
+2: Bad command line syntax or invalid options
+
+4: Test timed out
+
+8: Test exited with nonzero status
+
+16: Test crashed with a signal (e.g. segmentation fault)
+
+32: TAB character found
+
+64: Internal error in the doctesting framework
+
+128: Testing interrupted, not all tests run
+
+256: Doctest contains explicit source line number
+
+AUTHORS:
+
+David Roe (2012-03-27) – initial version, based on Robert Bradshaw’s code.
+
+classsage.doctest.reporting.DocTestReporter(controller)[source]¶
+
+Bases:
+SageObject
+
+This class reports to the users on the results of doctests.
+
+finalize()[source]¶
+
+Print out the postscript that summarizes the doctests that were run.
+
+EXAMPLES:
+
+First we have to set up a bunch of stuff:
+
+Sage
+
+sage:fromsage.doctest.reportingimportDocTestReportersage:fromsage.doctest.controlimportDocTestController,DocTestDefaultssage:fromsage.doctest.sourcesimportFileDocTestSource,DictAsObjectsage:fromsage.doctest.forkerimportSageDocTestRunnersage:fromsage.doctest.parsingimportSageOutputCheckersage:fromsage.doctest.utilimportTimersage:importdoctestsage:filename=sage.doctest.reporting.__file__sage:DD=DocTestDefaults()sage:FDS=FileDocTestSource(filename,DD)sage:DC=DocTestController(DD,[filename])sage:DTR=DocTestReporter(DC)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.reportingimportDocTestReporter>>>fromsage.doctest.controlimportDocTestController,DocTestDefaults>>>fromsage.doctest.sourcesimportFileDocTestSource,DictAsObject>>>fromsage.doctest.forkerimportSageDocTestRunner>>>fromsage.doctest.parsingimportSageOutputChecker>>>fromsage.doctest.utilimportTimer>>>importdoctest>>>filename=sage.doctest.reporting.__file__>>>DD=DocTestDefaults()>>>FDS=FileDocTestSource(filename,DD)>>>DC=DocTestController(DD,[filename])>>>DTR=DocTestReporter(DC)
+
+Now we pretend to run some doctests:
+
+Sage
+
+sage:DTR.report(FDS,True,0,None,"Output so far...",pid=1234) Timed out**********************************************************************Tests run before process (pid=1234) timed out:Output so far...**********************************************************************sage:DTR.report(FDS,False,3,None,"Output before bad exit") Bad exit: 3**********************************************************************Tests run before process failed:Output before bad exit**********************************************************************sage:doctests,extras=FDS.create_doctests(globals())sage:runner=SageDocTestRunner(....:SageOutputChecker(),verbose=False,sage_options=DD,....:optionflags=doctest.NORMALIZE_WHITESPACE|doctest.ELLIPSIS)sage:t=Timer().start().stop()sage:t.annotate(runner)sage:DC.timer=tsage:D=DictAsObject({'err':None})sage:runner.update_results(D)0sage:DTR.report(FDS,False,0,(sum([len(t.examples)fortindoctests]),D),....:"Good tests") [... tests, ...s wall]sage:runner.failures=1sage:runner.update_results(D)1sage:DTR.report(FDS,False,0,(sum([len(t.examples)fortindoctests]),D),....:"Doctest output including the failure...") [... tests, 1 failure, ...s wall]
+
+Python
+
+>>>fromsage.allimport*>>>DTR.report(FDS,True,Integer(0),None,"Output so far...",pid=Integer(1234)) Timed out**********************************************************************Tests run before process (pid=1234) timed out:Output so far...**********************************************************************>>>DTR.report(FDS,False,Integer(3),None,"Output before bad exit") Bad exit: 3**********************************************************************Tests run before process failed:Output before bad exit**********************************************************************>>>doctests,extras=FDS.create_doctests(globals())>>>runner=SageDocTestRunner(...SageOutputChecker(),verbose=False,sage_options=DD,...optionflags=doctest.NORMALIZE_WHITESPACE|doctest.ELLIPSIS)>>>t=Timer().start().stop()>>>t.annotate(runner)>>>DC.timer=t>>>D=DictAsObject({'err':None})>>>runner.update_results(D)0>>>DTR.report(FDS,False,Integer(0),(sum([len(t.examples)fortindoctests]),D),..."Good tests") [... tests, ...s wall]>>>runner.failures=Integer(1)>>>runner.update_results(D)1>>>DTR.report(FDS,False,Integer(0),(sum([len(t.examples)fortindoctests]),D),..."Doctest output including the failure...") [... tests, 1 failure, ...s wall]
+
+Now we can show the output of finalize:
+
+Sage
+
+sage:DC.sources=[None]*4# to fool the finalize methodsage:DTR.finalize()----------------------------------------------------------------------.../sage/doctest/reporting.py# Timed out.../sage/doctest/reporting.py# Bad exit: 3.../sage/doctest/reporting.py# 1 doctest failed----------------------------------------------------------------------Totaltimeforalltests:0.0secondscputime:0.0secondscumulativewalltime:0.0seconds
+
+Python
+
+>>>fromsage.allimport*>>>DC.sources=[None]*Integer(4)# to fool the finalize method>>>DTR.finalize()----------------------------------------------------------------------.../sage/doctest/reporting.py# Timed out.../sage/doctest/reporting.py# Bad exit: 3.../sage/doctest/reporting.py# 1 doctest failed----------------------------------------------------------------------Totaltimeforalltests:0.0secondscputime:0.0secondscumulativewalltime:0.0seconds
+
+If we interrupted doctests, then the number of files tested
+will not match the number of sources on the controller:
+
+Sage
+
+sage:DC.sources=[None]*6sage:DTR.finalize()----------------------------------------------------------------------.../sage/doctest/reporting.py# Timed out.../sage/doctest/reporting.py# Bad exit: 3.../sage/doctest/reporting.py# 1 doctest failedDoctestsinterrupted:4/6filestested----------------------------------------------------------------------Totaltimeforalltests:0.0secondscputime:0.0secondscumulativewalltime:0.0seconds
+
+Python
+
+>>>fromsage.allimport*>>>DC.sources=[None]*Integer(6)>>>DTR.finalize()<BLANKLINE>----------------------------------------------------------------------.../sage/doctest/reporting.py# Timed out.../sage/doctest/reporting.py# Bad exit: 3.../sage/doctest/reporting.py# 1 doctest failedDoctestsinterrupted:4/6filestested----------------------------------------------------------------------Totaltimeforalltests:0.0secondscputime:0.0secondscumulativewalltime:0.0seconds
+
+report(source, timeout, return_code, results, output, pid, process_tree_before_kill=None)[source]¶
+
+Report on the result of running doctests on a given source.
+
+This doesn’t print the
+report_head()
+, which is assumed
+to be printed already.
+
+INPUT:
+
+source
+– a source from
+sage.doctest.sources
+
+timeout
+– boolean; whether doctests timed out
+
+return_code
+– integer; the return code of the process
+running doctests on that file
+
+results
+– (irrelevant if
+timeout
+or
+return_code
+) a tuple
+
+ntests
+– the number of doctests
+
+timings
+– a
+
+sage.doctest.sources.DictAsObject
+instance
+storing timing data
+
+output
+– string; printed if there was some kind of failure
+
+pid
+– integer (default:
+None
+); the pid of the worker process
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.reportingimportDocTestReportersage:fromsage.doctest.controlimportDocTestController,DocTestDefaultssage:fromsage.doctest.sourcesimportFileDocTestSource,DictAsObjectsage:fromsage.doctest.forkerimportSageDocTestRunnersage:fromsage.doctest.parsingimportSageOutputCheckersage:fromsage.doctest.utilimportTimersage:importdoctestsage:filename=sage.doctest.reporting.__file__sage:DD=DocTestDefaults()sage:FDS=FileDocTestSource(filename,DD)sage:DC=DocTestController(DD,[filename])sage:DTR=DocTestReporter(DC)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.reportingimportDocTestReporter>>>fromsage.doctest.controlimportDocTestController,DocTestDefaults>>>fromsage.doctest.sourcesimportFileDocTestSource,DictAsObject>>>fromsage.doctest.forkerimportSageDocTestRunner>>>fromsage.doctest.parsingimportSageOutputChecker>>>fromsage.doctest.utilimportTimer>>>importdoctest>>>filename=sage.doctest.reporting.__file__>>>DD=DocTestDefaults()>>>FDS=FileDocTestSource(filename,DD)>>>DC=DocTestController(DD,[filename])>>>DTR=DocTestReporter(DC)
+
+You can report a timeout:
+
+Sage
+
+sage:DTR.report(FDS,True,0,None,"Output so far...",pid=1234) Timed out**********************************************************************Tests run before process (pid=1234) timed out:Output so far...**********************************************************************sage:DTR.stats{'sage.doctest.reporting': {'failed': True, 'ntests': 0, 'walltime': 1000000.0}}
+
+Python
+
+>>>fromsage.allimport*>>>DTR.report(FDS,True,Integer(0),None,"Output so far...",pid=Integer(1234)) Timed out**********************************************************************Tests run before process (pid=1234) timed out:Output so far...**********************************************************************>>>DTR.stats{'sage.doctest.reporting': {'failed': True, 'ntests': 0, 'walltime': 1000000.0}}
+
+Or a process that returned a bad exit code:
+
+Sage
+
+sage:DTR.report(FDS,False,3,None,"Output before trouble") Bad exit: 3**********************************************************************Tests run before process failed:Output before trouble**********************************************************************sage:DTR.stats{'sage.doctest.reporting': {'failed': True, 'ntests': 0, 'walltime': 1000000.0}}
+
+Python
+
+>>>fromsage.allimport*>>>DTR.report(FDS,False,Integer(3),None,"Output before trouble") Bad exit: 3**********************************************************************Tests run before process failed:Output before trouble**********************************************************************>>>DTR.stats{'sage.doctest.reporting': {'failed': True, 'ntests': 0, 'walltime': 1000000.0}}
+
+Or a process that segfaulted:
+
+Sage
+
+sage:fromsignalimportSIGSEGVsage:DTR.report(FDS,False,-SIGSEGV,None,"Output before trouble") Killed due to segmentation fault**********************************************************************Tests run before process failed:Output before trouble**********************************************************************sage:DTR.stats{'sage.doctest.reporting': {'failed': True, 'ntests': 0, 'walltime': 1000000.0}}
+
+Python
+
+>>>fromsage.allimport*>>>fromsignalimportSIGSEGV>>>DTR.report(FDS,False,-SIGSEGV,None,"Output before trouble") Killed due to segmentation fault**********************************************************************Tests run before process failed:Output before trouble**********************************************************************>>>DTR.stats{'sage.doctest.reporting': {'failed': True, 'ntests': 0, 'walltime': 1000000.0}}
+
+Report a timeout with results and a
+SIGKILL
+:
+
+Sage
+
+sage:fromsignalimportSIGKILLsage:DTR.report(FDS,True,-SIGKILL,(1,None),"Output before trouble") Timed out after testing finished (and interrupt failed)**********************************************************************Tests run before process timed out:Output before trouble**********************************************************************sage:DTR.stats{'sage.doctest.reporting': {'failed': True, 'ntests': 1, 'walltime': 1000000.0}}
+
+Python
+
+>>>fromsage.allimport*>>>fromsignalimportSIGKILL>>>DTR.report(FDS,True,-SIGKILL,(Integer(1),None),"Output before trouble") Timed out after testing finished (and interrupt failed)**********************************************************************Tests run before process timed out:Output before trouble**********************************************************************>>>DTR.stats{'sage.doctest.reporting': {'failed': True, 'ntests': 1, 'walltime': 1000000.0}}
+
+This is an internal error since results is None:
+
+Sage
+
+sage:DTR.report(FDS,False,0,None,"All output") Error in doctesting framework (bad result returned)**********************************************************************Tests run before error:All output**********************************************************************sage:DTR.stats{'sage.doctest.reporting': {'failed': True, 'ntests': 1, 'walltime': 1000000.0}}
+
+Python
+
+>>>fromsage.allimport*>>>DTR.report(FDS,False,Integer(0),None,"All output") Error in doctesting framework (bad result returned)**********************************************************************Tests run before error:All output**********************************************************************>>>DTR.stats{'sage.doctest.reporting': {'failed': True, 'ntests': 1, 'walltime': 1000000.0}}
+
+Or tell the user that everything succeeded:
+
+Sage
+
+sage:doctests,extras=FDS.create_doctests(globals())sage:runner=SageDocTestRunner(....:SageOutputChecker(),verbose=False,sage_options=DD,....:optionflags=doctest.NORMALIZE_WHITESPACE|doctest.ELLIPSIS)sage:Timer().start().stop().annotate(runner)sage:D=DictAsObject({'err':None})sage:runner.update_results(D)0sage:DTR.report(FDS,False,0,(sum([len(t.examples)fortindoctests]),D),....:"Good tests") [... tests, ...s wall]sage:DTR.stats{'sage.doctest.reporting': {'ntests': ..., 'walltime': ...}}
+
+Python
+
+>>>fromsage.allimport*>>>doctests,extras=FDS.create_doctests(globals())>>>runner=SageDocTestRunner(...SageOutputChecker(),verbose=False,sage_options=DD,...optionflags=doctest.NORMALIZE_WHITESPACE|doctest.ELLIPSIS)>>>Timer().start().stop().annotate(runner)>>>D=DictAsObject({'err':None})>>>runner.update_results(D)0>>>DTR.report(FDS,False,Integer(0),(sum([len(t.examples)fortindoctests]),D),..."Good tests") [... tests, ...s wall]>>>DTR.stats{'sage.doctest.reporting': {'ntests': ..., 'walltime': ...}}
+
+Or inform the user that some doctests failed:
+
+Sage
+
+sage:runner.failures=1sage:runner.update_results(D)1sage:DTR.report(FDS,False,0,(sum([len(t.examples)fortindoctests]),D),....:"Doctest output including the failure...") [... tests, 1 failure, ...s wall]
+
+Python
+
+>>>fromsage.allimport*>>>runner.failures=Integer(1)>>>runner.update_results(D)1>>>DTR.report(FDS,False,Integer(0),(sum([len(t.examples)fortindoctests]),D),..."Doctest output including the failure...") [... tests, 1 failure, ...s wall]
+
+If the user has requested that we report on skipped doctests,
+we do so:
+
+Sage
+
+sage:DC.options=DocTestDefaults(show_skipped=True)sage:fromcollectionsimportdefaultdictsage:optionals=defaultdict(int)sage:optionals['magma']=5;optionals['long time']=4;optionals['']=1;optionals['not tested']=2sage:D=DictAsObject(dict(err=None,optionals=optionals))sage:runner.failures=0sage:runner.update_results(D)0sage:DTR.report(FDS,False,0,(sum([len(t.examples)fortindoctests]),D),"Good tests") 1 unlabeled test not run 4 long tests not run 5 magma tests not run 2 not tested tests not run 0 tests not run because we ran out of time [... tests, ...s wall]
+
+Python
+
+>>>fromsage.allimport*>>>DC.options=DocTestDefaults(show_skipped=True)>>>fromcollectionsimportdefaultdict>>>optionals=defaultdict(int)>>>optionals['magma']=Integer(5);optionals['long time']=Integer(4);optionals['']=Integer(1);optionals['not tested']=Integer(2)>>>D=DictAsObject(dict(err=None,optionals=optionals))>>>runner.failures=Integer(0)>>>runner.update_results(D)0>>>DTR.report(FDS,False,Integer(0),(sum([len(t.examples)fortindoctests]),D),"Good tests") 1 unlabeled test not run 4 long tests not run 5 magma tests not run 2 not tested tests not run 0 tests not run because we ran out of time [... tests, ...s wall]
+
+Test an internal error in the reporter:
+
+Sage
+
+sage:DTR.report(None,None,None,None,None)Traceback (most recent call last):...AttributeError: 'NoneType' object has no attribute 'basename'...
+
+Python
+
+>>>fromsage.allimport*>>>DTR.report(None,None,None,None,None)Traceback (most recent call last):...AttributeError: 'NoneType' object has no attribute 'basename'...
+
+The only-errors mode does not output anything on success:
+
+Sage
+
+sage:DD=DocTestDefaults(only_errors=True)sage:FDS=FileDocTestSource(filename,DD)sage:DC=DocTestController(DD,[filename])sage:DTR=DocTestReporter(DC)sage:doctests,extras=FDS.create_doctests(globals())sage:runner=SageDocTestRunner(....:SageOutputChecker(),verbose=False,sage_options=DD,....:optionflags=doctest.NORMALIZE_WHITESPACE|doctest.ELLIPSIS)sage:Timer().start().stop().annotate(runner)sage:D=DictAsObject({'err':None})sage:runner.update_results(D)0sage:DTR.report(FDS,False,0,(sum([len(t.examples)fortindoctests]),D),....:"Good tests")
+
+Python
+
+>>>fromsage.allimport*>>>DD=DocTestDefaults(only_errors=True)>>>FDS=FileDocTestSource(filename,DD)>>>DC=DocTestController(DD,[filename])>>>DTR=DocTestReporter(DC)>>>doctests,extras=FDS.create_doctests(globals())>>>runner=SageDocTestRunner(...SageOutputChecker(),verbose=False,sage_options=DD,...optionflags=doctest.NORMALIZE_WHITESPACE|doctest.ELLIPSIS)>>>Timer().start().stop().annotate(runner)>>>D=DictAsObject({'err':None})>>>runner.update_results(D)0>>>DTR.report(FDS,False,Integer(0),(sum([len(t.examples)fortindoctests]),D),..."Good tests")
+
+However, failures are still output in the errors-only mode:
+
+Sage
+
+sage:runner.failures=1sage:runner.update_results(D)1sage:DTR.report(FDS,False,0,(sum([len(t.examples)fortindoctests]),D),....:"Failed test") [... tests, 1 failure, ...s wall]
+
+Python
+
+>>>fromsage.allimport*>>>runner.failures=Integer(1)>>>runner.update_results(D)1>>>DTR.report(FDS,False,Integer(0),(sum([len(t.examples)fortindoctests]),D),..."Failed test") [... tests, 1 failure, ...s wall]
+
+report_head(source, fail_msg=None)[source]¶
+
+Return the
+sage-t[options]file.py
+line as string.
+
+INPUT:
+
+source
+– a source from
+sage.doctest.sources
+
+fail_msg
+–
+None
+or a string
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.reportingimportDocTestReportersage:fromsage.doctest.controlimportDocTestController,DocTestDefaultssage:fromsage.doctest.sourcesimportFileDocTestSourcesage:fromsage.doctest.forkerimportSageDocTestRunnersage:filename=sage.doctest.reporting.__file__sage:DD=DocTestDefaults()sage:FDS=FileDocTestSource(filename,DD)sage:DC=DocTestController(DD,[filename])sage:DTR=DocTestReporter(DC)sage:print(DTR.report_head(FDS)).../sage/doctest/reporting.py
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.reportingimportDocTestReporter>>>fromsage.doctest.controlimportDocTestController,DocTestDefaults>>>fromsage.doctest.sourcesimportFileDocTestSource>>>fromsage.doctest.forkerimportSageDocTestRunner>>>filename=sage.doctest.reporting.__file__>>>DD=DocTestDefaults()>>>FDS=FileDocTestSource(filename,DD)>>>DC=DocTestController(DD,[filename])>>>DTR=DocTestReporter(DC)>>>print(DTR.report_head(FDS)).../sage/doctest/reporting.py
+
+The same with various options:
+
+Sage
+
+sage:DD.long=Truesage:print(DTR.report_head(FDS))...--long.../sage/doctest/reporting.pysage:print(DTR.report_head(FDS,"Failed by self-sabotage"))...--long.../sage/doctest/reporting.py# Failed by self-sabotage
+
+Python
+
+>>>fromsage.allimport*>>>DD.long=True>>>print(DTR.report_head(FDS))...--long.../sage/doctest/reporting.py>>>print(DTR.report_head(FDS,"Failed by self-sabotage"))...--long.../sage/doctest/reporting.py# Failed by self-sabotage
+
+were_doctests_with_optional_tag_run(tag)[source]¶
+
+Return whether doctests marked with this tag were run.
+
+INPUT:
+
+tag
+– string
+
+EXAMPLES:
+
+Sage
+
+sage:fromsage.doctest.reportingimportDocTestReportersage:fromsage.doctest.controlimportDocTestController,DocTestDefaultssage:filename=sage.doctest.reporting.__file__sage:DC=DocTestController(DocTestDefaults(),[filename])sage:DTR=DocTestReporter(DC)
+
+Python
+
+>>>fromsage.allimport*>>>fromsage.doctest.reportingimportDocTestReporter>>>fromsage.doctest.controlimportDocTestController,DocTestDefaults>>>filename=sage.doctest.reporting.__file__>>>DC=DocTestController(DocTestDefaults(),[filename])>>>DTR=DocTestReporter(DC)
+
+Sage
+
+sage:DTR.were_doctests_with_optional_tag_run('sage')Truesage:DTR.were_doctests_with_optional_tag_run('nice_unavailable_package')False
+
+Python
+
+>>>fromsage.allimport*>>>DTR.were_doctests_with_optional_tag_run('sage')True>>>DTR.were_doctests_with_optional_tag_run('nice_unavailable_package')False
+
+When latex is available, doctests marked with optional tag
+
+latex
+are run by default since Issue #32174:
+
+Sage
+
+sage:# needs SAGE_SRCsage:filename=os.path.join(SAGE_SRC,'sage','misc','latex.py')sage:DC=DocTestController(DocTestDefaults(),[filename])sage:DTR=DocTestReporter(DC)sage:DTR.were_doctests_with_optional_tag_run('latex')# optional - latexTrue
+
+Python
+
+>>>fromsage.allimport*>>># needs SAGE_SRC>>>filename=os.path.join(SAGE_SRC,'sage','misc','latex.py')>>>DC=DocTestController(DocTestDefaults(),[filename])>>>DTR=DocTestReporter(DC)>>>DTR.were_doctests_with_optional_tag_run('latex')# optional - latexTrue
+
+sage.doctest.reporting.signal_name(sig)[source]¶
+
+Return a string describing a signal number.
+
+EXAMPLES:
+
+Sage
+
+sage:fromsignalimportSIGSEGVsage:fromsage.doctest.reportingimportsignal_namesage:signal_name(SIGSEGV)'segmentation fault'sage:signal_name(9)'kill signal'sage:signal_name(12345)'signal 12345'
+
+Python
+
+>>>fromsage.allimport*>>>fromsignalimportSIGSEGV>>>fromsage.doctest.reportingimportsignal_name>>>signal_name(SIGSEGV)'segmentation fault'>>>signal_name(Integer(9))'kill signal'>>>signal_name(Integer(12345))'signal 12345'

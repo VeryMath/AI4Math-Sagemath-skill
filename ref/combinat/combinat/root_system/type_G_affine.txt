@@ -1,0 +1,44 @@
+Root system data for (untwisted) type G affine¶
+
+classsage.combinat.root_system.type_G_affine.CartanType[source]¶
+
+Bases:
+CartanType_standard_untwisted_affine
+
+EXAMPLES:
+
+Sage
+
+sage:ct=CartanType(['G',2,1])sage:ct['G', 2, 1]sage:ct._repr_(compact=True)'G2~'sage:ct.is_irreducible()Truesage:ct.is_finite()Falsesage:ct.is_affine()Truesage:ct.is_untwisted_affine()Truesage:ct.is_crystallographic()Truesage:ct.is_simply_laced()Falsesage:ct.classical()['G', 2]sage:ct.dual()['G', 2, 1]^*sage:ct.dual().is_untwisted_affine()False
+
+Python
+
+>>>fromsage.allimport*>>>ct=CartanType(['G',Integer(2),Integer(1)])>>>ct['G', 2, 1]>>>ct._repr_(compact=True)'G2~'>>>ct.is_irreducible()True>>>ct.is_finite()False>>>ct.is_affine()True>>>ct.is_untwisted_affine()True>>>ct.is_crystallographic()True>>>ct.is_simply_laced()False>>>ct.classical()['G', 2]>>>ct.dual()['G', 2, 1]^*>>>ct.dual().is_untwisted_affine()False
+
+ascii_art(label=None, node=None)[source]¶
+
+Return an ascii art representation of the Dynkin diagram.
+
+EXAMPLES:
+
+Sage
+
+sage:print(CartanType(['G',2,1]).ascii_art(label=lambdax:x+2)) 3O=<=O---O3 4 2
+
+Python
+
+>>>fromsage.allimport*>>>print(CartanType(['G',Integer(2),Integer(1)]).ascii_art(label=lambdax:x+Integer(2))) 3O=<=O---O3 4 2
+
+dynkin_diagram()[source]¶
+
+Return the extended Dynkin diagram for type G.
+
+EXAMPLES:
+
+Sage
+
+sage:g=CartanType(['G',2,1]).dynkin_diagram();g# needs sage.graphs 3O=<=O---O1 2 0G2~sage:g.edges(sort=True)# needs sage.graphs[(0, 2, 1), (1, 2, 1), (2, 0, 1), (2, 1, 3)]
+
+Python
+
+>>>fromsage.allimport*>>>g=CartanType(['G',Integer(2),Integer(1)]).dynkin_diagram();g# needs sage.graphs 3O=<=O---O1 2 0G2~>>>g.edges(sort=True)# needs sage.graphs[(0, 2, 1), (1, 2, 1), (2, 0, 1), (2, 1, 3)]
