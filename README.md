@@ -1,12 +1,23 @@
 # sagemath-skill
 
-这个仓库的核心内容是 `sagemath-skill/`，即 SageMath skill 本体。
+这个仓库用于开发、整理和评测 SageMath Skill。这个 skill 的目标是帮助 agent 在解决数学问题时可靠地使用 SageMath：先理解用户给出的数学内容，再检索本地 SageMath 参考文档，最后编写并运行经过验证的 SageMath Python 代码。
+
+## Skill 功能
+
+`sagemath-skill` 面向需要精确数学计算的任务，包括代数、数论、组合数学、图论、矩阵计算、多项式环、数域、流形、微积分和符号计算等。
+
+核心能力包括：
+
+- 把 SageMath 作为 Python 包使用，编写可运行的 SageMath Python 代码。
+- 内置完整 SageMath 文本文档，避免 agent 仅凭记忆猜 API。
+- 根据用户问题生成英文 query，检索相关 SageMath API、构造器、方法和示例。
+- 使用本地 SageMath 运行器执行代码，并把真实输出反馈给用户。
+- 当本机没有 SageMath 时，按系统和 conda 状态进入安装确认流程。
 
 ## Skill 结构
 
 ```text
 sagemath-skill/
-├── README.md
 ├── SKILL.md
 ├── references/
 │   ├── api/
@@ -20,14 +31,38 @@ sagemath-skill/
     └── sagemath_runner.py
 ```
 
-## 文件说明
+主要文件说明：
 
-- `SKILL.md`：skill 主入口，定义 agent 使用 SageMath 的方式。
-- `references/api/`：SageMath 参考文档文本。
-- `references/domain_index.md`：参考文档的紧凑领域索引。
-- `references/domain_index.json`：机器可读领域索引。
-- `references/reference_manifest.jsonl`：参考文档检索元数据。
-- `references/install_sagemath.md`：SageMath 安装参考。
-- `scripts/build_reference_index.py`：生成参考文档索引。
-- `scripts/sage_ref_search.py`：搜索参考文档。
-- `scripts/sagemath_runner.py`：探测 SageMath 运行时并执行脚本。
+- `sagemath-skill/SKILL.md`：skill 主入口，定义 agent 使用 SageMath 的工作流、安装确认流程、检索流程和输出标准。
+- `sagemath-skill/references/api/`：内置 SageMath 参考文档文本。
+- `sagemath-skill/references/domain_index.md`：自动生成的紧凑领域索引，用于了解参考文档覆盖范围。
+- `sagemath-skill/references/domain_index.json`：机器可读的领域索引。
+- `sagemath-skill/references/reference_manifest.jsonl`：每个参考文档文件一条元数据记录，供搜索脚本使用。
+- `sagemath-skill/references/install_sagemath.md`：SageMath 安装兜底流程，覆盖 macOS、Linux、Windows/WSL、conda 和 Miniconda 情况。
+- `sagemath-skill/scripts/sage_ref_search.py`：本地参考文档搜索和聚焦查看工具。
+- `sagemath-skill/scripts/sagemath_runner.py`：SageMath 运行时探测和 Python 脚本执行工具。
+- `sagemath-skill/scripts/build_reference_index.py`：从参考文档生成索引和 manifest 的维护脚本。
+
+## 如何安装这个 Skill
+
+使用下面这段提示词，即可为你的 Agent 一键安装本 Skill。
+
+```text
+请从下面的 GitHub 仓库安装 SageMath skill：
+
+https://github.com/VeryMath/sagemath-skill
+
+skill 目录是仓库中的 `sagemath-skill/`。请自动下载仓库，并将这个目录作为完整 skill 安装。
+```
+
+## 使用例
+
+你的 Agent 可以使用这个 skill 进行各种计算，下面是一个例子：
+
+```text
+我有一个有限域上的椭圆曲线问题想算一下：
+
+在 GF(101) 上，设 E: y^2 = x^3 - x + 1。
+
+你能帮我求出 E(GF(101)) 的点数、Frobenius 的迹 t、这个有限阿贝尔群的结构，并顺便检查一下 Hasse 界是否满足吗？
+```
