@@ -1,6 +1,6 @@
 # sagemath-skill
 
-这个仓库用于开发、整理和评测 SageMath Skill。这个 skill 的目标是帮助 agent 在解决数学问题时可靠地使用 SageMath：先理解用户给出的数学内容，再检索本地 SageMath 参考文档，最后编写并运行经过验证的 SageMath Python 代码。
+`sagemath-skill` 是一个帮助 agent 使用 SageMath 进行数学计算的 skill。它把 SageMath 参考文档检索、本地代码运行和安装兜底流程组织在一起，让 agent 在处理复杂数学问题时可以先查文档，再编写并运行 SageMath Python 代码，最后给出经过验证的数学结论。
 
 ## Skill 功能
 
