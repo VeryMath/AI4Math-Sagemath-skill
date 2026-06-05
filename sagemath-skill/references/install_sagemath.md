@@ -1,118 +1,99 @@
-# 使用 conda-forge 安装 SageMath（提示词模板）
+# SageMath 安装参考
 
-请根据用户当前操作系统（Windows / macOS / Linux）指导用户创建一个包含 SageMath 的 conda 环境。请严格按下面步骤执行，并在每一步后等待用户反馈结果。
+本文档是兜底安装参考。实际使用流程以 `SKILL.md` 为准。
 
-## 1. 先检查是否安装 conda
+## 支持的安装路线
 
-- Windows（PowerShell）：
+- macOS：推荐通过 Miniconda 提供 conda，然后使用 conda-forge 安装 SageMath。若用户明确偏好二进制应用，也可以使用签名 macOS App 版本，前提是它能提供 `/usr/local/bin/sage`。
+- Linux：推荐通过 Miniconda 提供 conda，然后使用 conda-forge 安装 SageMath。发行版包管理器中的 SageMath 可能偏旧，只有用户明确要求时才优先使用。
+- Windows：不要尝试原生 Windows SageMath。应使用 WSL/Ubuntu，然后在 WSL 内按 Linux 的 conda-forge 路线安装。
 
-```powershell
-conda --version
-```
+安装前，如果可以联网，应先核对官方最新说明：
 
-- macOS / Linux（终端）：
+- https://doc.sagemath.org/html/en/installation/conda.html
+- https://www.anaconda.com/docs/getting-started/miniconda/install/mac-cli-install
+- https://www.anaconda.com/docs/getting-started/miniconda/install/linux-install
+- https://github.com/3-manifolds/Sage_macOS/releases/latest
 
-```bash
-conda --version
-```
+## 验证命令
 
-若提示 `command not found` 或无法识别 `conda`，先引导用户安装 Miniconda 或 Anaconda，再继续后续步骤。
-
-## 2. 配置 conda-forge 源（建议 strict 优先级）
-
-```bash
-conda config --add channels conda-forge
-conda config --set channel_priority strict
-conda config --set show_channel_urls true
-```
-
-## 3. 配置清华镜像（适配国内网络）
-
-参考：<https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/>
-
-建议写入（或覆盖）用户目录下的 `.condarc`：
-
-- Linux/macOS：`~/.condarc`
-- Windows：`C:\Users\<用户名>\.condarc`
-
-推荐配置：
-
-```yaml
-channels:
-  - conda-forge
-  - defaults
-show_channel_urls: true
-default_channels:
-  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main
-  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r
-  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/msys2
-custom_channels:
-  conda-forge: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
-```
-
-刷新索引缓存：
+只有能导入 SageMath 并完成一段小型精确计算的运行时，才算可用：
 
 ```bash
-conda clean -i
+<python-command> - <<'PY'
+try:
+    from sage.all import *
+except Exception:
+    from sageall import *
+print(factor(2024))
+R = PolynomialRing(QQ, names=("x",))
+(x,) = R._first_ngens(1)
+print((x**2 - 1).factor())
+print(Matrix(ZZ, [[1, 2], [3, 4]]).det())
+PY
 ```
 
-## 4. 创建 conda 环境并安装 SageMath 包
+## 已有 conda
+
+优先使用命令级 conda-forge channel，不要改用户的全局 conda 配置：
 
 ```bash
-conda create -n sage_env python=3.11 -y
+conda create -n sage -c conda-forge --override-channels sage -y
+conda run -n sage python -c "from sage.all import *; print(factor(2024))"
 ```
 
-激活环境：
-
-- Windows（PowerShell / CMD）：
-
-```powershell
-conda activate sage_env
-```
-
-- macOS / Linux：
+记录运行时路径时可用：
 
 ```bash
-conda activate sage_env
+conda run -n sage python -c "import shutil, sys; print(sys.executable); print(shutil.which('sage') or '')"
+conda run -n sage sage --version
 ```
 
-安装 SageMath（通过 conda-forge）：
+## macOS 或 Linux 上没有 conda
+
+如果 `command -v conda` 没有返回路径，不要直接安装。必须先询问用户是否允许安装 Miniconda，例如：
+
+> 当前没有检测到 conda。是否允许我在你的用户目录安装 Miniconda，然后用 conda-forge 创建 SageMath 环境？
+
+只有用户明确同意后，才能把 Miniconda 安装到用户家目录。SageMath 包仍然必须从 conda-forge 安装，并使用命令级 channel 参数，不修改用户全局 conda 配置。
 
 ```bash
-conda install -c conda-forge sagemath -y
+os_name="$(uname -s)"
+arch="$(uname -m)"
+case "$os_name" in
+  Darwin) miniconda_os="MacOSX" ;;
+  Linux) miniconda_os="Linux" ;;
+  *) echo "当前安装片段不支持这个系统：$os_name"; exit 1 ;;
+esac
+case "$arch" in
+  arm64) miniconda_arch="arm64" ;;
+  x86_64) miniconda_arch="x86_64" ;;
+  aarch64) miniconda_arch="aarch64" ;;
+  *) echo "当前安装片段不支持这个架构：$arch"; exit 1 ;;
+esac
+curl -fsSLo Miniconda3.sh "https://repo.anaconda.com/miniconda/Miniconda3-latest-${miniconda_os}-${miniconda_arch}.sh"
+bash Miniconda3.sh -b -p "$HOME/miniconda3"
+"$HOME/miniconda3/bin/conda" create -n sage -c conda-forge --override-channels sage -y
+"$HOME/miniconda3/bin/conda" run -n sage python -c "from sage.all import *; print(factor(2024))"
 ```
 
-## 5. 验证 SageMath 是否可用
+## macOS App 二进制版本
+
+只有在 macOS 且用户偏好二进制应用时，才使用这条路线。
+
+1. 打开最新 release：<https://github.com/3-manifolds/Sage_macOS/releases/latest>
+2. 下载与 `uname -m` 匹配的 `.dmg`：Apple Silicon 使用 `arm64`，Intel 使用 `x86_64`。
+3. 挂载磁盘镜像，把 SageMath app 复制到 `/Applications`。
+4. 安装 release 推荐的 `.pkg`；它会创建 `/usr/local/bin/sage`。
+5. 运行验证：
 
 ```bash
-sage --version
-python -c "from sageall import *; print(factor(2024))"
+/usr/local/bin/sage -python - <<'PY'
+from sage.all import *
+print(factor(2024))
+PY
 ```
 
-若第二条失败，可改用：
+## 运行时记录
 
-```bash
-python -c "import sageall; print('sageall ok')"
-```
-
-## 6. 常见问题排查（按系统给出）
-
-- Windows：
-  - 若 `conda activate` 无效，先执行 `conda init powershell`（或 `conda init cmd.exe`），重开终端。
-  - 路径中含空格或中文时，建议使用新的纯英文目录重装 Miniconda。
-- macOS：
-  - Apple Silicon（M1/M2/M3）建议优先使用 Miniforge/conda-forge 生态。
-  - 若 shell 未加载 conda，执行 `conda init zsh` 后重开终端。
-- Linux：
-  - 若在服务器中安装，确认 shell 初始化脚本已加载 conda（`~/.bashrc` 或 `~/.zshrc`）。
-  - 若网络慢，优先确认 `.condarc` 已正确应用清华镜像。
-
-## 7. 给用户的收尾提示
-
-环境创建完成后，后续所有 SageMath 相关命令都先执行：
-
-```bash
-conda activate sage_env
-```
-
-然后再运行 `sage` 或 Python 脚本。
+如果需要让 skill 记住 SageMath 路径，可以在 `SKILL.md` 中写入 `sagemath-runtime` JSON 块，并用上面的验证命令确认可用。
