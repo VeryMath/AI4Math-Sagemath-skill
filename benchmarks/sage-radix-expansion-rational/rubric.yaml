@@ -1,8 +1,0 @@
-case_count: 3
-success_requires:
-- Repeating blocks are computed exactly.
-- Fraction recovery returns reduced fractions.
-reject_requires:
-- Malformed radix expansion payloads are rejected.
-notes:
-- This family complements the existing continued-fraction family.

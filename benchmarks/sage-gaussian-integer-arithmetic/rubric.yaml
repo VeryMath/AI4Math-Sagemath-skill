@@ -1,8 +1,0 @@
-case_count: 3
-success_requires:
-- Gaussian simplification is exact.
-- Divisibility mode returns explicit quotient witnesses when they exist.
-reject_requires:
-- Malformed Gaussian arithmetic payloads are rejected.
-notes:
-- This family is the main Chapter 14 workhorse.

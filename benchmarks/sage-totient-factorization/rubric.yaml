@@ -1,9 +1,0 @@
-case_count: 3
-success_requires:
-- Prime factorization is sorted and multiplicity-aware.
-- The reported totient matches the factorization surface.
-reject_requires:
-- Non-positive integers are rejected.
-notes:
-- This family is the computational totient lane; proof-only Chapter 7 prompts remain
-  outside admission.

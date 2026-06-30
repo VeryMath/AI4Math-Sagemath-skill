@@ -1,9 +1,0 @@
-case_count: 3
-success_requires:
-- Generator sequences are emitted in order and match the recurrence exactly.
-- Observed period detection is stable for repeated-state cases.
-reject_requires:
-- Malformed generator payloads are rejected.
-notes:
-- The batch checker validates sequence arithmetic directly, not heuristic randomness
-  quality.

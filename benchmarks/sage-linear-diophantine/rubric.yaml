@@ -1,8 +1,0 @@
-case_count: 3
-success_requires:
-- The solver reports the gcd obstruction when no solution exists.
-- For solvable cases, the reported particular solution satisfies the equation exactly.
-reject_requires:
-- Malformed Diophantine payloads are rejected.
-notes:
-- The canonical solution is normalized deterministically before comparison.

@@ -1,9 +1,0 @@
-case_count: 4
-success_requires:
-- Lambda values and finite tables are exact.
-- The integer set for a target lambda is complete and sorted.
-- Power-equivalence checks keep both residue agreement and exponent-class agreement.
-reject_requires:
-- Malformed universal-exponent payloads are rejected.
-notes:
-- This family is the finite-computation side of Section 9.6.

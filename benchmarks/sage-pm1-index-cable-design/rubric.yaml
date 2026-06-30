@@ -1,8 +1,0 @@
-case_count: 3
-success_requires:
-- The family returns one exact maximizing stride set and mapping.
-- Per-stride ±1 indices are deterministic.
-reject_requires:
-- Malformed ±1-index payloads are rejected.
-notes:
-- This family turns a specialized chapter into exact arithmetic plus search.

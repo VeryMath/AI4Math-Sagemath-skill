@@ -1,4 +1,4 @@
-# 使用 conda-forge 安装 SageMath（提示词模板）
+# 使用 conda-forge 安装 SageMath 10.9（提示词模板）
 
 请根据用户当前操作系统（Windows / macOS / Linux）指导用户创建一个包含 SageMath 的 conda 环境。请严格按下面步骤执行，并在每一步后等待用户反馈结果。
 
@@ -56,10 +56,10 @@ custom_channels:
 conda clean -i
 ```
 
-## 4. 创建 conda 环境并安装 SageMath 包
+## 4. 创建 conda 环境并安装 SageMath 10.9
 
 ```bash
-conda create -n sagemath-env python=3.11 -y
+conda create -n sagemath-env python=3.12 -y
 ```
 
 激活环境：
@@ -79,20 +79,20 @@ conda activate sagemath-env
 安装 SageMath（通过 conda-forge）：
 
 ```bash
-conda install -c conda-forge sagemath -y
+conda install -c conda-forge sage=10.9 -y
 ```
 
 ## 5. 验证 SageMath 是否可用
 
 ```bash
 sage --version
-python -c "from sageall import *; print(factor(2024))"
+python -c "from sage.all import *; print(factor(2024))"
 ```
 
 若第二条失败，可改用：
 
 ```bash
-python -c "import sageall; print('sageall ok')"
+python -c "from sageall import *; print(factor(2024))"
 ```
 
 ## 6. 常见问题排查（按系统给出）

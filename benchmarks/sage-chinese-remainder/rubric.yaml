@@ -1,8 +1,0 @@
-case_count: 3
-success_requires:
-  - Compatible systems return one canonical solution together with the combined modulus.
-  - Incompatible systems return an explicit no-solution outcome instead of a fabricated residue.
-reject_requires:
-  - Empty systems or non-positive moduli are rejected.
-notes:
-  - The pilot intentionally includes both pairwise-coprime and generalized CRT cases.

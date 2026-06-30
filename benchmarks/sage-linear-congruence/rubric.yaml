@@ -1,8 +1,0 @@
-case_count: 3
-success_requires:
-  - The adapter returns every incongruent solution in sorted order.
-  - The reduced solution modulus is stable for multi-solution cases.
-reject_requires:
-  - Non-positive moduli are rejected.
-notes:
-  - The benchmark mirrors Chapter 4 line-by-line congruence exercises.

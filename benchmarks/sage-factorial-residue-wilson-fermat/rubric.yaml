@@ -1,8 +1,0 @@
-case_count: 3
-success_requires:
-- Residues of factorial products are computed exactly.
-- Integer and factorial terms can be mixed in one payload.
-reject_requires:
-- Malformed factorial payloads are rejected.
-notes:
-- The family does exact arithmetic instead of re-deriving Wilson/Fermat prose.

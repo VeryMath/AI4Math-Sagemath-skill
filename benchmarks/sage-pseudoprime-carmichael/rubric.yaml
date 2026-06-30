@@ -1,8 +1,0 @@
-case_count: 3
-success_requires:
-- Fermat/Euler pseudoprime booleans are exact.
-- Carmichael detection follows Korselt-style arithmetic checks.
-reject_requires:
-- Malformed pseudoprime payloads are rejected.
-notes:
-- This family is classification-only and therefore straightforward to itemize.

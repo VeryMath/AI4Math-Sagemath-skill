@@ -1,9 +1,0 @@
-case_count: 6
-success_requires:
-- Polynomial root lists are complete and sorted.
-- Interpolation and secret-sharing outputs are exact modulo the requested prime.
-- Claim modes return structured witnesses instead of prose.
-reject_requires:
-- Malformed polynomial payloads are rejected.
-notes:
-- This family is intentionally finite and deterministic.

@@ -1,8 +1,0 @@
-case_count: 3
-success_requires:
-- Probe sequences and address assignments preserve the requested probing scheme exactly.
-- Cycle detection returns deterministic gcd-driven results.
-reject_requires:
-- Malformed hash-probing payloads are rejected.
-notes:
-- The family keeps to finite explicit tables and does not try to invent new hash functions.

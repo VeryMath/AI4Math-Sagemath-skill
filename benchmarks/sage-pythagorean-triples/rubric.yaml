@@ -1,8 +1,0 @@
-case_count: 3
-success_requires:
-- Triple generation is exhaustive up to the requested bound.
-- Membership answers are returned as explicit booleans.
-reject_requires:
-- Malformed Pythagorean payloads are rejected.
-notes:
-- The family focuses on exact finite generation rather than full classification proofs.

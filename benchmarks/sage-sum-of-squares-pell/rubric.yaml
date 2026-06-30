@@ -1,8 +1,0 @@
-case_count: 3
-success_requires:
-- Minimal Pell solutions are exact.
-- Bounded conic search returns a stable sorted list.
-reject_requires:
-- Malformed Pell payloads are rejected.
-notes:
-- This family is intentionally conservative and exact.

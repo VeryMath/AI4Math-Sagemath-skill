@@ -1,9 +1,0 @@
-case_count: 3
-success_requires:
-- Weekdays are deterministic and stable.
-- Friday-the-13th counts and leap-year totals are exact.
-reject_requires:
-- Malformed calendar payloads are rejected.
-notes:
-- The family focuses on explicit finite calendar computations, not open-ended calendar
-  design.

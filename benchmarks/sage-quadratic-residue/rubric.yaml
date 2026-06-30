@@ -1,9 +1,0 @@
-case_count: 4
-success_requires:
-  - Legendre-symbol results match the residue classification.
-  - Root lists are complete and sorted for solvable prime-modulus cases.
-  - Jacobi-symbol mode handles odd composite moduli.
-reject_requires:
-  - Prime-only modes reject composite or even moduli.
-notes:
-  - The pilot keeps to odd-prime arithmetic for deterministic validation.

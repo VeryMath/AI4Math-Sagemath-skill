@@ -1,9 +1,0 @@
-case_count: 4
-success_requires:
-- Index tables are complete and sorted by exponent.
-- Discrete-log and solvability results are exact residue-class data.
-- Admissible-value search returns a deterministic sorted list.
-reject_requires:
-- Malformed index-arithmetic payloads are rejected.
-notes:
-- This family keeps Chapter 9.4 out of the primitive-root routing bucket.
