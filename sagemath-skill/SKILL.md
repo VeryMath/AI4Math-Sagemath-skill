@@ -53,23 +53,41 @@ python3 scripts/sage_ref_search.py --show references/api/polynomial_rings/rings/
 If the exact returned path differs, use that returned path. Many files end in `.txt`; do not assume a path by memory.
 
 5. Write SageMath-enabled Python code using the documented Python calling convention. Use explicit constructors and parent rings/fields rather than relying on hidden coercions.
-6. Execute and verify the code with `scripts/sagemath_runner.py`:
+6. Execute and verify the code with the runner that matches the operating system.
+
+On macOS or Linux, use the local SageMath runner:
 
 ```bash
 python3 scripts/sagemath_runner.py /path/to/your_script.py
+```
+
+On Windows OpenCode Desktop, enter WSL first and use the WSL runner from the WSL shell:
+
+```bash
+python3 scripts/sagemath_runner_wsl.py /path/to/your_script.py
 ```
 
 If execution fails, search the error terms together with the constructor or method name, reread the reference, and revise the code.
 
 ## Local SageMath Access
 
-Run SageMath-enabled Python through:
+On macOS or Linux, run SageMath-enabled Python through:
 
 ```bash
 python3 scripts/sagemath_runner.py /path/to/script.py
 ```
 
-The runner first checks `SAGE_PYTHON`, `sage -python`, `/usr/local/bin/sage`, and common conda environments including `sagemath-env`, `sage_env`, `sage`, and `sagemath`. If SageMath is not available, use `references/install_sagemath.md`; the fallback conda-forge target is SageMath 10.9.
+This runner first checks `SAGE_PYTHON`, `sage -python`, `/usr/local/bin/sage`, and common conda environments including `sagemath-env`, `sage_env`, `sage`, and `sagemath`.
+
+On Windows OpenCode Desktop, install SageMath inside WSL, enter the WSL shell, then run:
+
+```bash
+python3 scripts/sagemath_runner_wsl.py /path/to/script.py
+```
+
+The WSL runner must be run inside WSL. It uses Linux conda inside WSL and runs `conda run -n sagemath-env python`; it refuses Windows conda exposed under `/mnt/c/...`. Override the conda environment with `SAGE_CONDA_ENV` or `--conda-env`.
+
+If SageMath is not available, use `references/install_sagemath.md`; choose the install path by operating system before running commands. The macOS / Linux fallback conda-forge target is SageMath 10.9, while Windows uses the WSL install flow.
 
 ## Search Tactics
 

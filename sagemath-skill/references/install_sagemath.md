@@ -1,71 +1,174 @@
 # 使用 conda-forge 安装 SageMath 10.9（提示词模板）
 
-请根据用户当前操作系统（Windows / macOS / Linux）指导用户创建一个包含 SageMath 的 conda 环境。若用户没有 conda，先帮助用户安装 Miniconda；不要推荐 Anaconda。请严格按下面步骤执行，并在每一步后等待用户反馈结果。
+请先判断用户当前操作系统，再选择对应流程。Windows、macOS、Linux 不要混用命令。Windows 的 SageMath 安装流程基于 WSL 中的 Linux 环境；不要使用 Windows 原生 conda，也不要推荐 Anaconda。每一步执行后都要报告结果；如果出现错误，先分析原因，不要直接删除环境或重装系统级组件。不要运行危险删除命令，例如 `rm -rf`，除非用户明确确认。
 
-## 1. 先检查是否安装 conda
+## 1. 判断操作系统
 
-- Windows（PowerShell）：
+- Windows：进入“Windows 安装流程”。
+- macOS：进入“macOS / Linux 安装流程”。
+- Linux：进入“macOS / Linux 安装流程”。
+
+## 2. Windows 安装流程（WSL）
+
+Windows 上只在 WSL 的 Linux 环境中安装 SageMath。不要使用 Windows 原生 conda，不要在 PowerShell / CMD 里创建 Windows conda 环境。
+
+在 PowerShell 中检查是否安装 WSL：
 
 ```powershell
-conda --version
+wsl --status
+wsl -l -v
 ```
 
-- macOS / Linux（终端）：
+如果提示无法识别 `wsl`，或系统显示 WSL 未安装，向用户说明：
+
+```text
+当前 Windows 流程需要先安装 WSL。请先按照 Microsoft 官方说明自行安装 WSL，完成后重新打开 PowerShell，再运行 wsl --status 检查。
+```
+
+如果 `wsl -l -v` 没有可用的 Linux 发行版，提示用户先按照 Microsoft 官方说明安装 WSL Linux 发行版。若已有可用发行版，打开对应 WSL 终端，或在 PowerShell 中进入默认 WSL 环境：
+
+```powershell
+wsl
+```
+
+后续命令都在 WSL 终端中执行。
+
+### 2.1 确认当前环境是 WSL
+
+```bash
+uname -a
+pwd
+```
+
+确认输出是 Linux / WSL 环境，当前路径在 Linux 用户目录下，例如 `/home/<user>`。不要在 `/mnt/c/...` 下安装 conda 环境。
+
+### 2.2 检查 WSL 中是否已有 conda
+
+```bash
+conda --version
+which conda
+```
+
+如果 `conda --version` 不可用，或 `which conda` 指向 `/mnt/c/...`，说明不能使用当前 conda。此时在 WSL 用户目录安装 Linux 版 Miniconda。
+
+如果 `which conda` 指向 WSL 用户目录，例如 `/home/<user>/miniconda3/bin/conda`，可以继续使用该 conda。
+
+### 2.3 如果没有可用 conda，安装 Linux 版 Miniconda
+
+先判断 WSL 架构：
+
+```bash
+uname -m
+```
+
+Linux x86_64 使用：
+
+```bash
+curl -L -o ~/miniconda.sh https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash ~/miniconda.sh -b -p "$HOME/miniconda3"
+"$HOME/miniconda3/bin/conda" init bash
+```
+
+Linux aarch64 / arm64 使用：
+
+```bash
+curl -L -o ~/miniconda.sh https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh
+bash ~/miniconda.sh -b -p "$HOME/miniconda3"
+"$HOME/miniconda3/bin/conda" init bash
+```
+
+关闭并重新打开 WSL 终端，或执行：
+
+```bash
+source ~/.bashrc
+```
+
+然后验证：
+
+```bash
+conda --version
+which conda
+```
+
+确认 `which conda` 不指向 `/mnt/c/...`。
+
+### 2.4 配置 conda-forge 源（strict 优先级）
+
+```bash
+conda config --add channels conda-forge
+conda config --set channel_priority strict
+conda config --set show_channel_urls true
+```
+
+如果网络较慢，先询问用户是否要配置清华 conda 镜像，不要直接改镜像。
+
+### 2.5 创建环境并安装 SageMath 10.9
+
+```bash
+conda create -n sagemath-env python=3.12 -y
+conda activate sagemath-env
+conda install -c conda-forge sage=10.9 -y
+```
+
+如果执行环境无法保持 `conda activate` 状态，可以使用：
+
+```bash
+conda install -n sagemath-env -c conda-forge sage=10.9 -y
+```
+
+### 2.6 验证 SageMath 是否可用
+
+优先使用不依赖 shell 激活状态的验证方式：
+
+```bash
+conda run -n sagemath-env sage --version
+conda run -n sagemath-env python -c "from sage.all import *; print(factor(2024))"
+```
+
+若第二条失败，可改用：
+
+```bash
+conda run -n sagemath-env python -c "from sageall import *; print(factor(2024))"
+```
+
+如果验证通过，后续在 WSL 中使用：
+
+```bash
+conda activate sagemath-env
+```
+
+然后再运行 `sage`、Python 脚本，或从 WSL 中运行 skill 的 WSL runner：
+
+```bash
+python3 scripts/sagemath_runner_wsl.py /path/to/script.py
+```
+
+## 3. macOS / Linux 安装流程
+
+### 3.1 先检查是否安装 conda
 
 ```bash
 conda --version
 ```
 
-若提示 `command not found` 或无法识别 `conda`，先执行下一节，帮助用户安装 Miniconda。若能正常显示版本号，直接跳到“配置 conda-forge 源”。
+若提示 `command not found` 或无法识别 `conda`，先安装 Miniconda。若能正常显示版本号，直接跳到“配置 conda-forge 源”。
 
-## 2. 如果没有 conda，安装 Miniconda
+### 3.2 如果没有 conda，安装 Miniconda
 
-先确认用户的系统和 CPU 架构，再选择对应安装器。使用 Miniconda 官方安装器：
+先确认用户的系统和 CPU 架构：
+
+```bash
+uname -s
+uname -m
+```
+
+使用 Miniconda 官方安装器：
 
 ```text
 https://repo.anaconda.com/miniconda/
 ```
 
-### Windows
-
-使用官方 Windows x86_64 安装器：
-
-```text
-https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe
-```
-
-请帮助用户下载并运行这个安装器。安装选项建议：
-
-- 安装范围选择 `Just Me`。
-- 安装路径使用默认用户目录，避免中文、空格和系统目录。
-- 不要要求管理员权限。
-- 安装完成后打开新的 PowerShell。
-
-然后验证：
-
-```powershell
-conda --version
-```
-
-若 PowerShell 仍然无法识别 `conda`，打开 Miniconda Prompt 执行：
-
-```powershell
-conda init powershell
-```
-
-关闭并重新打开 PowerShell 后，再次运行：
-
-```powershell
-conda --version
-```
-
-### macOS
-
-先判断架构：
-
-```bash
-uname -m
-```
+#### macOS
 
 Apple Silicon（`arm64`）使用：
 
@@ -95,13 +198,7 @@ source ~/.zshrc
 conda --version
 ```
 
-### Linux
-
-先判断架构：
-
-```bash
-uname -m
-```
+#### Linux
 
 Linux x86_64 使用：
 
@@ -143,7 +240,7 @@ conda --version
 source ~/.zshrc
 ```
 
-## 3. 配置 conda-forge 源（建议 strict 优先级）
+### 3.3 配置 conda-forge 源（建议 strict 优先级）
 
 ```bash
 conda config --add channels conda-forge
@@ -151,14 +248,15 @@ conda config --set channel_priority strict
 conda config --set show_channel_urls true
 ```
 
-## 4. 配置清华镜像（适配国内网络）
+### 3.4 配置清华镜像（适配国内网络）
 
 参考：<https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/>
 
 建议写入（或覆盖）用户目录下的 `.condarc`：
 
-- Linux/macOS：`~/.condarc`
-- Windows：`C:\Users\<用户名>\.condarc`
+```text
+~/.condarc
+```
 
 推荐配置：
 
@@ -181,33 +279,15 @@ custom_channels:
 conda clean -i
 ```
 
-## 5. 创建 conda 环境并安装 SageMath 10.9
+### 3.5 创建 conda 环境并安装 SageMath 10.9
 
 ```bash
 conda create -n sagemath-env python=3.12 -y
-```
-
-激活环境：
-
-- Windows（PowerShell / CMD）：
-
-```powershell
 conda activate sagemath-env
-```
-
-- macOS / Linux：
-
-```bash
-conda activate sagemath-env
-```
-
-安装 SageMath（通过 conda-forge）：
-
-```bash
 conda install -c conda-forge sage=10.9 -y
 ```
 
-## 6. 验证 SageMath 是否可用
+### 3.6 验证 SageMath 是否可用
 
 ```bash
 sage --version
@@ -220,19 +300,16 @@ python -c "from sage.all import *; print(factor(2024))"
 python -c "from sageall import *; print(factor(2024))"
 ```
 
-## 7. 常见问题排查（按系统给出）
+### 3.7 常见问题排查
 
-- Windows：
-  - 若 `conda activate` 无效，先执行 `conda init powershell`（或 `conda init cmd.exe`），重开终端。
-  - 路径中含空格或中文时，建议使用新的纯英文目录重装 Miniconda。
-- macOS：
-  - Apple Silicon（M1/M2/M3）使用上面的 Miniconda `MacOSX-arm64` 安装器。
-  - 若 shell 未加载 conda，执行 `conda init zsh` 后重开终端。
-- Linux：
-  - 若在服务器中安装，确认 shell 初始化脚本已加载 conda（`~/.bashrc` 或 `~/.zshrc`）。
-  - 若网络慢，优先确认 `.condarc` 已正确应用清华镜像。
+- macOS Apple Silicon（M1/M2/M3/M4）：使用 Miniconda `MacOSX-arm64` 安装器。
+- macOS Intel：使用 Miniconda `MacOSX-x86_64` 安装器。
+- Linux x86_64：使用 Miniconda `Linux-x86_64` 安装器。
+- Linux aarch64 / arm64：使用 Miniconda `Linux-aarch64` 安装器。
+- 若 shell 未加载 conda，重新执行对应的 `conda init`，然后重开终端。
+- 若网络慢，优先确认 `.condarc` 已正确应用清华镜像。
 
-## 8. 给用户的收尾提示
+## 4. 给用户的收尾提示
 
 环境创建完成后，后续所有 SageMath 相关命令都先执行：
 
