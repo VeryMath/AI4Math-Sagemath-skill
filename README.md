@@ -1,44 +1,92 @@
-# sagemath-skill
+<h1 align="center">AI4Math · SageMath Skill</h1>
 
-`sagemath-skill` 是一个帮助 agent 使用 SageMath 进行数学计算的 skill。它把 SageMath 参考文档检索、本地代码运行和安装兜底流程组织在一起，让 agent 在处理复杂数学问题时可以先查文档，再编写并运行 SageMath Python 代码，最后给出经过验证的数学结论。
+<p align="center">
+Verified SageMath computation for mathematical agents: reference lookup, executable Python code, and reproducible results.
+</p>
 
-## Skill 功能
+<p align="center">
+  <a href="README.zh-CN.md">中文说明</a> ·
+  <a href="#contributors">Contributors</a> ·
+  <a href="#skill-package">Skill package</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#references">References</a> ·
+  <a href="#security-model">Security model</a>
+</p>
 
-- 编写可运行的 SageMath Python 代码。
-- 内置 SageMath 文档，有效避免幻觉问题。
-- 根据用户问题生成英文 query，检索相关 SageMath API、构造器、方法和示例。
-- 使用本地 SageMath 运行器执行代码，并把真实输出反馈给用户。
-- 当本机没有 SageMath 时，Agent 会按照 Skill 的指引辅助你安装。
+<p align="center">
+  <img alt="version" src="https://img.shields.io/badge/version-0.1.0-blue">
+  <img alt="skills" src="https://img.shields.io/badge/skills-1-success">
+  <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-green">
+</p>
 
-## 如何安装这个 Skill
+## Overview
 
-使用下面这段提示词，即让你的 Agent 一键安装本 Skill。
+`sagemath-skill` helps mathematical agents use SageMath for verified computation. The agent searches the bundled SageMath reference first, writes SageMath code in ordinary Python form, executes the code locally, and reports results backed by real runtime output.
+
+It is designed for exact computation in algebra, number theory, combinatorics, graph theory, polynomial rings, matrices, calculus, finite fields, elliptic curves, Galois groups, coding theory, cryptography, manifolds, modular forms, and related mathematical domains.
+
+## Contributors
+
+VeryMath / AI4Math project.
+
+Contributions are welcome for examples, installation notes, reference indexing, and runner improvements.
+
+## Skill package
+
+OpenCode / Codex should install the repository's `sagemath-skill/` directory as the complete skill package.
+
+Core capabilities:
+
+- Search the bundled SageMath reference before writing code.
+- Write SageMath code in Python form and avoid Sage REPL preparser-only syntax.
+- Verify computations on macOS / Linux with `scripts/sagemath_runner.py`.
+- Verify computations on Windows from inside WSL with `scripts/sagemath_runner_wsl.py`.
+- Guide Miniconda and SageMath 10.9 installation when SageMath is missing.
+
+## Installation
+
+In OpenCode Desktop or Codex, ask:
 
 ```text
-请从下面的 GitHub 仓库安装 SageMath skill：
+Please install the VeryMath SageMath Skill from this GitHub repository:
 
 https://github.com/VeryMath/AI4Math-Sagemath-skill
 
-skill 目录是仓库中的 `sagemath-skill/`。请自动下载仓库，并将这个目录作为完整 skill 安装。
+The skill directory is sagemath-skill/. Please download the repository and install that directory as the complete skill.
 ```
 
-## 使用例
+If GitHub access is slow, download the archive first and ask the agent to install `sagemath-skill/` from the local path.
 
-你的 Agent 可以使用这个 skill 进行各种计算，下面是一个例子：
+Windows users should install WSL first, then install and run SageMath inside WSL. Do not use Windows-native conda for SageMath.
+
+## Quick start
+
+After installation, try:
 
 ```text
-我有一个有限域上的椭圆曲线问题想算一下：
-
-在 GF(101) 上，设 E: y^2 = x^3 - x + 1。
-
-你能帮我求出 E(GF(101)) 的点数、Frobenius 的迹 t、这个有限阿贝尔群的结构，并顺便检查一下 Hasse 界是否满足吗？
+Use sagemath-skill to compute the factorization, discriminant, Galois group, Galois group order, and splitting field degree of x^4 - 2 over QQ. Provide SageMath code, the real runtime output, and a mathematical explanation.
 ```
 
-示例答案：
+Graph theory smoke test:
 
 ```text
-#E(GF(101)) = 100
-t = 2
-E(GF(101)) ≅ Z/50Z × Z/2Z
-|t| = 2 ≤ 2√101 ≈ 20.10，因此满足 Hasse 界。
+Use sagemath-skill to construct a small directed network, verify max-flow min-cut by both the maximum flow algorithm and exhaustive cut enumeration, and report the SageMath runtime output.
 ```
+
+## References
+
+`sagemath-skill/references/api/` contains the processed SageMath text reference. The agent uses `scripts/sage_ref_search.py` to locate relevant constructors, methods, and examples before writing code.
+
+Useful entry points:
+
+- `sagemath-skill/SKILL.md`
+- `sagemath-skill/references/domain_index.md`
+- `sagemath-skill/references/install_sagemath.md`
+- `sagemath-skill/scripts/sage_ref_search.py`
+
+## Security model
+
+This skill may guide the agent to execute local commands for reference search, SageMath code execution, or environment installation. Installation, downloads, and conda environment creation should be confirmed by the user first.
+
+On Windows, the intended path uses Linux conda inside WSL. The WSL runner refuses Windows conda exposed under `/mnt/c/...`. Mathematical results should come from runner output, not from language-model guessing.
