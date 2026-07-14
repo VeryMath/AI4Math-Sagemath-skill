@@ -20,6 +20,11 @@ Verified SageMath computation for mathematical agents: reference lookup, executa
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-green">
 </p>
 
+<p align="center">
+  If this project helps your work, please consider giving the repository a Star ⭐
+  <a href="https://github.com/VeryMath/AI4Math-Sagemath-skill"><img alt="GitHub stars" src="https://img.shields.io/github/stars/VeryMath/AI4Math-Sagemath-skill?style=social"></a>
+</p>
+
 ## Overview
 
 `sagemath-skill` helps mathematical agents use SageMath for verified computation. The agent searches the bundled SageMath reference first, writes SageMath code in ordinary Python form, executes the code locally, and reports results backed by real runtime output.

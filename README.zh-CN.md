@@ -20,6 +20,11 @@
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-green">
 </p>
 
+<p align="center">
+  如果这个项目对你有帮助，欢迎为仓库点 Star ⭐
+  <a href="https://github.com/VeryMath/AI4Math-Sagemath-skill"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/VeryMath/AI4Math-Sagemath-skill?style=social"></a>
+</p>
+
 ## 中文说明
 
 `sagemath-skill` 帮助 agent 使用 SageMath 做可核查的数学计算。agent 会先检索随包提供的 SageMath 参考文档，再编写 Python 形式的 SageMath 代码，并通过本地 runner 执行得到真实输出。
