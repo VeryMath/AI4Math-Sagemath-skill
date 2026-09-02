@@ -129,15 +129,23 @@ def print_markdown(results: list[dict[str, object]], *, show_examples: bool) -> 
 
 
 def show_document(root: Path, path_value: str, pattern: str | None, context: int) -> None:
-    path = Path(path_value)
-    if not path.is_absolute():
-        path = root / path
-    if not path.exists():
-        alt = root / "references" / "api" / path_value
-        if alt.exists():
-            path = alt
-    if not path.exists():
-        raise SystemExit(f"Document not found: {path_value}")
+    if context < 0 or context > 20:
+        raise SystemExit("--context must be between 0 and 20")
+
+    # `--show` is a documentation reader, not a general-purpose file reader.
+    # Resolve before checking containment so `..` and symlinks cannot escape
+    # the bundled API reference tree.
+    api_root = (root / "references" / "api").resolve(strict=True)
+    requested = Path(path_value)
+    if requested.is_absolute():
+        raise SystemExit("--show accepts only a relative reference path")
+    candidates = [root / requested, api_root / requested]
+    path = next(
+        (candidate.resolve(strict=True) for candidate in candidates if candidate.exists()),
+        None,
+    )
+    if path is None or not path.is_file() or not path.is_relative_to(api_root):
+        raise SystemExit(f"Document is outside the bundled API references: {path_value}")
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     if not pattern:
         print("\n".join(lines[:250]))
