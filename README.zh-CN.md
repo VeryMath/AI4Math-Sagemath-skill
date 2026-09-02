@@ -95,3 +95,9 @@ Windows 用户先安装 WSL，并在 WSL 中安装和运行 SageMath；不要使
 这个 skill 会指导 agent 执行本地命令来检索文档、运行 SageMath 代码或安装环境。执行安装、下载、创建 conda 环境等操作前，应先让用户确认。
 
 Windows 路线只使用 WSL 中的 Linux conda；WSL runner 会拒绝 `/mnt/c/...` 下暴露出来的 Windows conda。计算结果必须来自 runner 的真实输出，不能用纯语言模型猜测代替。
+
+runner 会把输入脚本作为当前用户的普通本地进程执行；它**不是沙箱**，不会阻止脚本访问
+当前用户可访问的文件、网络或凭据。运行不可信代码前必须审查；需要隔离时应使用操作系统级
+容器或沙箱。每次运行都有超时边界（`--timeout`，1–3600 秒）和 stdout/stderr 合并输出
+上限（`--max-output-bytes`，1 KiB–16 MiB）。超过任一限制时，runner 会终止整个子进程组并
+返回非零状态。

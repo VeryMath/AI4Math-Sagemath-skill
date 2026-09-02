@@ -69,6 +69,14 @@ python3 scripts/sagemath_runner_wsl.py /path/to/your_script.py
 
 If execution fails, search the error terms together with the constructor or method name, reread the reference, and revise the code.
 
+The runner is a resource-bounded launcher, not a security sandbox. It executes
+the script with the current user's file, network, and credential access. Review
+untrusted code and use an OS-level container or sandbox if isolation is needed.
+Keep the default 120-second timeout and 1 MiB combined stdout/stderr limit unless
+the task justifies bounded overrides via `--timeout` (maximum 3600) and
+`--max-output-bytes` (maximum 16777216). A timeout returns 124; exceeding the
+output budget returns 125; both paths terminate the launched process group.
+
 ## Local SageMath Access
 
 On macOS or Linux, run SageMath-enabled Python through:

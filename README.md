@@ -95,3 +95,11 @@ Useful entry points:
 This skill may guide the agent to execute local commands for reference search, SageMath code execution, or environment installation. Installation, downloads, and conda environment creation should be confirmed by the user first.
 
 On Windows, the intended path uses Linux conda inside WSL. The WSL runner refuses Windows conda exposed under `/mnt/c/...`. Mathematical results should come from runner output, not from language-model guessing.
+
+The runners execute the supplied script as a normal local process; they are **not
+sandboxes** and do not prevent file, network, or credential access available to
+the current user. Review untrusted code before running it and use an OS-level
+container or sandbox when isolation is required. Each run has a bounded timeout
+(`--timeout`, 1–3600 seconds) and a combined stdout/stderr budget
+(`--max-output-bytes`, 1 KiB–16 MiB). Exceeding either limit terminates the
+runner's process group and returns a nonzero status.
