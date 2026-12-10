@@ -25,6 +25,10 @@
   <a href="https://github.com/VeryMath/AI4Math-Sagemath-skill"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/VeryMath/AI4Math-Sagemath-skill?style=social"></a>
 </p>
 
+## 更新记录
+
+- **2026-12-10** — 增加基于 Git Tree SHA 的 Skill 版本检查、本地修改保护、科研任务版本记录及持续集成验证。
+
 ## 中文说明
 
 `sagemath-skill` 帮助 agent 使用 SageMath 做可核查的数学计算。agent 会先检索随包提供的 SageMath 参考文档，再编写 Python 形式的 SageMath 代码，并通过本地 runner 执行得到真实输出。
@@ -95,3 +99,8 @@ Windows 用户先安装 WSL，并在 WSL 中安装和运行 SageMath；不要使
 这个 skill 会指导 agent 执行本地命令来检索文档、运行 SageMath 代码或安装环境。执行安装、下载、创建 conda 环境等操作前，应先让用户确认。
 
 Windows 路线只使用 WSL 中的 Linux conda；WSL runner 会拒绝 `/mnt/c/...` 下暴露出来的 Windows conda。计算结果必须来自 runner 的真实输出，不能用纯语言模型猜测代替。
+
+
+## Skill 版本维护
+
+保留完整 Git 仓库及原有链接安装方式。使用 Python 3.10+ 和 Git 运行 `scripts/check_skill_version.py`，传入 `--skill` 指定的绝对 SKILL.md 路径和 `--task-dir` 指定的任务记录目录（位于安装仓库之外）。检查仅获取 Git 对象，更新须经用户批准；任务期间固定版本。无 Git 历史的独立副本无法确认来源版本。修改 Skill 时在各根 README 增加日期和一句说明，CI 检查覆盖情况及更新记录。

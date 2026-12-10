@@ -25,6 +25,10 @@ Verified SageMath computation for mathematical agents: reference lookup, executa
   <a href="https://github.com/VeryMath/AI4Math-Sagemath-skill"><img alt="GitHub stars" src="https://img.shields.io/github/stars/VeryMath/AI4Math-Sagemath-skill?style=social"></a>
 </p>
 
+## Changelog
+
+- **2026-12-10** — Add Git Tree SHA version checks, local-change protection, task version records, and CI validation for Skills.
+
 ## Overview
 
 `sagemath-skill` helps mathematical agents use SageMath for verified computation. The agent searches the bundled SageMath reference first, writes SageMath code in ordinary Python form, executes the code locally, and reports results backed by real runtime output.
@@ -95,3 +99,8 @@ Useful entry points:
 This skill may guide the agent to execute local commands for reference search, SageMath code execution, or environment installation. Installation, downloads, and conda environment creation should be confirmed by the user first.
 
 On Windows, the intended path uses Linux conda inside WSL. The WSL runner refuses Windows conda exposed under `/mnt/c/...`. Mathematical results should come from runner output, not from language-model guessing.
+
+
+## Skill Version Maintenance
+
+Keep the full Git checkout and existing linked installation. Run `scripts/check_skill_version.py` with Python 3.10+ and Git, passing `--skill` with the absolute SKILL.md path and `--task-dir` with a task record directory outside the installed repository. Checks only fetch Git objects; updates require approval and the selected version remains fixed during a task. Copies without Git history cannot establish a source version. Add one dated changelog sentence to every root README when changing Skills; CI verifies coverage and changelog entries.
