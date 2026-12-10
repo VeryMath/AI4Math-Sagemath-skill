@@ -24,3 +24,5 @@ assets/
 /tools/
 /paper_driven_sagemath_skill_tasks.md
 /sagemath_skill_guide_draft.md
+
+.verification/

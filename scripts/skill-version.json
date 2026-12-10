@@ -1,0 +1,12 @@
+{
+  "repository": "VeryMath/AI4Math-Sagemath-skill",
+  "ref": "main",
+  "skills": {
+    "sagemath-skill/SKILL.md": "sagemath-skill"
+  },
+  "dependencies": {},
+  "readmes": [
+    "README.md",
+    "README.zh-CN.md"
+  ]
+}
