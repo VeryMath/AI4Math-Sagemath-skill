@@ -14,6 +14,9 @@ If `pinned=true`, use that version and keep it unchanged; repeat this check when
 
 # SageMath Skill
 
+For symbolic-verification or combinatorial-enumeration requests use the
+[exact checks](references/exact-checks.md) after looking up the relevant Sage APIs.
+
 ## Core Rules
 
 Always treat SageMath as a Python package. This preserves the original SageMath skill contract. Prefer the Sage Python namespace; most reference examples use:

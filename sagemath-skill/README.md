@@ -1,5 +1,7 @@
 # SageMath Skill
 
+[中文说明](README.zh-CN.md) · [Symbolic verification and enumeration](references/exact-checks.md)
+
 `sagemath-skill` helps agents write verified SageMath-enabled Python code for exact symbolic and mathematical computation.
 
 The skill bundles a text copy of the SageMath reference manual and a small lookup workflow:
