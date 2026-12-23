@@ -27,6 +27,7 @@
 
 ## 更新记录
 
+- **2026-12-21** — 新增带定义域的有理式核查与组合计数复算。
 - **2026-12-10** — 增加统一的 Skill 版本检查规范，基于 Git Tree SHA 检查更新，保护本地修改并记录科研任务版本，提供 CI 验证。
 
 ## 中文说明
@@ -42,6 +43,8 @@ VeryMath / AI4Math project.
 欢迎通过 issue 或 pull request 改进示例、安装流程、reference 索引和 runner。
 
 ## Skill package
+
+参见[精确恒等式核查和组合枚举](sagemath-skill/references/exact-checks.md)，包含两个可运行的算例。
 
 OpenCode / Codex 安装时使用仓库中的 `sagemath-skill/` 目录作为完整 skill。
 

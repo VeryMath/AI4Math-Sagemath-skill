@@ -27,6 +27,7 @@ Verified SageMath computation for mathematical agents: reference lookup, executa
 
 ## Changelog
 
+- **2026-12-21** — Check rational identities with exclusions and count integer partitions independently.
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
 
 ## Overview
@@ -42,6 +43,8 @@ VeryMath / AI4Math project.
 Contributions are welcome for examples, installation notes, reference indexing, and runner improvements.
 
 ## Skill package
+
+See [exact identity checks and combinatorial enumeration](sagemath-skill/references/exact-checks.md) for two runnable examples.
 
 OpenCode / Codex should install the repository's `sagemath-skill/` directory as the complete skill package.
 
