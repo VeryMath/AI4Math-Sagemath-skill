@@ -1,6 +1,10 @@
 {
   "repository": "VeryMath/AI4Math-Sagemath-skill",
   "ref": "main",
+  "schema_version": 2,
+  "packages": {
+    "sagemath-skill":{"id":"sagemath-skill","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register exact computation with the original package path.","checks":["python sagemath-skill/scripts/sagemath_runner.py sagemath-skill/scripts/exact_checks.py"]}
+  },
   "skills": {
     "sagemath-skill/SKILL.md": "sagemath-skill"
   },
